@@ -10,7 +10,7 @@ jobs:
   lint:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
         with:
           python-version: "3.11"            # прод = Dockerfile python:3.11-slim
@@ -57,7 +57,7 @@ jobs:
       ADMIN_ID: "1"
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
         with:
           python-version: "3.11"
@@ -90,7 +90,7 @@ jobs:
   docker:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       # Первая автоматическая валидация docker-compose.yml — файла, который
       # ни разу не попадал в ревью. Dummy .env нужен на случай env_file в compose.
