@@ -3,16 +3,21 @@
 Источник правды — bot/data/bot_profile.json. Применяется при каждом старте бота, поэтому менять
 меню и описания можно правкой файла и деплоем — без ручной работы в @BotFather. (Подсказка поля
 ввода inline и режим inline по-прежнему задаются только в @BotFather: у Bot API для них нет метода.)
+
+Язык по умолчанию пишется дважды: без language_code (фолбэк) и в собственный слот. Иначе отдельный
+слот этого языка никто не перезаписывает, и всё, что туда когда-то попало, показывается пользователям.
+После записи профиль читается обратно и сверяется с JSON; слоты языков, которых в JSON нет, чистятся.
 """
 
+import asyncio
 import json
 import logging
 import re
 from pathlib import Path
-from typing import Any
+from typing import Any, Awaitable, Callable
 
 from aiogram import Bot
-from aiogram.exceptions import TelegramAPIError
+from aiogram.exceptions import TelegramAPIError, TelegramRetryAfter
 from aiogram.types import BotCommand
 
 logger = logging.getLogger(__name__)
@@ -20,6 +25,17 @@ logger = logging.getLogger(__name__)
 DATA_PATH = Path(__file__).resolve().parent.parent / "data" / "bot_profile.json"
 _COMMAND = re.compile(r"^[a-z0-9_]{1,32}$")
 _LANG = re.compile(r"^[a-z]{2}$")
+
+# Bot API не умеет перечислять языковые слоты — только читать их по коду. Поэтому «чужие» слоты
+# (языка нет в JSON, а в Telegram что-то лежит) ищем перебором этого списка. Он не исчерпывающий:
+# защита от посторонней записи — это токен и доступ к аккаунту владельца, а не этот список.
+SWEEP_CODES = (
+    "af", "ar", "az", "be", "bg", "bn", "bs", "ca", "cs", "da", "de", "el", "en", "es", "et",
+    "fa", "fi", "fr", "he", "hi", "hr", "hu", "hy", "id", "is", "it", "ja", "ka", "kk", "km",
+    "ko", "ky", "lo", "lt", "lv", "mk", "mn", "ms", "my", "nb", "ne", "nl", "no", "pl", "pt",
+    "ro", "ru", "sk", "sl", "sq", "sr", "sv", "sw", "th", "tl", "tr", "uk", "ur", "uz", "vi", "zh",
+)
+_CONCURRENCY = 4  # одновременных запросов при сверке — не упираемся во flood-limit
 
 
 def validate(data: Any) -> list[str]:
@@ -62,27 +78,128 @@ def load() -> dict[str, Any]:
     return data
 
 
-async def apply(bot: Bot) -> list[str]:
-    """Отправляет профиль в Telegram. Ошибка одного вызова не останавливает остальные.
+def _slots(data: dict[str, Any]) -> list[tuple[str | None, str]]:
+    """Слоты, которыми владеет файл: (language_code для Bot API, ключ языка в JSON).
 
-    Возвращает список ошибок (пустой — всё применено). Язык по умолчанию задаётся без language_code."""
+    Язык по умолчанию — это и фолбэк (language_code=None), и обычный отдельный слот со своим кодом."""
+    default = data["default_language"]
+    out: list[tuple[str | None, str]] = []
+    for lang in data["languages"]:
+        if lang == default:
+            out.append((None, lang))
+        out.append((lang, lang))
+    return out
+
+
+async def _call(make: Callable[[], Awaitable[Any]]) -> Any:
+    """Вызов Bot API с одним повтором при flood-limit (сверка делает ~150 запросов подряд)."""
+    try:
+        return await make()
+    except TelegramRetryAfter as e:
+        await asyncio.sleep(e.retry_after)
+        return await make()
+
+
+async def apply(bot: Bot) -> list[str]:
+    """Отправляет профиль в Telegram, затем сверяет результат. Ошибка одного вызова не останавливает остальные.
+
+    Возвращает список проблем (пустой — всё применено и сверено)."""
     try:
         data = load()
     except (OSError, ValueError) as e:
         logger.error("bot profile: cannot load: %s", e)
         return [str(e)]
     errors: list[str] = []
-    for lang, p in data["languages"].items():
-        code = None if lang == data["default_language"] else lang
-        calls = (
-            ("commands", bot.set_my_commands([BotCommand(**c) for c in p["commands"]], language_code=code)),
-            ("description", bot.set_my_description(p["description"], language_code=code)),
-            ("short_description", bot.set_my_short_description(p["short_description"], language_code=code)),
+    for code, lang in _slots(data):
+        p = data["languages"][lang]
+        label = code or "default"
+        writes = (
+            ("commands", lambda p=p, code=code: _call(
+                lambda: bot.set_my_commands([BotCommand(**c) for c in p["commands"]], language_code=code))),
+            ("description", lambda p=p, code=code: _call(
+                lambda: bot.set_my_description(p["description"], language_code=code))),
+            ("short_description", lambda p=p, code=code: _call(
+                lambda: bot.set_my_short_description(p["short_description"], language_code=code))),
         )
-        for what, call in calls:
+        for what, write in writes:
             try:
-                await call
+                await write()
             except TelegramAPIError as e:
-                errors.append(f"{lang}/{what}: {e}")
-                logger.warning("bot profile %s/%s failed: %s", lang, what, e)
+                errors.append(f"{label}/{what}: {e}")
+                logger.warning("bot profile %s/%s failed: %s", label, what, e)
+    errors += await audit(bot, data)
     return errors
+
+
+async def audit(bot: Bot, data: dict[str, Any]) -> list[str]:
+    """Сверка «что в Telegram» ↔ «что в JSON».
+
+    1) Слоты из JSON читаются обратно и сравниваются. Расхождение сразу после записи — повод
+       заподозрить второго писателя с тем же токеном.
+    2) Слоты языков из SWEEP_CODES, которых нет в JSON: если там есть description / short_description —
+       это чужой текст, он очищается.
+    Локализованные имена только показываются, автоматически не трогаются и в чужих языках не ищутся
+    (это втрое больше запросов на каждом старте).
+    """
+    sem = asyncio.Semaphore(_CONCURRENCY)
+
+    async def guarded(make: Callable[[], Awaitable[Any]]) -> Any:
+        async with sem:
+            return await _call(make)
+
+    async def check_slot(code: str | None, lang: str) -> list[str]:
+        p = data["languages"][lang]
+        label = code or "default"
+        try:
+            cmds, desc, short = await asyncio.gather(
+                guarded(lambda: bot.get_my_commands(language_code=code)),
+                guarded(lambda: bot.get_my_description(language_code=code)),
+                guarded(lambda: bot.get_my_short_description(language_code=code)),
+            )
+            name = await guarded(lambda: bot.get_my_name(language_code=code)) if code else None
+        except TelegramAPIError as e:
+            return [f"{label}: не удалось прочитать профиль для сверки: {e}"]
+        out: list[str] = []
+        want = [(c["command"], c["description"]) for c in p["commands"]]
+        if [(c.command, c.description) for c in cmds] != want:
+            out.append(f"{label}/commands: в Telegram не то, что в JSON")
+        if desc.description != p["description"]:
+            out.append(f"{label}/description: в Telegram {desc.description[:80]!r}, ожидалось значение из JSON")
+        if short.short_description != p["short_description"]:
+            out.append(f"{label}/short_description: в Telegram {short.short_description[:80]!r}, ожидалось значение из JSON")
+        if name is not None and name.name:
+            out.append(f"{label}/name: локализованное имя {name.name[:80]!r} — проверьте, что оно ваше")
+        return out
+
+    async def check_orphan(code: str) -> list[str]:
+        try:
+            desc, short = await asyncio.gather(
+                guarded(lambda: bot.get_my_description(language_code=code)),
+                guarded(lambda: bot.get_my_short_description(language_code=code)),
+            )
+        except TelegramAPIError as e:
+            return [f"{code}: не удалось прочитать слот: {e}"]
+        out: list[str] = []
+        if desc.description:
+            text = desc.description[:80]
+            try:
+                await guarded(lambda: bot.set_my_description(None, language_code=code))
+                out.append(f"{code}/description: чужой текст {text!r} — очищен")
+            except TelegramAPIError as e:
+                out.append(f"{code}/description: чужой текст {text!r}, очистить не удалось: {e}")
+        if short.short_description:
+            text = short.short_description[:80]
+            try:
+                await guarded(lambda: bot.set_my_short_description(None, language_code=code))
+                out.append(f"{code}/short_description: чужой текст {text!r} — очищен")
+            except TelegramAPIError as e:
+                out.append(f"{code}/short_description: чужой текст {text!r}, очистить не удалось: {e}")
+        return out
+
+    managed = {lang for _, lang in _slots(data)}
+    jobs = [check_slot(code, lang) for code, lang in _slots(data)]
+    jobs += [check_orphan(c) for c in SWEEP_CODES if c not in managed]
+    findings = [f for part in await asyncio.gather(*jobs) for f in part]
+    for f in findings:
+        logger.warning("bot profile audit: %s", f)
+    return findings
