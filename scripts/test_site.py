@@ -31,6 +31,8 @@ def main() -> None:
                 "ru/privacy.html", "en/privacy.html"} <= got, got
         assert not any("/guide/" in f for f in files), files
         assert bs.check(out) == [], bs.check(out)
+        app = (out / "app/index.html").read_text(encoding="utf-8")
+        assert f"https://t.me/{cfg['bot_username']}?start=" in app and "__BOT_USERNAME__" not in app
         ru = (out / "ru/index.html").read_text(encoding="utf-8")
         en = (out / "en/index.html").read_text(encoding="utf-8")
         assert "guide" not in ru and "Что попробовать здесь" not in ru  # непроверенное не рекламируем

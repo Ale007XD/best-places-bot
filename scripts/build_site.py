@@ -263,7 +263,10 @@ def build(out: Path, config: dict[str, Any] | None = None) -> list[str]:
         site.legal(lang, "terms")
         site.legal(lang, "privacy")
         site.guides(lang)
-    files = {**site.pages, **site.extras()}
+    # заглушка Mini App для партнёрки Telegram: вне sitemap, пробрасывает startapp в /start
+    app = (SRC / "app" / "index.html").read_text(encoding="utf-8")
+    app = app.replace("__BOT_USERNAME__", esc(site.cfg["bot_username"]))
+    files = {**site.pages, **site.extras(), "app/index.html": app}
     if out.exists():
         shutil.rmtree(out)
     for rel_path, content in files.items():

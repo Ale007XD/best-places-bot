@@ -267,6 +267,12 @@ async def handle_start(
     if analytics and re.fullmatch(r"site_[a-z0-9_]{1,30}", args):  # переход с сайта: site_ru, site_guide_en…
         await analytics.track_feature_use("site", args)
 
+    if analytics:  # партнёрская ссылка Telegram (_tgr_…) или заглушка Mini App
+        if args.startswith("_tgr_"):
+            await analytics.track_feature_use("source", "tg_affiliate")
+        elif args == "miniapp":
+            await analytics.track_feature_use("source", "miniapp")
+
     if not lang_known:
         await state.set_state(None)
         await message.answer(
