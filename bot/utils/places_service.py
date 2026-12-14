@@ -773,7 +773,10 @@ async def search_places(
     dish_tokens/dish_spellings — поиск блюда: набор грузится «глубоко» (Geoapify — выше лимит),
     а слово названия с чужой диакритикой («Phố») блюдом не считается.
     """
-    info = await _load_raw(lat, lon, radius, lang_code, redis_conn, with_ratings, kind, deep=bool(dish_tokens))
+    # Поиск блюда: сразу грузим «ведро» до 1000 м (1100 м), чтобы авто-расширение
+    # (100→200→300→500→1000) не упиралось в 500 м в небольших городах.
+    fetch_r = max(radius, 1000) if dish_tokens else radius
+    info = await _load_raw(lat, lon, fetch_r, lang_code, redis_conn, with_ratings, kind, deep=bool(dish_tokens))
     # Отметки пользователей меняются постоянно — к кэшу провайдера не относятся.
     try:
         places = await community.attach_votes(redis_conn, info.raw)
@@ -781,7 +784,7 @@ async def search_places(
         logger.warning("attach_votes failed: %s", e)
         places = info.raw
 
-    cover = max(coverage_m(info.provider, radius), radius)
+    cover = max(coverage_m(info.provider, fetch_r), radius)
     start = radius
     if accuracy_m and accuracy_m > radius:
         allowed = [r for r in EXPAND_STEPS if r <= cover] or [radius]

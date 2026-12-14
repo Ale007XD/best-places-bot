@@ -598,7 +598,7 @@ async def main() -> None:
     )
     assert [p["place_id"] for p in r.places] == ["osm4"], r.places
     r = await ps.search_places(LAT, LON, 200, 0, "en", redis, with_ratings=False, dish_tokens=("com tam",))
-    assert r.places == [] and r.radius_used == 500, r  # таких нет: дошли до предела данных, пусто
+    assert r.places == [] and r.radius_used == 1000, r  # таких нет: поиск блюда расширяется до 1000 м, пусто
     r = await ps.search_places(LAT, LON, 200, 0, "en", redis, with_ratings=False)  # без блюда — как раньше
     assert [p["place_id"] for p in r.places] == ["osm2", "osm1", "osm3", "osm6"], r.places
     assert r.radius_used == 300  # три именованных нашлись на 300 м; безымянное — после них

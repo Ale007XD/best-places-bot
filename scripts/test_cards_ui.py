@@ -97,7 +97,7 @@ PAID_PLACES = [
 
 def test_free_rich_card():
     dishes = cards.dishes_block("ru", LAT, LON, show_unverified=True)
-    assert dishes is not None and dishes["buttons"], "Nha Trang should have specialties"
+    assert dishes is not None and dishes["items"] and dishes["items"][0]["data"], "Nha Trang should have specialties"
 
     view = rv.build_view(
         lang="ru",
@@ -123,8 +123,9 @@ def test_free_rich_card():
     # Под каждым заведением свой ряд кнопок, в т.ч. cx: для подтверждения закрытия
     assert 'data="cx:gp:place1"' in html_code
     assert 'data="vu:osm:n12345"' in html_code
-    # Свёрнутый блок специалитетов
+    # Свёрнутый блок специалитетов: кнопка-ссылка прямо в названии блюда
     assert "<details><summary>" in html_code
+    assert 'style="link"' in html_code and 'data="dish:nha_trang:' in html_code
     # Синий CTA
     assert 'style="primary"' in html_code and 'data="unlock"' in html_code
     # Кнопки радиуса (200 м — отключена как активная)

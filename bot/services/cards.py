@@ -418,18 +418,23 @@ def _places_html(view: dict[str, Any]) -> str:
 
 
 def _dishes_html(view: dict[str, Any]) -> str:
-    """Свёрнутый в одну строку блок «Что попробовать здесь» (<details>, раскрывается тапом)."""
+    """Свёрнутый в одну строку блок «Что попробовать здесь» (<details>, раскрывается тапом).
+
+    Название каждого блюда — встроенная кнопка-ссылка (style="link", Bot API 10.3) прямо над
+    описанием, без отдельного списка кнопок внизу."""
     d = view.get("dishes")
     if not d:
         return ""
-    body = "".join(
-        f"<p><b>{_x(it['title'])}</b>" + (f"<br><i>{_x(it['desc'])}</i>" if it.get("desc") else "")
-        + "</p>"
-        for it in d.get("items", [])
-    )  # fmt: skip
-    btns = [_btn(t, data=cb) for t, cb in d.get("buttons", [])]
-    body += "".join(_row(btns[i : i + 2]) for i in range(0, len(btns), 2))
-    return f"<details><summary>{_x(d['summary'])}</summary>{body}</details>"
+    parts = []
+    for it in d.get("items", []):
+        title = (
+            _btn(f"🔎 {it['title']}", data=it["data"], style="link")
+            if it.get("data")
+            else f"<b>{_x(it['title'])}</b>"
+        )
+        desc = f"<br><i>{_x(it['desc'])}</i>" if it.get("desc") else ""
+        parts.append(f"<p>{title}{desc}</p>")
+    return f"<details><summary>{_x(d['summary'])}</summary>{''.join(parts)}</details>"
 
 
 def _nav_html(view: dict[str, Any]) -> str:
@@ -503,19 +508,19 @@ def dishes_block(
     names = [clean(d["title_local"]) for d in dishes]
     summary = f"🍜 {get_string('rich_try_here', lang=lang)}: {', '.join(names[:3])}"
     summary += "…" if len(names) > 3 else ""
-    items = [
-        {
-            "title": specialties.dish_title(d, lang),
-            "desc": truncate(clean(d["short_desc"] if ru else d.get("short_desc_en") or d["short_desc"]), 120),
-        }
-        for d in dishes[:5]
-    ]
-    buttons = [
-        (f"🔎 {truncate(clean(d['title_local']), 24)}", f"{specialties.DISH_PREFIX}{city['id']}:{d['id']}")
-        for d in dishes
-        if len(f"{specialties.DISH_PREFIX}{city['id']}:{d['id']}".encode()) <= 64
-    ]
-    return {"summary": summary, "items": items, "buttons": buttons[:6]}
+    items = []
+    for d in dishes[:5]:
+        cb = f"{specialties.DISH_PREFIX}{city['id']}:{d['id']}"
+        items.append(
+            {
+                "title": specialties.dish_title(d, lang),
+                "desc": truncate(
+                    clean(d["short_desc"] if ru else d.get("short_desc_en") or d["short_desc"]), 120
+                ),
+                "data": cb if len(cb.encode()) <= 64 else "",
+            }
+        )
+    return {"summary": summary, "items": items}
 
 
 def render_text_fallback(view: dict[str, Any]) -> tuple[str, InlineKeyboardMarkup]:
