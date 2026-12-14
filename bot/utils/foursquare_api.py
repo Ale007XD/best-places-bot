@@ -174,6 +174,8 @@ def _normalize_place(p: dict[str, Any]) -> dict[str, Any]:
         "vicinity": loc.get("formatted_address") or loc.get("address"),
         "locality": loc.get("locality") or loc.get("region") or None,
         "photo_url": _photo_url(p),
+        # Ценовой уровень 1–4 (поле price уже запрашивается в тарифах rating/full) → «$$».
+        "price": p.get("price") if isinstance(p.get("price"), int) else None,
         "source": "fsq",
     }
 

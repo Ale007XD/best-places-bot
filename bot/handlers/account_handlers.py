@@ -177,17 +177,22 @@ async def cmd_diag(message: Message, command: CommandObject, bot: Bot, redis_con
 
 @router.message(Command("layout"))
 async def cmd_layout(message: Message, command: CommandObject, redis_conn):
-    """Админ: вид выдачи — cards (фото-карточки) или compact (одно сообщение с цитатами)."""
+    """Админ: вид выдачи — classic, compact, rich или smart."""
     if not _is_admin(message):
         return
     arg = (command.args or "").strip().lower()
+    if arg == "cards":  # старое имя режима classic
+        arg = "classic"
     if arg in cards.LAYOUTS:
         await cards.set_layout(redis_conn, arg)
     cur = await cards.get_layout(redis_conn)
     await message.answer(
         f"🖼 Вид выдачи: {cur}\n"
-        "cards — заголовок + фото-карточки; compact — одно сообщение со сворачиваемыми цитатами.\n\n"
-        "/layout cards · /layout compact"
+        "• smart — Rich для базовой + HTML-виджет для платной в ЛС (фолбэк на Rich)\n"
+        "• rich — Rich Message (кнопки внутри блоков) для всей выдачи\n"
+        "• classic — заголовок + фото-карточки (бывший cards)\n"
+        "• compact — одно HTML-сообщение со сворачиваемыми цитатами\n\n"
+        "/layout smart · /layout rich · /layout classic · /layout compact"
     )
 
 

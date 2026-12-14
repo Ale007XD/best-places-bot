@@ -1,0 +1,61 @@
+<style>
+body{margin:0;padding:0}
+.w{padding:10px 12px 12px}
+.tb{display:flex;gap:6px;margin-bottom:10px}
+.tb button{flex:1;margin:0;padding:6px 0;border:0;border-radius:10px;background:var(--tg-theme-secondary-bg-color);color:var(--tg-theme-text-color);font-weight:600}
+.tb .on,.ac .on{background:var(--tg-theme-button-color);color:var(--tg-theme-button-text-color)}
+.hd{display:flex;gap:10px;align-items:center;min-height:52px}
+.ic{flex:none;width:52px;height:52px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:28px}
+.nm{flex:1;min-width:0}
+.nm b{display:block;font-size:1.07em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.h,.q{color:var(--tg-theme-hint-color);font-style:normal}
+.h{font-size:.87em}
+.bg{flex:none;min-width:46px;padding:6px 4px;border-radius:12px;color:#fff;font-weight:700;font-size:1.25em;text-align:center;line-height:1.1}
+.bg small{display:block;font-size:.55em;font-weight:500}
+.ch{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.ch span{background:var(--tg-theme-secondary-bg-color);border-radius:8px;padding:3px 8px;font-size:.87em}
+.ac{display:flex;gap:6px}
+.ac button{flex:1;margin:0}
+.ac .x{flex:none;width:46px}
+.dz{color:var(--tg-theme-destructive-text-color)}
+.ft{margin-top:8px;text-align:center}
+</style>
+<div class="w"><div class="tb" id="tb"></div><div id="c"></div><div class="ft h" id="ft"></div></div>
+<script>
+var W=window.TelegramWidget||{},L=__L__,P=[],V=[],s=0,cf=-1,ct=0,bz=0,ms="";
+var G={"☕":"#f7b267,#d9773b","🍸":"#b07cff,#ff5fa2"};
+function J(x){try{return JSON.parse(x)||null}catch(e){return null}}
+function E(t){return String(t==null?"":t).replace(/[&<>"]/g,function(c){return"&#"+c.charCodeAt(0)+";"})}
+function $(i){return document.getElementById(i)}
+function lp(){var p=J(W.publicData);P=p&&p.p||[];try{s=+localStorage.getItem("s")||0}catch(e){}if(!(s<P.length))s=0}
+function lc(){var c=J(W.chatData);V=c&&c.v||[]}
+function col(r){return r>=8?"#2e9e4f":r>=6.5?"#74b816":r>=5?"#f59f00":"#e8590c"}
+function draw(){
+var t="",i;for(i=0;i<P.length;i++)t+='<button class="'+(i==s?"on":"")+'" onclick="tab('+i+')">'+(i+1)+"</button>";
+$("tb").innerHTML=P.length>1?t:"";
+var p=P[s];if(!p){$("c").innerHTML='<p class="h">'+E(L.empty)+"</p>";return}
+var v=V[s]||[0,0,0,0],h='<div class="hd"><div class="ic" style="background:linear-gradient(135deg,'+(G[p.e]||"#ff9a5a,#ff4f5a")+')">'+(p.e||"🍽")+'</div><div class="nm"><b>'+E(p.n)+'</b><span class="h">'+E(p.c)+"</span></div>";
+if(p.r!=null)h+='<div class="bg" style="background:'+col(p.r)+'">'+p.r.toFixed(1)+(p.k?"<small>"+p.k+"</small>":"")+"</div>";
+h+='</div><div class="ch">';
+if(p.d!=null)h+="<span>🚶 <b>"+p.d+" "+E(L.m)+"</b> "+E(p.a)+"</span>";
+if(p.$)h+="<span><b>"+"$$$$".slice(0,p.$)+'</b><em class="q">'+"$$$$".slice(p.$)+"</em></span>";
+if(p.g!=null)h+="<span>🥷 "+p.g.toFixed(1)+"</span>";
+if(p.s)h+="<span>📍 "+E(p.s)+"</span>";
+h+="</div>";
+if(v[3])h+='<p class="h">🚫 '+E(L.closed)+"</p>";
+else if(cf==s)h+='<div class="ac"><button class="dz" onclick="vote(\'x\')">'+E(L.sure)+'</button><button onclick="nx()">'+E(L.cancel)+"</button></div>";
+else h+='<div class="ac"><button class="'+(v[2]>0?"on":"")+'" onclick="vote(\'u\')">'+(v[2]>0?"✓ ":"")+"👍 "+E(L.been)+(v[0]?" · "+v[0]:"")+'</button><button class="'+(v[2]<0?"on":"")+'" onclick="vote(\'d\')">👎'+(v[1]?" "+v[1]:"")+'</button><button class="x" onclick="ask()">🚫</button></div>';
+$("c").innerHTML=h;$("ft").textContent=bz?L.wait:ms||L.src}
+function hf(k){try{k?W.HapticFeedback.notificationOccurred(k):W.HapticFeedback.selectionChanged()}catch(e){}}
+function cut(q){var n=new TextEncoder();while(n.encode(q).length>64)q=q.slice(0,-1);return q}
+function tab(i){if(i==s)return;s=i;cf=-1;ms="";try{localStorage.setItem("s",i)}catch(e){}draw();hf();
+var p=P[i];if(!bz&&W.request&&p.y!=null){bz=1;W.request(cut("t:"+i+":"+p.y+","+p.x+":"+p.n)).then(dn,dn)}}
+function dn(){bz=0;draw()}
+function ask(){cf=s;clearTimeout(ct);ct=setTimeout(nx,5000);draw()}
+function nx(){cf=-1;draw()}
+function vote(k){if(bz||!W.request)return;var i=s;cf=-1;clearTimeout(ct);bz=1;draw();
+W.request("v:"+i+":"+k).then(function(a){bz=0;var c=J(a&&a.result);if(c){if(c.v)V=c.v;ms=c.t||""}hf("success");draw()},function(e){bz=0;ms=L.err;hf("error");draw()})}
+lp();lc();draw();
+if(W.onEvent){W.onEvent("chatDataChanged",function(){lc();draw()});W.onEvent("publicDataChanged",function(){lp();draw()})}
+if(W.ready)W.ready();
+</script>

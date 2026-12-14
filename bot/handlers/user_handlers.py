@@ -26,13 +26,14 @@ from aiogram.exceptions import TelegramAPIError, TelegramBadRequest
 from aiogram.filters import Command, CommandObject, CommandStart
 from aiogram.fsm.context import FSMContext
 from aiogram.fsm.state import State, StatesGroup
-from aiogram.types import CallbackQuery, Message
+from aiogram.types import CallbackQuery, InputRichMessage, Message
 from redis.exceptions import RedisError
 
 from bot.config import settings
 from bot.handlers import account_handlers as acc
 from bot.keyboards import inline_keyboards as kb
-from bot.services import cards, community, quota, specialties
+from bot.services import cards, community, products, quota, specialties
+from bot.services import results_view as rv
 from bot.services.translator import SUPPORTED_LANGUAGES, get_string
 from bot.utils import geocoder, links
 from bot.utils.attribution import attribution
@@ -836,6 +837,7 @@ async def _run_search(
     head = _format_header(lang_code, result, min_rating, label, upsell, dish=dish_label)
     show_try = specialties.has_dishes(lat, lon)  # есть подборка «что попробовать» для этого города
     tail: list[str] = []  # блоки под карточками: серия/лимит, подсказка, атрибуция
+    rich_footer: list[str] = []  # то же для Rich/виджета, но без подсказки к кнопкам
     st_after: quota.Status | None = None
 
     # Геймификация / монетизация (ошибки Redis здесь не должны ломать выдачу)
@@ -868,6 +870,7 @@ async def _run_search(
         extra = [*notes, footer] if footer else notes
         if extra:
             tail.append("\n".join(extra))
+            rich_footer.extend(extra)
     except RedisError:
         logger.exception("quota bookkeeping failed")
         referrer_id = None
@@ -881,8 +884,10 @@ async def _run_search(
     )
     tail.append(hint)
     # Источник данных (OSM/ODbL, Geoapify, Foursquare) требует указания.
-    if credit := attribution(result.provider, top):
+    credit = attribution(result.provider, top)
+    if credit:
         tail.append(credit)
+        rich_footer.append(credit)
 
     try:
         ref = await acc.ref_link(bot, user_id)
@@ -890,7 +895,31 @@ async def _run_search(
         logger.warning("ref link unavailable")
         ref = ""
 
-    if await cards.get_layout(redis_conn) == "compact":
+    layout = await cards.get_layout(redis_conn)
+    if layout in ("rich", "smart"):
+        tier = "paid" if entitled and result.rated else "free"
+        view = rv.build_view(
+            lang=lang_code,
+            tier=tier,
+            places=top,
+            user_lat=lat,
+            user_lon=lon,
+            ref_link=ref,
+            kind=kind,
+            radius=result.radius_used or radius,
+            label=label,
+            dish=dish_label,
+            notes=_rich_notes(lang_code, result, min_rating, tier, upsell, dish_label),
+            cta=_rich_cta(lang_code, tier, upsell, dish is not None, quota_status),
+            dishes=cards.dishes_block(lang_code, lat, lon) if tier == "free" and not dish else None,
+            footer=rich_footer,
+        )
+        await _send_rich_results(msg, status, bot, redis_conn, user_id, view, layout)
+        if referrer_id is not None:
+            await acc.notify_referrer(bot, redis_conn, referrer_id)
+        return
+
+    if layout == "compact":
         # Один пост: заголовок, карточки-цитаты, хвост; кнопки — рядами под сообщением.
         blocks = [
             cards.build_caption(lang_code, i, p, lat, lon, compact=True)
@@ -925,6 +954,138 @@ async def _run_search(
         )
     if referrer_id is not None:
         await acc.notify_referrer(bot, redis_conn, referrer_id)
+
+
+def _rich_notes(
+    lang_code: str,
+    result: SearchResult,
+    min_rating: float,
+    tier: str,
+    upsell: bool,
+    dish: str | None,
+) -> list[str]:
+    """Пометки под шапкой Rich-выдачи (экранированные). Апселл — не текстом, а кнопкой-CTA."""
+    _ = _t(lang_code)
+    notes = []
+    if result.radius_used > result.radius_asked > 0:
+        key = "accuracy_note" if result.by_accuracy else "radius_expanded_note"
+        notes.append(
+            f"🔎 {html.escape(_(key).format(asked=result.radius_asked, used=result.radius_used), quote=False)}"
+        )
+    if dish or upsell:
+        return notes
+    if tier == "paid" and result.relaxed:
+        notes.append(f"ℹ️ {html.escape(_('relaxed_note').format(rating=f'{min_rating:.1f}'), quote=False)}")
+    elif tier == "free" and not result.rating_available:
+        notes.append(f"ℹ️ {html.escape(_('no_rating_note'), quote=False)}")
+    return notes
+
+
+def _rich_cta(
+    lang_code: str, tier: str, upsell: bool, is_dish: bool, st: quota.Status
+) -> dict[str, str] | None:
+    """Единственная синяя кнопка подвала. Текст — от баланса (quota):
+    лимит исчерпан → «Открыть рейтинги и фото · от N Stars» (paywall);
+    есть бесплатный/бонусный поиск или Pro → «Показать с рейтингами и фото · 1 поиск»."""
+    if tier != "free":
+        return None
+    _ = _t(lang_code)
+    if upsell:
+        price = min(products.price("pack20"), products.price("pro_week"))
+        return {"text": _("cta_buy").format(price=price), "data": "unlock"}
+    if is_dish and st.can_rate:  # поиск блюда — базовый; рейтинговый поиск рядом доступен
+        key = "cta_rated" if st.unlimited or st.is_pro else "cta_rated_one"
+        return {"text": _(key), "data": "search_go"}
+    return None
+
+
+async def _drop(message: Message) -> None:
+    try:
+        await message.delete()
+    except TelegramAPIError:
+        pass
+
+
+async def _send_rich_results(
+    msg: Message,
+    status: Message,
+    bot: Bot,
+    redis_conn,
+    user_id: int,
+    view: dict,
+    layout: str,
+) -> None:
+    """smart + платная выдача в личке → виджет; иначе Rich (правкой «Ищу…» или новым
+    сообщением) с каскадом фолбэков до обычного HTML-текста."""
+    chat_id = msg.chat.id
+    places = view["places"]
+    votes = None
+    if places and all(vp["pid"] for vp in places):
+        try:  # свои голоса/жалобы: «✓ 👍», серая строка закрытого — сразу в первой отрисовке
+            votes = await rv.votes_snapshot(redis_conn, user_id, [vp["pid"] for vp in places])
+        except RedisError:
+            votes = None
+    for vp, v in zip(places, votes or [], strict=False):
+        vp["up"], vp["down"] = v[0], v[1]
+        if v[2]:
+            view["mine"][vp["pid"]] = "up" if v[2] > 0 else "down"
+        if v[3] and view["tier"] == "free":
+            view["closed"].append(vp["pid"])
+
+    if layout == "smart" and view["tier"] == "paid" and msg.chat.type == "private":
+        sent = await cards.send_paid_widget(bot, chat_id, view, votes)
+        if sent is not None:
+            await rv.save_widget(redis_conn, chat_id, sent.message_id, [vp["pid"] for vp in places], view["lang"])
+            await _drop(status)
+            return
+
+    sent = None
+    try:
+        edited = await bot.edit_message_text(
+            chat_id=chat_id,
+            message_id=status.message_id,
+            rich_message=InputRichMessage(html=cards.render_view(view), skip_entity_detection=True),
+        )
+        sent = edited if isinstance(edited, Message) else None
+    except TelegramAPIError as e:
+        logger.info("rich edit of status failed, sending new: %s", e)
+    if sent is None:
+        await _drop(status)
+        sent = await cards.send_results_rich(bot, chat_id, view)
+    if sent is not None and getattr(sent, "rich_message", None) is not None:
+        await rv.save_view(redis_conn, chat_id, sent.message_id, view)
+
+
+@router.callback_query(F.data.startswith("rr:"))
+async def quick_radius(
+    callback: CallbackQuery,
+    state: FSMContext,
+    bot: Bot,
+    lang_code: str,
+    redis_conn,
+    analytics=None,
+):
+    """Кнопки радиуса в подвале Rich-выдачи: новый поиск без повторной геопозиции."""
+    msg = _message_of(callback)
+    try:
+        radius = int((callback.data or "")[3:])
+    except ValueError:
+        radius = 0
+    if msg is None or radius not in kb.RADII:
+        await callback.answer()
+        return
+    data = await state.get_data()
+    if "latitude" not in data:  # FSM протух по TTL
+        await callback.answer()
+        await _ask_location(msg, state, lang_code)
+        return
+    user_id = callback.from_user.id
+    if not await redis_conn.set(f"throttle:search:{user_id}", 1, nx=True, ex=SEARCH_THROTTLE_SEC):
+        await callback.answer(get_string("too_fast", lang=lang_code))
+        return
+    await callback.answer()
+    await state.update_data(radius=radius)
+    await _run_search(msg, user_id, state, bot, lang_code, redis_conn, analytics)
 
 
 # --- Запасные хендлеры (регистрируются последними) ---

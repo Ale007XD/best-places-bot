@@ -31,6 +31,7 @@ from aiogram.types import (
     InlineQuery,
     InlineQueryResultArticle,
     InlineQueryResultsButton,
+    InputRichMessageContent,
     InputTextMessageContent,
     LinkPreviewOptions,
 )
@@ -77,6 +78,7 @@ def _result_for(
     ref: str,
     bot_username: str,
     credit: str = "",
+    rich: bool = False,
 ) -> InlineQueryResultArticle:
     def _(key: str) -> str:
         return get_string(key, lang=lang)
@@ -94,12 +96,24 @@ def _result_for(
         meta.append(truncate(clean(place["primary_type"]), 28))
 
     photo = place.get("photo_url")
-    buttons = [InlineKeyboardButton(text=_("btn_map"), url=links.map_url(place))]
+    key = str(place.get("place_id") or name)
+    if rich:
+        return InlineQueryResultArticle(
+            id=hashlib.md5(key.encode()).hexdigest(),
+            title=name,
+            description=" · ".join(meta) or None,
+            thumbnail_url=photo,
+            input_message_content=InputRichMessageContent(
+                rich_message=cards.render_inline_rich(
+                    place, lang, lat, lon, ref, bot_username, credit
+                )
+            ),
+        )
+    buttons = [InlineKeyboardButton(text=_("btn_map"), url=links.map_url(place), style="primary")]
     if bot_username:
         buttons.append(
             InlineKeyboardButton(text=_("inline_open_in_bot"), url=f"https://t.me/{bot_username}")
         )
-    key = str(place.get("place_id") or name)
     return InlineQueryResultArticle(
         id=hashlib.md5(key.encode()).hexdigest(),
         title=name,
@@ -287,5 +301,9 @@ async def on_inline(
 
     nearest = sorted(places, key=_dist)[: settings.INLINE_RESULTS]
     credit = attribution(result.provider if result else "", nearest)
-    results = [_result_for(p, lang_code, lat, lon, ref, bot_username, credit) for p in nearest]
+    use_rich = await cards.get_layout(redis_conn) in ("rich", "smart")
+    results = [
+        _result_for(p, lang_code, lat, lon, ref, bot_username, credit, rich=use_rich)
+        for p in nearest
+    ]
     await reply(results, cache=30 if from_user_location else 60)

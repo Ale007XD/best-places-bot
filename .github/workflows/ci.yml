@@ -86,6 +86,7 @@ jobs:
           python -m scripts.test_privacy
           python -m scripts.test_dish_matching
           python -m scripts.test_dictionary
+          python -m scripts.test_cards_ui
 
   docker:
     runs-on: ubuntu-latest

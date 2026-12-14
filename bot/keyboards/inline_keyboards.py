@@ -67,7 +67,11 @@ def get_params_keyboard(
         for m in MIN_RATINGS
     ]
     if rating_locked:  # тизер использован: фильтр рейтинга недоступен — вместо него «открыть»
-        rating_row = [InlineKeyboardButton(text=_("rating_locked_btn"), callback_data="unlock")]
+        rating_row = [
+            InlineKeyboardButton(
+                text=_("rating_locked_btn"), callback_data="unlock", style="primary"
+            )
+        ]
     point_row = [InlineKeyboardButton(text=_("btn_other_point"), callback_data="pick_point")]
     if show_home:  # поиск идёт в выбранной точке — даём вернуться «рядом со мной»
         point_row.append(InlineKeyboardButton(text=_("btn_home"), callback_data="use_home"))
@@ -77,7 +81,7 @@ def get_params_keyboard(
             kind_row,
             rating_row,
             point_row,
-            [InlineKeyboardButton(text=_("search_btn"), callback_data="search_go")],
+            [InlineKeyboardButton(text=_("search_btn"), callback_data="search_go", style="primary")],
         ]
     )
 
@@ -100,7 +104,9 @@ def get_results_actions_keyboard(
     """Кнопки под заголовком выдачи (у самих карточек — свои кнопки, см. services/cards.py)."""
     rows = []
     if show_unlock:
-        rows.append([InlineKeyboardButton(text=_("btn_unlock"), callback_data="unlock")])
+        rows.append(
+            [InlineKeyboardButton(text=_("btn_unlock"), callback_data="unlock", style="primary")]
+        )
     if show_try:
         rows.append([InlineKeyboardButton(text=_("try_here_btn"), callback_data="try_here")])
     rows.append(

@@ -1,0 +1,292 @@
+"""python -m scripts.test_cards_ui — тесты Rich-карточек, виджета и микросостояний (без сети, fakeredis).
+
+Запуск: PYTHONPATH=. BOT_TOKEN=x FSQ_API_KEY=x python -m scripts.test_cards_ui
+"""
+
+import asyncio
+import json
+from types import SimpleNamespace
+from unittest.mock import AsyncMock
+
+import fakeredis.aioredis as fakeredis
+from aiogram.types import InputRichMessage
+
+from bot.handlers import account_handlers as acc
+from bot.handlers import community_handlers as ch
+from bot.services import cards, community
+from bot.services import results_view as rv
+
+# Нячанг (есть в bot/data/specialties.json)
+LAT, LON = 12.2388, 109.1967
+
+FREE_PLACES = [
+    {
+        "place_id": "gp:place1",
+        "name": "Quán Cơm Tấm Bà Năm",
+        "primary_type": "Вьетнамская кухня",
+        "vicinity": "ул. Thống Nhất, 42, Nha Trang",
+        "lat": LAT + 0.0011,
+        "lon": LON + 0.0007,
+        "votes": {"up": 18, "down": 0},
+        "source": "geoapify",
+    },
+    {
+        "place_id": "gp:place2",
+        "name": "Highlands Coffee",
+        "primary_type": "Кофейня",
+        "vicinity": "ул. Ngô Gia Tự, 15, Nha Trang",
+        "lat": LAT,
+        "lon": LON + 0.0017,
+        "votes": {"up": 9, "down": 1},
+        "source": "geoapify",
+    },
+    {
+        "place_id": "osm:n12345",
+        "name": "Bún Cá Sứa 87",
+        "primary_type": "Уличная еда",
+        "vicinity": "",  # пустой адрес не должен выводить заглушку
+        "lat": LAT - 0.0014,
+        "lon": LON + 0.0012,
+        "votes": {"up": 0, "down": 0},  # нули не выводятся
+        "source": "osm",
+    },
+]
+
+PAID_PLACES = [
+    {
+        "place_id": "fsq_aaa111",
+        "name": "Lanterns Vietnamese Restaurant — Best Local Cuisine",
+        "primary_type": "Vietnamese Restaurant",
+        "vicinity": "30A Nguyễn Thiện Thuật, Nha Trang, Khánh Hòa",
+        "lat": LAT + 0.0010,
+        "lon": LON + 0.0005,
+        "rating": 4.45,  # 8.9 в шкале FSQ
+        "user_ratings_total": 312,
+        "price": 2,
+        "photo_url": "https://fastly.4sqi.net/img/general/600x400/1.jpg",
+        "votes": {"up": 5, "down": 1},
+        "source": "fsq",
+    },
+    {
+        "place_id": "fsq_bbb222",
+        "name": "Rainforest Coffee",
+        "primary_type": "Coffee Shop",
+        "vicinity": "79B Củ Chi, Nha Trang",
+        "lat": LAT - 0.0008,
+        "lon": LON + 0.0010,
+        "rating": 4.2,
+        "user_ratings_total": 88,
+        "price": 1,
+        "photo_url": "https://fastly.4sqi.net/img/general/600x400/2.jpg",
+        "source": "fsq",
+    },
+    {
+        "place_id": "fsq_ccc333",
+        "name": "Skylight Rooftop Bar",
+        "primary_type": "Cocktail Bar",
+        "vicinity": "38 Trần Phú, Nha Trang",
+        "lat": LAT + 0.0020,
+        "lon": LON - 0.0005,
+        "rating": 4.6,
+        "user_ratings_total": 510,
+        "price": 3,
+        "source": "fsq",
+    },
+]
+
+
+def test_free_rich_card():
+    dishes = cards.dishes_block("ru", LAT, LON, show_unverified=True)
+    assert dishes is not None and dishes["buttons"], "Nha Trang should have specialties"
+
+    view = rv.build_view(
+        lang="ru",
+        tier="free",
+        places=FREE_PLACES,
+        user_lat=LAT,
+        user_lon=LON,
+        ref_link="https://t.me/NearbyNinjaBot?start=ref_1",
+        kind="all",
+        radius=200,
+        cta={"text": "⭐ Открыть рейтинги и фото · от 50 Stars", "data": "unlock"},
+        dishes=dishes,
+        footer=["🗺 Powered by Geoapify · © OpenStreetMap contributors"],
+    )
+    assert view["storable"] is True, "OSM/Geoapify view is storable"
+
+    html_code = cards.render_free_rich_card(view)
+    assert "<h3>Кафе, рестораны и бары · до 200 м</h3>" in html_code
+    assert "Базовый поиск · без рейтингов и фото" in html_code
+    assert "Quán Cơm Tấm Bà Năm" in html_code
+    assert "👍 18" in html_code
+    assert "👍 0" not in html_code and "👎 0" not in html_code
+    # Под каждым заведением свой ряд кнопок, в т.ч. cx: для подтверждения закрытия
+    assert 'data="cx:gp:place1"' in html_code
+    assert 'data="vu:osm:n12345"' in html_code
+    # Свёрнутый блок специалитетов
+    assert "<details><summary>" in html_code
+    # Синий CTA
+    assert 'style="primary"' in html_code and 'data="unlock"' in html_code
+    # Кнопки радиуса (200 м — отключена как активная)
+    assert 'type="disabled">✓ 200 м</tg-button>' in html_code
+    assert 'data="rr:500"' in html_code
+
+    # Фолбэк на обычный HTML-текст + сетка
+    text, markup = cards.render_text_fallback(view)
+    assert "───" in text
+    assert len(markup.inline_keyboard) >= 5
+    assert any(b.style == "primary" for row in markup.inline_keyboard for b in row)
+
+
+def test_paid_widget_and_rich_fallback():
+    for lang in ("ru", "en", "zh"):
+        view = rv.build_view(
+            lang=lang,
+            tier="paid",
+            places=PAID_PLACES,
+            user_lat=LAT,
+            user_lon=LON,
+            ref_link="https://t.me/NearbyNinjaBot?start=ref_1",
+            kind="all",
+            radius=500,
+            footer=["📍 Powered by Foursquare"],
+        )
+        assert view["storable"] is False, "FSQ view must never be stored in Redis"
+
+        bundle = cards.render_paid_widget(view)
+        zlen = cards.widget_size(bundle.html)
+        assert zlen <= cards.WIDGET_COMPRESSED_LIMIT, f"{lang}: compressed {zlen} > 4096"
+        assert len(bundle.html.encode()) <= 32768
+        assert len(bundle.public_data.encode()) <= cards.WIDGET_DATA_LIMIT
+        assert len(bundle.chat_data.encode()) <= cards.WIDGET_DATA_LIMIT
+        assert len(bundle.caption) <= cards.CAPTION_LIMIT
+        pub = json.loads(bundle.public_data)
+        assert len(pub["p"]) == 3 and pub["p"][0]["r"] == 8.9 and pub["p"][0]["$"] == 2
+        assert bundle.markup.inline_keyboard[0][0].style == "primary"
+
+        # Rich-фолбэк для платной выдачи (группы / ошибка виджета)
+        rich_paid = cards.render_paid_rich_card(view)
+        assert "<tg-slideshow>" in rich_paid
+        assert "<table bordered striped compact>" in rich_paid
+        assert 'style="success"' in rich_paid and 'style="danger"' in rich_paid
+        # Без фото-фолбэк
+        rich_no_photo = cards.render_paid_rich_card(view, with_photos=False)
+        assert "<tg-slideshow>" not in rich_no_photo and "<img " not in rich_no_photo
+
+
+def test_inline_rich():
+    rm = cards.render_inline_rich(
+        PAID_PLACES[0], "ru", LAT, LON, "https://t.me/NearbyNinjaBot?start=ref_1",
+        "NearbyNinjaBot", "📍 Powered by Foursquare",
+    )
+    assert isinstance(rm, InputRichMessage)
+    assert rm.html and 'style="primary"' in rm.html
+    assert "8.9" in rm.html and "NearbyNinjaBot" in rm.html
+
+
+async def test_microstates_and_widget_queries():
+    r = fakeredis.FakeRedis(decode_responses=True)
+
+    # 1. Layouts (+ legacy cards → classic)
+    await cards.set_layout(r, "cards")
+    assert await cards.get_layout(r) == "classic"
+    for mode in cards.LAYOUTS:
+        await cards.set_layout(r, mode)
+        assert await cards.get_layout(r) == mode
+
+    # 2. Privacy: FSQ view не сохраняется; OSM/Geoapify сохраняется
+    fsq_view = rv.build_view(
+        lang="ru", tier="paid", places=PAID_PLACES, user_lat=LAT, user_lon=LON,
+        ref_link="", kind="all", radius=200,
+    )
+    assert await rv.save_view(r, 100, 1, fsq_view) is False
+    assert await rv.load_view(r, 100, 1) is None
+
+    free_view = rv.build_view(
+        lang="ru", tier="free", places=FREE_PLACES, user_lat=LAT, user_lon=LON,
+        ref_link="", kind="all", radius=200,
+    )
+    assert await rv.save_view(r, 100, 2, free_view) is True
+
+    # 3. Rich microstate: vote 👍 updates in-place with ✓ 👍
+    bot = SimpleNamespace(
+        edit_message_text=AsyncMock(),
+        edit_message_widget_data=AsyncMock(),
+        edit_message_reply_markup=AsyncMock(),
+    )
+    msg = SimpleNamespace(chat=SimpleNamespace(id=100), message_id=2, rich_message=object(), reply_markup=None)
+    # _rich_view проверяет isinstance(msg, Message); подменим локально для юнит-теста без pydantic Message
+    orig_rich_view = ch._rich_view
+
+    async def fake_rich_view(cb, redis_conn):
+        v = await rv.load_view(redis_conn, cb.message.chat.id, cb.message.message_id)
+        return (cb.message, v) if v else None
+
+    ch._rich_view = fake_rich_view
+    try:
+        cb = SimpleNamespace(data="vu:gp:place1", from_user=SimpleNamespace(id=42), message=msg, answer=AsyncMock(), bot=bot)
+        await ch.vote(cb, "ru", r, bot=bot)
+        assert bot.edit_message_text.await_count == 1
+        edited_rm = bot.edit_message_text.await_args.kwargs["rich_message"]
+        assert "✓ 👍 1" in edited_rm.html
+
+        # 4. Closed confirm (cx:) → confirm buttons → cancel (cn:) → back → confirm (cl:) → grey line
+        cb_ask = SimpleNamespace(data="cx:osm:n12345", from_user=SimpleNamespace(id=42), message=msg, answer=AsyncMock(), bot=bot)
+        await ch.closed_ask(cb_ask, "ru", r, bot=bot)
+        assert "Точно закрыто? Да" in bot.edit_message_text.await_args.kwargs["rich_message"].html
+
+        cb_cn = SimpleNamespace(data="cn:osm:n12345", from_user=SimpleNamespace(id=42), message=msg, answer=AsyncMock(), bot=bot)
+        await ch.closed_cancel(cb_cn, r, bot=bot)
+        assert "Точно закрыто? Да" not in bot.edit_message_text.await_args.kwargs["rich_message"].html
+
+        cb_cl = SimpleNamespace(data="cl:osm:n12345", from_user=SimpleNamespace(id=42), message=msg, answer=AsyncMock(), bot=bot)
+        await ch.closed_report(cb_cl, "ru", r, bot=bot)
+        assert "<s>3. Bún Cá Sứa 87</s>" in bot.edit_message_text.await_args.kwargs["rich_message"].html
+    finally:
+        ch._rich_view = orig_rich_view
+
+    # 5. Widget query: vote v:0:u & tab sync t:1:...
+    await rv.save_widget(r, 100, 99, [p["place_id"] for p in PAID_PLACES], "ru")
+    acc.ref_link = AsyncMock(return_value="https://t.me/NearbyNinjaBot?start=ref_7")
+    wq = SimpleNamespace(
+        data="v:0:u",
+        from_user=SimpleNamespace(id=7),
+        chat=SimpleNamespace(id=100),
+        message_id=99,
+        answer=AsyncMock(),
+    )
+    await ch.widget_query(wq, bot, "ru", r)
+    wq.answer.assert_awaited_once()
+    ans_data = json.loads(wq.answer.await_args.kwargs["data"])
+    assert ans_data["v"][0] == [1, 0, 1, 0]
+    bot.edit_message_widget_data.assert_awaited_once()
+
+    wq_tab = SimpleNamespace(
+        data="t:1:12.238,109.1977:Rainforest Coffee",
+        from_user=SimpleNamespace(id=7),
+        chat=SimpleNamespace(id=100),
+        message_id=99,
+        answer=AsyncMock(),
+    )
+    await ch.widget_query(wq_tab, bot, "ru", r)
+    wq_tab.answer.assert_awaited_once()
+    bot.edit_message_reply_markup.assert_awaited_once()
+    mk = bot.edit_message_reply_markup.await_args.kwargs["reply_markup"]
+    assert "12.238,109.1977" in mk.inline_keyboard[0][0].url
+
+    # 6. Check community votes actually persisted
+    votes_snap = await rv.votes_snapshot(r, 7, [p["place_id"] for p in PAID_PLACES])
+    assert votes_snap[0] == [1, 0, 1, 0]
+    assert await community.record_vote(r, 7, "fsq_aaa111", "up")
+
+
+def main():
+    test_free_rich_card()
+    test_paid_widget_and_rich_fallback()
+    test_inline_rich()
+    asyncio.run(test_microstates_and_widget_queries())
+    print("test_cards_ui: ALL PASSED")
+
+
+if __name__ == "__main__":
+    main()

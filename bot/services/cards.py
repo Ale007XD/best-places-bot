@@ -9,12 +9,25 @@
     символов (лимит подписи Telegram);
   • внешние строки чистятся (bidi/нулевой ширины/переводы строк) и экранируются;
   • кнопки без названий мест, поэтому длинные имена на них не влияют.
+
+Ниже (раздел «Rich Messages / виджет») — новая выдача:
+  • render_free_rich_card — базовая выдача (Geoapify/OSM): блоки мест с кнопками прямо под
+    каждым местом (Bot API 10.3), свёрнутый блок «Что попробовать здесь», один синий CTA;
+  • render_paid_widget — платная выдача (Foursquare) в личке: HTML-виджет (Bot API 10.4) с
+    вкладками 1·2·3 и мгновенными оценками; render_paid_rich_card — его фолбэк (группы,
+    старые клиенты, ошибка виджета);
+  • render_text_fallback — обычный HTML-текст + сетка кнопок, если Rich не отправился;
+  • render_inline_rich — карточка одного места для inline-режима и «поделиться».
 """
 
+import html
+import json
 import logging
 import re
+import zlib
+from functools import cache
 from pathlib import Path
-from typing import Any
+from typing import Any, NamedTuple
 
 from aiogram import Bot
 from aiogram.exceptions import TelegramAPIError, TelegramBadRequest, TelegramRetryAfter
@@ -22,10 +35,14 @@ from aiogram.types import (
     FSInputFile,
     InlineKeyboardButton,
     InlineKeyboardMarkup,
+    InputRichMessage,
     Message,
 )
 
 from bot.config import settings
+from bot.keyboards.inline_keyboards import RADII
+from bot.services import specialties
+from bot.services.results_view import view_place
 from bot.services.translator import get_string
 from bot.utils import links
 from bot.utils.geospatial import (
@@ -160,7 +177,8 @@ def card_keyboard(
     return InlineKeyboardMarkup(inline_keyboard=rows)
 
 
-LAYOUTS = ("cards", "compact")
+LAYOUTS = ("classic", "compact", "rich", "smart")
+_LEGACY_LAYOUTS = {"cards": "classic"}  # старое значение в Redis/.env
 _UI_KEY = "cfg:ui"
 
 
@@ -171,7 +189,8 @@ async def get_layout(r) -> str:
     except Exception:  # noqa: BLE001 — выдача не должна зависеть от Redis-настроек
         value = None
     value = value or settings.RESULTS_LAYOUT
-    return value if value in LAYOUTS else "cards"
+    value = _LEGACY_LAYOUTS.get(value, value)
+    return value if value in LAYOUTS else "classic"
 
 
 async def set_layout(r, layout: str) -> None:
@@ -250,4 +269,522 @@ async def send_place_card(
         )
     except TelegramAPIError as e:
         logger.error("card text fallback failed: %s", e)
+        return None
+
+
+# ============================ Rich Messages / виджет ============================
+#
+# Рендереры — чистые функции «вид → разметка» (вид строит services/results_view.build_view).
+# Rich HTML: https://core.telegram.org/bots/api/rich-messages#rich-html-style
+
+
+def _x(s: object) -> str:
+    return html.escape(str(s or ""), quote=False)
+
+
+def _xa(s: object) -> str:
+    return html.escape(str(s or ""), quote=True)
+
+
+def _fits(prefix: str, pid: str) -> bool:
+    """callback_data ≤ 64 байт: у экзотических id кнопок голосования просто нет."""
+    return bool(pid) and len(f"{prefix}:{pid}".encode()) <= 64
+
+
+def _btn(
+    text: str,
+    *,
+    url: str | None = None,
+    data: str | None = None,
+    style: str | None = None,
+    disabled: bool = False,
+    emoji_id: str = "",
+) -> str:
+    """<tg-button> внутри Rich Message. style: primary | success | danger | link."""
+    if disabled:
+        attrs = ['type="disabled"']
+    elif url:
+        attrs = ['type="url"', f'url="{_xa(url)}"']
+    else:
+        attrs = ['type="callback_data"', f'data="{_xa(data)}"']
+    if style:
+        attrs.append(f'style="{style}"')
+    inner = _x(text)
+    if emoji_id and text.startswith("⭐"):  # кастомная иконка вместо обычной звезды
+        inner = f'<tg-emoji emoji-id="{_xa(emoji_id)}">⭐</tg-emoji>{_x(text[1:])}'
+    return f"<tg-button {' '.join(attrs)}>{inner}</tg-button>"
+
+
+def _row(buttons: list[str]) -> str:
+    return f"<tg-button-row>{''.join(buttons)}</tg-button-row>" if buttons else ""
+
+
+def _vote_rich(icon: str, count: int, chosen: bool) -> str:
+    """«👍 18» / «✓ 👍 19» (свой голос) / «👎» (без нуля)."""
+    text = f"{icon} {count}" if count else icon
+    return f"✓ {text}" if chosen else text
+
+
+def _tr(lang: str):
+    return lambda key: get_string(key, lang=lang)
+
+
+def _rating10(vp: dict[str, Any]) -> float | None:
+    """Рейтинг провайдера в родной шкале Foursquare (0–10); «народный» — None."""
+    if vp.get("rating") is None or vp.get("rsrc") == "community":
+        return None
+    return round(float(vp["rating"]) * 2, 1)
+
+
+def _title(view: dict[str, Any]) -> str:
+    _ = _tr(view["lang"])
+    if view.get("dish"):
+        return _("rich_title_dish").format(dish=view["dish"])
+    kind = get_string(f"rich_kind_{view.get('kind') or 'all'}", lang=view["lang"])
+    return f"{kind} · {_('rich_upto').format(r=view['radius'])}"
+
+
+def _head(view: dict[str, Any]) -> str:
+    _ = _tr(view["lang"])
+    sub = _("rich_sub_paid") if view["tier"] == "paid" else _("rich_sub_free")
+    lines = [f"<i>{_x(sub)}</i>"]
+    if view.get("label"):
+        lines.append(f"📍 {_x(view['label'])}")
+    out = f"<h3>{_x(_title(view))}</h3><p>{'<br>'.join(lines)}</p>"
+    if view.get("notes"):  # уже экранированы (внутри возможна inline-разметка)
+        out += f"<p><i>{'<br>'.join(view['notes'])}</i></p>"
+    return out
+
+
+def _place_text(i: int, vp: dict[str, Any], view: dict[str, Any]) -> str:
+    """Строка 1: «1. Название · 140 м ↗» (+ рейтинг в платной); строка 2: категория · улица · голоса."""
+    _ = _tr(view["lang"])
+    head = f"<b>{i}. {_x(vp['name'])}</b>"
+    if view["tier"] == "paid":
+        r10 = _rating10(vp)
+        if r10 is not None:
+            head += f" · ⭐ <b>{r10:.1f}</b>" + (f" <i>({vp['rn']})</i>" if vp.get("rn") else "")
+        elif vp.get("rating") is not None:
+            head += f" · 🥷 {vp['rating']:.1f}"
+    if vp.get("dist") is not None:
+        head += f" · <b>{vp['dist']} {_x(_('unit_m'))}</b> {vp.get('arrow', '')}"
+    meta = [_x(vp[k]) for k in ("cat", "street") if vp.get(k)]
+    if view["tier"] == "paid" and vp.get("price"):
+        meta.append("$" * vp["price"])
+    mine = view.get("mine", {}).get(vp["pid"])
+    if vp.get("up"):
+        meta.append(("✓ " if mine == "up" else "") + f"👍 {vp['up']}")
+    if vp.get("down"):
+        meta.append(("✓ " if mine == "down" else "") + f"👎 {vp['down']}")
+    return head + (f"<br>{' · '.join(meta)}" if meta else "")
+
+
+def _place_buttons(vp: dict[str, Any], view: dict[str, Any]) -> str:
+    _ = _tr(view["lang"])
+    pid, paid = vp["pid"], view["tier"] == "paid"
+    if pid in view.get("confirm", {}):  # «🚫» нажата: подтверждение вместо ряда (5 секунд)
+        return _row(
+            [
+                _btn(_("rich_closed_sure"), data=f"cl:{pid}", style="danger"),
+                _btn(_("rich_cancel"), data=f"cn:{pid}"),
+            ]
+        )
+    row = [_btn(_("btn_map"), url=vp["map"], style="primary" if paid else None)]
+    if not paid:
+        row.append(_btn("📤", url=vp["share"]))
+    if _fits("vu", pid):
+        mine = view.get("mine", {}).get(pid)
+        # Подтверждение «Точно закрыто?» требует перерисовки — только для сохранённого вида.
+        closed_cb = "cx" if view.get("storable") else "cl"
+        row += [
+            _btn(_vote_rich("👍", vp.get("up", 0), mine == "up"), data=f"vu:{pid}",
+                 style="success" if paid else None),
+            _btn(_vote_rich("👎", vp.get("down", 0), mine == "down"), data=f"vd:{pid}"),
+            _btn("🚫" if not paid else _("btn_closed"), data=f"{closed_cb}:{pid}",
+                 style="danger" if paid else None),
+        ]  # fmt: skip
+    return _row(row)
+
+
+def _places_html(view: dict[str, Any]) -> str:
+    _ = _tr(view["lang"])
+    out = []
+    for i, vp in enumerate(view["places"], start=1):
+        if vp["pid"] and vp["pid"] in view.get("closed", []):
+            out.append(f"<p><s>{i}. {_x(vp['name'])}</s> — <i>{_x(_('rich_closed_mark'))}</i></p>")
+            continue
+        out.append(f"<p>{_place_text(i, vp, view)}</p>{_place_buttons(vp, view)}")
+    return "".join(out)
+
+
+def _dishes_html(view: dict[str, Any]) -> str:
+    """Свёрнутый в одну строку блок «Что попробовать здесь» (<details>, раскрывается тапом)."""
+    d = view.get("dishes")
+    if not d:
+        return ""
+    body = "".join(
+        f"<p><b>{_x(it['title'])}</b>" + (f"<br><i>{_x(it['desc'])}</i>" if it.get("desc") else "")
+        + "</p>"
+        for it in d.get("items", [])
+    )  # fmt: skip
+    btns = [_btn(t, data=cb) for t, cb in d.get("buttons", [])]
+    body += "".join(_row(btns[i : i + 2]) for i in range(0, len(btns), 2))
+    return f"<details><summary>{_x(d['summary'])}</summary>{body}</details>"
+
+
+def _nav_html(view: dict[str, Any]) -> str:
+    """Подвал: один синий CTA + нейтральные ряды радиуса и навигации."""
+    _ = _tr(view["lang"])
+    out = ""
+    cta = view.get("cta")
+    if cta:
+        out += _row(
+            [_btn(cta["text"], data=cta["data"], style="primary", emoji_id=settings.UPSELL_EMOJI_ID)]
+        )
+    unit = _("unit_m")
+    out += _row(
+        [
+            _btn(f"✓ {r} {unit}", disabled=True)
+            if r == view.get("radius")
+            else _btn(f"{r} {unit}", data=f"rr:{r}")
+            for r in RADII
+        ]
+    )
+    out += _row(
+        [
+            _btn(_("change_params_btn"), data="change_params"),
+            _btn(_("new_location_btn"), data="new_search"),
+        ]
+    )
+    return out
+
+
+def _footer_html(view: dict[str, Any]) -> str:
+    lines = [ln for ln in view.get("footer", []) if ln]
+    return f"<footer>{'<br>'.join(lines)}</footer>" if lines else ""
+
+
+def render_free_rich_card(view: dict[str, Any]) -> str:
+    """Базовая выдача: шапка → 3 мини-карточки с кнопками → «Что попробовать» → CTA → подвал."""
+    return _head(view) + _places_html(view) + _dishes_html(view) + _nav_html(view) + _footer_html(view)
+
+
+def render_paid_rich_card(view: dict[str, Any], with_photos: bool = True) -> str:
+    """Фолбэк платной выдачи: фото сверху (слайдшоу), таблица сравнения, места с кнопками."""
+    _ = _tr(view["lang"])
+    out = _head(view)
+    photos = [vp["photo"] for vp in view["places"] if vp.get("photo")] if with_photos else []
+    if len(photos) == 1:
+        out += f'<img src="{_xa(photos[0])}"/>'
+    elif photos:
+        out += "<tg-slideshow>" + "".join(f'<img src="{_xa(u)}"/>' for u in photos) + "</tg-slideshow>"
+    rows = [f"<tr><th>#</th><th>{_x(_('rich_col_place'))}</th><th>⭐</th><th>🚶</th><th>💵</th></tr>"]
+    for i, vp in enumerate(view["places"], start=1):
+        r10 = _rating10(vp)
+        dist = f"{vp['dist']} {_('unit_m')} {vp.get('arrow', '')}" if vp.get("dist") is not None else "—"
+        rows.append(
+            f"<tr><td>{i}</td><td>{_x(truncate(vp['name'], 22))}</td>"
+            f"<td><b>{f'{r10:.1f}' if r10 is not None else '—'}</b></td>"
+            f"<td>{_x(dist)}</td><td>{'$' * vp['price'] if vp.get('price') else '—'}</td></tr>"
+        )
+    out += f"<table bordered striped compact>{''.join(rows)}</table>"
+    return out + _places_html(view) + _nav_html(view) + _footer_html(view)
+
+
+def dishes_block(
+    lang: str, lat: float, lon: float, show_unverified: bool | None = None
+) -> dict[str, Any] | None:
+    """Данные для свёрнутого блока «Что попробовать здесь» (bot/data/specialties.json)."""
+    city = specialties.detect_city(lat, lon)
+    dishes = specialties.visible_dishes(city, show_unverified) if city else []
+    if not city or not dishes:
+        return None
+    ru = lang == "ru"
+    names = [clean(d["title_local"]) for d in dishes]
+    summary = f"🍜 {get_string('rich_try_here', lang=lang)}: {', '.join(names[:3])}"
+    summary += "…" if len(names) > 3 else ""
+    items = [
+        {
+            "title": specialties.dish_title(d, lang),
+            "desc": truncate(clean(d["short_desc"] if ru else d.get("short_desc_en") or d["short_desc"]), 120),
+        }
+        for d in dishes[:5]
+    ]
+    buttons = [
+        (f"🔎 {truncate(clean(d['title_local']), 24)}", f"{specialties.DISH_PREFIX}{city['id']}:{d['id']}")
+        for d in dishes
+        if len(f"{specialties.DISH_PREFIX}{city['id']}:{d['id']}".encode()) <= 64
+    ]
+    return {"summary": summary, "items": items, "buttons": buttons[:6]}
+
+
+def render_text_fallback(view: dict[str, Any]) -> tuple[str, InlineKeyboardMarkup]:
+    """Для клиентов/ошибок без Rich: те же 3 блока HTML-текстом с «───» + сетка 3×3 кнопок."""
+    _ = _tr(view["lang"])
+    sub = _("rich_sub_paid") if view["tier"] == "paid" else _("rich_sub_free")
+    head = [f"<b>{esc(_title(view))}</b>", f"<i>{esc(sub)}</i>"]
+    if view.get("label"):
+        head.append(f"📍 {esc(view['label'])}")
+    head += [f"<i>{n}</i>" for n in view.get("notes", [])]
+    blocks = []
+    rows: list[list[InlineKeyboardButton]] = []
+    for i, vp in enumerate(view["places"], start=1):
+        blocks.append(_place_text(i, vp, view).replace("<br>", "\n"))
+        row = [
+            InlineKeyboardButton(text=f"{i} · 🗺", url=vp["map"]),
+            InlineKeyboardButton(text=f"{i} · 📤", url=vp["share"]),
+        ]
+        if _fits("vu", vp["pid"]):
+            row.insert(1, InlineKeyboardButton(text=f"{i} · 👍", callback_data=f"vu:{vp['pid']}"))
+        rows.append(row)
+    parts = ["\n".join(head), "\n───\n".join(blocks)]
+    if view.get("dishes"):
+        parts.append(f"<blockquote expandable>{esc(view['dishes']['summary'])}</blockquote>")
+        rows.append([InlineKeyboardButton(text=_("try_here_btn"), callback_data="try_here")])
+    parts += ["\n".join(view.get("footer", []))] if view.get("footer") else []
+    cta = view.get("cta")
+    if cta:
+        rows.append(
+            [
+                InlineKeyboardButton(
+                    text=cta["text"],
+                    callback_data=cta["data"],
+                    style="primary",
+                    icon_custom_emoji_id=settings.UPSELL_EMOJI_ID or None,
+                )
+            ]
+        )
+    rows.append(
+        [
+            InlineKeyboardButton(text=_("change_params_btn"), callback_data="change_params"),
+            InlineKeyboardButton(text=_("new_location_btn"), callback_data="new_search"),
+        ]
+    )
+    return "\n\n".join(parts), InlineKeyboardMarkup(inline_keyboard=rows)
+
+
+def render_inline_rich(
+    place: dict[str, Any],
+    lang: str,
+    user_lat: float,
+    user_lon: float,
+    ref_link: str,
+    bot_username: str = "",
+    credit: str = "",
+) -> InputRichMessage:
+    """Пересылаемая карточка одного места (inline-режим, «поделиться»). Без фото: в inline
+    Rich разрешены только ранее загруженные файлы."""
+    _ = _tr(lang)
+    vp = view_place(place, user_lat, user_lon, lang, ref_link)
+    head = f"<b>{_x(vp['name'])}</b>"
+    r10 = _rating10(vp)
+    if r10 is not None:
+        head += f" · ⭐ <b>{r10:.1f}</b>"
+    elif vp.get("rating") is not None:
+        head += f" · 🥷 {vp['rating']:.1f}"
+    meta = [_x(vp[k]) for k in ("cat",) if vp.get(k)]
+    if vp.get("dist") is not None:
+        meta.append(f"<b>{vp['dist']} {_x(_('unit_m'))}</b> {vp.get('arrow', '')}")
+    if vp.get("street"):
+        meta.append(_x(vp["street"]))
+    row = [_btn(_("btn_map"), url=vp["map"], style="primary")]
+    if bot_username:
+        row.append(_btn(_("inline_open_in_bot"), url=f"https://t.me/{bot_username}"))
+    body = f"<p>{head}" + (f"<br>{' · '.join(meta)}" if meta else "") + f"</p>{_row(row)}"
+    if credit:
+        body += f"<footer>{_x(credit)}</footer>"
+    return InputRichMessage(html=body, skip_entity_detection=True)
+
+
+# --- платный виджет (sendWidget) ---
+
+WIDGET_COMPRESSED_LIMIT = 4096
+WIDGET_DATA_LIMIT = 1024
+_EMOJI = {"cafe": "☕", "bar": "🍸", "restaurant": "🍽"}
+
+
+class WidgetBundle(NamedTuple):
+    html: str
+    public_data: str  # статичные данные мест (у Telegram, не на нашем сервере)
+    chat_data: str  # живые голоса этого сообщения
+    caption: str
+    markup: InlineKeyboardMarkup
+
+
+@cache
+def _widget_template() -> str:
+    raw = (_ASSETS / "widget_paid.html").read_text(encoding="utf-8")
+    return "\n".join(ln.strip() for ln in raw.splitlines() if ln.strip())
+
+
+def widget_html(lang: str) -> str:
+    labels = {
+        k: get_string(f"widget_{k}", lang=lang)
+        for k in ("been", "closed", "sure", "cancel", "wait", "err", "src", "empty")
+    }
+    labels["m"] = get_string("unit_m", lang=lang)
+    js = json.dumps(labels, ensure_ascii=False).replace("</", "<\\/")
+    return _widget_template().replace("__L__", js)
+
+
+def widget_size(html_code: str) -> int:
+    """Размер так, как его считает сервер Telegram: zlib level 9."""
+    return len(zlib.compress(html_code.encode(), 9))
+
+
+def _public_data(view: dict[str, Any]) -> str:
+    """JSON мест ≤ 1024 байт: при переполнении укорачиваем названия и убираем улицу/категорию."""
+    for name_max, street, cat_max in ((32, True, 22), (24, True, 16), (20, False, 14), (14, False, 0)):
+        items = []
+        for vp in view["places"]:
+            it: dict[str, Any] = {"n": truncate(vp["name"], name_max), "e": _EMOJI[placeholder_name(vp.get("cat"))]}
+            if cat_max and vp.get("cat"):
+                it["c"] = truncate(vp["cat"], cat_max)
+            if vp.get("dist") is not None:
+                it["d"], it["a"] = vp["dist"], vp.get("arrow", "")
+                it["y"], it["x"] = vp["lat"], vp["lon"]
+            r10 = _rating10(vp)
+            if r10 is not None:
+                it["r"] = r10
+                if vp.get("rn"):
+                    it["k"] = vp["rn"]
+            elif vp.get("rating") is not None:
+                it["g"] = round(vp["rating"], 1)
+            if vp.get("price"):
+                it["$"] = vp["price"]
+            if street and vp.get("street"):
+                it["s"] = truncate(vp["street"], 28)
+            items.append(it)
+        raw = json.dumps({"p": items}, ensure_ascii=False, separators=(",", ":"))
+        if len(raw.encode()) <= WIDGET_DATA_LIMIT:
+            return raw
+    return raw
+
+
+def widget_chat_data(votes: list[list[int]], text: str = "") -> str:
+    """chat_data / ответ на запрос: {"v": [[up, down, mine, closed], …], "t": «спасибо…»}."""
+    data: dict[str, Any] = {"v": votes}
+    if text:
+        data["t"] = text
+    return json.dumps(data, ensure_ascii=False, separators=(",", ":"))
+
+
+def widget_keyboard(lang: str, map_url: str, share_url: str) -> InlineKeyboardMarkup:
+    """Под виджетом: ссылки выбранного места (обновляются при смене вкладки) + навигация."""
+    _ = _tr(lang)
+    return InlineKeyboardMarkup(
+        inline_keyboard=[
+            [
+                InlineKeyboardButton(text=_("widget_open_map"), url=map_url, style="primary"),
+                InlineKeyboardButton(text=_("btn_share"), url=share_url),
+            ],
+            [
+                InlineKeyboardButton(text=_("change_params_btn"), callback_data="change_params"),
+                InlineKeyboardButton(text=_("new_location_btn"), callback_data="new_search"),
+            ],
+        ]
+    )
+
+
+def widget_caption(view: dict[str, Any]) -> str:
+    """Подпись (≤ 1024): видна в списке чатов, уведомлениях и у клиентов без виджетов."""
+    _ = _tr(view["lang"])
+    lines = [f"<b>⭐ {esc(_title(view))}</b>"]
+    for i, vp in enumerate(view["places"], start=1):
+        r10 = _rating10(vp)
+        seg = [f"⭐ {r10:.1f}"] if r10 is not None else []
+        if vp.get("dist") is not None:
+            seg.append(f"{vp['dist']} {_('unit_m')}")
+        lines.append(f"{i}. {esc(truncate(vp['name'], 32))}" + (f" — {' · '.join(seg)}" if seg else ""))
+    tail = [*(f"<i>{n}</i>" for n in view.get("notes", [])), *view.get("footer", [])]
+    caption = "\n".join(lines + ([""] + tail if tail else []))
+    return caption if len(caption) <= CAPTION_LIMIT else "\n".join(lines)[:CAPTION_LIMIT]
+
+
+def render_paid_widget(view: dict[str, Any], votes: list[list[int]] | None = None) -> WidgetBundle:
+    """Сжатый HTML-бандл (проверяется по zlib level 9) + public_data/chat_data + подпись/кнопки."""
+    code = widget_html(view["lang"])
+    size = widget_size(code)
+    if size > WIDGET_COMPRESSED_LIMIT:  # защита от разрастания шаблона/переводов
+        raise ValueError(f"widget too large: {size} bytes compressed")
+    if votes is None:
+        votes = [[vp.get("up", 0), vp.get("down", 0), 0, 0] for vp in view["places"]]
+    first = view["places"][0] if view["places"] else {"map": "https://maps.google.com", "share": "https://t.me"}
+    return WidgetBundle(
+        html=code,
+        public_data=_public_data(view),
+        chat_data=widget_chat_data(votes),
+        caption=widget_caption(view),
+        markup=widget_keyboard(view["lang"], first["map"], first["share"]),
+    )
+
+
+# --- отправка ---
+
+
+async def send_rich(bot: Bot, chat_id: int, html_code: str) -> Message:
+    return await bot.send_rich_message(
+        chat_id=chat_id, rich_message=InputRichMessage(html=html_code, skip_entity_detection=True)
+    )
+
+
+async def edit_rich(bot: Bot, chat_id: int, message_id: int, html_code: str) -> None:
+    try:
+        await bot.edit_message_text(
+            chat_id=chat_id,
+            message_id=message_id,
+            rich_message=InputRichMessage(html=html_code, skip_entity_detection=True),
+        )
+    except TelegramBadRequest as e:
+        if "message is not modified" not in str(e):
+            raise
+
+
+def render_view(view: dict[str, Any], with_photos: bool = True) -> str:
+    if view["tier"] == "paid":
+        return render_paid_rich_card(view, with_photos)
+    return render_free_rich_card(view)
+
+
+async def send_results_rich(bot: Bot, chat_id: int, view: dict[str, Any]) -> Message | None:
+    """Rich-выдача с каскадом фолбэков: Rich (с фото) → Rich без фото → HTML-текст + сетка."""
+    attempts = [render_view(view, True)]
+    if view["tier"] == "paid" and any(vp.get("photo") for vp in view["places"]):
+        attempts.append(render_view(view, False))  # битое фото не должно ронять выдачу
+    for code in attempts:
+        try:
+            return await send_rich(bot, chat_id, code)
+        except TelegramBadRequest as e:
+            logger.warning("rich send failed: %s", e)
+        except TelegramAPIError as e:
+            logger.error("rich send API error: %s", e)
+            break
+    text, markup = render_text_fallback(view)
+    try:
+        return await bot.send_message(
+            chat_id, text, parse_mode="HTML", reply_markup=markup, disable_web_page_preview=True
+        )
+    except TelegramAPIError as e:
+        logger.error("text fallback failed: %s", e)
+        return None
+
+
+async def send_paid_widget(
+    bot: Bot, chat_id: int, view: dict[str, Any], votes: list[list[int]] | None = None
+) -> Message | None:
+    """Платная выдача виджетом (только личка). None — не вышло, вызывающий шлёт Rich-фолбэк."""
+    try:
+        b = render_paid_widget(view, votes)
+        return await bot.send_widget(
+            chat_id=chat_id,
+            html=b.html,
+            public_data=b.public_data,
+            chat_data=b.chat_data,
+            caption=b.caption,
+            parse_mode="HTML",
+            allow_queries=True,
+            reply_markup=b.markup,
+        )
+    except (TelegramAPIError, ValueError) as e:
+        logger.warning("widget send failed, falling back to rich: %s", e)
         return None

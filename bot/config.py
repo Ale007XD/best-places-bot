@@ -65,9 +65,16 @@ class Settings(BaseSettings):
     FREE_SEARCHES_PER_DAY: int = 1
     BASE_DAILY_LIMIT: int = 30  # потолок базовых (без рейтингов) поисков в день — защита инфраструктуры
     PHOTOS_ENABLED: bool = True
-    # Вид выдачи: "cards" — заголовок + карточки-фото (по одному сообщению на место),
-    # "compact" — одно сообщение со сворачиваемыми цитатами. Админ переключает: /layout.
-    RESULTS_LAYOUT: str = "cards"
+    # Вид выдачи (админ переключает на лету: /layout):
+    #   "classic" — заголовок + карточки-фото, по одному сообщению на место (бывший "cards");
+    #   "compact" — одно HTML-сообщение со сворачиваемыми цитатами;
+    #   "rich"    — Rich Message (Bot API 10.3+) для всей выдачи: блоки мест с кнопками внутри;
+    #   "smart"   — Rich для базовой выдачи + HTML-виджет (sendWidget, Bot API 10.4) для платной
+    #               в личке, с авто-фолбэком на Rich (группы, ошибка виджета).
+    RESULTS_LAYOUT: str = "smart"
+    # Custom emoji (id) на акцентной кнопке апселла: icon_custom_emoji_id / <tg-emoji>.
+    # Работает, только если у владельца бота Telegram Premium (Bot API 9.4); пусто — обычный ⭐.
+    UPSELL_EMOJI_ID: str = ""
     PRO_DAILY_LIMIT: int = 100  # fair-use потолок поисков с рейтингами для Pro
     STREAK_BONUS_CAP: int = 2  # макс. прибавка к дневному лимиту поисков с рейтингами за серию дней
     QUOTA_UTC_OFFSET_HOURS: int = 7  # когда «наступает» новый день (7 = Вьетнам)
