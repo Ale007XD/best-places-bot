@@ -737,7 +737,7 @@
             "chicken",
             "rice"
           ],
-          "verified": false,
+          "verified": true,
           "title_en": "Com Ga Phan Rang (local chicken rice)",
           "short_desc_en": "Fragrant rice cooked in chicken broth with garlic and ginger, served with tender poached or fried local free-range chicken and dipping sauces.",
           "how_to_eat_en": "Served with a separate bowl of warm chicken soup and ginger-garlic dipping sauces on the side.",
@@ -798,7 +798,7 @@
             "street_food",
             "seafood"
           ],
-          "verified": false,
+          "verified": true,
           "title_en": "Banh Can Phan Rang (mini clay-mold rice cakes)",
           "short_desc_en": "Small rice-flour cakes baked in clay molds over charcoal with quail egg, squid or shrimp, served with local dipping sauces.",
           "how_to_eat_en": "Eat hot with fresh herbs, shredded green mango and the local dipping sauces (fish sauce, peanut or anchovy).",
@@ -863,7 +863,7 @@
             "street_food",
             "snack"
           ],
-          "verified": false,
+          "verified": true,
           "title_en": "Banh Trang Nuong Mam Ruoc (grilled rice paper)",
           "short_desc_en": "Crisp charcoal-grilled rice paper brushed with fermented Ninh Thuan shrimp paste, scallion oil, egg and chili sauce.",
           "how_to_eat_en": "Street grills typically open from mid-afternoon; eat the crisp snack hot with tangy chili sauce.",
