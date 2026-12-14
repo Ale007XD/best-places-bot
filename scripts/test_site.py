@@ -21,10 +21,20 @@ def main() -> None:
     with tempfile.TemporaryDirectory() as tmp:
         out = Path(tmp) / "_site"
 
-        # 1. базовая сборка: в словаре нет вычитанных блюд → гидов на сайте нет.
+        # 1. базовая сборка: без вычитанных блюд → гидов на сайте нет (изолируемся от реального
+        # specialties.json, чтобы вычитка новых городов не ломала тест).
         # Ссылки сообщества очищены: тест не зависит от того, что владелец вписал в site/config.json
-        plain = {**cfg, "channel_url": "", "chat_url": "", "support_url": ""}
-        files = bs.build(out, plain)
+        unverified = copy.deepcopy(specialties.load())
+        for c in unverified["cities"].values():
+            for d in c["specialties"]:
+                d["verified"] = False
+        real_load = specialties.load
+        specialties.load = lambda: unverified
+        try:
+            plain = {**cfg, "channel_url": "", "chat_url": "", "support_url": ""}
+            files = bs.build(out, plain)
+        finally:
+            specialties.load = real_load
         got = _pages(out)
         assert {"index.html", "404.html", "robots.txt", "sitemap.xml", ".nojekyll", "static/style.css",
                 "ru/index.html", "en/index.html", "ru/terms.html", "en/terms.html",
