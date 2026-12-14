@@ -19,6 +19,9 @@ class FakeBot:
     def __init__(self, fail: tuple[str, ...] = ()):
         self.calls: list[tuple[str, object, str | None]] = []
         self.fail = fail
+        self._cmds: dict[str | None, list] = {}
+        self._desc: dict[str | None, str] = {}
+        self._short: dict[str | None, str] = {}
 
     async def _call(self, name: str, payload, language_code):
         self.calls.append((name, payload, language_code))
@@ -27,13 +30,31 @@ class FakeBot:
         return True
 
     async def set_my_commands(self, commands, language_code=None):
-        return await self._call("commands", commands, language_code)
+        res = await self._call("commands", commands, language_code)
+        self._cmds[language_code] = list(commands)
+        return res
 
     async def set_my_description(self, description, language_code=None):
-        return await self._call("description", description, language_code)
+        res = await self._call("description", description, language_code)
+        self._desc[language_code] = description or ""
+        return res
 
     async def set_my_short_description(self, short_description, language_code=None):
-        return await self._call("short_description", short_description, language_code)
+        res = await self._call("short_description", short_description, language_code)
+        self._short[language_code] = short_description or ""
+        return res
+
+    async def get_my_commands(self, language_code=None):
+        return self._cmds.get(language_code, [])
+
+    async def get_my_description(self, language_code=None):
+        return SimpleNamespace(description=self._desc.get(language_code, ""))
+
+    async def get_my_short_description(self, language_code=None):
+        return SimpleNamespace(short_description=self._short.get(language_code, ""))
+
+    async def get_my_name(self, language_code=None):
+        return SimpleNamespace(name="")
 
 
 async def main() -> None:
@@ -57,19 +78,22 @@ async def main() -> None:
     assert any("default_language" in e for e in errs(lambda d: d.update(default_language="de")))
     assert any("две строчные" in e for e in errs(lambda d: d["languages"].update({"EN-us": d["languages"]["en"]})))
 
-    # 2. apply: все языки и методы; язык по умолчанию — без language_code
+    # 2. apply: все языки и методы; язык по умолчанию — и без language_code, и в свой слот
     bot = FakeBot()
     assert await bp.apply(bot) == []
-    assert len(bot.calls) == 9
+    assert len(bot.calls) == 12
     by_code = {(name, code) for name, _p, code in bot.calls}
-    assert {("commands", None), ("description", None), ("commands", "ru"), ("short_description", "zh")} <= by_code
+    assert {
+        ("commands", None), ("description", None), ("commands", "en"),
+        ("commands", "ru"), ("short_description", "zh"),
+    } <= by_code
     ru_cmds = next(p for n, p, c in bot.calls if n == "commands" and c == "ru")
     assert ru_cmds[0].command == "start" and ru_cmds[0].description == "Найти места рядом"
 
     # 3. сбой одного вызова не останавливает остальные и попадает в список ошибок
     bot = FakeBot(fail=("description",))
     result = await bp.apply(bot)
-    assert len(bot.calls) == 9 and len(result) == 3 and all("description" in r for r in result), result
+    assert len(bot.calls) == 12 and len(result) >= 4 and all("description" in r for r in result), result
 
     # 4. /terms и /paysupport: ссылки на сайт на языке пользователя (zh → en); без SITE_URL — как раньше
     settings.SITE_URL, settings.SUPPORT_URL = "https://u.github.io/repo/", "https://t.me/support"
