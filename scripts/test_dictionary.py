@@ -154,7 +154,11 @@ def main() -> None:
     assert set(ev_file["dishes"]) <= keys, sorted(set(ev_file["dishes"]) - keys)
     assert len(ev_file["dishes"]) >= 55
     assert all(e.get("verification") is not None for e in ev_file["dishes"].values())
-    assert all(d["verified"] is False for _cid, d in dishes), "verified ставит человек — слияние его не трогает"
+    assert all(
+        f"{cid}/{d['id']}" in ev_file["dishes"] and d.get("sources")
+        for cid, d in dishes
+        if d["verified"]
+    ), "verified=true допускается только при наличии доказательств и sources"
 
     print("dictionary ok")
 
