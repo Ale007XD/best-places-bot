@@ -228,6 +228,8 @@ def render(lang: str, city: dict[str, Any], show_unverified: bool | None = None)
         title = f"<b>{esc(local)}</b>"
         if alt and alt.casefold() != local.casefold():
             title += f" — {esc(alt)}"
+        if not d.get("verified"):
+            title += f" · <i>⏳ {esc(get_string('rich_unverified', lang=lang))}</i>"
         desc = clean(d["short_desc"] if ru else d.get("short_desc_en") or d["short_desc"])
         tip = clean(d["how_to_eat"] if ru else d.get("how_to_eat_en") or d["how_to_eat"])
         blocks.append(

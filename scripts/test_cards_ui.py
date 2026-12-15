@@ -127,6 +127,11 @@ def test_free_rich_card():
     assert "<details><summary>" in html_code
     assert 'style="link"' in html_code and 'data="dish:nha_trang:' in html_code
     assert "</tg-button> — " in html_code
+    assert "⏳ не подтверждено" in html_code  # в Нячанге блюда пока verified=false
+    pr_dishes = cards.dishes_block("ru", 11.5643, 108.9886, show_unverified=False)
+    assert pr_dishes is not None
+    pr_html = cards.render_free_rich_card({**view, "dishes": pr_dishes})
+    assert "⏳ не подтверждено" not in pr_html  # у вычитанных блюд Фанранга метки нет
     # Синий CTA
     assert 'style="primary"' in html_code and 'data="unlock"' in html_code
     # Кнопки радиуса (200 м — отключена как активная)

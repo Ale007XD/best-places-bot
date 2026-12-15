@@ -426,6 +426,7 @@ def _dishes_html(view: dict[str, Any]) -> str:
     if not d:
         return ""
     parts = []
+    unverified_tag = get_string("rich_unverified", lang=view["lang"])
     for it in d.get("items", []):
         label = it.get("label") or it["title"]
         alt = it.get("alt") or ""
@@ -436,6 +437,8 @@ def _dishes_html(view: dict[str, Any]) -> str:
         )
         if alt:
             head += f" — {_x(alt)}"
+        if not it.get("verified", True):
+            head += f" · <i>⏳ {_x(unverified_tag)}</i>"
         desc = f"<br><i>{_x(it['desc'])}</i>" if it.get("desc") else ""
         parts.append(f"<p>{head}{desc}</p>")
     return f"<details><summary>{_x(d['summary'])}</summary>{''.join(parts)}</details>"
@@ -528,6 +531,7 @@ def dishes_block(
                     clean(d["short_desc"] if ru else d.get("short_desc_en") or d["short_desc"]), 120
                 ),
                 "data": cb if len(cb.encode()) <= 64 else "",
+                "verified": bool(d.get("verified")),
             }
         )
     return {"summary": summary, "items": items}

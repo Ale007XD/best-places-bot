@@ -177,5 +177,6 @@
   "widget_err": "保存失败",
   "widget_src": "Foursquare · 用户投票",
   "widget_empty": "暂无地点",
-  "widget_thanks": "感谢评分！"
+  "widget_thanks": "感谢评分！",
+  "rich_unverified": "未核实"
 }

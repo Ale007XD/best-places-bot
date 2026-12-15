@@ -177,5 +177,6 @@
   "widget_err": "Could not save",
   "widget_src": "Foursquare · community votes",
   "widget_empty": "No places",
-  "widget_thanks": "Thanks for voting!"
+  "widget_thanks": "Thanks for voting!",
+  "rich_unverified": "unverified"
 }

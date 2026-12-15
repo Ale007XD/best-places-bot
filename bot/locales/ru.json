@@ -177,5 +177,6 @@
   "widget_err": "Не удалось сохранить",
   "widget_src": "Foursquare · оценки пользователей",
   "widget_empty": "Нет мест",
-  "widget_thanks": "Спасибо за отметку!"
+  "widget_thanks": "Спасибо за отметку!",
+  "rich_unverified": "не подтверждено"
 }
