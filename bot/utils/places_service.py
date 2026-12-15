@@ -679,6 +679,7 @@ async def _load_raw(
     with_ratings: bool = True,
     kind: str = "all",
     deep: bool = False,
+    skip: frozenset[str] = frozenset(),
 ) -> LoadInfo:
     """Выбирает ОДНОГО провайдера (см. docstring модуля) и возвращает его места как есть."""
     # Если Premium-поля сейчас недоступны (нет кредитов) — это обычный базовый запрос.
@@ -703,8 +704,8 @@ async def _load_raw(
             best = info
         return info if _named(info.raw) >= TOP_N else None
 
-    order = _base_providers(skip=frozenset({"fsq"}) if want_rated else frozenset())
-    if want_rated:
+    order = _base_providers(skip=skip | (frozenset({"fsq"}) if want_rated else frozenset()))
+    if want_rated and "fsq" not in skip:
         order.insert(0, "fsq")  # платный поиск начинается с Foursquare (рейтинги, фото)
 
     for name in order:
@@ -776,25 +777,50 @@ async def search_places(
     # Поиск блюда: сразу грузим «ведро» до 1000 м (1100 м), чтобы авто-расширение
     # (100→200→300→500→1000) не упиралось в 500 м в небольших городах.
     fetch_r = max(radius, 1000) if dish_tokens else radius
-    info = await _load_raw(lat, lon, fetch_r, lang_code, redis_conn, with_ratings, kind, deep=bool(dish_tokens))
-    # Отметки пользователей меняются постоянно — к кэшу провайдера не относятся.
-    try:
-        places = await community.attach_votes(redis_conn, info.raw)
-    except RedisError as e:
-        logger.warning("attach_votes failed: %s", e)
-        places = info.raw
 
-    cover = max(coverage_m(info.provider, fetch_r), radius)
-    start = radius
-    if accuracy_m and accuracy_m > radius:
-        allowed = [r for r in EXPAND_STEPS if r <= cover] or [radius]
-        start = max(next((r for r in allowed if r >= accuracy_m), allowed[-1]), radius)
-    selected = used = None
-    for r in _radius_steps(start, cover):
-        selected, used = select_places(places, lat, lon, r, min_rating, kind, dish_tokens, dish_spellings), r
-        if _named(selected.places) >= TOP_N:
-            break
-    assert selected is not None and used is not None
+    async def _run_once(skip: frozenset[str] = frozenset()):
+        info = await _load_raw(
+            lat, lon, fetch_r, lang_code, redis_conn, with_ratings, kind,
+            deep=bool(dish_tokens), skip=skip,
+        )
+        # Отметки пользователей меняются постоянно — к кэшу провайдера не относятся.
+        try:
+            places = await community.attach_votes(redis_conn, info.raw)
+        except RedisError as e:
+            logger.warning("attach_votes failed: %s", e)
+            places = info.raw
+
+        cover = max(coverage_m(info.provider, fetch_r), radius)
+        start = radius
+        if accuracy_m and accuracy_m > radius:
+            allowed = [r for r in EXPAND_STEPS if r <= cover] or [radius]
+            start = max(next((r for r in allowed if r >= accuracy_m), allowed[-1]), radius)
+        selected = used = None
+        for r in _radius_steps(start, cover):
+            selected, used = select_places(places, lat, lon, r, min_rating, kind, dish_tokens, dish_spellings), r
+            if _named(selected.places) >= TOP_N:
+                break
+        assert selected is not None and used is not None
+        return info, places, selected, used, start
+
+    info, places, selected, used, start = await _run_once()
+    if dish_tokens and not selected.places:
+        # У первого провайдера (обычно Geoapify/OSM) в небольшом городе может не быть заведений
+        # с названием блюда — пробуем остальных базовых провайдеров (например, FSQ без Premium),
+        # не смешивая источники.
+        tried = frozenset({info.provider}) if info.provider else frozenset()
+        while _base_providers(skip=tried):
+            try:
+                alt_info, alt_places, alt_sel, alt_used, alt_start = await _run_once(skip=tried)
+            except SearchUnavailable:
+                break
+            if not alt_info.provider or alt_info.provider in tried:
+                break
+            tried = tried | {alt_info.provider}
+            if alt_sel.places:
+                info, places, selected, used, start = alt_info, alt_places, alt_sel, alt_used, alt_start
+                break
+
     if dish_tokens:
         logger.info(
             "DISH search: matches=%s raw=%s truncated=%s provider=%s radius=%s→%s",

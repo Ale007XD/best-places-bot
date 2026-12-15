@@ -598,7 +598,17 @@ async def main() -> None:
     )
     assert [p["place_id"] for p in r.places] == ["osm4"], r.places
     r = await ps.search_places(LAT, LON, 200, 0, "en", redis, with_ratings=False, dish_tokens=("com tam",))
-    assert r.places == [] and r.radius_used == 1000, r  # таких нет: поиск блюда расширяется до 1000 м, пусто
+    assert r.places == [] and r.radius_used == 1000, r  # таких нет ни у кого: дошли до 1000 м, пусто
+    # 31b. если у geoapify 0 совпадений по блюду — пробуем следующего базового провайдера (fsq, бесплатно)
+    fsq_dish = [
+        {**_pl(10, 0.0012, "fsq"), "name": "Cơm Gà Hải Nam"},
+        {**_pl(11, 0.0018, "fsq"), "name": "Cafe A"},
+        {**_pl(12, 0.0020, "fsq"), "name": "Cafe B"},
+    ]
+    c2 = Calls()
+    install(c2, gp_places=pool, op_places=[], fsq_places=fsq_dish)
+    r = await ps.search_places(LAT, LON, 200, 0, "en", redis, with_ratings=False, dish_tokens=("com ga",))
+    assert [p["place_id"] for p in r.places] == ["fsq10"] and r.provider == "fsq" and not r.rated, r
     r = await ps.search_places(LAT, LON, 200, 0, "en", redis, with_ratings=False)  # без блюда — как раньше
     assert [p["place_id"] for p in r.places] == ["osm2", "osm1", "osm3", "osm6"], r.places
     assert r.radius_used == 300  # три именованных нашлись на 300 м; безымянное — после них

@@ -420,20 +420,24 @@ def _places_html(view: dict[str, Any]) -> str:
 def _dishes_html(view: dict[str, Any]) -> str:
     """Свёрнутый в одну строку блок «Что попробовать здесь» (<details>, раскрывается тапом).
 
-    Название каждого блюда — встроенная кнопка-ссылка (style="link", Bot API 10.3) прямо над
-    описанием, без отдельного списка кнопок внизу."""
+    Короткое локальное название — встроенная кнопка-ссылка (style="link", Bot API 10.3),
+    перевод/пояснение рядом обычным текстом (переносится по строкам и не уходит за край)."""
     d = view.get("dishes")
     if not d:
         return ""
     parts = []
     for it in d.get("items", []):
-        title = (
-            _btn(f"🔎 {it['title']}", data=it["data"], style="link")
+        label = it.get("label") or it["title"]
+        alt = it.get("alt") or ""
+        head = (
+            _btn(f"🔎 {label}", data=it["data"], style="link")
             if it.get("data")
-            else f"<b>{_x(it['title'])}</b>"
+            else f"<b>{_x(label)}</b>"
         )
+        if alt:
+            head += f" — {_x(alt)}"
         desc = f"<br><i>{_x(it['desc'])}</i>" if it.get("desc") else ""
-        parts.append(f"<p>{title}{desc}</p>")
+        parts.append(f"<p>{head}{desc}</p>")
     return f"<details><summary>{_x(d['summary'])}</summary>{''.join(parts)}</details>"
 
 
@@ -511,8 +515,14 @@ def dishes_block(
     items = []
     for d in dishes[:5]:
         cb = f"{specialties.DISH_PREFIX}{city['id']}:{d['id']}"
+        local = truncate(clean(d["title_local"]), 28)
+        alt = clean(d["title_ru"] if ru else d.get("title_en") or d["title_ru"])
+        if alt.casefold() == local.casefold():
+            alt = ""
         items.append(
             {
+                "label": local,
+                "alt": alt,
                 "title": specialties.dish_title(d, lang),
                 "desc": truncate(
                     clean(d["short_desc"] if ru else d.get("short_desc_en") or d["short_desc"]), 120

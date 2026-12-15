@@ -123,9 +123,10 @@ def test_free_rich_card():
     # Под каждым заведением свой ряд кнопок, в т.ч. cx: для подтверждения закрытия
     assert 'data="cx:gp:place1"' in html_code
     assert 'data="vu:osm:n12345"' in html_code
-    # Свёрнутый блок специалитетов: кнопка-ссылка прямо в названии блюда
+    # Свёрнутый блок специалитетов: короткая кнопка-ссылка в локальном названии, перевод снаружи (переносится)
     assert "<details><summary>" in html_code
     assert 'style="link"' in html_code and 'data="dish:nha_trang:' in html_code
+    assert "</tg-button> — " in html_code
     # Синий CTA
     assert 'style="primary"' in html_code and 'data="unlock"' in html_code
     # Кнопки радиуса (200 м — отключена как активная)
