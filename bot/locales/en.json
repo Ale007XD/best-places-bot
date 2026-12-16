@@ -178,5 +178,14 @@
   "widget_src": "Foursquare · community votes",
   "widget_empty": "No places",
   "widget_thanks": "Thanks for voting!",
-  "rich_unverified": "unverified"
+  "rich_unverified": "unverified",
+  "ad_label": "Ad",
+  "ad_partner_nearby": "Partner nearby",
+  "ad_dish_title": "Try {dish} at our partner {dist} m away",
+  "ad_btn_route": "🗺 Route",
+  "ad_btn_contact": "💬 Contact",
+  "ad_open_route": "🗺 Open route",
+  "ad_open_contact": "💬 Message on Telegram",
+  "ad_promo_label": "Promo code",
+  "ad_promo_alert": "🎁 Promo code {promo} ({title}) — mention it on site!"
 }

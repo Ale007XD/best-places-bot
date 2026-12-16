@@ -178,5 +178,14 @@
   "widget_src": "Foursquare · 用户投票",
   "widget_empty": "暂无地点",
   "widget_thanks": "感谢评分！",
-  "rich_unverified": "未核实"
+  "rich_unverified": "未核实",
+  "ad_label": "广告",
+  "ad_partner_nearby": "附近合作商家",
+  "ad_dish_title": "距离 {dist} 米合作店品尝 {dish}",
+  "ad_btn_route": "🗺 路线",
+  "ad_btn_contact": "💬 联系",
+  "ad_open_route": "🗺 打开路线",
+  "ad_open_contact": "💬 在 Telegram 联系",
+  "ad_promo_label": "优惠码",
+  "ad_promo_alert": "🎁 优惠码 {promo}（{title}）— 到店出示即可！"
 }

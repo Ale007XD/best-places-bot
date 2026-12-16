@@ -88,6 +88,21 @@ def kind_title(lang: str, kind: str) -> str:
     return get_string(f"rich_kind_{kind}", lang=lang)
 
 
+def partner_view(offer: dict[str, Any], dist_m: int, lang: str) -> dict[str, Any]:
+    """Партнёрский оффер → компактный словарь для Слота 1 («Партнёр рядом»)."""
+    from bot.services import offers
+
+    return {
+        "id": offer["id"],
+        "dist": dist_m,
+        "title": offers.offer_title(offer, lang),
+        "text": offers.offer_text(offer, lang),
+        "url": offer["url"],
+        "map": offers.offer_map_url(offer),
+        "promo": clean(offer.get("promo_code") or ""),
+    }
+
+
 def build_view(
     *,
     lang: str,
@@ -103,6 +118,7 @@ def build_view(
     notes: list[str] | None = None,
     cta: dict[str, str] | None = None,
     dishes: dict[str, Any] | None = None,
+    partner: dict[str, Any] | None = None,
     footer: list[str] | None = None,
 ) -> dict[str, Any]:
     """Вид выдачи. notes/footer — уже экранированные строки (inline-разметка допустима)."""
@@ -121,7 +137,8 @@ def build_view(
         "closed": [],  # pid, отмеченные этим пользователем как закрытые
         "confirm": {},  # pid → unix-время запроса подтверждения «Точно закрыто?»
         "cta": cta,  # {"text", "data"} — акцентная кнопка апселла или None
-        "dishes": dishes,  # {"summary", "items": [...], "buttons": [(text, data)]} или None
+        "dishes": dishes,  # {"summary", "items": [...], "partner": ...} или None
+        "partner": partner,  # Слот 1 («Партнёр рядом») или None
         "footer": footer or [],
         "storable": all(community.is_storable_place_id(vp["pid"]) for vp in vps),
     }

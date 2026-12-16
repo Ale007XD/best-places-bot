@@ -32,7 +32,7 @@ from redis.exceptions import RedisError
 from bot.config import settings
 from bot.handlers import account_handlers as acc
 from bot.keyboards import inline_keyboards as kb
-from bot.services import cards, community, products, quota, specialties
+from bot.services import cards, community, offers, products, quota, specialties
 from bot.services import results_view as rv
 from bot.services.translator import SUPPORTED_LANGUAGES, get_string
 from bot.utils import geocoder, links
@@ -897,9 +897,18 @@ async def _run_search(
         logger.warning("ref link unavailable")
         ref = ""
 
+    all_offers = await offers.list_offers(redis_conn)
+    nearby = offers.pick_nearby(all_offers, lat, lon)
+    partner = rv.partner_view(nearby[0], nearby[1], lang_code) if nearby else None
+
     layout = await cards.get_layout(redis_conn)
     if layout in ("rich", "smart"):
         tier = "paid" if entitled and result.rated else "free"
+        dishes_data = (
+            cards.dishes_block(lang_code, lat, lon, offers_list=all_offers)
+            if tier == "free" and not dish
+            else None
+        )
         view = rv.build_view(
             lang=lang_code,
             tier=tier,
@@ -913,31 +922,48 @@ async def _run_search(
             dish=dish_label,
             notes=_rich_notes(lang_code, result, min_rating, tier, upsell, dish_label),
             cta=_rich_cta(lang_code, tier, upsell, dish is not None, quota_status),
-            dishes=cards.dishes_block(lang_code, lat, lon) if tier == "free" and not dish else None,
+            dishes=dishes_data,
+            partner=partner,
             footer=rich_footer,
         )
         await _send_rich_results(msg, status, bot, redis_conn, user_id, view, layout)
+        shown_ads = {
+            oid
+            for oid in (
+                partner["id"] if partner else None,
+                (dishes_data or {}).get("partner", {}).get("id"),
+            )
+            if oid
+        }
+        for oid in shown_ads:
+            await offers.track_view(redis_conn, oid)
         if referrer_id is not None:
             await acc.notify_referrer(bot, redis_conn, referrer_id)
         return
 
     if layout == "compact":
-        # Один пост: заголовок, карточки-цитаты, хвост; кнопки — рядами под сообщением.
+        # Один пост: заголовок, карточки-цитаты, партнёр (если рядом), хвост; кнопки — под постом.
         blocks = [
             cards.build_caption(lang_code, i, p, lat, lon, compact=True)
             for i, p in enumerate(top, start=1)
         ]
+        if partner:
+            blocks.append(cards.partner_plain_html(lang_code, partner))
+        markup = kb.get_compact_keyboard(
+            _,
+            top,
+            [links.map_url(p) for p in top],
+            [links.share_url(p, ref, lang_code) for p in top],
+            show_try=show_try,
+        )
+        if partner:
+            markup.inline_keyboard.insert(len(top), cards.partner_inline_row(lang_code, partner))
+            await offers.track_view(redis_conn, partner["id"])
         await status.edit_text(
             "\n\n".join([head, *blocks, *tail]),
             parse_mode="HTML",
             disable_web_page_preview=True,
-            reply_markup=kb.get_compact_keyboard(
-                _,
-                top,
-                [links.map_url(p) for p in top],
-                [links.share_url(p, ref, lang_code) for p in top],
-                show_try=show_try,
-            ),
+            reply_markup=markup,
         )
         if referrer_id is not None:
             await acc.notify_referrer(bot, redis_conn, referrer_id)
@@ -954,6 +980,18 @@ async def _run_search(
         await cards.send_place_card(
             bot, msg.chat.id, redis_conn, lang_code, i, place, lat, lon, ref
         )
+    if partner:
+        from aiogram.types import InlineKeyboardMarkup
+
+        await msg.answer(
+            cards.partner_plain_html(lang_code, partner),
+            parse_mode="HTML",
+            disable_web_page_preview=True,
+            reply_markup=InlineKeyboardMarkup(
+                inline_keyboard=[cards.partner_inline_row(lang_code, partner)]
+            ),
+        )
+        await offers.track_view(redis_conn, partner["id"])
     if referrer_id is not None:
         await acc.notify_referrer(bot, redis_conn, referrer_id)
 

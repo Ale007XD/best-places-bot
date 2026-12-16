@@ -443,7 +443,41 @@ def _dishes_html(view: dict[str, Any]) -> str:
             head += f" · <i>⏳ {_x(unverified_tag)}</i>"
         desc = f"<br><i>{_x(it['desc'])}</i>" if it.get("desc") else ""
         parts.append(f"<p>{head}{desc}</p>")
+    sp_ad = d.get("partner")
+    if sp_ad:
+        _ = _tr(view["lang"])
+        ad_title = _("ad_dish_title").format(dish=sp_ad["dish"], dist=sp_ad["dist"])
+        ad_body = f"<p><b>⭐ {_x(ad_title)}</b> <i>({_x(_('ad_label'))})</i>"
+        if sp_ad.get("text"):
+            ad_body += f"<br>{_x(sp_ad['text'])}"
+        ad_body += "</p>" + _partner_buttons(sp_ad["id"], sp_ad.get("promo", ""), view["lang"])
+        parts.append(ad_body)
     return f"<details><summary>{_x(d['summary'])}</summary>{''.join(parts)}</details>"
+
+
+def _partner_buttons(offer_id: str, promo: str, lang: str) -> str:
+    """Кнопки партнёра через callback_data (чтобы Redis точно считал routes/clicks/promo)."""
+    _ = _tr(lang)
+    row = [
+        _btn(_("ad_btn_route"), data=f"ad:r:{offer_id}", style="primary"),
+        _btn(_("ad_btn_contact"), data=f"ad:c:{offer_id}"),
+    ]
+    if promo:
+        row.append(_btn(f"🎁 {truncate(promo, 16)}", data=f"ad:p:{offer_id}"))
+    return _row(row)
+
+
+def _partner_html(view: dict[str, Any]) -> str:
+    """Слот 1 («Партнёр рядом»): плашка с пометкой «Реклама» и кнопками. Без оффера — пусто."""
+    p = view.get("partner")
+    if not p:
+        return ""
+    _ = _tr(view["lang"])
+    head = f"<b>📢 {_x(_('ad_partner_nearby'))} · {p['dist']} {_x(_('unit_m'))}</b> <i>({_x(_('ad_label'))})</i>"
+    line = " — ".join(x for x in (p.get("title"), p.get("text")) if x)
+    return f"<p>{head}" + (f"<br>{_x(line)}" if line else "") + "</p>" + _partner_buttons(
+        p["id"], p.get("promo", ""), view["lang"]
+    )
 
 
 def _nav_html(view: dict[str, Any]) -> str:
@@ -479,8 +513,15 @@ def _footer_html(view: dict[str, Any]) -> str:
 
 
 def render_free_rich_card(view: dict[str, Any]) -> str:
-    """Базовая выдача: шапка → 3 мини-карточки с кнопками → «Что попробовать» → CTA → подвал."""
-    return _head(view) + _places_html(view) + _dishes_html(view) + _nav_html(view) + _footer_html(view)
+    """Базовая выдача: шапка → 3 мини-карточки → «Что попробовать» → Партнёр рядом → CTA → подвал."""
+    return (
+        _head(view)
+        + _places_html(view)
+        + _dishes_html(view)
+        + _partner_html(view)
+        + _nav_html(view)
+        + _footer_html(view)
+    )
 
 
 def render_paid_rich_card(view: dict[str, Any], with_photos: bool = True) -> str:
@@ -502,13 +543,19 @@ def render_paid_rich_card(view: dict[str, Any], with_photos: bool = True) -> str
             f"<td>{_x(dist)}</td><td>{'$' * vp['price'] if vp.get('price') else '—'}</td></tr>"
         )
     out += f"<table bordered striped compact>{''.join(rows)}</table>"
-    return out + _places_html(view) + _nav_html(view) + _footer_html(view)
+    return out + _places_html(view) + _partner_html(view) + _nav_html(view) + _footer_html(view)
 
 
 def dishes_block(
-    lang: str, lat: float, lon: float, show_unverified: bool | None = None
+    lang: str,
+    lat: float,
+    lon: float,
+    show_unverified: bool | None = None,
+    offers_list: list[dict[str, Any]] | None = None,
 ) -> dict[str, Any] | None:
-    """Данные для свёрнутого блока «Что попробовать здесь» (bot/data/specialties.json)."""
+    """Данные для свёрнутого блока «Что попробовать здесь» (bot/data/specialties.json) + Слот 2."""
+    from bot.services import offers
+
     city = specialties.detect_city(lat, lon)
     dishes = specialties.visible_dishes(city, show_unverified) if city else []
     if not city or not dishes:
@@ -518,7 +565,9 @@ def dishes_block(
     summary = f"🍜 {get_string('rich_try_here', lang=lang)}: {', '.join(names[:3])}"
     summary += "…" if len(names) > 3 else ""
     items = []
+    by_id: dict[str, dict[str, Any]] = {}
     for d in dishes[:5]:
+        by_id[d["id"]] = d
         cb = f"{specialties.DISH_PREFIX}{city['id']}:{d['id']}"
         local = truncate(clean(d["title_local"]), 28)
         alt = clean(d["title_ru"] if ru else d.get("title_en") or d["title_ru"])
@@ -536,7 +585,44 @@ def dishes_block(
                 "verified": bool(d.get("verified")),
             }
         )
-    return {"summary": summary, "items": items}
+    out: dict[str, Any] = {"summary": summary, "items": items}
+    if offers_list:
+        picked = offers.pick_for_dishes(offers_list, lat, lon, set(by_id))
+        if picked is not None:
+            off, dish_id, dist_m = picked
+            out["partner"] = {
+                "id": off["id"],
+                "dish": clean(by_id[dish_id]["title_local"]),
+                "dist": dist_m,
+                "text": offers.offer_text(off, lang),
+                "promo": clean(off.get("promo_code") or ""),
+            }
+    return out
+
+
+def partner_plain_html(lang: str, partner: dict[str, Any]) -> str:
+    """HTML-плашка Слота 1 для classic / compact / text-фолбэка (с пометкой «Реклама»)."""
+    _ = _tr(lang)
+    head = f"<b>📢 {esc(_('ad_partner_nearby'))} · {partner['dist']} {esc(_('unit_m'))}</b> <i>({esc(_('ad_label'))})</i>"
+    line = " — ".join(x for x in (partner.get("title"), partner.get("text")) if x)
+    return f"{head}\n{esc(line)}" if line else head
+
+
+def partner_inline_row(lang: str, partner: dict[str, Any]) -> list[InlineKeyboardButton]:
+    """Ряд кнопок Слота 1 для InlineKeyboardMarkup (через callback_data для учёта кликов)."""
+    _ = _tr(lang)
+    oid = partner["id"]
+    row = [
+        InlineKeyboardButton(text=_("ad_btn_route"), callback_data=f"ad:r:{oid}", style="primary"),
+        InlineKeyboardButton(text=_("ad_btn_contact"), callback_data=f"ad:c:{oid}"),
+    ]
+    if partner.get("promo"):
+        row.append(
+            InlineKeyboardButton(
+                text=f"🎁 {truncate(partner['promo'], 16)}", callback_data=f"ad:p:{oid}"
+            )
+        )
+    return row
 
 
 def render_text_fallback(view: dict[str, Any]) -> tuple[str, InlineKeyboardMarkup]:
@@ -562,6 +648,9 @@ def render_text_fallback(view: dict[str, Any]) -> tuple[str, InlineKeyboardMarku
     if view.get("dishes"):
         parts.append(f"<blockquote expandable>{esc(view['dishes']['summary'])}</blockquote>")
         rows.append([InlineKeyboardButton(text=_("try_here_btn"), callback_data="try_here")])
+    if view.get("partner"):
+        parts.append(partner_plain_html(view["lang"], view["partner"]))
+        rows.append(partner_inline_row(view["lang"], view["partner"]))
     parts += ["\n".join(view.get("footer", []))] if view.get("footer") else []
     cta = view.get("cta")
     if cta:

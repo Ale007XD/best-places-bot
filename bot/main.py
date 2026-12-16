@@ -10,6 +10,7 @@ from bot.handlers import (
     account_handlers,
     community_handlers,
     inline_handlers,
+    offers_handlers,
     user_handlers,
 )
 from bot.middlewares.i18n import I18nMiddleware
@@ -49,6 +50,7 @@ async def main():
     dp.update.middleware(I18nMiddleware(redis_conn))
     # account_handlers — первым: у user_handlers в конце есть catch-all хендлеры
     dp.include_router(account_handlers.router)
+    dp.include_router(offers_handlers.router)
     dp.include_router(community_handlers.router)
     dp.include_router(inline_handlers.router)
     dp.include_router(user_handlers.router)
