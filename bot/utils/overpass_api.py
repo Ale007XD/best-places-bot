@@ -77,6 +77,7 @@ def _normalize(el: dict[str, Any]) -> dict[str, Any] | None:
             None,
         ),
         "photo_url": tags["image"] if str(tags.get("image", "")).startswith("http") else None,
+        "opening_hours": tags.get("opening_hours") or None,
         "source": "osm",
         "osm_tags": extract_osm_tags(tags),
     }

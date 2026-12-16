@@ -327,6 +327,8 @@ async def handle_stats(message: Message, analytics=None):
     q = await analytics.get_quality_stats()
     n = q.get("searches")
     avg = f"{int(q.get('latency_ms_sum', 0)) / int(n):.0f} мс" if n and int(n) else "—"
+    p95_val = await analytics.get_latency_p95()
+    p95 = f"{p95_val} мс" if p95_val is not None else "—"
     await message.answer(
         f"DAU: {s['active_users']}\nsearches: {s['searches']}\n"
         f"empty: {s['empty_results']}\nfeedback: {s['feedback']}\n"
@@ -338,7 +340,7 @@ async def handle_stats(message: Message, analytics=None):
         f"из кэша: {_pct(q.get('cache_hits'), n)} · с обращением к API: {q.get('api_searches', 0)}\n"
         f"сбои Foursquare: {q.get('fsq_failed', 0)} · OSM-фолбэк: {q.get('osm_used', 0)} · "
         f"недоступно: {q.get('unavailable', 0)}\n"
-        f"среднее время: {avg}"
+        f"время ответа: avg {avg} · p95 {p95}"
     )
 
 
@@ -987,7 +989,7 @@ def _rich_cta(
     """Единственная синяя кнопка подвала. Текст — от баланса (quota):
     лимит исчерпан → «Открыть рейтинги и фото · от N Stars» (paywall);
     есть бесплатный/бонусный поиск или Pro → «Показать с рейтингами и фото · 1 поиск»."""
-    if tier != "free":
+    if tier != "free" or not settings.FSQ_PREMIUM_ENABLED:
         return None
     _ = _t(lang_code)
     if upsell:

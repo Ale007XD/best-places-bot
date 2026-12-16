@@ -75,6 +75,10 @@ class Analytics:
         async with self.r.pipeline(transaction=False) as pipe:
             pipe.hincrby(key, "searches", 1)
             pipe.hincrby(key, "latency_ms_sum", latency_ms)
+            lat_key = f"stats:latency:{self._get_today_str()}"
+            pipe.lpush(lat_key, int(latency_ms))
+            pipe.ltrim(lat_key, 0, 199)
+            pipe.expire(lat_key, STATS_TTL)
             if n_results >= 3:
                 pipe.hincrby(key, "results3", 1)
             if not rating_available:
@@ -93,6 +97,14 @@ class Analytics:
                 pipe.hincrby(key, "osm_used", 1)
             pipe.expire(key, STATS_TTL)
             await pipe.execute()
+
+    async def get_latency_p95(self) -> int | None:
+        """95-й перцентиль задержки поисков за сегодня (по последним 200 замерам), мс."""
+        raw = await self.r.lrange(f"stats:latency:{self._get_today_str()}", 0, 199)
+        if not raw:
+            return None
+        vals = sorted(int(x) for x in raw)
+        return vals[min(int(len(vals) * 0.95), len(vals) - 1)]
 
     async def track_search_failure(self):
         key = f"stats:quality:{self._get_today_str()}"

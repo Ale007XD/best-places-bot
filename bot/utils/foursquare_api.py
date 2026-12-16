@@ -93,13 +93,19 @@ class FsqResult(NamedTuple):
 
 
 def ratings_available() -> bool:
-    """Есть ли хоть один незаблокированный уровень с рейтингом (Premium-кредиты не отказали)."""
+    """Есть ли хоть один незаблокированный уровень с рейтингом (Premium включён и не отказал)."""
+    from bot.config import settings
+
+    if not settings.FSQ_PREMIUM_ENABLED:
+        return False
     now = time.monotonic()
     return any(_tier_blocked_until[t] <= now for t in RATED_TIERS)
 
 
 def _first_tier(want_ratings: bool) -> str:
-    if want_ratings:
+    from bot.config import settings
+
+    if want_ratings and settings.FSQ_PREMIUM_ENABLED:
         now = time.monotonic()
         for t in RATED_TIERS:
             if _tier_blocked_until[t] <= now:

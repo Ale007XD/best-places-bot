@@ -369,6 +369,8 @@ def _place_text(i: int, vp: dict[str, Any], view: dict[str, Any]) -> str:
     if vp.get("dist") is not None:
         head += f" · <b>{vp['dist']} {_x(_('unit_m'))}</b> {vp.get('arrow', '')}"
     meta = [_x(vp[k]) for k in ("cat", "street") if vp.get(k)]
+    if vp.get("hours"):
+        meta.append(f"🕒 {_x(vp['hours'])}")
     if view["tier"] == "paid" and vp.get("price"):
         meta.append("$" * vp["price"])
     mine = view.get("mine", {}).get(vp["pid"])

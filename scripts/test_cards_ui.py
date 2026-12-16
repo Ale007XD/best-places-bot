@@ -287,11 +287,53 @@ async def test_microstates_and_widget_queries():
     assert await community.record_vote(r, 7, "fsq_aaa111", "up")
 
 
+async def test_sprint1_free_stack():
+    from bot.config import settings
+    from bot.utils import foursquare_api as fsq
+    from bot.utils import overpass_api as op
+    from bot.utils.analytics import Analytics
+
+    # 1. FSQ_PREMIUM_ENABLED=False → 0 платных уровней, но бесплатный base работает
+    old_prem = settings.FSQ_PREMIUM_ENABLED
+    try:
+        settings.FSQ_PREMIUM_ENABLED = False
+        assert fsq.ratings_available() is False
+        assert fsq._first_tier(True) == "base"
+    finally:
+        settings.FSQ_PREMIUM_ENABLED = old_prem
+
+    # 2. Overpass _normalize сохраняет opening_hours и не отбрасывает места без часов
+    with_h = op._normalize({"type": "node", "id": 1, "lat": LAT, "lon": LON, "tags": {"name": "A", "amenity": "cafe", "opening_hours": "07:00-22:00"}})
+    no_h = op._normalize({"type": "node", "id": 2, "lat": LAT, "lon": LON, "tags": {"name": "B", "amenity": "cafe"}})
+    assert with_h is not None and with_h["opening_hours"] == "07:00-22:00"
+    assert no_h is not None and no_h["opening_hours"] is None
+
+    # 3. Карточка показывает 🕒 только при наличии opening_hours (без заглушек)
+    v = rv.build_view(
+        lang="ru", tier="free", places=[with_h, no_h], user_lat=LAT, user_lon=LON,
+        ref_link="", kind="all", radius=200,
+    )
+    h = cards.render_free_rich_card(v)
+    assert "🕒 07:00-22:00" in h and "неизвестны" not in h
+
+    # 4. Аналитика считает p95 задержки
+    r = fakeredis.FakeRedis(decode_responses=True)
+    an = Analytics(r)
+    for ms in (80, 120, 150, 210, 290, 450):
+        await an.track_search_quality(
+            n_results=3, rating_available=False, relaxed=False, from_cache=False,
+            fsq_ok=True, used_osm=True, latency_ms=ms, rated=False,
+        )
+    p95 = await an.get_latency_p95()
+    assert p95 == 450, p95
+
+
 def main():
     test_free_rich_card()
     test_paid_widget_and_rich_fallback()
     test_inline_rich()
     asyncio.run(test_microstates_and_widget_queries())
+    asyncio.run(test_sprint1_free_stack())
     print("test_cards_ui: ALL PASSED")
 
 

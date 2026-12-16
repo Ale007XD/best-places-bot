@@ -27,6 +27,9 @@ class Settings(BaseSettings):
 
     # --- опциональные ---
     FSQ_API_VERSION: str = "2025-06-17"
+    # Платные Premium-поля Foursquare (rating, stats, price, photos). По умолчанию ВЫКЛ (COGS=$0):
+    # при заданном FSQ_API_KEY используется только бесплатный базовый уровень (base) как фолбэк.
+    FSQ_PREMIUM_ENABLED: bool = False
     MAPBOX_TOKEN: str = ""  # аварийный фолбэк, если Foursquare недоступен
     # Geoapify (данные OSM): базовый слой без рейтингов. Ключ — на geoapify.com (бесплатно
     # 3 000 кредитов/день); без ключа провайдер пропускается.
@@ -38,8 +41,8 @@ class Settings(BaseSettings):
     GEOAPIFY_DISH_LIMIT: int = 300
     # Порядок провайдеров БАЗОВОГО поиска; один запрос обслуживается ОДНИМ провайдером
     # (первый с >= 3 местами, иначе тот, у кого мест больше) — данные разных источников не
-    # смешиваются (лицензии Foursquare и OSM/ODbL). fsq здесь — базовые поля, без кэша.
-    BASE_PROVIDERS: str = "geoapify,fsq,overpass"
+    # смешиваются (лицензии Foursquare и OSM/ODbL). Своё зеркало Overpass → Geoapify → бесплатный FSQ base.
+    BASE_PROVIDERS: str = "overpass,geoapify,fsq"
     # Кэш данных OSM/Geoapify (ODbL это допускает). Ответы Foursquare не хранятся вообще:
     # правила Foursquare запрещают серверный кэш.
     OSM_CACHE_TTL: int = 86400
