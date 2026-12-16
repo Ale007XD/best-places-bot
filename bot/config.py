@@ -93,6 +93,7 @@ class Settings(BaseSettings):
     SUPPORT_URL: str = ""  # куда направлять вопросы по оплате (аккаунт поддержки / чат), необязательно
     # CPA-партнёрки (Спринт 3): пусто — CPA-блок не показывается.
     CPA_TRAVELPAYOUTS_MARKER: str = ""  # маркер Travelpayouts (Tripster, Klook, Airalo)
+    CPA_TRAVELPAYOUTS_TRS: str = ""  # ID проекта Travelpayouts (trs, опционально)
     CPA_GYG_PARTNER_ID: str = ""  # partner_id GetYourGuide
     CPA_AIRALO_REF: str = ""  # реферальный код Airalo (опционально)
     SPECIALTIES_SHOW_UNVERIFIED: bool = False  # показывать непроверенные блюда (только для проверки словаря)

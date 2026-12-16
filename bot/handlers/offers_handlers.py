@@ -153,14 +153,14 @@ async def ad_action(callback: CallbackQuery, lang_code: str, redis_conn):
         await offers.track_route(redis_conn, oid)
         await callback.answer()
         if msg is not None:
-            btn = InlineKeyboardButton(
-                text=_("ad_open_route"), url=offers.offer_map_url(offer), style="primary"
-            )
+            map_url = offers.offer_map_url(offer)
+            btn = InlineKeyboardButton(text=_("ad_open_route"), url=map_url)
             body = f"<b>🗺 {esc(title or oid)}</b> <i>({esc(_('ad_label'))})</i>"
             if text:
                 body += f"\n{esc(text)}"
             if promo:
                 body += f"\n🎁 {esc(_('ad_promo_label'))}: <code>{esc(promo)}</code>"
+            body += f'\n🔗 <a href="{esc(map_url)}">{esc(_("ad_open_route"))}</a>'
             await msg.answer(
                 body,
                 parse_mode="HTML",
@@ -173,12 +173,14 @@ async def ad_action(callback: CallbackQuery, lang_code: str, redis_conn):
     await offers.track_click(redis_conn, oid)
     await callback.answer()
     if msg is not None:
-        btn = InlineKeyboardButton(text=_("ad_open_contact"), url=offer["url"], style="primary")
+        contact_url = offer["url"]
+        btn = InlineKeyboardButton(text=_("ad_open_contact"), url=contact_url)
         body = f"<b>💬 {esc(title or oid)}</b> <i>({esc(_('ad_label'))})</i>"
         if text:
             body += f"\n{esc(text)}"
         if promo:
             body += f"\n🎁 {esc(_('ad_promo_label'))}: <code>{esc(promo)}</code>"
+        body += f'\n🔗 <a href="{esc(contact_url)}">{esc(_("ad_open_contact"))}</a>'
         await msg.answer(
             body,
             parse_mode="HTML",
@@ -205,9 +207,10 @@ async def cpa_action(callback: CallbackQuery, lang_code: str, redis_conn):
     if msg is not None:
         label = get_string(f"cpa_btn_{network}", lang=lang_code)
         open_txt = get_string("cpa_open_link", lang=lang_code)
-        btn = InlineKeyboardButton(text=f"{label} · {open_txt}", url=url, style="primary")
+        btn = InlineKeyboardButton(text=f"{label} · {open_txt}", url=url)
         await msg.answer(
-            f"🧭 <b>{esc(label)}</b> <i>({esc(get_string('ad_label', lang=lang_code))})</i>",
+            f"<b>{esc(label)}</b> <i>({esc(get_string('ad_label', lang=lang_code))})</i>\n"
+            f'🔗 <a href="{esc(url)}">{esc(open_txt)} →</a>',
             parse_mode="HTML",
             disable_web_page_preview=True,
             reply_markup=InlineKeyboardMarkup(inline_keyboard=[[btn]]),

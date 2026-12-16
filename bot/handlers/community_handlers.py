@@ -188,7 +188,6 @@ async def _maybe_send_vote_coupon(
                 InlineKeyboardButton(
                     text=get_string("ad_btn_route", lang=lang_code),
                     callback_data=f"ad:r:{oid}",
-                    style="primary",
                 ),
                 InlineKeyboardButton(
                     text=get_string("ad_btn_contact", lang=lang_code),

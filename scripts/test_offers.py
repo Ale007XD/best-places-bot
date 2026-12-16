@@ -180,18 +180,30 @@ async def test_cpa_top3_and_vote_coupon():
     r = fakeredis.FakeRedis(decode_responses=True)
 
     # 1. Без маркеров CPA-слой выключен (никаких немонетизированных ссылок)
-    old_tp, old_gyg = settings.CPA_TRAVELPAYOUTS_MARKER, settings.CPA_GYG_PARTNER_ID
+    old_tp, old_trs, old_gyg = (
+        settings.CPA_TRAVELPAYOUTS_MARKER,
+        settings.CPA_TRAVELPAYOUTS_TRS,
+        settings.CPA_GYG_PARTNER_ID,
+    )
     try:
         settings.CPA_TRAVELPAYOUTS_MARKER = ""
+        settings.CPA_TRAVELPAYOUTS_TRS = ""
         settings.CPA_GYG_PARTNER_ID = ""
         assert cpa.links_for_point(LAT, LON, "ru") is None
 
-        # С маркерами появляются UTM-ссылки для Нячанга
+        # С маркерами появляются UTM-ссылки с обязательным p=<promo_id> (без missing argument: p)
         settings.CPA_TRAVELPAYOUTS_MARKER = "123456"
+        settings.CPA_TRAVELPAYOUTS_TRS = "998877"
         settings.CPA_GYG_PARTNER_ID = "GYG99"
         cpa_data = cpa.links_for_point(LAT, LON, "ru")
         assert cpa_data is not None and cpa_data["city_id"] == "nha_trang"
         assert len(cpa_data["items"]) == 3
+        u_tr = cpa.build_url("nha_trang", "tripster")
+        u_kl = cpa.build_url("nha_trang", "klook")
+        u_ai = cpa.build_url("nha_trang", "airalo")
+        assert u_tr and "p=652" in u_tr and "trs=998877" in u_tr
+        assert u_kl and "p=4110" in u_kl and "trs=998877" in u_kl
+        assert u_ai and "p=8310" in u_ai and "trs=998877" in u_ai
         u = cpa.build_url("nha_trang", "gyg")
         assert u and "partner_id=GYG99" in u and "utm_campaign=cpa_nha_trang" in u
 
@@ -209,7 +221,7 @@ async def test_cpa_top3_and_vote_coupon():
         h = cards.render_free_rich_card(view)
         assert "⭐ Bánh Căn 51 · 110 м" in h and 'data="cpa:nha_trang:tripster"' in h
 
-        # CPA callback инкрементирует cpa:clicks и отдаёт прямую ссылку
+        # CPA callback инкрементирует cpa:clicks и отдаёт прямую ссылку и в тексте, и на кнопке
         cb_msg = SimpleNamespace(answer=AsyncMock())
         cb_cpa = SimpleNamespace(data="cpa:nha_trang:gyg", message=cb_msg, answer=AsyncMock())
         orig_msg_of = oh._msg_of
@@ -219,10 +231,14 @@ async def test_cpa_top3_and_vote_coupon():
             await cpa.track_view(r, "nha_trang")
         finally:
             oh._msg_of = orig_msg_of
+        sent_text = cb_msg.answer.call_args.args[0]
+        assert '<a href="https://www.getyourguide.com/' in sent_text
+        assert "🧭 🧭" not in sent_text
         cs = await cpa.get_stats(r)
         assert cs["nha_trang"]["views"] == 1 and cs["nha_trang"]["gyg"] == 1, cs
     finally:
         settings.CPA_TRAVELPAYOUTS_MARKER = old_tp
+        settings.CPA_TRAVELPAYOUTS_TRS = old_trs
         settings.CPA_GYG_PARTNER_ID = old_gyg
 
     # 2. Купон по кнопке «был здесь» (👍) + анти-спам (1 раз в сутки)
