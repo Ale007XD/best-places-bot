@@ -135,6 +135,73 @@ async def vote(
     if analytics and res.changed:
         await analytics.track_feature_use("vote", direction)
 
+    if direction == "up" and res.changed:
+        await _maybe_send_vote_coupon(callback, pid, uid, lang_code, redis_conn, rich)
+
+
+async def _maybe_send_vote_coupon(
+    callback: CallbackQuery, pid: str, uid: int, lang_code: str, redis_conn, rich
+) -> None:
+    """Купон-промокод по кнопке «был здесь» (👍): не чаще раза в сутки на пару (user, offer)."""
+    from bot.services import offers
+    from bot.utils.textfmt import esc
+
+    lat = lon = None
+    if rich is not None:
+        vp = rv.find_place(rich[1], pid)
+        if vp and vp.get("lat") is not None and vp.get("lon") is not None:
+            lat, lon = float(vp["lat"]), float(vp["lon"])
+    if lat is None:
+        try:
+            meta = await redis_conn.hgetall(f"place:meta:{pid}")
+            if meta.get("lat") and meta.get("lon"):
+                lat, lon = float(meta["lat"]), float(meta["lon"])
+        except (RedisError, ValueError):
+            return
+    if lat is None or lon is None:
+        return
+    picked = offers.pick_vote_coupon(await offers.list_offers(redis_conn), lat, lon)
+    if picked is None:
+        return
+    offer, dist_m = picked
+    oid = offer["id"]
+    if not await redis_conn.set(f"coupon:sent:{uid}:{oid}", 1, nx=True, ex=86400):
+        return
+    await offers.track_promo(redis_conn, oid)
+    msg = callback.message if isinstance(callback.message, Message) else None
+    if msg is None:
+        return
+    title = offers.offer_title(offer, lang_code) or oid
+    text = offers.offer_text(offer, lang_code)
+    promo = offer.get("promo_code") or ""
+    body = (
+        f"🎁 <b>{esc(get_string('ad_vote_coupon_title', lang=lang_code))}</b> "
+        f"<i>({esc(get_string('ad_label', lang=lang_code))})</i>\n"
+        f"{esc(title)} · {dist_m} {esc(get_string('unit_m', lang=lang_code))}"
+    )
+    if text:
+        body += f"\n{esc(text)}"
+    body += f"\n{esc(get_string('ad_promo_label', lang=lang_code))}: <code>{esc(promo)}</code>"
+    mk = InlineKeyboardMarkup(
+        inline_keyboard=[
+            [
+                InlineKeyboardButton(
+                    text=get_string("ad_btn_route", lang=lang_code),
+                    callback_data=f"ad:r:{oid}",
+                    style="primary",
+                ),
+                InlineKeyboardButton(
+                    text=get_string("ad_btn_contact", lang=lang_code),
+                    callback_data=f"ad:c:{oid}",
+                ),
+            ]
+        ]
+    )
+    try:
+        await msg.answer(body, parse_mode="HTML", disable_web_page_preview=True, reply_markup=mk)
+    except TelegramAPIError as e:
+        logger.warning("vote coupon send failed: %s", e)
+
 
 def _mark_closed(markup: InlineKeyboardMarkup, pid: str) -> InlineKeyboardMarkup:
     """Кнопка «🚫 Закрыто» этой карточки получает ✅ (жалоба принята)."""

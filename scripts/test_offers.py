@@ -104,15 +104,16 @@ def test_slots_rendering_and_no_placeholders():
         dishes=dishes, partner=partner,
     )
     html_rich = cards.render_free_rich_card(view)
-    assert "Партнёр рядом" in html_rich and "(Реклама)" in html_rich
+    assert "<hr/><blockquote>" in html_rich and "<cite>Реклама</cite>" in html_rich
+    assert "Партнёр рядом" in html_rich and "<mark>BEST10</mark>" in html_rich
     assert 'data="ad:r:nt-exch-01"' in html_rich and 'data="ad:c:nt-exch-01"' in html_rich
-    assert 'data="ad:p:nt-exch-01"' in html_rich
+    assert 'data="ad:p:nt-exch-01"' not in html_rich  # Вариант 1: 2 широкие кнопки, промокод в тексте
     # Слот 2 внутри специалитетов
     assert "у партнёра в" in html_rich and 'data="ad:r:nt-food-01"' in html_rich
 
-    # Text fallback тоже содержит плашку и кнопки
+    # Text fallback тоже содержит цитату с плашкой и 2 кнопки
     txt, mk = cards.render_text_fallback(view)
-    assert "Партнёр рядом" in txt and "(Реклама)" in txt
+    assert "<blockquote>" in txt and "Партнёр рядом" in txt and "<code>BEST10</code>" in txt
     assert any(b.callback_data == "ad:r:nt-exch-01" for row in mk.inline_keyboard for b in row)
 
 
@@ -143,7 +144,7 @@ async def test_redis_counters_and_admin_commands():
         await oh.ad_action(cb_c, "ru", r)
         assert cb_msg.answer.await_args.kwargs["reply_markup"].inline_keyboard[0][0].url == "https://t.me/partner_exch"
 
-        # Callback ad:p: (промокод)
+        # Callback ad:p: (промокод — обратная совместимость со старыми сообщениями)
         cb_p = SimpleNamespace(data="ad:p:nt-exch-01", message=cb_msg, answer=AsyncMock())
         await oh.ad_action(cb_p, "ru", r)
         assert "BEST10" in cb_p.answer.await_args.args[0]
@@ -171,10 +172,79 @@ async def test_redis_counters_and_admin_commands():
     assert await offers.get_offer(r, "nt-exch-01") is None
 
 
+async def test_cpa_top3_and_vote_coupon():
+    from bot.config import settings
+    from bot.handlers import community_handlers as ch
+    from bot.services import cpa
+
+    r = fakeredis.FakeRedis(decode_responses=True)
+
+    # 1. Без маркеров CPA-слой выключен (никаких немонетизированных ссылок)
+    old_tp, old_gyg = settings.CPA_TRAVELPAYOUTS_MARKER, settings.CPA_GYG_PARTNER_ID
+    try:
+        settings.CPA_TRAVELPAYOUTS_MARKER = ""
+        settings.CPA_GYG_PARTNER_ID = ""
+        assert cpa.links_for_point(LAT, LON, "ru") is None
+
+        # С маркерами появляются UTM-ссылки для Нячанга
+        settings.CPA_TRAVELPAYOUTS_MARKER = "123456"
+        settings.CPA_GYG_PARTNER_ID = "GYG99"
+        cpa_data = cpa.links_for_point(LAT, LON, "ru")
+        assert cpa_data is not None and cpa_data["city_id"] == "nha_trang"
+        assert len(cpa_data["items"]) == 3
+        u = cpa.build_url("nha_trang", "gyg")
+        assert u and "partner_id=GYG99" in u and "utm_campaign=cpa_nha_trang" in u
+
+        # Спонсорская карточка top3 + CPA-блок рендерятся в Rich-карточке
+        top3_offer = {**SAMPLE_DISH_PARTNER, "id": "nt-top3-01", "slot": "top3"}
+        assert offers.pick_sponsored_top3([top3_offer, SAMPLE_EXCHANGE], LAT, LON)[0]["id"] == "nt-top3-01"
+        assert offers.pick_nearby([top3_offer], LAT, LON) is None  # top3 не дублируется в Слоте 1
+        view = rv.build_view(
+            lang="ru", tier="free",
+            places=[{"place_id": "osm:n/1", "name": "Cafe", "lat": LAT, "lon": LON}],
+            user_lat=LAT, user_lon=LON, ref_link="", kind="all", radius=200,
+            sponsored=rv.partner_view(top3_offer, 110, "ru"),
+            cpa=cpa_data,
+        )
+        h = cards.render_free_rich_card(view)
+        assert "⭐ Bánh Căn 51 · 110 м" in h and 'data="cpa:nha_trang:tripster"' in h
+
+        # CPA callback инкрементирует cpa:clicks и отдаёт прямую ссылку
+        cb_msg = SimpleNamespace(answer=AsyncMock())
+        cb_cpa = SimpleNamespace(data="cpa:nha_trang:gyg", message=cb_msg, answer=AsyncMock())
+        orig_msg_of = oh._msg_of
+        oh._msg_of = lambda cb: cb.message
+        try:
+            await oh.cpa_action(cb_cpa, "ru", r)
+            await cpa.track_view(r, "nha_trang")
+        finally:
+            oh._msg_of = orig_msg_of
+        cs = await cpa.get_stats(r)
+        assert cs["nha_trang"]["views"] == 1 and cs["nha_trang"]["gyg"] == 1, cs
+    finally:
+        settings.CPA_TRAVELPAYOUTS_MARKER = old_tp
+        settings.CPA_GYG_PARTNER_ID = old_gyg
+
+    # 2. Купон по кнопке «был здесь» (👍) + анти-спам (1 раз в сутки)
+    await offers.add_offer(r, {**SAMPLE_EXCHANGE, "coupon_on_vote": True})
+    await r.hset("place:meta:osm:n/55", mapping={"lat": str(LAT), "lon": str(LON), "name": "Test Cafe"})
+    vote_msg = SimpleNamespace(chat=SimpleNamespace(id=10), message_id=5, reply_markup=None, answer=AsyncMock())
+    cb_v = SimpleNamespace(data="vu:osm:n/55", from_user=SimpleNamespace(id=77), message=vote_msg, answer=AsyncMock())
+    await ch.vote(cb_v, "ru", r)
+    # _maybe_send_vote_coupon проверяет isinstance(msg, Message) только на отправку — ad:promo уже вырос!
+    st = (await offers.get_stats(r, ["nt-exch-01"]))["nt-exch-01"]
+    assert st["promo"] == 1, st
+    # Повторный вызов за сутки не начисляет купон второй раз
+    await ch._maybe_send_vote_coupon(cb_v, "osm:n/55", 77, "ru", r, None)
+    st2 = (await offers.get_stats(r, ["nt-exch-01"]))["nt-exch-01"]
+    assert st2["promo"] == 1, st2
+
+
 def main():
     test_validation_and_static_file()
     test_slots_rendering_and_no_placeholders()
     asyncio.run(test_redis_counters_and_admin_commands())
+    asyncio.run(test_cpa_top3_and_vote_coupon())
     print("offers ok")
 
 

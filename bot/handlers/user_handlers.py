@@ -32,7 +32,7 @@ from redis.exceptions import RedisError
 from bot.config import settings
 from bot.handlers import account_handlers as acc
 from bot.keyboards import inline_keyboards as kb
-from bot.services import cards, community, offers, products, quota, specialties
+from bot.services import cards, community, cpa, offers, products, quota, specialties
 from bot.services import results_view as rv
 from bot.services.translator import SUPPORTED_LANGUAGES, get_string
 from bot.utils import geocoder, links
@@ -900,6 +900,8 @@ async def _run_search(
     all_offers = await offers.list_offers(redis_conn)
     nearby = offers.pick_nearby(all_offers, lat, lon)
     partner = rv.partner_view(nearby[0], nearby[1], lang_code) if nearby else None
+    top3_pick = offers.pick_sponsored_top3(all_offers, lat, lon) if not dish else None
+    sponsored = rv.partner_view(top3_pick[0], top3_pick[1], lang_code) if top3_pick else None
 
     layout = await cards.get_layout(redis_conn)
     if layout in ("rich", "smart"):
@@ -909,6 +911,7 @@ async def _run_search(
             if tier == "free" and not dish
             else None
         )
+        cpa_data = cpa.links_for_point(lat, lon, lang_code) if tier == "free" and not dish else None
         view = rv.build_view(
             lang=lang_code,
             tier=tier,
@@ -923,13 +926,16 @@ async def _run_search(
             notes=_rich_notes(lang_code, result, min_rating, tier, upsell, dish_label),
             cta=_rich_cta(lang_code, tier, upsell, dish is not None, quota_status),
             dishes=dishes_data,
+            sponsored=sponsored,
             partner=partner,
+            cpa=cpa_data,
             footer=rich_footer,
         )
         await _send_rich_results(msg, status, bot, redis_conn, user_id, view, layout)
         shown_ads = {
             oid
             for oid in (
+                sponsored["id"] if sponsored else None,
                 partner["id"] if partner else None,
                 (dishes_data or {}).get("partner", {}).get("id"),
             )
@@ -937,6 +943,8 @@ async def _run_search(
         }
         for oid in shown_ads:
             await offers.track_view(redis_conn, oid)
+        if cpa_data:
+            await cpa.track_view(redis_conn, cpa_data["city_id"])
         if referrer_id is not None:
             await acc.notify_referrer(bot, redis_conn, referrer_id)
         return

@@ -1,0 +1,85 @@
+{
+  "schema": "cpa/1",
+  "cities": {
+    "nha_trang": {
+      "name_ru": "Нячанг",
+      "name_en": "Nha Trang",
+      "country": "vietnam",
+      "tripster_slug": "nha_trang",
+      "gyg_query": "Nha Trang",
+      "klook_slug": "nha-trang"
+    },
+    "da_nang": {
+      "name_ru": "Дананг",
+      "name_en": "Da Nang",
+      "country": "vietnam",
+      "tripster_slug": "danang",
+      "gyg_query": "Da Nang",
+      "klook_slug": "da-nang"
+    },
+    "phu_quoc": {
+      "name_ru": "Фукуок",
+      "name_en": "Phu Quoc",
+      "country": "vietnam",
+      "tripster_slug": "phu_quoc",
+      "gyg_query": "Phu Quoc",
+      "klook_slug": "phu-quoc"
+    },
+    "phuket": {
+      "name_ru": "Пхукет",
+      "name_en": "Phuket",
+      "country": "thailand",
+      "tripster_slug": "phuket",
+      "gyg_query": "Phuket",
+      "klook_slug": "phuket"
+    },
+    "phan_rang": {
+      "name_ru": "Фанранг",
+      "name_en": "Phan Rang",
+      "country": "vietnam",
+      "tripster_slug": "nha_trang",
+      "gyg_query": "Phan Rang",
+      "klook_slug": "nha-trang"
+    },
+    "phan_thiet": {
+      "name_ru": "Фантьет",
+      "name_en": "Phan Thiet",
+      "country": "vietnam",
+      "tripster_slug": "mui_ne",
+      "gyg_query": "Mui Ne",
+      "klook_slug": "mui-ne"
+    },
+    "hanoi": {
+      "name_ru": "Ханой",
+      "name_en": "Hanoi",
+      "country": "vietnam",
+      "tripster_slug": "hanoi",
+      "gyg_query": "Hanoi",
+      "klook_slug": "hanoi"
+    },
+    "ho_chi_minh": {
+      "name_ru": "Хошимин",
+      "name_en": "Ho Chi Minh City",
+      "country": "vietnam",
+      "tripster_slug": "ho_chi_minh",
+      "gyg_query": "Ho Chi Minh City",
+      "klook_slug": "ho-chi-minh-city"
+    },
+    "hoi_an": {
+      "name_ru": "Хойан",
+      "name_en": "Hoi An",
+      "country": "vietnam",
+      "tripster_slug": "hoi_an",
+      "gyg_query": "Hoi An",
+      "klook_slug": "hoi-an"
+    },
+    "da_lat": {
+      "name_ru": "Далат",
+      "name_en": "Da Lat",
+      "country": "vietnam",
+      "tripster_slug": "dalat",
+      "gyg_query": "Da Lat",
+      "klook_slug": "da-lat"
+    }
+  }
+}

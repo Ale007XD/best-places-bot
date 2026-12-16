@@ -187,5 +187,12 @@
   "ad_open_route": "🗺 Open route",
   "ad_open_contact": "💬 Message on Telegram",
   "ad_promo_label": "Promo code",
-  "ad_promo_alert": "🎁 Promo code {promo} ({title}) — mention it on site!"
+  "ad_promo_alert": "🎁 Promo code {promo} ({title}) — mention it on site!",
+  "ad_vote_coupon_title": "Bonus for your vote — coupon nearby",
+  "cpa_header": "{city}: tours & eSIM",
+  "cpa_btn_tripster": "🧭 Tripster",
+  "cpa_btn_gyg": "🎟 Tours",
+  "cpa_btn_klook": "🎫 Klook",
+  "cpa_btn_airalo": "📶 eSIM",
+  "cpa_open_link": "Open"
 }

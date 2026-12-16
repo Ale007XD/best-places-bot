@@ -220,10 +220,10 @@ def offer_map_url(offer: dict[str, Any]) -> str:
 def pick_nearby(
     offers: list[dict[str, Any]], lat: float, lon: float
 ) -> tuple[dict[str, Any], int] | None:
-    """Слот 1 («Партнёр рядом»): лучший активный оффер, в чей радиус попала точка."""
+    """Слот 1 («Партнёр рядом»): лучший активный оффер (не top3), в чей радиус попала точка."""
     best_by_cat: dict[str, tuple[int, int, dict[str, Any]]] = {}
     for o in offers:
-        if not o.get("active", True):
+        if not o.get("active", True) or o.get("slot") == "top3":
             continue
         dist = calculate_distance(lat, lon, float(o["lat"]), float(o["lon"]))
         if dist > int(o["radius_m"]):
@@ -236,6 +236,43 @@ def pick_nearby(
     if not best_by_cat:
         return None
     _, dist, chosen = min(best_by_cat.values(), key=lambda x: (x[0], x[1]))
+    return chosen, fmt_distance(dist)
+
+
+def pick_sponsored_top3(
+    offers: list[dict[str, Any]], lat: float, lon: float
+) -> tuple[dict[str, Any], int] | None:
+    """Спонсорская карточка в топ-3 выдачи (оффер с slot="top3" в радиусе точки)."""
+    cands: list[tuple[int, int, dict[str, Any]]] = []
+    for o in offers:
+        if not o.get("active", True) or o.get("slot") != "top3":
+            continue
+        dist = calculate_distance(lat, lon, float(o["lat"]), float(o["lon"]))
+        if dist > int(o["radius_m"]):
+            continue
+        cands.append((-int(o.get("priority", 0)), dist, o))
+    if not cands:
+        return None
+    _, dist, chosen = min(cands, key=lambda x: (x[0], x[1]))
+    return chosen, fmt_distance(dist)
+
+
+def pick_vote_coupon(
+    offers: list[dict[str, Any]], lat: float, lon: float
+) -> tuple[dict[str, Any], int] | None:
+    """Купон-промокод по кнопке «был здесь» (👍): ближайший активный оффер с промокодом."""
+    cands: list[tuple[int, int, int, dict[str, Any]]] = []
+    for o in offers:
+        if not o.get("active", True) or not (o.get("promo_code") or "").strip():
+            continue
+        dist = calculate_distance(lat, lon, float(o["lat"]), float(o["lon"]))
+        if dist > int(o["radius_m"]):
+            continue
+        pref = 0 if o.get("coupon_on_vote") else 1
+        cands.append((pref, -int(o.get("priority", 0)), dist, o))
+    if not cands:
+        return None
+    _, _, dist, chosen = min(cands, key=lambda x: (x[0], x[1], x[2]))
     return chosen, fmt_distance(dist)
 
 

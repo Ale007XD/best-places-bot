@@ -91,6 +91,10 @@ class Settings(BaseSettings):
     SITE_URL: str = ""  # сайт проекта (GitHub Pages), без «/» в конце; пусто — ссылки не добавляются
     CHANNEL_ID: str = ""  # канал для объявлений: @username или -100…; бот — админ канала с правом публикации
     SUPPORT_URL: str = ""  # куда направлять вопросы по оплате (аккаунт поддержки / чат), необязательно
+    # CPA-партнёрки (Спринт 3): пусто — CPA-блок не показывается.
+    CPA_TRAVELPAYOUTS_MARKER: str = ""  # маркер Travelpayouts (Tripster, Klook, Airalo)
+    CPA_GYG_PARTNER_ID: str = ""  # partner_id GetYourGuide
+    CPA_AIRALO_REF: str = ""  # реферальный код Airalo (опционально)
     SPECIALTIES_SHOW_UNVERIFIED: bool = False  # показывать непроверенные блюда (только для проверки словаря)
     STARS_PRICE_PACK20: int = 50
     STARS_PRICE_PRO_WEEK: int = 100

@@ -187,5 +187,12 @@
   "ad_open_route": "🗺 Открыть маршрут",
   "ad_open_contact": "💬 Написать в Telegram",
   "ad_promo_label": "Промокод",
-  "ad_promo_alert": "🎁 Промокод {promo} ({title}) — назовите его на месте!"
+  "ad_promo_alert": "🎁 Промокод {promo} ({title}) — назовите его на месте!",
+  "ad_vote_coupon_title": "Бонус за отметку — купон рядом",
+  "cpa_header": "{city}: экскурсии и eSIM",
+  "cpa_btn_tripster": "🧭 Экскурсии",
+  "cpa_btn_gyg": "🎟 Туры GYG",
+  "cpa_btn_klook": "🎫 Klook",
+  "cpa_btn_airalo": "📶 eSIM",
+  "cpa_open_link": "Открыть"
 }

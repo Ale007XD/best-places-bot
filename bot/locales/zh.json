@@ -187,5 +187,12 @@
   "ad_open_route": "🗺 打开路线",
   "ad_open_contact": "💬 在 Telegram 联系",
   "ad_promo_label": "优惠码",
-  "ad_promo_alert": "🎁 优惠码 {promo}（{title}）— 到店出示即可！"
+  "ad_promo_alert": "🎁 优惠码 {promo}（{title}）— 到店出示即可！",
+  "ad_vote_coupon_title": "评价奖励 — 附近优惠券",
+  "cpa_header": "{city}：当地游与 eSIM",
+  "cpa_btn_tripster": "🧭 导览",
+  "cpa_btn_gyg": "🎟 行程",
+  "cpa_btn_klook": "🎫 Klook",
+  "cpa_btn_airalo": "📶 eSIM",
+  "cpa_open_link": "打开"
 }

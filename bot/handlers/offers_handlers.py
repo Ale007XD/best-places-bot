@@ -17,7 +17,7 @@ from aiogram.types import (
 )
 
 from bot.config import settings
-from bot.services import offers
+from bot.services import cpa, offers
 from bot.services.translator import get_string
 from bot.utils.textfmt import esc
 
@@ -92,23 +92,32 @@ async def cmd_offers(message: Message, command: CommandObject, redis_conn):
 
     # list (по умолчанию)
     all_offers = await offers.list_offers(redis_conn)
-    if not all_offers:
+    cpa_stats = await cpa.get_stats(redis_conn)
+    if not all_offers and not cpa_stats:
         await message.answer(
             "📢 Реестр офферов пуст.\n"
             f"Добавить без редеплоя:\n/offers add {_ADD_EXAMPLE}"
         )
         return
-    stats = await offers.get_stats(redis_conn, [o["id"] for o in all_offers])
-    lines = [f"📢 Офферы ({len(all_offers)}):"]
-    for o in all_offers:
-        oid = o["id"]
-        st = stats[oid]
-        flag = "✅" if o.get("active", True) else "⏸"
-        ctr = f"{100 * (st['clicks'] + st['routes']) / st['views']:.1f}%" if st["views"] else "—"
-        lines.append(
-            f"{flag} <b>{esc(oid)}</b> ({esc(o['city'])}, {o['radius_m']} м, {esc(o['category'])})\n"
-            f"   👁 {st['views']} · 👆 {st['clicks']} · 🗺 {st['routes']} · 🎁 {st['promo']} · CTR {ctr}"
-        )
+    lines: list[str] = []
+    if all_offers:
+        stats = await offers.get_stats(redis_conn, [o["id"] for o in all_offers])
+        lines.append(f"📢 Офферы ({len(all_offers)}):")
+        for o in all_offers:
+            oid = o["id"]
+            st = stats[oid]
+            flag = "✅" if o.get("active", True) else "⏸"
+            ctr = f"{100 * (st['clicks'] + st['routes']) / st['views']:.1f}%" if st["views"] else "—"
+            slot = f", {o['slot']}" if o.get("slot") else ""
+            lines.append(
+                f"{flag} <b>{esc(oid)}</b> ({esc(o['city'])}, {o['radius_m']} м, {esc(o['category'])}{slot})\n"
+                f"   👁 {st['views']} · 👆 {st['clicks']} · 🗺 {st['routes']} · 🎁 {st['promo']} · CTR {ctr}"
+            )
+    if cpa_stats:
+        lines.append("\n🧭 CPA-статистика:")
+        for cid, st in cpa_stats.items():
+            clicks = " · ".join(f"{n}: {st[n]}" for n in cpa.NETWORKS if st.get(n))
+            lines.append(f"• <b>{esc(cid)}</b>: 👁 {st['views']}" + (f" · {clicks}" if clicks else ""))
     lines.append("\n/offers toggle <id> · /offers add <json> · /offers del <id>")
     await message.answer("\n".join(lines), parse_mode="HTML")
 
@@ -172,6 +181,33 @@ async def ad_action(callback: CallbackQuery, lang_code: str, redis_conn):
             body += f"\n🎁 {esc(_('ad_promo_label'))}: <code>{esc(promo)}</code>"
         await msg.answer(
             body,
+            parse_mode="HTML",
+            disable_web_page_preview=True,
+            reply_markup=InlineKeyboardMarkup(inline_keyboard=[[btn]]),
+        )
+
+
+@router.callback_query(F.data.startswith("cpa:"))
+async def cpa_action(callback: CallbackQuery, lang_code: str, redis_conn):
+    """Клик по CPA-кнопке (cpa:<city_id>:<network>): инкремент в Redis + прямая UTM-ссылка."""
+    parts = (callback.data or "").split(":", 2)
+    if len(parts) != 3:
+        await callback.answer()
+        return
+    _, city_id, network = parts
+    url = cpa.build_url(city_id, network)
+    if not url:
+        await callback.answer()
+        return
+    await cpa.track_click(redis_conn, city_id, network)
+    await callback.answer()
+    msg = _msg_of(callback)
+    if msg is not None:
+        label = get_string(f"cpa_btn_{network}", lang=lang_code)
+        open_txt = get_string("cpa_open_link", lang=lang_code)
+        btn = InlineKeyboardButton(text=f"{label} · {open_txt}", url=url, style="primary")
+        await msg.answer(
+            f"🧭 <b>{esc(label)}</b> <i>({esc(get_string('ad_label', lang=lang_code))})</i>",
             parse_mode="HTML",
             disable_web_page_preview=True,
             reply_markup=InlineKeyboardMarkup(inline_keyboard=[[btn]]),

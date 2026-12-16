@@ -118,7 +118,9 @@ def build_view(
     notes: list[str] | None = None,
     cta: dict[str, str] | None = None,
     dishes: dict[str, Any] | None = None,
+    sponsored: dict[str, Any] | None = None,
     partner: dict[str, Any] | None = None,
+    cpa: dict[str, Any] | None = None,
     footer: list[str] | None = None,
 ) -> dict[str, Any]:
     """Вид выдачи. notes/footer — уже экранированные строки (inline-разметка допустима)."""
@@ -138,7 +140,9 @@ def build_view(
         "confirm": {},  # pid → unix-время запроса подтверждения «Точно закрыто?»
         "cta": cta,  # {"text", "data"} — акцентная кнопка апселла или None
         "dishes": dishes,  # {"summary", "items": [...], "partner": ...} или None
+        "sponsored": sponsored,  # Спонсорская карточка в топ-3 или None
         "partner": partner,  # Слот 1 («Партнёр рядом») или None
+        "cpa": cpa,  # CPA-ссылки города (Tripster/GYG/Klook/Airalo) или None
         "footer": footer or [],
         "storable": all(community.is_storable_place_id(vp["pid"]) for vp in vps),
     }

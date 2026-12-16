@@ -447,37 +447,73 @@ def _dishes_html(view: dict[str, Any]) -> str:
     if sp_ad:
         _ = _tr(view["lang"])
         ad_title = _("ad_dish_title").format(dish=sp_ad["dish"], dist=sp_ad["dist"])
-        ad_body = f"<p><b>⭐ {_x(ad_title)}</b> <i>({_x(_('ad_label'))})</i>"
+        lines = [f"<b>⭐ {_x(ad_title)}</b>"]
         if sp_ad.get("text"):
-            ad_body += f"<br>{_x(sp_ad['text'])}"
-        ad_body += "</p>" + _partner_buttons(sp_ad["id"], sp_ad.get("promo", ""), view["lang"])
+            lines.append(_x(sp_ad["text"]))
+        if sp_ad.get("promo"):
+            lines.append(f"🎁 {_x(_('ad_promo_label'))}: <mark>{_x(sp_ad['promo'])}</mark>")
+        ad_body = f"<blockquote>{'<br>'.join(lines)}<cite>{_x(_('ad_label'))}</cite></blockquote>"
+        ad_body += _partner_buttons(sp_ad["id"], view["lang"])
         parts.append(ad_body)
     return f"<details><summary>{_x(d['summary'])}</summary>{''.join(parts)}</details>"
 
 
-def _partner_buttons(offer_id: str, promo: str, lang: str) -> str:
-    """Кнопки партнёра через callback_data (чтобы Redis точно считал routes/clicks/promo)."""
+def _partner_buttons(offer_id: str, lang: str) -> str:
+    """2 широкие кнопки партнёра через callback_data (не обрезаются на узких экранах, точно считают клики)."""
     _ = _tr(lang)
-    row = [
-        _btn(_("ad_btn_route"), data=f"ad:r:{offer_id}", style="primary"),
-        _btn(_("ad_btn_contact"), data=f"ad:c:{offer_id}"),
-    ]
-    if promo:
-        row.append(_btn(f"🎁 {truncate(promo, 16)}", data=f"ad:p:{offer_id}"))
-    return _row(row)
+    return _row(
+        [
+            _btn(_("ad_btn_route"), data=f"ad:r:{offer_id}", style="primary"),
+            _btn(_("ad_btn_contact"), data=f"ad:c:{offer_id}"),
+        ]
+    )
 
 
 def _partner_html(view: dict[str, Any]) -> str:
-    """Слот 1 («Партнёр рядом»): плашка с пометкой «Реклама» и кнопками. Без оффера — пусто."""
+    """Слот 1 («Партнёр рядом»): компактная карточка-цитата <blockquote> + <hr/> + 2 кнопки."""
     p = view.get("partner")
     if not p:
         return ""
     _ = _tr(view["lang"])
-    head = f"<b>📢 {_x(_('ad_partner_nearby'))} · {p['dist']} {_x(_('unit_m'))}</b> <i>({_x(_('ad_label'))})</i>"
+    lines = [f"<b>📢 {_x(_('ad_partner_nearby'))} · {p['dist']} {_x(_('unit_m'))}</b>"]
     line = " — ".join(x for x in (p.get("title"), p.get("text")) if x)
-    return f"<p>{head}" + (f"<br>{_x(line)}" if line else "") + "</p>" + _partner_buttons(
-        p["id"], p.get("promo", ""), view["lang"]
+    if line:
+        lines.append(_x(line))
+    if p.get("promo"):
+        lines.append(f"🎁 {_x(_('ad_promo_label'))}: <mark>{_x(p['promo'])}</mark>")
+    return (
+        f"<hr/><blockquote>{'<br>'.join(lines)}<cite>{_x(_('ad_label'))}</cite></blockquote>"
+        + _partner_buttons(p["id"], view["lang"])
     )
+
+
+def _sponsored_html(view: dict[str, Any]) -> str:
+    """Спонсорская карточка в топ-3 (slot='top3'): компактная цитата с пометкой «Реклама»."""
+    s = view.get("sponsored")
+    if not s:
+        return ""
+    _ = _tr(view["lang"])
+    lines = [f"<b>⭐ {_x(s.get('title') or _('ad_partner_nearby'))} · {s['dist']} {_x(_('unit_m'))}</b>"]
+    if s.get("text"):
+        lines.append(_x(s["text"]))
+    if s.get("promo"):
+        lines.append(f"🎁 {_x(_('ad_promo_label'))}: <mark>{_x(s['promo'])}</mark>")
+    return (
+        f"<blockquote>{'<br>'.join(lines)}<cite>{_x(_('ad_label'))}</cite></blockquote>"
+        + _partner_buttons(s["id"], view["lang"])
+        + "<hr/>"
+    )
+
+
+def _cpa_html(view: dict[str, Any]) -> str:
+    """Автоматический CPA-слой (экскурсии и eSIM по городу): одна компактная строка кнопок."""
+    c = view.get("cpa")
+    if not c or not c.get("items"):
+        return ""
+    _ = _tr(view["lang"])
+    title = _("cpa_header").format(city=c["city_name"])
+    btns = [_btn(it["label"], data=it["data"]) for it in c["items"]]
+    return f"<p><i>🧭 {_x(title)}</i></p>" + _row(btns)
 
 
 def _nav_html(view: dict[str, Any]) -> str:
@@ -513,12 +549,14 @@ def _footer_html(view: dict[str, Any]) -> str:
 
 
 def render_free_rich_card(view: dict[str, Any]) -> str:
-    """Базовая выдача: шапка → 3 мини-карточки → «Что попробовать» → Партнёр рядом → CTA → подвал."""
+    """Базовая выдача: шапка → (спонсор) → 3 места → специалитеты → партнёр → CPA → CTA → подвал."""
     return (
         _head(view)
+        + _sponsored_html(view)
         + _places_html(view)
         + _dishes_html(view)
         + _partner_html(view)
+        + _cpa_html(view)
         + _nav_html(view)
         + _footer_html(view)
     )
@@ -601,28 +639,27 @@ def dishes_block(
 
 
 def partner_plain_html(lang: str, partner: dict[str, Any]) -> str:
-    """HTML-плашка Слота 1 для classic / compact / text-фолбэка (с пометкой «Реклама»)."""
+    """HTML-плашка Слота 1 для classic / compact / text-фолбэка (цитата + промокод)."""
     _ = _tr(lang)
-    head = f"<b>📢 {esc(_('ad_partner_nearby'))} · {partner['dist']} {esc(_('unit_m'))}</b> <i>({esc(_('ad_label'))})</i>"
+    lines = [
+        f"<b>📢 {esc(_('ad_partner_nearby'))} · {partner['dist']} {esc(_('unit_m'))}</b> <i>({esc(_('ad_label'))})</i>"
+    ]
     line = " — ".join(x for x in (partner.get("title"), partner.get("text")) if x)
-    return f"{head}\n{esc(line)}" if line else head
+    if line:
+        lines.append(esc(line))
+    if partner.get("promo"):
+        lines.append(f"🎁 {esc(_('ad_promo_label'))}: <code>{esc(partner['promo'])}</code>")
+    return "<blockquote>" + "\n".join(lines) + "</blockquote>"
 
 
 def partner_inline_row(lang: str, partner: dict[str, Any]) -> list[InlineKeyboardButton]:
-    """Ряд кнопок Слота 1 для InlineKeyboardMarkup (через callback_data для учёта кликов)."""
+    """2 широкие кнопки Слота 1 для InlineKeyboardMarkup (через callback_data для учёта кликов)."""
     _ = _tr(lang)
     oid = partner["id"]
-    row = [
+    return [
         InlineKeyboardButton(text=_("ad_btn_route"), callback_data=f"ad:r:{oid}", style="primary"),
         InlineKeyboardButton(text=_("ad_btn_contact"), callback_data=f"ad:c:{oid}"),
     ]
-    if partner.get("promo"):
-        row.append(
-            InlineKeyboardButton(
-                text=f"🎁 {truncate(partner['promo'], 16)}", callback_data=f"ad:p:{oid}"
-            )
-        )
-    return row
 
 
 def render_text_fallback(view: dict[str, Any]) -> tuple[str, InlineKeyboardMarkup]:
