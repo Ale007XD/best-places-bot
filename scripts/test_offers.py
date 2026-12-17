@@ -324,12 +324,80 @@ async def test_sprint5_declarative_cpa_inline_and_reports():
     assert "nt-inline-01" in admin_msg.answer.await_args.args[0]
 
 
+async def test_cpa_redis_admin_and_env_fallback():
+    from bot.config import settings
+    from bot.services import cpa
+
+    r = fakeredis.FakeRedis(decode_responses=True)
+    orig_short = settings.CPA_SHORT_URLS
+    admin_msg = SimpleNamespace(from_user=SimpleNamespace(id=1), answer=AsyncMock())
+    try:
+        # 1. Запасной слой CPA_SHORT_URLS в .env (формат k=v и JSON)
+        settings.CPA_SHORT_URLS = "airalo=https://airalo.tpk.lu/ENVTEST,gettransfer=https://tp.st/GT"
+        u_env = await cpa.build_url_async(r, "nha_trang", "airalo")
+        assert u_env == "https://airalo.tpk.lu/ENVTEST?sub_id=nha_trang_airalo", u_env
+        assert cpa.parse_short_urls_env('{"airalo":"https://tp.st/JSON"}') == {"airalo": "https://tp.st/JSON"}
+
+        # 2. /cpa set перекрывает .env без рестарта
+        await oh.cmd_cpa(admin_msg, SimpleNamespace(args="set airalo https://airalo.tpk.lu/LIVE"), r)
+        assert "сохранена в Redis" in admin_msg.answer.await_args.args[0]
+        u_live = await cpa.build_url_async(r, "nha_trang", "airalo")
+        assert u_live == "https://airalo.tpk.lu/LIVE?sub_id=nha_trang_airalo", u_live
+
+        # 3. Добавление нового партнёра, которого нет в cpa.json (смена CPA-партнёра на лету)
+        await oh.cmd_cpa(
+            admin_msg,
+            SimpleNamespace(args="set holafly https://partner.example/esim 📶 Holafly | 📶 Holafly EN"),
+            r,
+        )
+        assert "holafly" in admin_msg.answer.await_args.args[0]
+        data = await cpa.links_for_point_async(r, LAT, LON, "ru")
+        assert data is not None
+        nets = {it["network"]: it for it in data["items"]}
+        assert "holafly" in nets and nets["holafly"]["label"] == "📶 Holafly"
+
+        # 4. /cpa off ставит сеть на паузу (перекрывает даже .env)
+        await oh.cmd_cpa(admin_msg, SimpleNamespace(args="off airalo"), r)
+        assert "на паузе" in admin_msg.answer.await_args.args[0]
+        assert await cpa.build_url_async(r, "nha_trang", "airalo") is None
+
+        # 5. /cpa on возвращает сеть с её Redis-ссылкой
+        await oh.cmd_cpa(admin_msg, SimpleNamespace(args="on airalo"), r)
+        assert await cpa.build_url_async(r, "nha_trang", "airalo") == "https://airalo.tpk.lu/LIVE?sub_id=nha_trang_airalo"
+
+        # 6. /cpa del удаляет Redis-оверрайд → возврат к CPA_SHORT_URLS из .env
+        await oh.cmd_cpa(admin_msg, SimpleNamespace(args="del airalo"), r)
+        assert await cpa.build_url_async(r, "nha_trang", "airalo") == "https://airalo.tpk.lu/ENVTEST?sub_id=nha_trang_airalo"
+
+        # 7. /cpa (list) показывает статус и источники
+        await oh.cmd_cpa(admin_msg, SimpleNamespace(args=""), r)
+        txt = admin_msg.answer.await_args.args[0]
+        assert "CPA-сети" in txt and "holafly" in txt and "CPA_SHORT_URLS" in txt
+
+        # 8. cpa_action резолвит живой Redis URL даже для новой сети
+        cb_msg = SimpleNamespace(answer=AsyncMock())
+        cb = SimpleNamespace(data="cpa:nha_trang:holafly", message=cb_msg, answer=AsyncMock())
+        orig_msg_of = oh._msg_of
+        oh._msg_of = lambda _cb: cb_msg
+        try:
+            await oh.cpa_action(cb, "en", r)
+        finally:
+            oh._msg_of = orig_msg_of
+        assert "partner.example/esim" in cb_msg.answer.await_args.args[0]
+        assert "Holafly EN" in cb_msg.answer.await_args.args[0]
+        cs = await cpa.get_stats(r)
+        assert cs["nha_trang"]["holafly"] == 1
+    finally:
+        settings.CPA_SHORT_URLS = orig_short
+
+
 def main():
     test_validation_and_static_file()
     test_slots_rendering_and_no_placeholders()
     asyncio.run(test_redis_counters_and_admin_commands())
     asyncio.run(test_cpa_top3_and_vote_coupon())
     asyncio.run(test_sprint5_declarative_cpa_inline_and_reports())
+    asyncio.run(test_cpa_redis_admin_and_env_fallback())
     print("offers ok")
 
 

@@ -94,6 +94,7 @@ class Settings(BaseSettings):
     # CPA-партнёрки (декларативно в bot/data/cpa.json): пусто — сеть не показывается.
     CPA_TRAVELPAYOUTS_MARKER: str = ""  # маркер Travelpayouts
     CPA_TRAVELPAYOUTS_TRS: str = ""  # ID проекта Travelpayouts (trs, опционально)
+    CPA_SHORT_URLS: str = ""  # короткие ссылки CPA (airalo=https://...,gettransfer=... или JSON)
     CPA_GYG_PARTNER_ID: str = ""  # partner_id GetYourGuide
     CPA_AIRALO_REF: str = ""  # реферальный код Airalo (прямой, без Travelpayouts)
     CPA_KLOOK_AID: str = ""  # прямой partner aid Klook (без Travelpayouts)

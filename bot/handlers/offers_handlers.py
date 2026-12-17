@@ -138,12 +138,99 @@ async def cmd_offers(message: Message, command: CommandObject, redis_conn):
             )
     if cpa_stats:
         lines.append("\n🧭 CPA-статистика:")
-        nets = cpa.network_ids()
+        overrides = await cpa.get_overrides(redis_conn)
+        nets = cpa.network_ids(overrides)
         for cid, st in cpa_stats.items():
             clicks = " · ".join(f"{n}: {st[n]}" for n in nets if st.get(n))
             lines.append(f"• <b>{esc(cid)}</b>: 👁 {st['views']}" + (f" · {clicks}" if clicks else ""))
     lines.append("\n/offers toggle <id> · /offers add <json> · /offers del <id> · /offers report [id|send]")
     await message.answer("\n".join(lines), parse_mode="HTML")
+
+
+@router.message(Command("cpa"))
+async def cmd_cpa(message: Message, command: CommandObject, redis_conn):
+    """Админ: /cpa [list | set <net> <https://url> [подпись] | on <net> | off <net> | del <net>]."""
+    if not _is_admin(message):
+        return
+    raw_args = (command.args or "").strip()
+    parts = raw_args.split(None, 1)
+    action = parts[0].lower() if parts else "list"
+    rest = parts[1].strip() if len(parts) > 1 else ""
+
+    if action == "set":
+        # Формат: /cpa set <net> <https://url> [Подпись RU | Label EN]
+        tokens = rest.split(None, 2)
+        if len(tokens) < 2:
+            await message.answer(
+                "Использование:\n"
+                "<code>/cpa set airalo https://airalo.tpk.lu/JZRsOXHP</code>\n"
+                "<code>/cpa set holafly https://... 📶 eSIM | 📶 eSIM</code>",
+                parse_mode="HTML",
+            )
+            return
+        net, url = tokens[0].lower(), tokens[1]
+        label_ru = label_en = ""
+        if len(tokens) == 3:
+            if "|" in tokens[2]:
+                l_ru, l_en = tokens[2].split("|", 1)
+                label_ru, label_en = l_ru.strip(), l_en.strip()
+            else:
+                label_ru = label_en = tokens[2].strip()
+        errs = await cpa.set_override(redis_conn, net, url, label_ru=label_ru, label_en=label_en)
+        if errs:
+            await message.answer("Ошибки:\n• " + "\n• ".join(errs))
+            return
+        lbl = cpa.label_for(net, "ru", overrides=await cpa.get_overrides(redis_conn))
+        await message.answer(
+            f"✅ CPA-сеть <b>{esc(net)}</b> ({esc(lbl)}) сохранена в Redis:\n<code>{esc(url)}</code>",
+            parse_mode="HTML",
+            disable_web_page_preview=True,
+        )
+        return
+
+    if action in ("on", "off"):
+        net = rest.split()[0].lower() if rest else ""
+        if not net:
+            await message.answer(f"Использование: /cpa {action} <network>")
+            return
+        ok = await cpa.set_active(redis_conn, net, active=(action == "on"))
+        if not ok:
+            await message.answer(f"Сеть {net!r} не найдена (для новой используйте /cpa set {net} https://...).")
+            return
+        await message.answer(f"CPA-сеть {net}: {'✅ включена' if action == 'on' else '⏸ на паузе'}.")
+        return
+
+    if action == "del":
+        net = rest.split()[0].lower() if rest else ""
+        if not net:
+            await message.answer("Использование: /cpa del <network>")
+            return
+        ok = await cpa.delete_override(redis_conn, net)
+        await message.answer(
+            f"Оверрайд CPA-сети {net} удалён из Redis (возврат к .env / cpa.json)."
+            if ok
+            else f"Для сети {net!r} нет оверрайда в Redis."
+        )
+        return
+
+    # list (по умолчанию)
+    overrides = await cpa.get_overrides(redis_conn)
+    stats = await cpa.get_stats(redis_conn)
+    nets = cpa.network_ids(overrides)
+    totals = {n: sum(st.get(n, 0) for st in stats.values()) for n in nets}
+    lines = ["🧭 <b>CPA-сети</b> (приоритет: Redis → direct → CPA_SHORT_URLS → cpa.json → tp.media):"]
+    for n in nets:
+        info = cpa.describe_network(n, overrides=overrides)
+        flag = "✅" if info["active"] else ("⏸" if info["paused"] else "⚪️")
+        clicks = f" · 👆 {totals[n]}" if totals.get(n) else ""
+        lines.append(
+            f"{flag} <b>{esc(n)}</b> ({esc(info['label_ru'])}) — <i>{esc(info['source'])}</i>{clicks}"
+        )
+    lines.append(
+        "\n<code>/cpa set &lt;net&gt; &lt;https://url&gt; [подпись]</code>\n"
+        "<code>/cpa off &lt;net&gt;</code> · <code>/cpa on &lt;net&gt;</code> · <code>/cpa del &lt;net&gt;</code>"
+    )
+    await message.answer("\n".join(lines), parse_mode="HTML", disable_web_page_preview=True)
 
 
 # --- Трекинг кликов/маршрутов/промокодов по кнопкам слотов ---
@@ -221,7 +308,8 @@ async def cpa_action(callback: CallbackQuery, lang_code: str, redis_conn):
         await callback.answer()
         return
     _, city_id, network = parts
-    url = cpa.build_url(city_id, network)
+    overrides = await cpa.get_overrides(redis_conn)
+    url = cpa.build_url(city_id, network, overrides=overrides)
     if not url:
         await callback.answer()
         return
@@ -229,7 +317,7 @@ async def cpa_action(callback: CallbackQuery, lang_code: str, redis_conn):
     await callback.answer()
     msg = _msg_of(callback)
     if msg is not None:
-        label = cpa.label_for(network, lang_code)
+        label = cpa.label_for(network, lang_code, overrides=overrides)
         open_txt = get_string("cpa_open_link", lang=lang_code)
         btn = InlineKeyboardButton(text=f"{label} · {open_txt}", url=url)
         await msg.answer(

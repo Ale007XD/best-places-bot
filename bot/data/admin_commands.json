@@ -212,6 +212,42 @@
       ]
     },
     {
+      "command": "cpa",
+      "group": "ads",
+      "menu_desc": "CPA-сети и ссылки на лету (Redis)",
+      "summary": "управление CPA-ссылками и смена партнёров в Redis без рестарта",
+      "usage": "/cpa [list | set <net> <https://url> [подпись] | on <net> | off <net> | del <net>]",
+      "subcommands": [
+        {
+          "cmd": "/cpa",
+          "desc": "статус всех CPA-сетей, источник ссылки (Redis / .env / tp.media) и клики"
+        },
+        {
+          "cmd": "/cpa set <net> <https://url> [подпись RU | EN]",
+          "desc": "задать/обновить ссылку партнёра в Redis (можно добавить новую сеть без cpa.json)"
+        },
+        {
+          "cmd": "/cpa off <net> / on <net>",
+          "desc": "поставить сеть на паузу или снова включить (перекрывает .env и cpa.json)"
+        },
+        {
+          "cmd": "/cpa del <net>",
+          "desc": "удалить Redis-оверрайд (возврат к CPA_SHORT_URLS / cpa.json)"
+        }
+      ],
+      "examples": [
+        "/cpa",
+        "/cpa set airalo https://airalo.tpk.lu/EXAMPLE",
+        "/cpa set holafly https://partner.example/esim 📶 eSIM | 📶 eSIM",
+        "/cpa off airalo",
+        "/cpa del airalo"
+      ],
+      "notes": [
+        "Приоритет: Redis (/cpa) → direct_env → CPA_SHORT_URLS (.env) → cpa.json → tp.media.",
+        "Обновлённая ссылка сразу срабатывает и в уже отправленных сообщениях (резолв в момент клика)."
+      ]
+    },
+    {
       "command": "closed",
       "group": "moderation",
       "menu_desc": "Список мест, скрытых жалобами",

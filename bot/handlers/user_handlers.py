@@ -911,7 +911,11 @@ async def _run_search(
             if tier == "free" and not dish
             else None
         )
-        cpa_data = cpa.links_for_point(lat, lon, lang_code) if tier == "free" and not dish else None
+        cpa_data = (
+            await cpa.links_for_point_async(redis_conn, lat, lon, lang_code)
+            if tier == "free" and not dish
+            else None
+        )
         view = rv.build_view(
             lang=lang_code,
             tier=tier,

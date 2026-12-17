@@ -31,7 +31,7 @@ curl -s "https://places-api.foursquare.com/places/search?ll=10.7769,106.7009&rad
 ```
 
 Команды бота: `/start`, `/me`, `/buy`, `/language`, `/paysupport`, `/terms`, `/deleteme`, `/feedback`.  
-Админ (`ADMIN_ID`): `/admin` (интерактивная справка по всем админ-командам и серверному CLI + персональное `/` меню), `/offers` (реестр B2B-офферов, CPA-статистика и отчёты), `/layout` (`smart | rich | classic | compact`), `/money` (монетизация и лимиты), `/diag` (проверка сервисов), `/stats` (метрики и `p95`), `/refund <charge_id>`, `/closed` и `/unhide <place_id>`.
+Админ (`ADMIN_ID`): `/admin` (интерактивная справка по всем админ-командам и серверному CLI + персональное `/` меню), `/offers` (реестр B2B-офферов, CPA-статистика и отчёты), `/cpa` (управление CPA-ссылками и смена партнёров на лету в Redis), `/layout` (`smart | rich | classic | compact`), `/money` (монетизация и лимиты), `/diag` (проверка сервисов), `/stats` (метрики и `p95`), `/refund <charge_id>`, `/closed` и `/unhide <place_id>`.
 
 ---
 
@@ -54,7 +54,7 @@ bot/
 │   ├── account_handlers.py   # /me, /buy, paywall, оплата Stars, /layout, /diag, /money, /refund, /closed, /unhide
 │   ├── admin_handlers.py     # /admin [команда | cli] и inline-навигация ah:*
 │   ├── community_handlers.py # отметки 👍/👎, widget_query, жалобы «🚫 Закрыто», купон за 👍
-│   ├── offers_handlers.py    # /offers (list|add|toggle|del|report) и трекинг кликов ad:* / cpa:*
+│   ├── offers_handlers.py    # /offers, /cpa (управление в Redis) и трекинг кликов ad:* / cpa:*
 │   └── inline_handlers.py    # @бот в любом чате
 ├── services/
 │   ├── admin_help.py       # справка /admin, валидатор admin_commands.json, персональное `/` меню
@@ -143,9 +143,9 @@ scripts/ai/                 # ИИ-конвейеры на OpenRouter: объя�
   геокодера Nominatim по адресу из текста (ключ — хеш запроса, языка, окрестности ~11 км и `limit`;
   значение — до 3 кандидатов: координаты и подпись).
 - **Реклама и CPA (Redis, без TTL):** `offers:dynamic` (офферы, добавленные через `/offers add`),
-  `offers:overrides` (вкл/выкл поверх `offers.json`), счётчики `ad:views:{id}`, `ad:clicks:{id}`,
-  `ad:routes:{id}`, `ad:promo:{id}`, `cpa:views:{city}`, `cpa:clicks:{city}:{network}`,
-  а также `coupon:sent:{uid}:{oid}` (TTL 24 ч — дедупликация купонов за `👍`).
+  `offers:overrides` (вкл/выкл поверх `offers.json`), `cpa:overrides` (живые ссылки и вкл/выкл CPA-сетей через `/cpa`),
+  счётчики `ad:views:{id}`, `ad:clicks:{id}`, `ad:routes:{id}`, `ad:promo:{id}`, `cpa:views:{city}`,
+  `cpa:clicks:{city}:{network}`, а также `coupon:sent:{uid}:{oid}` (TTL 24 ч — дедупликация купонов за `👍`).
 - **Удаление по просьбе (`/deleteme`, `bot/services/privacy.py`):** «данные профиля» — настройки, последняя
   геопозиция, язык, отметки и жалобы, присутствие в дневной статистике; «всё, включая баланс» — дополнительно
   бонусные поиски, Pro, серия и реферальная связь (необратимо). Не удаляются: идемпотентные записи платежей
@@ -174,12 +174,14 @@ scripts/ai/                 # ИИ-конвейеры на OpenRouter: объя�
 Управление без редеплоя (админ): `/offers` (список + просмотры/клики/маршруты/промо/CTR + CPA-сводка),
 `/offers add <json>`, `/offers toggle <id>`, `/offers del <id>`, `/offers report [id | send]`. Прайс-лист и шаблон отчёта для партнёров — в `docs/sales/`.
 
-### 2. Декларативный CPA-слой (`bot/data/cpa.json`, `bot/services/cpa.py`)
+### 2. Декларативный CPA-слой (`bot/data/cpa.json`, `bot/services/cpa.py`, `/cpa`)
 
-Все сети, шаблоны URL, `tp_promo_id`, короткие ссылки `short_url` (`tp.st/...` с динамическим `sub_id`) и порядок вывода задаются декларативно в `bot/data/cpa.json` (схема `cpa/2`, без хардкода сетей в Python) для 10 городов ЮВА: **Airalo**, **GetTransfer**, **Yesim**, **Tiqets**, **GetYourGuide**, **Tripster**, **Klook**.
+Базовые сети, шаблоны URL, `tp_promo_id` и порядок вывода задаются декларативно в `bot/data/cpa.json` (схема `cpa/2`, без хардкода сетей в Python) для 10 городов ЮВА: **Airalo**, **GetTransfer**, **Yesim**, **Tiqets**, **GetYourGuide**, **Tripster**, **Klook**.
 
-- Включается только при заданных маркерах в `.env` (`CPA_TRAVELPAYOUTS_MARKER`, `CPA_TRAVELPAYOUTS_TRS`, `CPA_GYG_PARTNER_ID`, `CPA_AIRALO_REF`, `CPA_KLOOK_AID`) или заполненном `short_url` в `cpa.json`.
-- Все клики идут через callback `cpa:<city>:<network>` → инкремент в Redis (`cpa:views:*`, `cpa:clicks:*`) → прямая UTM-ссылка.
+- **Управление на лету (Redis, без SSH и рестарта):** `/cpa` (статус сетей и клики), `/cpa set <net> <https://url> [подпись RU | EN]` (поддерживает и добавление нового партнёра, которого нет в `cpa.json`), `/cpa off <net>` / `/cpa on <net>`, `/cpa del <net>`.
+- **Запасной слой в `.env`:** `CPA_SHORT_URLS` (`airalo=https://...,gettransfer=...` или JSON), а также маркеры `CPA_TRAVELPAYOUTS_MARKER`, `CPA_TRAVELPAYOUTS_TRS`, `CPA_GYG_PARTNER_ID`, `CPA_AIRALO_REF`, `CPA_KLOOK_AID`.
+- Приоритет резолва: `Redis (/cpa)` → прямая партнёрка (`direct_env`) → `CPA_SHORT_URLS` → `cpa.json` → `tp.media/r`.
+- Все клики идут через callback `cpa:<city>:<network>` → инкремент в Redis (`cpa:views:*`, `cpa:clicks:*`) → прямая ссылка (новая ссылка из `/cpa set` сразу работает и в уже отправленных сообщениях).
 
 ### 3. Telegram Stars (косметика), серия и рефералы
 
