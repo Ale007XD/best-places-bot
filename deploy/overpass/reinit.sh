@@ -26,8 +26,8 @@ PBF_HOST="download.geofabrik.de"
 PBF_URL="https://${PBF_HOST}/asia/${COUNTRY}-latest.osm.pbf"
 IMAGE="${OVERPASS_IMAGE:-wiktorn/overpass-api:latest}"
 RAW_PBF="$DATA_DIR/${COUNTRY}-raw.osm.pbf"
-POI_PBF="$DATA_DIR/${COUNTRY}-poi.osm.pbf"
-POI_TMP="$DATA_DIR/${COUNTRY}-poi.tmp.osm.pbf"
+POI_BZ2="$DATA_DIR/${COUNTRY}-poi.osm.bz2"
+POI_TMP="$DATA_DIR/${COUNTRY}-poi.tmp.osm.bz2"
 T_START=$SECONDS
 
 step() {
@@ -57,19 +57,19 @@ else
   echo "Downloaded: $(du -h "$RAW_PBF" | cut -f1)"
 fi
 
-step "[2/5] Filtering POIs with osmium tags-filter..."
+step "[2/5] Filtering POIs with osmium tags-filter -> .osm.bz2..."
 osmium tags-filter "${OSMIUM_FLAGS[@]}" "$RAW_PBF" \
   nwr/amenity=restaurant,cafe,fast_food,bar,pub,biergarten,ice_cream,food_court,pharmacy,clinic,hospital,bureau_de_change,bank,atm,bicycle_rental,motorcycle_rental,car_rental \
   nwr/shop=bakery,coffee,tea,pastry,supermarket,convenience \
   nwr/tourism=information \
-  -f pbf --overwrite -o "$POI_TMP"
+  --overwrite -o "$POI_TMP"
 
 # Сохраняем копию предыдущего отфильтрованного дампа ДО перезаписи новым
-if [ -f "$POI_PBF" ]; then
-  cp -f "$POI_PBF" "$DATA_DIR/${COUNTRY}-poi-prev.osm.pbf"
+if [ -f "$POI_BZ2" ]; then
+  cp -f "$POI_BZ2" "$DATA_DIR/${COUNTRY}-poi-prev.osm.bz2"
 fi
-mv "$POI_TMP" "$POI_PBF"
-echo "Filtered POI dump: $(du -h "$POI_PBF" | cut -f1) (raw was $(du -h "$RAW_PBF" | cut -f1))"
+mv "$POI_TMP" "$POI_BZ2"
+echo "Filtered POI dump: $(du -h "$POI_BZ2" | cut -f1) (raw was $(du -h "$RAW_PBF" | cut -f1))"
 
 step "[3/5] Building new Overpass DB into db_next (live mirror stays up)..."
 rm -rf "$BASE_DIR/db_next"
@@ -83,7 +83,7 @@ docker run --rm \
   -e OVERPASS_USE_AREAS=false \
   -e OVERPASS_MAX_TIMEOUT=300 \
   -e OVERPASS_SPACE=536870912 \
-  -e "OVERPASS_PLANET_URL=file:///data/${COUNTRY}-poi.osm.pbf" \
+  -e "OVERPASS_PLANET_URL=file:///data/${COUNTRY}-poi.osm.bz2" \
   -e OVERPASS_STOP_AFTER_INIT=true \
   "$IMAGE"
 

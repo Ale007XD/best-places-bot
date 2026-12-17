@@ -18,7 +18,7 @@ services:
       OVERPASS_USE_AREAS: "false"
       OVERPASS_MAX_TIMEOUT: "300"
       OVERPASS_SPACE: "536870912"
-      OVERPASS_PLANET_URL: "file:///data/vietnam-poi.osm.pbf"
+      OVERPASS_PLANET_URL: "file:///data/vietnam-poi.osm.bz2"
       OVERPASS_RULES_LOAD: "0"
     healthcheck:
       test: ["CMD-SHELL", "curl -fsS http://localhost/api/status | grep -q 'available now'"]
