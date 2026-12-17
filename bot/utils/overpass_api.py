@@ -100,7 +100,7 @@ def build_query(lat: float, lon: float, radius: int, limit: int = DEFAULT_LIMIT,
     amenities = _KIND_AMENITIES.get(kind, _KIND_AMENITIES["all"])
     flt = f'["amenity"~"^({amenities})$"]'
     around = f"(around:{int(radius)},{lat},{lon})"
-    return f"[out:json][timeout:8];(node{around}{flt};way{around}{flt};);out center {limit};"
+    return f"[out:json][timeout:8][maxsize:67108864];(node{around}{flt};way{around}{flt};);out center {limit};"
 
 
 async def query_server(url: str, query: str) -> list[dict[str, Any]] | None:

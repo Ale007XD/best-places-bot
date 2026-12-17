@@ -24,7 +24,7 @@ ROUNDS = 4  # 5 точек × 4 прогона = 20 запросов
 def _query(lat: float, lon: float, radius: int = 600) -> str:
     flt = '["amenity"~"^(restaurant|cafe|bar|pub|fast_food)$"]'
     around = f"(around:{radius},{lat},{lon})"
-    return f"[out:json][timeout:8];(node{around}{flt};way{around}{flt};);out center 300;"
+    return f"[out:json][timeout:8][maxsize:67108864];(node{around}{flt};way{around}{flt};);out center 300;"
 
 
 def main() -> int:

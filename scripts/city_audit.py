@@ -39,7 +39,7 @@ async def live_overpass_food_count(
     """Живой замер числа food-POI в bbox через настроенное зеркало Overpass."""
     s, w, n, e = bbox
     query = (
-        f"[out:json][timeout:20];"
+        f"[out:json][timeout:20][maxsize:67108864];"
         f'(nwr["amenity"~"^(restaurant|cafe|bar|pub|fast_food)$"]({s},{w},{n},{e}););'
         f"out count;"
     )

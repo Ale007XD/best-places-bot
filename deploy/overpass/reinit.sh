@@ -81,8 +81,8 @@ docker run --rm \
   -e OVERPASS_MODE=init \
   -e OVERPASS_META=no \
   -e OVERPASS_USE_AREAS=false \
-  -e OVERPASS_MAX_TIMEOUT=300 \
-  -e OVERPASS_SPACE=536870912 \
+  -e OVERPASS_MAX_TIMEOUT=300s \
+  -e OVERPASS_SPACE=4294967296 \
   -e "OVERPASS_PLANET_URL=file:///data/${COUNTRY}-poi.osm.bz2" \
   -e OVERPASS_STOP_AFTER_INIT=true \
   "$IMAGE"
@@ -100,18 +100,24 @@ fi
 mv "$BASE_DIR/db_next" "$BASE_DIR/db"
 echo "DB size: $(du -sh "$BASE_DIR/db" | cut -f1)"
 
-step "[5/5] Restarting overpass container and waiting for ready status..."
+step "[5/5] Restarting overpass container and waiting for /api/interpreter..."
 docker compose -f "$BASE_DIR/docker-compose.yml" up -d --force-recreate overpass
 
+READY=0
 for i in $(seq 1 30); do
-  if curl -fsS http://127.0.0.1:8088/api/status 2>/dev/null | grep -q "available now"; then
-    echo "Overpass is UP and ready! (${i}s)"
+  if curl -fsS --max-time 4 -d 'data=[out:json][timeout:3][maxsize:33554432];node(1);out;' \
+      http://127.0.0.1:8088/api/interpreter 2>/dev/null | grep -q "Overpass"; then
+    echo "Overpass /api/interpreter is UP and answering queries! ($((i * 2))s)"
+    READY=1
     break
   fi
   printf "."
   sleep 2
 done
 echo ""
+if [ "$READY" -ne 1 ]; then
+  echo "[$(date -Is)] WARNING: /api/interpreter did not answer within 60s — check docker logs best_places_overpass" >&2
+fi
 
 ELAPSED=$((SECONDS - T_START))
 echo "[$(date -Is)] Done in $((ELAPSED / 60))m $((ELAPSED % 60))s. Previous DB kept at $BASE_DIR/db_prev."

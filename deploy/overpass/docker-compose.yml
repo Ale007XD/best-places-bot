@@ -16,13 +16,18 @@ services:
       OVERPASS_MODE: init
       OVERPASS_META: "no"
       OVERPASS_USE_AREAS: "false"
-      OVERPASS_MAX_TIMEOUT: "300"
-      OVERPASS_SPACE: "536870912"
+      OVERPASS_MAX_TIMEOUT: "300s"
+      # Виртуальный пул квот dispatcher (не выделяет RAM заранее).
+      # В C++ dispatcher пропускает запрос только при max_space <= (OVERPASS_SPACE - used) / 2,
+      # а дефолтный maxsize запроса без [maxsize:...] равен 512 МБ — поэтому пул >= 4 ГБ обязателен.
+      OVERPASS_SPACE: "4294967296"
+      # Бот и бенчмарк ходят с одного IP — разрешаем одинаковые запросы с одного IP.
+      OVERPASS_ALLOW_DUPLICATE_QUERIES: "yes"
       OVERPASS_PLANET_URL: "file:///data/vietnam-poi.osm.bz2"
       OVERPASS_RULES_LOAD: "0"
     healthcheck:
-      test: ["CMD-SHELL", "curl -fsS http://localhost/api/status | grep -q 'available now'"]
+      test: ["CMD-SHELL", "curl -fsS --max-time 5 -d 'data=[out:json][timeout:4][maxsize:33554432];node(1);out;' http://localhost/api/interpreter | grep -q 'Overpass'"]
       interval: 30s
-      timeout: 5s
+      timeout: 6s
       retries: 3
-      start_period: 30s
+      start_period: 20s
