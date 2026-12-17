@@ -39,10 +39,18 @@ def community_rating(up: int, down: int) -> float:
     return round(5 * (up + 1) / (up + down + 2), 2)
 
 
+def community_pct(up: int, down: int) -> int | None:
+    """Доля положительных народных оценок в процентах (0–100) или None, если голосов нет."""
+    total = max(int(up), 0) + max(int(down), 0)
+    return round(100 * max(int(up), 0) / total) if total else None
+
+
 async def attach_votes(r, places: list[dict[str, Any]]) -> list[dict[str, Any]]:
     """
-    Возвращает копии мест с полем votes={"up","down"}. Если у места нет рейтинга
-    провайдера, но есть отметки — подставляет «народный» рейтинг (rating_src="community").
+    Возвращает копии мест с полями votes={"up","down"} и closed_reports / likely_closed.
+    Если у места нет рейтинга провайдера, но есть отметки — подставляет «народный» рейтинг
+    (rating_src="community", community_pct=0..100). При 0 < жалоб «закрыто» < порога
+    ставит likely_closed=True (бейдж «Похоже, закрыто» и понижение в выдаче).
     """
     out = [dict(p) for p in places]
     pids = [p.get("place_id") for p in out]
@@ -53,16 +61,24 @@ async def attach_votes(r, places: list[dict[str, Any]]) -> list[dict[str, Any]]:
         for pid in pids:
             if pid:
                 pipe.hgetall(f"place:votes:{pid}")
+                pipe.hvals(f"place:closed:{pid}")
         rows = iter(await pipe.execute())
 
+    need = settings.CLOSED_REPORTS_THRESHOLD
     for p, pid in zip(out, pids, strict=True):
         if not pid:
             continue
         h = next(rows) or {}
+        closed_vals = next(rows) or []
+        closed_total = sum(int(v) for v in closed_vals)
+        if 0 < closed_total < need:
+            p["closed_reports"] = closed_total
+            p["likely_closed"] = True
         up, down = max(int(h.get("up", 0)), 0), max(int(h.get("down", 0)), 0)
         if not (up or down):
             continue
         p["votes"] = {"up": up, "down": down}
+        p["community_pct"] = community_pct(up, down)
         if p.get("rating") is None:
             p["rating"] = community_rating(up, down)
             p["rating_src"] = "community"
@@ -218,3 +234,27 @@ async def remember_places(r, places: list[dict[str, Any]]) -> None:
                 n += 1
         if n:
             await pipe.execute()
+
+
+# Префиксы временных кэшей поиска/геокодера/UI, которые безопасно сбрасывать без потери
+# народных голосов (place:votes/voters), жалоб (place:closed), офферов (offers/ad/cpa) и квот.
+_CACHE_PREFIXES = ("places:v5:*", "region:v1:*", "geo:v2:*", "ui:r:*")
+
+
+async def flush_search_cache(r, apply: bool = False) -> dict[str, int]:
+    """Считает (и при apply=True удаляет) только ключи кэша поиска/UI; оценки и реклама не трогаются."""
+    counts: dict[str, int] = {}
+    for pattern in _CACHE_PREFIXES:
+        n = 0
+        batch: list[str] = []
+        async for key in r.scan_iter(pattern, count=500):
+            n += 1
+            if apply:
+                batch.append(key)
+                if len(batch) >= 200:
+                    await r.delete(*batch)
+                    batch.clear()
+        if apply and batch:
+            await r.delete(*batch)
+        counts[pattern] = n
+    return counts

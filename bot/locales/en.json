@@ -194,5 +194,7 @@
   "cpa_btn_gyg": "🎟 Tours",
   "cpa_btn_klook": "🎫 Klook",
   "cpa_btn_airalo": "📶 eSIM",
-  "cpa_open_link": "Open"
+  "cpa_open_link": "Open",
+  "likely_closed_badge": "⚠️ Might be closed",
+  "community_rating_label": "Community"
 }

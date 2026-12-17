@@ -346,6 +346,18 @@ async def _main() -> None:
             done = "удалено" if "--apply" in args else "найдено (без --apply не удаляю)"
             print(f"place:meta: всего {total}, не из OSM/Geoapify — {done}: {foreign}")
             return
+        if args[:1] == ["flush-cache"]:
+            from redis.asyncio import Redis
+
+            r_cache: Any = Redis.from_url(settings.REDIS_URL, decode_responses=True)
+            try:
+                counts = await community.flush_search_cache(r_cache, apply="--apply" in args)
+            finally:
+                await r_cache.aclose()
+            verb = "удалено" if "--apply" in args else "найдено (без --apply не удаляю)"
+            summary = ", ".join(f"{k}={v}" for k, v in counts.items())
+            print(f"flush-cache ({verb}): {summary}; голоса/жалобы/офферы/CPA не тронуты")
+            return
         if args[:1] == ["cats"]:
             lat, lon = (float(args[1]), float(args[2])) if len(args) >= 3 else HCMC
             for n, cat in await fsq_categories(lat, lon):

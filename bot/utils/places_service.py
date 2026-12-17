@@ -477,8 +477,16 @@ def select_places(
     Места с foreign_region (адрес в другом регионе, чем точка пользователя) идут строго
     после остальных и только добирают выдачу.
     """
-    local = [p for p in raw if not p.get("foreign_region") and not _is_unverified_fsq(p)]
-    demoted = [p for p in raw if p.get("foreign_region") or _is_unverified_fsq(p)]
+    local = [
+        p
+        for p in raw
+        if not p.get("foreign_region") and not _is_unverified_fsq(p) and not p.get("likely_closed")
+    ]
+    demoted = [
+        p
+        for p in raw
+        if p.get("foreign_region") or _is_unverified_fsq(p) or p.get("likely_closed")
+    ]
     res = _select(local, lat, lon, radius, min_rating, kind, needles, spellings)
     if demoted and len(res.places) < RESULT_LIMIT:
         extra = _select(demoted, lat, lon, radius, 0.0, kind, needles, spellings)

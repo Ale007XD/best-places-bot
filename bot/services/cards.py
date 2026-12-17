@@ -41,7 +41,7 @@ from aiogram.types import (
 
 from bot.config import settings
 from bot.keyboards.inline_keyboards import RADII
-from bot.services import specialties
+from bot.services import community, specialties
 from bot.services.results_view import view_place
 from bot.services.translator import get_string
 from bot.utils import links
@@ -100,8 +100,19 @@ def build_caption(
     rating = place.get("rating")
     if isinstance(rating, int | float):
         total = int(place.get("user_ratings_total") or 0)
-        icon = "🥷" if place.get("rating_src") == "community" else "⭐️"
-        meta.append(f"{icon} {rating:.1f}" + (f" ({total})" if total else ""))
+        if place.get("rating_src") == "community":
+            pct = place.get("community_pct")
+            if pct is None:
+                v = place.get("votes") or {}
+                pct = community.community_pct(int(v.get("up", 0)), int(v.get("down", 0)))
+            if pct is not None:
+                meta.append(f"🥷 {pct}%" + (f" ({total})" if total else ""))
+            else:
+                meta.append(f"🥷 {rating:.1f}" + (f" ({total})" if total else ""))
+        else:
+            meta.append(f"⭐️ {rating:.1f}" + (f" ({total})" if total else ""))
+    if place.get("likely_closed"):
+        meta.append(_("likely_closed_badge"))
 
     direction = ""
     if place.get("lat") is not None and place.get("lon") is not None:
@@ -357,15 +368,12 @@ def _head(view: dict[str, Any]) -> str:
 
 
 def _place_text(i: int, vp: dict[str, Any], view: dict[str, Any]) -> str:
-    """Строка 1: «1. Название · 140 м ↗» (+ рейтинг в платной); строка 2: категория · улица · голоса."""
+    """Строка 1: «1. Название · 140 м ↗» (+ рейтинг); строка 2: категория · улица · народный рейтинг · голоса."""
     _ = _tr(view["lang"])
     head = f"<b>{i}. {_x(vp['name'])}</b>"
-    if view["tier"] == "paid":
-        r10 = _rating10(vp)
-        if r10 is not None:
-            head += f" · ⭐ <b>{r10:.1f}</b>" + (f" <i>({vp['rn']})</i>" if vp.get("rn") else "")
-        elif vp.get("rating") is not None:
-            head += f" · 🥷 {vp['rating']:.1f}"
+    r10 = _rating10(vp) if view["tier"] == "paid" else None
+    if r10 is not None:
+        head += f" · ⭐ <b>{r10:.1f}</b>" + (f" <i>({vp['rn']})</i>" if vp.get("rn") else "")
     if vp.get("dist") is not None:
         head += f" · <b>{vp['dist']} {_x(_('unit_m'))}</b> {vp.get('arrow', '')}"
     meta = [_x(vp[k]) for k in ("cat", "street") if vp.get(k)]
@@ -373,11 +381,18 @@ def _place_text(i: int, vp: dict[str, Any], view: dict[str, Any]) -> str:
         meta.append(f"🕒 {_x(vp['hours'])}")
     if view["tier"] == "paid" and vp.get("price"):
         meta.append("$" * vp["price"])
+    if vp.get("likely_closed"):
+        meta.append(f"<i>{_x(_('likely_closed_badge'))}</i>")
+    up, down = int(vp.get("up") or 0), int(vp.get("down") or 0)
+    if r10 is None and (up or down):
+        pct = community.community_pct(up, down)
+        if pct is not None:
+            meta.append(f"🥷 {pct}% ({up + down})")
     mine = view.get("mine", {}).get(vp["pid"])
-    if vp.get("up"):
-        meta.append(("✓ " if mine == "up" else "") + f"👍 {vp['up']}")
-    if vp.get("down"):
-        meta.append(("✓ " if mine == "down" else "") + f"👎 {vp['down']}")
+    if up:
+        meta.append(("✓ " if mine == "up" else "") + f"👍 {up}")
+    if down:
+        meta.append(("✓ " if mine == "down" else "") + f"👎 {down}")
     return head + (f"<br>{' · '.join(meta)}" if meta else "")
 
 

@@ -1,0 +1,127 @@
+# scripts/test_community.py
+"""
+Тесты Спринта 4: народные рейтинги (%), бейдж «⚠️ Похоже, закрыто», понижение в выдаче
+до порога скрытия, rate limit жалоб, атрибуция OSM и переживание flush кэша.
+
+Запуск:
+  BOT_TOKEN=1:x ADMIN_ID=1 python -m scripts.test_community
+"""
+
+import asyncio
+
+import fakeredis.aioredis as fakeredis
+
+from bot.config import settings
+from bot.services import cards, community, cpa, offers
+from bot.services import results_view as rv
+from bot.utils import attribution, places_service
+
+LAT, LON = 12.2388, 109.1967
+
+
+async def test_community_rating_likely_closed_and_flush():
+    r = fakeredis.FakeRedis(decode_responses=True)
+
+    # 1. Один голос на пользователя + смена мнения + расчёт %
+    v1 = await community.record_vote(r, 101, "osm:n/1", "up")
+    assert v1.up == 1 and v1.down == 0 and v1.changed and v1.first_vote
+    # Повторный такой же голос ничего не меняет
+    v1_dup = await community.record_vote(r, 101, "osm:n/1", "up")
+    assert v1_dup.up == 1 and not v1_dup.changed and not v1_dup.first_vote
+    # Ещё 2 голоса: 2 👍 + 1 👎 → 67% (3)
+    await community.record_vote(r, 102, "osm:n/1", "up")
+    await community.record_vote(r, 103, "osm:n/1", "down")
+    assert community.community_pct(2, 1) == 67
+
+    # 2. Одна жалоба «закрыто» (< порога 2): НЕ скрыто, но likely_closed=True + понижение в выдаче
+    c1 = await community.report_closed(r, 201, "osm:n/2")
+    assert c1.total == 1 and not c1.hidden and c1.first
+    assert "osm:n/2" not in await community.closed_ids(r, ["osm:n/1", "osm:n/2"])
+
+    raw = [
+        {"place_id": "osm:n/2", "name": "Likely Closed Cafe", "lat": LAT + 0.0001, "lon": LON, "primary_type": "Cafe"},
+        {"place_id": "osm:n/1", "name": "Open Popular Cafe", "lat": LAT + 0.0005, "lon": LON, "primary_type": "Cafe"},
+    ]
+    enriched = await community.attach_votes(r, raw)
+    by_id = {p["place_id"]: p for p in enriched}
+    assert by_id["osm:n/1"]["community_pct"] == 67
+    assert by_id["osm:n/1"].get("likely_closed") is None
+    assert by_id["osm:n/2"]["likely_closed"] is True and by_id["osm:n/2"]["closed_reports"] == 1
+
+    # Понижение в выдаче: Open Popular Cafe идёт ВЫШЕ более близкого Likely Closed Cafe
+    sel = places_service.select_places(enriched, LAT, LON, radius=500, min_rating=0.0)
+    assert [p["place_id"] for p in sel.places] == ["osm:n/1", "osm:n/2"]
+
+    # Карточки Rich + classic + compact показывают 🥷 67% (3), ⚠️ Похоже, закрыто и атрибуцию OSM
+    footer = [attribution.attribution("overpass")]
+    view = rv.build_view(
+        lang="ru",
+        tier="free",
+        places=sel.places,
+        user_lat=LAT,
+        user_lon=LON,
+        ref_link="",
+        kind="all",
+        radius=500,
+        footer=footer,
+    )
+    rich_html = cards.render_free_rich_card(view)
+    assert "🥷 67% (3)" in rich_html, rich_html
+    assert "⚠️ Похоже, закрыто" in rich_html, rich_html
+    assert "© OpenStreetMap contributors" in rich_html, rich_html
+
+    cap_open = cards.build_caption("ru", 1, by_id["osm:n/1"], LAT, LON)
+    cap_closed = cards.build_caption("ru", 2, by_id["osm:n/2"], LAT, LON)
+    assert "🥷 67% (3)" in cap_open
+    assert "⚠️ Похоже, закрыто" in cap_closed
+
+    # 3. Вторая независимая жалоба достигает порога → место скрывается
+    c2 = await community.report_closed(r, 202, "osm:n/2")
+    assert c2.total == 2 and c2.hidden
+    assert "osm:n/2" in await community.closed_ids(r, ["osm:n/1", "osm:n/2"])
+
+    # 4. Rate limit жалоб на пользователя (CLOSED_DAILY_LIMIT)
+    old_lim = settings.CLOSED_DAILY_LIMIT
+    try:
+        settings.CLOSED_DAILY_LIMIT = 2
+        assert not (await community.report_closed(r, 303, "osm:n/10")).limited
+        assert not (await community.report_closed(r, 303, "osm:n/11")).limited
+        res_lim = await community.report_closed(r, 303, "osm:n/12")
+        assert res_lim.limited and res_lim.total == 0
+    finally:
+        settings.CLOSED_DAILY_LIMIT = old_lim
+
+    # 5. Безопасный flush кэша: places:v5 / region:v1 / geo:v2 / ui:r очищены,
+    # а голоса, жалобы, офферы и CPA-счётчики полностью переживают flush!
+    await r.set("places:v5:abc", "cached")
+    await r.set("region:v1:xyz", "Nha Trang")
+    await r.set("geo:v2:q1", "[]")
+    await r.set("ui:r:1:2", "{}")
+    await offers.track_view(r, "nt-test-01")
+    await cpa.track_view(r, "nha_trang")
+
+    dry = await community.flush_search_cache(r, apply=False)
+    assert dry == {"places:v5:*": 1, "region:v1:*": 1, "geo:v2:*": 1, "ui:r:*": 1}
+    assert await r.get("places:v5:abc") == "cached"
+
+    done = await community.flush_search_cache(r, apply=True)
+    assert done == {"places:v5:*": 1, "region:v1:*": 1, "geo:v2:*": 1, "ui:r:*": 1}
+    assert await r.get("places:v5:abc") is None
+    assert await r.get("region:v1:xyz") is None
+    assert await r.get("geo:v2:q1") is None
+    assert await r.get("ui:r:1:2") is None
+
+    # Голоса, жалобы, офферы и CPA пережили flush
+    assert await r.hgetall("place:votes:osm:n/1") == {"up": "2", "down": "1"}
+    assert "osm:n/2" in await community.closed_ids(r, ["osm:n/2"])
+    assert (await offers.get_stats(r, ["nt-test-01"]))["nt-test-01"]["views"] == 1
+    assert (await cpa.get_stats(r))["nha_trang"]["views"] == 1
+
+
+def main():
+    asyncio.run(test_community_rating_likely_closed_and_flush())
+    print("community ok")
+
+
+if __name__ == "__main__":
+    main()

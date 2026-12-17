@@ -79,6 +79,8 @@ def view_place(
         vp["photo"] = place["photo_url"]
     if place.get("opening_hours"):
         vp["hours"] = truncate(clean(place["opening_hours"]), 36)
+    if place.get("likely_closed"):
+        vp["likely_closed"] = True
     votes = place.get("votes") or {}
     vp["up"], vp["down"] = int(votes.get("up", 0)), int(votes.get("down", 0))
     return vp

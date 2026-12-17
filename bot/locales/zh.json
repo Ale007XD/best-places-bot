@@ -194,5 +194,7 @@
   "cpa_btn_gyg": "🎟 行程",
   "cpa_btn_klook": "🎫 Klook",
   "cpa_btn_airalo": "📶 eSIM",
-  "cpa_open_link": "打开"
+  "cpa_open_link": "打开",
+  "likely_closed_badge": "⚠️ 可能已歇业",
+  "community_rating_label": "大众评分"
 }

@@ -88,6 +88,7 @@ jobs:
           python -m scripts.test_dictionary
           python -m scripts.test_cards_ui
           python -m scripts.test_offers
+          python -m scripts.test_community
 
   docker:
     runs-on: ubuntu-latest
