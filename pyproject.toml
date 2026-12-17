@@ -1,8 +1,9 @@
+[tool.ruff]
 target-version = "py311"
+line-length = 120
 
-[lint]
+[tool.ruff.lint]
 select = ["E", "F", "I", "UP", "B"]
 ignore = [
-    "LOG015",  # root logger — чиним руками в шаге 4
-    "DTZ011",  # date.today() — осознанный UTC-день, см. шаг 4
+    "E501",  # длинные строки в шаблонах/тестах допустимы
 ]

@@ -87,24 +87,37 @@ async def attach_votes(r, places: list[dict[str, Any]]) -> list[dict[str, Any]]:
 
 
 async def record_vote(r, uid: int, pid: str, direction: str) -> VoteResult:
-    """direction: "up" | "down". Повторный такой же голос ничего не меняет."""
+    """direction: "up" | "down". Атомарно через WATCH/MULTI: двойной клик не задвоит счётчики."""
+    from redis.exceptions import WatchError
+
     votes_key, voters_key = f"place:votes:{pid}", f"place:voters:{pid}"
     new = "u" if direction == "up" else "d"
-    prev = await r.hget(voters_key, str(uid))
+    prev: str | None = None
+    changed = False
 
-    changed = prev != new
-    if changed:
-        async with r.pipeline(transaction=True) as pipe:
-            pipe.hset(voters_key, str(uid), new)
-            if prev:
-                pipe.hincrby(votes_key, "up" if prev == "u" else "down", -1)
-            pipe.hincrby(votes_key, "up" if new == "u" else "down", 1)
-            await pipe.execute()
+    for _ in range(5):
+        async with r.pipeline() as pipe:
+            try:
+                await pipe.watch(voters_key, votes_key)
+                prev = await pipe.hget(voters_key, str(uid))
+                changed = prev != new
+                if changed:
+                    pipe.multi()
+                    pipe.hset(voters_key, str(uid), new)
+                    if prev:
+                        pipe.hincrby(votes_key, "up" if prev == "u" else "down", -1)
+                    pipe.hincrby(votes_key, "up" if new == "u" else "down", 1)
+                    await pipe.execute()
+                else:
+                    await pipe.unwatch()
+                break
+            except WatchError:
+                continue
 
     h = await r.hgetall(votes_key)
     up, down = max(int(h.get("up", 0)), 0), max(int(h.get("down", 0)), 0)
 
-    first = prev is None
+    first = prev is None and changed
     rewarded = await _maybe_reward(r, uid) if first else False
     return VoteResult(up, down, changed, first, rewarded)
 
@@ -118,22 +131,39 @@ class ClosedResult(NamedTuple):
 
 
 async def report_closed(r, uid: int, pid: str, weight: int = 1) -> ClosedResult:
-    """Жалоба «место закрыто». Одна на пользователя и место; TTL отсчитывается от последней новой."""
+    """Жалоба «место закрыто». Атомарно через WATCH/MULTI: одна на пользователя и место."""
+    from redis.exceptions import WatchError
+
     key = f"place:closed:{pid}"
     need = settings.CLOSED_REPORTS_THRESHOLD
-    first = await r.hget(key, str(uid)) is None
-    before = sum(int(v) for v in (await r.hvals(key)))
     is_admin = int(weight) >= need  # админ скрывает сразу; лимит на него не распространяется
     counter = f"closed_reports:{uid}:{quota.local_today().isoformat()}"
-    if first and not is_admin and int(await r.get(counter) or 0) >= settings.CLOSED_DAILY_LIMIT:
-        return ClosedResult(before, before >= need, False, False, limited=True)
-    if first:
-        async with r.pipeline(transaction=True) as pipe:
-            pipe.hset(key, str(uid), max(int(weight), 1))
-            pipe.expire(key, settings.CLOSED_TTL_DAYS * _DAY)
-            pipe.incr(counter)
-            pipe.expire(counter, 2 * _DAY)
-            await pipe.execute()
+    first = False
+    before = 0
+
+    for _ in range(5):
+        async with r.pipeline() as pipe:
+            try:
+                await pipe.watch(key, counter)
+                first = await pipe.hget(key, str(uid)) is None
+                before = sum(int(v) for v in (await pipe.hvals(key)))
+                cur_cnt = int(await pipe.get(counter) or 0)
+                if first and not is_admin and cur_cnt >= settings.CLOSED_DAILY_LIMIT:
+                    await pipe.unwatch()
+                    return ClosedResult(before, before >= need, False, False, limited=True)
+                if first:
+                    pipe.multi()
+                    pipe.hset(key, str(uid), max(int(weight), 1))
+                    pipe.expire(key, settings.CLOSED_TTL_DAYS * _DAY)
+                    pipe.incr(counter)
+                    pipe.expire(counter, 2 * _DAY)
+                    await pipe.execute()
+                else:
+                    await pipe.unwatch()
+                break
+            except WatchError:
+                continue
+
     total = sum(int(v) for v in (await r.hvals(key)))
     if before < need <= total:  # место только что скрыто — запоминаем для админ-просмотра
         await r.zadd(HIDDEN_INDEX, {pid: time.time()})

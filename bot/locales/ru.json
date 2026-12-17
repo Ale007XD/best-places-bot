@@ -205,5 +205,7 @@
   "prod_tip_supporter_title": "🌟 Друг бота",
   "prod_tip_supporter_desc": "Поддержка развития бота и бейдж 🌟 в профиле /me",
   "pay_thanks_tip": "Спасибо за поддержку! {badge} Бейдж добавлен в ваш профиль /me.",
-  "me_supporter_badge": "Друг бота"
+  "me_supporter_badge": "Друг бота",
+  "hours_open": "открыто",
+  "hours_closed": "закрыто"
 }

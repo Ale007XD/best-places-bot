@@ -205,5 +205,7 @@
   "prod_tip_supporter_title": "🌟 Bot Supporter",
   "prod_tip_supporter_desc": "Support the project and unlock a 🌟 badge in /me",
   "pay_thanks_tip": "Thank you for supporting the project! {badge} Badge added to your /me profile.",
-  "me_supporter_badge": "Bot Supporter"
+  "me_supporter_badge": "Bot Supporter",
+  "hours_open": "open",
+  "hours_closed": "closed"
 }

@@ -8,7 +8,7 @@ def load_translations():
     locales_dir = Path(__file__).parent.parent / "locales"
     for file in locales_dir.glob("*.json"):
         lang_code = file.stem
-        with open(file, "r", encoding="utf-8") as f:
+        with open(file, encoding="utf-8") as f:
             translations[lang_code] = json.load(f)
     return translations
 

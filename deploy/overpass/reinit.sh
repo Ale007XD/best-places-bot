@@ -28,12 +28,11 @@ osmium tags-filter "$DATA_DIR/${COUNTRY}-raw.osm.pbf" \
   nwr/shop=bakery,coffee,tea,pastry,supermarket,convenience \
   nwr/tourism=information \
   --overwrite -o "$DATA_DIR/${COUNTRY}-poi.osm.pbf.tmp"
-mv "$DATA_DIR/${COUNTRY}-poi.osm.pbf.tmp" "$DATA_DIR/${COUNTRY}-poi.osm.pbf"
-
-# Сохраняем копию предыдущего отфильтрованного дампа для отката
+# Сохраняем копию предыдущего отфильтрованного дампа ДО перезаписи новым
 if [ -f "$DATA_DIR/${COUNTRY}-poi.osm.pbf" ]; then
   cp -f "$DATA_DIR/${COUNTRY}-poi.osm.pbf" "$DATA_DIR/${COUNTRY}-poi-prev.osm.pbf"
 fi
+mv "$DATA_DIR/${COUNTRY}-poi.osm.pbf.tmp" "$DATA_DIR/${COUNTRY}-poi.osm.pbf"
 
 echo "[$(date -Is)] Building new Overpass DB into db_next (live mirror stays up)..."
 rm -rf "$BASE_DIR/db_next"

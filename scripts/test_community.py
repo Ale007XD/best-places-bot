@@ -118,8 +118,48 @@ async def test_community_rating_likely_closed_and_flush():
     assert (await cpa.get_stats(r))["nha_trang"]["views"] == 1
 
 
+def test_opening_hours_parser():
+    from datetime import datetime
+
+    from bot.utils import hours
+
+    # Понедельник 10:30
+    mon_day = datetime(2026, 12, 14, 10, 30)
+    # Понедельник 23:30
+    mon_late = datetime(2026, 12, 14, 23, 30)
+    # Воскресенье 12:00
+    sun_noon = datetime(2026, 12, 20, 12, 0)
+    # Вторник 01:00 (для ночного интервала понедельника 18:00-02:00)
+    tue_night = datetime(2026, 12, 15, 1, 0)
+
+    assert hours.parse_opening_hours("24/7", mon_late).state == "open"
+    assert hours.parse_opening_hours("07:00-22:00", mon_day).state == "open"
+    assert hours.parse_opening_hours("07:00-22:00", mon_late).state == "closed"
+    assert hours.parse_opening_hours("Mo-Sa 09:00-22:00; Su off", sun_noon).state == "closed"
+    assert hours.parse_opening_hours("Mo-Su 18:00-02:00", tue_night).state == "open"
+    assert hours.parse_opening_hours("sunrise-sunset", mon_day).state == "unknown"
+    assert hours.parse_opening_hours(None, mon_day).state == "unknown"
+
+    assert hours.format_hours("07:00-22:00", "ru", mon_day) == "07:00-22:00 (открыто)"
+    assert hours.format_hours("07:00-22:00", "ru", mon_late) == "07:00-22:00 (закрыто)"
+    assert hours.format_hours("07:00-22:00", "en", mon_day) == "07:00-22:00 (open)"
+    assert hours.format_hours("", "ru", mon_day) == ""
+
+
+async def test_concurrent_vote_and_closed_atomicity():
+    r = fakeredis.FakeRedis(decode_responses=True)
+    # 5 одновременных нажатий 👍 от одного пользователя должны дать ровно up=1
+    await asyncio.gather(*(community.record_vote(r, 901, "osm:n/race", "up") for _ in range(5)))
+    assert await r.hgetall("place:votes:osm:n/race") == {"up": "1"}
+    # 5 одновременных жалоб «закрыто» от одного пользователя дают ровно total=1
+    results = await asyncio.gather(*(community.report_closed(r, 901, "osm:n/race") for _ in range(5)))
+    assert all(res.total == 1 for res in results)
+
+
 def main():
+    test_opening_hours_parser()
     asyncio.run(test_community_rating_likely_closed_and_flush())
+    asyncio.run(test_concurrent_vote_and_closed_atomicity())
     print("community ok")
 
 

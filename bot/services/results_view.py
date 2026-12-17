@@ -23,7 +23,7 @@ from typing import Any
 
 from bot.services import community
 from bot.services.translator import get_string
-from bot.utils import links
+from bot.utils import hours, links
 from bot.utils.geospatial import calculate_bearing, calculate_distance, fmt_distance
 from bot.utils.textfmt import clean, truncate
 
@@ -78,7 +78,9 @@ def view_place(
     if place.get("photo_url"):
         vp["photo"] = place["photo_url"]
     if place.get("opening_hours"):
-        vp["hours"] = truncate(clean(place["opening_hours"]), 36)
+        formatted = hours.format_hours(place["opening_hours"], lang)
+        if formatted:
+            vp["hours"] = formatted
     if place.get("likely_closed"):
         vp["likely_closed"] = True
     votes = place.get("votes") or {}

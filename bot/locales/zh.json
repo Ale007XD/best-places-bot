@@ -205,5 +205,7 @@
   "prod_tip_supporter_title": "🌟 机器人支持者",
   "prod_tip_supporter_desc": "支持项目发展并在 /me 中获得 🌟 徽章",
   "pay_thanks_tip": "感谢支持！{badge} 徽章已添加到你的 /me 资料中。",
-  "me_supporter_badge": "项目支持者"
+  "me_supporter_badge": "项目支持者",
+  "hours_open": "营业中",
+  "hours_closed": "已打烊"
 }
