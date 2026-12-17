@@ -256,11 +256,80 @@ async def test_cpa_top3_and_vote_coupon():
     assert st2["promo"] == 1, st2
 
 
+async def test_sprint5_declarative_cpa_inline_and_reports():
+    from bot.config import settings
+    from bot.handlers import inline_handlers as ih
+    from bot.services import cpa, reports
+
+    r = fakeredis.FakeRedis(decode_responses=True)
+
+    # 1. Декларативный CPA: прямой CPA_KLOOK_AID и короткая ссылка short_url с динамическим sub_id
+    old_klook = settings.CPA_KLOOK_AID
+    try:
+        settings.CPA_KLOOK_AID = "KLOOK777"
+        u_kl = cpa.build_url("nha_trang", "klook")
+        assert u_kl and "aid=KLOOK777" in u_kl and "tp.media" not in u_kl, u_kl
+    finally:
+        settings.CPA_KLOOK_AID = old_klook
+
+    # Подставим short_url в кэшированный конфиг сети gettransfer — работает без правки Python
+    cfg = cpa.load()
+    orig_short = cfg["networks"]["gettransfer"]["short_url"]
+    try:
+        cfg["networks"]["gettransfer"]["short_url"] = "https://tp.st/TestShort"
+        u_gt = cpa.build_url("nha_trang", "gettransfer")
+        assert u_gt == "https://tp.st/TestShort?sub_id=nha_trang_gettransfer", u_gt
+        assert cpa.label_for("gettransfer", "ru") == "🚕 Трансфер"
+    finally:
+        cfg["networks"]["gettransfer"]["short_url"] = orig_short
+
+    # 2. Слот 3 («Inline-закреп»): slot="inline" не попадает в Слот 1, но идёт первым в inline
+    inline_off = {**SAMPLE_EXCHANGE, "id": "nt-inline-01", "slot": "inline", "partner_chat_id": 55501}
+    assert offers.pick_nearby([inline_off], LAT, LON) is None
+    picked = offers.pick_inline_pin([inline_off, SAMPLE_DISH_PARTNER], LAT, LON)
+    assert picked is not None and picked[0]["id"] == "nt-inline-01"
+    article = ih._result_for_offer(inline_off, picked[1], "ru", "NearbyNinjaBot")
+    assert article.id.startswith("ad-") and "Реклама" in article.title
+    assert SAMPLE_EXCHANGE["promo_code"] in article.input_message_content.message_text
+
+    # 3. Еженедельные авто-отчёты: дельта, CTR, отправка партнёру + админу и идемпотентность
+    await offers.add_offer(r, inline_off)
+    for _ in range(10):
+        await offers.track_view(r, "nt-inline-01")
+    await offers.track_route(r, "nt-inline-01")
+    await offers.track_click(r, "nt-inline-01")
+    await offers.track_promo(r, "nt-inline-01")
+
+    fake_bot = SimpleNamespace(send_message=AsyncMock())
+    res1 = await reports.send_weekly_reports(fake_bot, r, force=False, commit=True)
+    assert res1 == {"partners": 1, "admin": 1, "skipped": 0}, res1
+    # В сообщении партнёру — недельная дельта 10 показов и CTR 20.0%
+    partner_call = fake_bot.send_message.call_args_list[0]
+    assert partner_call.args[0] == 55501 and "20.0%" in partner_call.args[1]
+
+    # Повторный запуск в ту же неделю пропускается (идемпотентность)
+    res2 = await reports.send_weekly_reports(fake_bot, r, force=False, commit=True)
+    assert res2["skipped"] == 1
+
+    # Новые события после снапшота попадают в дельту следующей недели (а всего = сумма)
+    await offers.track_view(r, "nt-inline-01")
+    await offers.track_view(r, "nt-inline-01")
+    rows = await reports.compute_weekly_rows(r)
+    row = next(x for x in rows if x["offer"]["id"] == "nt-inline-01")
+    assert row["week"]["views"] == 2 and row["total"]["views"] == 12
+
+    # /offers report <id> отдаёт готовый отчёт админу
+    admin_msg = SimpleNamespace(from_user=SimpleNamespace(id=1), bot=fake_bot, answer=AsyncMock())
+    await oh.cmd_offers(admin_msg, SimpleNamespace(args="report nt-inline-01"), r)
+    assert "nt-inline-01" in admin_msg.answer.await_args.args[0]
+
+
 def main():
     test_validation_and_static_file()
     test_slots_rendering_and_no_placeholders()
     asyncio.run(test_redis_counters_and_admin_commands())
     asyncio.run(test_cpa_top3_and_vote_coupon())
+    asyncio.run(test_sprint5_declarative_cpa_inline_and_reports())
     print("offers ok")
 
 

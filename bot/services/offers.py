@@ -220,10 +220,10 @@ def offer_map_url(offer: dict[str, Any]) -> str:
 def pick_nearby(
     offers: list[dict[str, Any]], lat: float, lon: float
 ) -> tuple[dict[str, Any], int] | None:
-    """Слот 1 («Партнёр рядом»): лучший активный оффер (не top3), в чей радиус попала точка."""
+    """Слот 1 («Партнёр рядом»): лучший активный оффер (не top3/inline), в чей радиус попала точка."""
     best_by_cat: dict[str, tuple[int, int, dict[str, Any]]] = {}
     for o in offers:
-        if not o.get("active", True) or o.get("slot") == "top3":
+        if not o.get("active", True) or o.get("slot") in ("top3", "inline"):
             continue
         dist = calculate_distance(lat, lon, float(o["lat"]), float(o["lon"]))
         if dist > int(o["radius_m"]):
@@ -254,6 +254,35 @@ def pick_sponsored_top3(
     if not cands:
         return None
     _, dist, chosen = min(cands, key=lambda x: (x[0], x[1]))
+    return chosen, fmt_distance(dist)
+
+
+_INLINE_TOURIST_CATS = frozenset({"exchange", "sim", "transfer", "rental"})
+
+
+def pick_inline_pin(
+    offers: list[dict[str, Any]], lat: float, lon: float
+) -> tuple[dict[str, Any], int] | None:
+    """Слот 3 («Inline-закреп»): первый пункт inline-выдачи @бота у туристических точек.
+
+    Приоритет — офферы с slot="inline"; иначе туристические категории (обмен, SIM, трансфер, прокат).
+    """
+    cands: list[tuple[int, int, int, dict[str, Any]]] = []
+    for o in offers:
+        if not o.get("active", True) or o.get("slot") == "top3":
+            continue
+        slot = o.get("slot") or ""
+        cat = normalize_category(o.get("category"))
+        if slot != "inline" and cat not in _INLINE_TOURIST_CATS:
+            continue
+        dist = calculate_distance(lat, lon, float(o["lat"]), float(o["lon"]))
+        if dist > int(o["radius_m"]):
+            continue
+        tier = 0 if slot == "inline" else 1
+        cands.append((tier, -int(o.get("priority", 0)), dist, o))
+    if not cands:
+        return None
+    _, _, dist, chosen = min(cands, key=lambda x: (x[0], x[1], x[2]))
     return chosen, fmt_distance(dist)
 
 

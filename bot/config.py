@@ -91,11 +91,16 @@ class Settings(BaseSettings):
     SITE_URL: str = ""  # сайт проекта (GitHub Pages), без «/» в конце; пусто — ссылки не добавляются
     CHANNEL_ID: str = ""  # канал для объявлений: @username или -100…; бот — админ канала с правом публикации
     SUPPORT_URL: str = ""  # куда направлять вопросы по оплате (аккаунт поддержки / чат), необязательно
-    # CPA-партнёрки (Спринт 3): пусто — CPA-блок не показывается.
-    CPA_TRAVELPAYOUTS_MARKER: str = ""  # маркер Travelpayouts (Tripster, Klook, Airalo)
+    # CPA-партнёрки (декларативно в bot/data/cpa.json): пусто — сеть не показывается.
+    CPA_TRAVELPAYOUTS_MARKER: str = ""  # маркер Travelpayouts
     CPA_TRAVELPAYOUTS_TRS: str = ""  # ID проекта Travelpayouts (trs, опционально)
     CPA_GYG_PARTNER_ID: str = ""  # partner_id GetYourGuide
-    CPA_AIRALO_REF: str = ""  # реферальный код Airalo (опционально)
+    CPA_AIRALO_REF: str = ""  # реферальный код Airalo (прямой, без Travelpayouts)
+    CPA_KLOOK_AID: str = ""  # прямой partner aid Klook (без Travelpayouts)
+    # Еженедельные авто-отчёты партнёрам (Спринт 5)
+    PARTNER_REPORT_ENABLED: bool = False  # включить фоновую еженедельную рассылку отчётов
+    PARTNER_REPORT_WEEKDAY: int = 0  # день недели (0 = пн .. 6 = вс)
+    PARTNER_REPORT_HOUR: int = 10  # час отправки по QUOTA_UTC_OFFSET_HOURS
     SPECIALTIES_SHOW_UNVERIFIED: bool = False  # показывать непроверенные блюда (только для проверки словаря)
     STARS_PRICE_PACK20: int = 50
     STARS_PRICE_PRO_WEEK: int = 100

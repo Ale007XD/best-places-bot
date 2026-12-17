@@ -17,7 +17,7 @@ from aiogram.types import (
 )
 
 from bot.config import settings
-from bot.services import cpa, offers
+from bot.services import cpa, offers, reports
 from bot.services.translator import get_string
 from bot.utils.textfmt import esc
 
@@ -43,7 +43,7 @@ def _msg_of(callback: CallbackQuery) -> Message | None:
 
 @router.message(Command("offers"))
 async def cmd_offers(message: Message, command: CommandObject, redis_conn):
-    """Админ: /offers [list | toggle <id> | add <json> | del <id>]."""
+    """Админ: /offers [list | toggle <id> | add <json> | del <id> | report [id|send]]."""
     if not _is_admin(message):
         return
     raw_args = (command.args or "").strip()
@@ -90,6 +90,29 @@ async def cmd_offers(message: Message, command: CommandObject, redis_conn):
         await message.answer(f"✅ Оффер {obj['id']} добавлен (активен={obj.get('active', True)}).")
         return
 
+    if action == "report":
+        week_id = reports.current_week_id()
+        if rest.lower() == "send":
+            bot = message.bot
+            if bot is None:
+                await message.answer("Bot instance недоступен.")
+                return
+            res = await reports.send_weekly_reports(bot, redis_conn, force=True, commit=True)
+            await message.answer(
+                f"📤 Отчёты {week_id} отправлены: партнёрам {res['partners']}, админу {res['admin']}."
+            )
+            return
+        rows = await reports.compute_weekly_rows(redis_conn)
+        if rest:
+            matched = [row for row in rows if row["offer"]["id"] == rest]
+            if not matched:
+                await message.answer(f"Оффер {rest!r} не найден.")
+                return
+            await message.answer(reports.format_partner_report(matched[0], week_id), parse_mode="HTML")
+            return
+        await message.answer(reports.format_admin_digest(rows, week_id), parse_mode="HTML")
+        return
+
     # list (по умолчанию)
     all_offers = await offers.list_offers(redis_conn)
     cpa_stats = await cpa.get_stats(redis_conn)
@@ -115,10 +138,11 @@ async def cmd_offers(message: Message, command: CommandObject, redis_conn):
             )
     if cpa_stats:
         lines.append("\n🧭 CPA-статистика:")
+        nets = cpa.network_ids()
         for cid, st in cpa_stats.items():
-            clicks = " · ".join(f"{n}: {st[n]}" for n in cpa.NETWORKS if st.get(n))
+            clicks = " · ".join(f"{n}: {st[n]}" for n in nets if st.get(n))
             lines.append(f"• <b>{esc(cid)}</b>: 👁 {st['views']}" + (f" · {clicks}" if clicks else ""))
-    lines.append("\n/offers toggle <id> · /offers add <json> · /offers del <id>")
+    lines.append("\n/offers toggle <id> · /offers add <json> · /offers del <id> · /offers report [id|send]")
     await message.answer("\n".join(lines), parse_mode="HTML")
 
 
@@ -205,7 +229,7 @@ async def cpa_action(callback: CallbackQuery, lang_code: str, redis_conn):
     await callback.answer()
     msg = _msg_of(callback)
     if msg is not None:
-        label = get_string(f"cpa_btn_{network}", lang=lang_code)
+        label = cpa.label_for(network, lang_code)
         open_txt = get_string("cpa_open_link", lang=lang_code)
         btn = InlineKeyboardButton(text=f"{label} · {open_txt}", url=url)
         await msg.answer(

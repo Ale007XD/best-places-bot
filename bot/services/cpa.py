@@ -1,10 +1,12 @@
 # bot/services/cpa.py
 """
-Автоматический CPA-слой (Спринт 3): Travelpayouts (Tripster, Klook, Airalo) + GetYourGuide.
+Декларативный CPA-слой: все сети, шаблоны URL, promo_id и порядок задаются в bot/data/cpa.json
+без хардкода названий сетей в Python.
 
-Ссылки строятся по городу точки поиска (через specialties.detect_city) с обязательной UTM-разметкой
-и партнёрскими маркерами из .env. Если маркеры не заданы — CPA-блок не показывается вовсе
-(никаких «пустых» или немонетизированных ссылок).
+Поддерживаемые режимы сети (поле mode в cpa.json):
+  - "direct"       — прямая партнёрка (env-переменная из direct_env → query-параметр direct_param)
+  - "tp"           — Travelpayouts (short_url с ?sub_id= или tp.media/r с tp_promo_id + marker + trs)
+  - "direct_or_tp" — прямая партнёрка, если задан direct_env, иначе Travelpayouts
 
 Счётчики Redis (не протухают):
   cpa:views:{city_id}
@@ -16,7 +18,7 @@ import logging
 from functools import lru_cache
 from pathlib import Path
 from typing import Any
-from urllib.parse import urlencode
+from urllib.parse import parse_qsl, quote, urlencode, urlsplit, urlunsplit
 
 from redis.exceptions import RedisError
 
@@ -27,14 +29,29 @@ from bot.services.translator import get_string
 logger = logging.getLogger(__name__)
 
 DATA_PATH = Path(__file__).resolve().parent.parent / "data" / "cpa.json"
-NETWORKS = ("tripster", "gyg", "klook", "airalo")
 
 
 @lru_cache(maxsize=1)
 def load() -> dict[str, Any]:
     if not DATA_PATH.exists():
-        return {"cities": {}}
+        return {"networks": {}, "cities": {}}
     return json.loads(DATA_PATH.read_text(encoding="utf-8"))
+
+
+def network_ids() -> tuple[str, ...]:
+    """Список всех объявленных CPA-сетей из cpa.json."""
+    return tuple((load().get("networks") or {}).keys())
+
+
+def label_for(network: str, lang: str) -> str:
+    """Подпись кнопки сети: локаль по label_key либо label_ru / label_en из cpa.json."""
+    cfg = (load().get("networks") or {}).get(network) or {}
+    key = cfg.get("label_key")
+    if key:
+        return get_string(key, lang=lang)
+    if lang == "ru":
+        return str(cfg.get("label_ru") or cfg.get("label_en") or network)
+    return str(cfg.get("label_en") or cfg.get("label_ru") or network)
 
 
 def _utm(city_id: str, network: str) -> dict[str, str]:
@@ -46,14 +63,31 @@ def _utm(city_id: str, network: str) -> dict[str, str]:
     }
 
 
-def _tp_wrap(target_url: str, marker: str, network: str, sub_id: str) -> str | None:
-    """Обёртка редиректа Travelpayouts: promo_id (p) и redirect_url читаются из bot/data/cpa.json."""
+def _append_query(url: str, extra: dict[str, Any]) -> str:
+    parts = urlsplit(url)
+    pairs = dict(parse_qsl(parts.query, keep_blank_values=True))
+    for k, v in extra.items():
+        if v is not None and v != "":
+            pairs[k] = str(v)
+    return urlunsplit((parts.scheme, parts.netloc, parts.path, urlencode(pairs), parts.fragment))
+
+
+def _render_template(template: str, city_id: str, city: dict[str, Any]) -> str:
+    vals = {
+        "city_id": quote(city_id, safe=""),
+        "country": quote(str(city.get("country") or "vietnam"), safe=""),
+        "name_en": quote(str(city.get("name_en") or city_id), safe=""),
+        "tripster_slug": quote(str(city.get("tripster_slug") or city_id), safe=""),
+        "gyg_query": quote(str(city.get("gyg_query") or city.get("name_en") or city_id), safe=""),
+        "klook_slug": quote(str(city.get("klook_slug") or city_id), safe=""),
+    }
+    return template.format(**vals)
+
+
+def _tp_wrap(target_url: str, marker: str, promo_id: int, sub_id: str) -> str | None:
     tp_cfg = load().get("travelpayouts") or {}
-    promo_id = (tp_cfg.get("promo_ids") or {}).get(network)
-    if not promo_id:
-        return None
     redirect_url = str(tp_cfg.get("redirect_url") or "").strip()
-    if not redirect_url:
+    if not redirect_url or not promo_id:
         return None
     params: dict[str, Any] = {"marker": marker, "p": promo_id, "u": target_url, "sub_id": sub_id}
     trs = (settings.CPA_TRAVELPAYOUTS_TRS or "").strip()
@@ -63,40 +97,40 @@ def _tp_wrap(target_url: str, marker: str, network: str, sub_id: str) -> str | N
 
 
 def build_url(city_id: str, network: str) -> str | None:
-    """Партнёрская ссылка с UTM для города и сети, или None если маркер или promo_id не задан."""
-    city = load().get("cities", {}).get(city_id)
-    if not city:
+    """Партнёрская ссылка с UTM для города и сети по конфигу cpa.json, или None если не настроена."""
+    data = load()
+    city = (data.get("cities") or {}).get(city_id)
+    cfg = (data.get("networks") or {}).get(network)
+    if not city or not cfg:
         return None
+
+    mode = str(cfg.get("mode") or "tp")
+    sub_id = f"{city_id}_{network}"
     utm = _utm(city_id, network)
+
+    # 1. Прямая партнёрка (если режим direct / direct_or_tp и задана env-переменная)
+    direct_env = str(cfg.get("direct_env") or "").strip()
+    direct_val = str(getattr(settings, direct_env, "") or "").strip() if direct_env else ""
+    template = str(cfg.get("url_template") or "").strip()
+    if direct_val and mode in ("direct", "direct_or_tp") and template:
+        direct_param = str(cfg.get("direct_param") or "ref")
+        base = _render_template(template, city_id, city)
+        return _append_query(base, {direct_param: direct_val, **utm})
+
+    if mode == "direct":
+        return None
+
+    # 2. Короткая ссылка Travelpayouts (tp.st/...) из cpa.json + динамический sub_id
+    short_url = str(cfg.get("short_url") or "").strip()
+    if short_url:
+        return _append_query(short_url, {"sub_id": sub_id})
+
+    # 3. Стандартный редирект Travelpayouts (tp.media/r?marker=...&p=...&u=...)
     tp_marker = (settings.CPA_TRAVELPAYOUTS_MARKER or "").strip()
-    gyg_id = (settings.CPA_GYG_PARTNER_ID or "").strip()
-    airalo_ref = (settings.CPA_AIRALO_REF or "").strip()
-
-    if network == "tripster" and tp_marker:
-        slug = city.get("tripster_slug") or city_id
-        base = f"https://experience.tripster.ru/experience/{slug}/?{urlencode(utm)}"
-        return _tp_wrap(base, tp_marker, "tripster", f"{city_id}_tripster")
-
-    if network == "gyg" and gyg_id:
-        q = urlencode({"q": city.get("gyg_query") or city["name_en"], "partner_id": gyg_id, **utm})
-        return f"https://www.getyourguide.com/s/?{q}"
-
-    if network == "klook" and tp_marker:
-        slug = city.get("klook_slug") or city_id
-        base = f"https://www.klook.com/en-US/city/{slug}/?{urlencode(utm)}"
-        return _tp_wrap(base, tp_marker, "klook", f"{city_id}_klook")
-
-    if network == "airalo" and (airalo_ref or tp_marker):
-        country = city.get("country") or "vietnam"
-        params = dict(utm)
-        if airalo_ref:
-            params["ref"] = airalo_ref
-        base = f"https://www.airalo.com/{country}-esim?{urlencode(params)}"
-        return (
-            _tp_wrap(base, tp_marker, "airalo", f"{city_id}_airalo")
-            if tp_marker and not airalo_ref
-            else base
-        )
+    promo_id = int(cfg.get("tp_promo_id") or 0)
+    if tp_marker and promo_id > 0 and template:
+        base = _append_query(_render_template(template, city_id, city), utm)
+        return _tp_wrap(base, tp_marker, promo_id, sub_id)
 
     return None
 
@@ -107,21 +141,26 @@ def links_for_point(lat: float, lon: float, lang: str) -> dict[str, Any] | None:
     if not city:
         return None
     cid = city["id"]
-    city_cfg = load().get("cities", {}).get(cid)
+    data = load()
+    city_cfg = (data.get("cities") or {}).get(cid)
     if not city_cfg:
         return None
 
-    # Для русскоязычных приоритет: Tripster → Airalo → GYG/Klook; для остальных: GYG → Klook → Airalo
-    order = ("tripster", "airalo", "gyg", "klook") if lang == "ru" else ("gyg", "klook", "airalo", "tripster")
+    order_cfg = data.get("order") or {}
+    order = order_cfg.get(lang) or order_cfg.get("default") or list(network_ids())
+    nets = data.get("networks") or {}
     items: list[dict[str, str]] = []
     for net in order:
+        cfg = nets.get(net) or {}
+        if lang in (cfg.get("exclude_langs") or ()):
+            continue
         url = build_url(cid, net)
         if not url:
             continue
         items.append(
             {
                 "network": net,
-                "label": get_string(f"cpa_btn_{net}", lang=lang),
+                "label": label_for(net, lang),
                 "data": f"cpa:{cid}:{net}",
                 "url": url,
             }
@@ -159,19 +198,22 @@ async def get_stats(r) -> dict[str, dict[str, int]]:
     """Сводка CPA по всем городам с ненулевыми показами или кликами."""
     if r is None:
         return {}
-    cities = list(load().get("cities", {}))
+    cities = list(load().get("cities") or {})
+    nets = network_ids()
+    if not cities or not nets:
+        return {}
     async with r.pipeline(transaction=False) as pipe:
         for cid in cities:
             pipe.get(f"cpa:views:{cid}")
-            for net in NETWORKS:
+            for net in nets:
                 pipe.get(f"cpa:clicks:{cid}:{net}")
         rows = await pipe.execute()
-    step = 1 + len(NETWORKS)
+    step = 1 + len(nets)
     out: dict[str, dict[str, int]] = {}
     for i, cid in enumerate(cities):
         chunk = rows[i * step : (i + 1) * step]
         views = int(chunk[0] or 0)
-        clicks = {net: int(chunk[1 + j] or 0) for j, net in enumerate(NETWORKS)}
+        clicks = {net: int(chunk[1 + j] or 0) for j, net in enumerate(nets)}
         if views or any(clicks.values()):
             out[cid] = {"views": views, **clicks}
     return out

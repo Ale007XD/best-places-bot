@@ -1,11 +1,76 @@
 {
-  "schema": "cpa/1",
+  "schema": "cpa/2",
   "travelpayouts": {
-    "redirect_url": "https://tp.media/r",
-    "promo_ids": {
-      "tripster": 652,
-      "klook": 4110,
-      "airalo": 8310
+    "redirect_url": "https://tp.media/r"
+  },
+  "order": {
+    "ru": ["airalo", "gettransfer", "yesim", "tripster", "gyg", "tiqets", "klook"],
+    "default": ["airalo", "gettransfer", "tiqets", "gyg", "yesim", "klook"]
+  },
+  "networks": {
+    "airalo": {
+      "mode": "direct_or_tp",
+      "direct_env": "CPA_AIRALO_REF",
+      "direct_param": "ref",
+      "tp_promo_id": 8310,
+      "short_url": "",
+      "url_template": "https://www.airalo.com/{country}-esim",
+      "label_key": "cpa_btn_airalo",
+      "label_ru": "📶 eSIM",
+      "label_en": "📶 eSIM"
+    },
+    "gettransfer": {
+      "mode": "tp",
+      "tp_promo_id": 0,
+      "short_url": "",
+      "url_template": "https://gettransfer.com/en/directions/{country}",
+      "label_ru": "🚕 Трансфер",
+      "label_en": "🚕 Transfer"
+    },
+    "yesim": {
+      "mode": "tp",
+      "tp_promo_id": 0,
+      "short_url": "",
+      "url_template": "https://yesim.app/country/{country}/",
+      "label_ru": "📱 Yesim eSIM",
+      "label_en": "📱 Yesim eSIM"
+    },
+    "tiqets": {
+      "mode": "tp",
+      "tp_promo_id": 0,
+      "short_url": "",
+      "url_template": "https://www.tiqets.com/en/search?q={name_en}",
+      "label_ru": "🎟 Билеты",
+      "label_en": "🎟 Tickets"
+    },
+    "gyg": {
+      "mode": "direct",
+      "direct_env": "CPA_GYG_PARTNER_ID",
+      "direct_param": "partner_id",
+      "url_template": "https://www.getyourguide.com/s/?q={gyg_query}",
+      "label_key": "cpa_btn_gyg",
+      "label_ru": "🎟 Туры GYG",
+      "label_en": "🎟 Tours"
+    },
+    "tripster": {
+      "mode": "tp",
+      "tp_promo_id": 652,
+      "short_url": "",
+      "url_template": "https://experience.tripster.ru/experience/{tripster_slug}/",
+      "label_key": "cpa_btn_tripster",
+      "label_ru": "🧭 Экскурсии",
+      "label_en": "🧭 Tripster"
+    },
+    "klook": {
+      "mode": "direct_or_tp",
+      "direct_env": "CPA_KLOOK_AID",
+      "direct_param": "aid",
+      "tp_promo_id": 4110,
+      "short_url": "",
+      "url_template": "https://www.klook.com/en-US/city/{klook_slug}/",
+      "label_key": "cpa_btn_klook",
+      "label_ru": "🎫 Klook",
+      "label_en": "🎫 Klook"
     }
   },
   "cities": {

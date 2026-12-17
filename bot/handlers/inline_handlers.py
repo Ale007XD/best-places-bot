@@ -39,14 +39,14 @@ from redis.exceptions import RedisError
 
 from bot.config import settings
 from bot.handlers import account_handlers as acc
-from bot.services import cards, specialties
+from bot.services import cards, offers, specialties
 from bot.services.translator import get_string
 from bot.utils import geocoder, links
 from bot.utils.attribution import attribution
 from bot.utils.geospatial import calculate_distance, fmt_distance
 from bot.utils.places_service import SearchUnavailable, search_places
 from bot.utils.querytools import parse_query, snap_radius
-from bot.utils.textfmt import clean, truncate
+from bot.utils.textfmt import clean, esc, truncate
 from bot.utils.textnorm import matches as text_matches
 
 logger = logging.getLogger(__name__)
@@ -184,6 +184,60 @@ def _matches(place: dict, needles: tuple[str, ...], spellings: tuple[str, ...] =
     return text_matches(f"{clean(place.get('name'))} {clean(place.get('primary_type'))}", needles, spellings)
 
 
+def _result_for_offer(
+    offer: dict, dist_m: int, lang: str, bot_username: str
+) -> InlineQueryResultArticle:
+    """Слот 3 («Inline-закреп»): первый пункт inline-выдачи с обязательной пометкой «Реклама»."""
+    def _(key: str) -> str:
+        return get_string(key, lang=lang)
+
+    title = offers.offer_title(offer, lang) or offer["id"]
+    text = offers.offer_text(offer, lang)
+    promo = clean(offer.get("promo_code") or "")
+    ad_label = _("ad_label")
+    desc_parts = [f"🚶 {dist_m} {_('unit_m')}"]
+    if text:
+        desc_parts.append(text)
+    if promo:
+        desc_parts.append(f"🎁 {promo}")
+
+    map_url = offers.offer_map_url(offer)
+    contact_url = offer["url"]
+    lines = [f"<b>📢 {esc(title)} · {dist_m} {esc(_('unit_m'))}</b> <i>({esc(ad_label)})</i>"]
+    if text:
+        lines.append(esc(text))
+    if promo:
+        lines.append(f"🎁 {esc(_('ad_promo_label'))}: <code>{esc(promo)}</code>")
+    body = "<blockquote>" + "\n".join(lines) + "</blockquote>"
+
+    buttons = [
+        InlineKeyboardButton(text=_("ad_btn_route"), url=map_url),
+        InlineKeyboardButton(text=_("ad_btn_contact"), url=contact_url),
+    ]
+    if bot_username:
+        buttons.append(InlineKeyboardButton(text=_("inline_open_in_bot"), url=f"https://t.me/{bot_username}"))
+
+    return InlineQueryResultArticle(
+        id=f"ad-{hashlib.md5(offer['id'].encode()).hexdigest()[:16]}",
+        title=f"📢 {title} ({ad_label})",
+        description=" · ".join(desc_parts),
+        input_message_content=InputTextMessageContent(
+            message_text=body,
+            parse_mode="HTML",
+            link_preview_options=LinkPreviewOptions(is_disabled=True),
+        ),
+        reply_markup=InlineKeyboardMarkup(inline_keyboard=[buttons]),
+    )
+
+
+async def _pick_inline_offer(redis_conn, lat: float, lon: float) -> tuple[dict, int] | None:
+    try:
+        all_offers = await offers.list_offers(redis_conn)
+    except Exception:  # noqa: BLE001 — оффер никогда не должен ломать inline-выдачу
+        return None
+    return offers.pick_inline_pin(all_offers, lat, lon)
+
+
 @router.inline_query()
 async def on_inline(
     query: InlineQuery, bot: Bot, lang_code: str, redis_conn, analytics=None
@@ -306,4 +360,10 @@ async def on_inline(
         _result_for(p, lang_code, lat, lon, ref, bot_username, credit, rich=use_rich)
         for p in nearest
     ]
+    if not text:
+        pinned = await _pick_inline_offer(redis_conn, lat, lon)
+        if pinned is not None:
+            off, dist_m = pinned
+            results.insert(0, _result_for_offer(off, dist_m, lang_code, bot_username))
+            await offers.track_view(redis_conn, off["id"])
     await reply(results, cache=30 if from_user_location else 60)

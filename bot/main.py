@@ -14,7 +14,7 @@ from bot.handlers import (
     user_handlers,
 )
 from bot.middlewares.i18n import I18nMiddleware
-from bot.services import bot_profile
+from bot.services import bot_profile, reports
 from bot.utils.analytics import Analytics
 from bot.utils.http import close_client
 
@@ -60,11 +60,17 @@ async def main():
 
     await bot_profile.apply(bot)  # меню команд и описания — из bot/data/bot_profile.json
 
+    report_task: asyncio.Task | None = None
+    if settings.PARTNER_REPORT_ENABLED:
+        report_task = asyncio.create_task(reports.weekly_report_loop(bot, redis_conn))
+
     try:
         await bot.delete_webhook(drop_pending_updates=True)
         logger.info("Запуск бота...")
         await dp.start_polling(bot)
     finally:
+        if report_task is not None:
+            report_task.cancel()
         await bot.session.close()
         await close_client()
         await redis_conn.aclose()

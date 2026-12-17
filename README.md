@@ -163,17 +163,19 @@ scripts/ai/                 # ИИ-конвейеры на OpenRouter: объя�
 
 - **Слот 1 «Партнёр рядом»** — компактная цитата под выдачей (`<hr/><blockquote>…<mark>промокод</mark><cite>Реклама</cite></blockquote>`) и 2 широкие кнопки (`🗺 Маршрут`, `💬 Написать`).
 - **Слот 2 «Специалити-блок»** — рекомендация партнёра внутри свёрнутого блока «Что попробовать здесь» для конкретного блюда (`dish_ids`).
+- **Слот 3 «Inline-закреп»** (`slot="inline"` или туристические категории `exchange/sim/transfer/rental`) — первый пункт inline-выдачи `@бота` с пометкой `Реклама`, маршрутом, контактом и учётом `ad:views`.
 - **Спонсорская карточка в топ-3 (`slot="top3"`)** — закреплённый блок партнёра вверху Rich-карточки (не дублируется в Слоте 1).
 - **Купон за голос `👍`** (`coupon_on_vote: true`) — после новой отметки «был здесь» бот присылает промокод ближайшего партнёра (не чаще 1 раза в сутки на пару пользователь+оффер).
+- **Еженедельные авто-отчёты (`bot/services/reports.py`)** — считает недельные дельты и CTR по снапшотам `ad:snap:{id}` и шлёт отчёт партнёру (если задан `partner_chat_id`) и сводку админу. Включается флагом `PARTNER_REPORT_ENABLED=true` (день/час — `PARTNER_REPORT_WEEKDAY` / `PARTNER_REPORT_HOUR`), ручной запуск: `/offers report [id | send]`.
 
 Управление без редеплоя (админ): `/offers` (список + просмотры/клики/маршруты/промо/CTR + CPA-сводка),
-`/offers add <json>`, `/offers toggle <id>`, `/offers del <id>`. Прайс-лист и шаблон отчёта для партнёров — в `docs/sales/`.
+`/offers add <json>`, `/offers toggle <id>`, `/offers del <id>`, `/offers report [id | send]`. Прайс-лист и шаблон отчёта для партнёров — в `docs/sales/`.
 
-### 2. CPA-слой (`bot/data/cpa.json`, `bot/services/cpa.py`)
+### 2. Декларативный CPA-слой (`bot/data/cpa.json`, `bot/services/cpa.py`)
 
-Автоматические партнёрские ссылки с UTM по городу поиска (10 городов ЮВА: Нячанг, Дананг, Фукуок, Пхукет, Фанранг, Фантьет, Ханой, Хошимин, Хойан, Далат): **Travelpayouts** (Tripster `p=652`, Klook `p=4110`, Airalo `p=8310`) и **GetYourGuide**.
+Все сети, шаблоны URL, `tp_promo_id`, короткие ссылки `short_url` (`tp.st/...` с динамическим `sub_id`) и порядок вывода задаются декларативно в `bot/data/cpa.json` (схема `cpa/2`, без хардкода сетей в Python) для 10 городов ЮВА: **Airalo**, **GetTransfer**, **Yesim**, **Tiqets**, **GetYourGuide**, **Tripster**, **Klook**.
 
-- Включается только при заданных маркерах в `.env` (`CPA_TRAVELPAYOUTS_MARKER`, опционально `CPA_TRAVELPAYOUTS_TRS`, `CPA_GYG_PARTNER_ID`, `CPA_AIRALO_REF`). Если маркеры пустые — блок в карточках не рендерится.
+- Включается только при заданных маркерах в `.env` (`CPA_TRAVELPAYOUTS_MARKER`, `CPA_TRAVELPAYOUTS_TRS`, `CPA_GYG_PARTNER_ID`, `CPA_AIRALO_REF`, `CPA_KLOOK_AID`) или заполненном `short_url` в `cpa.json`.
 - Все клики идут через callback `cpa:<city>:<network>` → инкремент в Redis (`cpa:views:*`, `cpa:clicks:*`) → прямая UTM-ссылка.
 
 ### 3. Telegram Stars, серия и рефералы
