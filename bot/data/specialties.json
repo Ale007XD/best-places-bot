@@ -79,8 +79,8 @@
           "title_ru": "Бань Кан (мини-оладьи в глиняных формах)",
           "title_local": "Bánh căn",
           "title_ascii": "banh can",
-          "short_desc": "Небольшие рисовые лепёшки, приготовленные в круглых глиняных формах; в качестве начинки используют, например, перепелиное яйцо, креветки или кальмара.",
-          "how_to_eat": "Ешьте горячими с соусом для макания; в некоторых вариантах к ним подают зелёное манго и дополнительные топпинги.",
+          "short_desc": "Лёгкие пористые рисовые лепёшки из глиняных форм без масла на углях; нячангская версия регионального блюда с акцентом на свежие морепродукты (креветки, мелкий кальмар, осьминог), яйцо или говядину.",
+          "how_to_eat": "Ешьте горячими с тёртым зелёным манго, макая в сладковато-острый рыбный соус (nước mắm) или ферментированный анчоусный mắm nêm.",
           "search_tokens": [
             "banh can",
             "banh can nha trang",
@@ -93,16 +93,17 @@
           ],
           "verified": false,
           "title_en": "Banh Can Nha Trang (mini clay-mold rice cakes)",
-          "short_desc_en": "Small round rice-flour cakes baked in terracotta molds over charcoal, topped with quail egg, shrimp or squid, with dipping sauce.",
-          "how_to_eat_en": "Eat hot off the griddle and dip into the accompanying fish sauce-based dip.",
+          "short_desc_en": "Light, airy rice-flour cakes baked oil-free in clay molds over charcoal; Nha Trang's coastal take on the regional dish focuses on fresh shrimp, baby squid or octopus, plus egg or beef.",
+          "how_to_eat_en": "Eat piping hot with shredded green mango, dipping into sweet-spicy fish sauce (nước mắm) or fermented anchovy sauce (mắm nêm).",
           "sources": [
             "https://sinhcafe.com/food-in-nha-trang",
-            "https://nhatrang.intercontinental.com/travel-guide/nha-trang-street-food/"
+            "https://vietnamnet.vn/dac-san-nha-trang-an-ca-chuc-cai-moi-no-chu-quan-ban-hon-1000-caingay-732428.html",
+            "https://bazantravel.com/banh-can-nha-trang/"
           ],
           "venue_tokens": [
             "banh can"
           ],
-          "locality_type": "city_specialty"
+          "locality_type": "regional"
         },
         {
           "id": "banh_xeo_muc_nha_trang",
@@ -786,8 +787,8 @@
           "title_ru": "Бань Кан по-фанрангски",
           "title_local": "Bánh căn Phan Rang",
           "title_ascii": "banh can phan rang",
-          "short_desc": "Небольшие рисовые лепёшки из глиняных форм с начинками, например яйцом или морепродуктами; подача и соусы различаются.",
-          "how_to_eat": "Ешьте горячими со свежей зеленью и тёртым зелёным манго, макая в один из местных соусов — рыбный, арахисовый или анчоусный.",
+          "short_desc": "Историческая родина блюда (наследие Чампы): более плотные и хрустящие рисовые лепёшки из глиняных форм — «пустые» (bánh căn không), с яйцом или с морепродуктами, которые часто подают отдельно.",
+          "how_to_eat": "Главная фишка — смешать в миске рыбный, арахисовый, mắm nêm и бульон тушёной рыбы (cá kho), раскрошить туда лепёшки и есть ложкой.",
           "search_tokens": [
             "banh can phan rang",
             "banh can",
@@ -800,8 +801,8 @@
           ],
           "verified": true,
           "title_en": "Banh Can Phan Rang (mini clay-mold rice cakes)",
-          "short_desc_en": "Small rice-flour cakes baked in clay molds over charcoal with quail egg, squid or shrimp, served with local dipping sauces.",
-          "how_to_eat_en": "Eat hot with fresh herbs, shredded green mango and the local dipping sauces (fish sauce, peanut or anchovy).",
+          "short_desc_en": "The dish's Champa-era birthplace: denser, crispier clay-mold rice cakes, often plain (bánh căn không) or with egg, shrimp or squid served inside or on the side.",
+          "how_to_eat_en": "Mix fish sauce, peanut sauce, mắm nêm and braised fish broth (cá kho) in a bowl, crumble the hot cakes in, and eat with a spoon.",
           "sources": [
             "https://bazantravel.com/dac-san-phan-rang-ninh-thuan",
             "https://www.vietnambooking.com/tin-combo/top-15-mon-dac-san-ninh-thuan-noi-danh-voi-du-khach.html"
@@ -809,7 +810,7 @@
           "venue_tokens": [
             "banh can"
           ],
-          "locality_type": "regional"
+          "locality_type": "city_origin"
         },
         {
           "id": "thit_cuu_phan_rang",
@@ -1807,8 +1808,8 @@
           "title_ru": "Бань Кан Далат (рисовые оладьи из глиняных форм)",
           "title_local": "Bánh căn Đà Lạt",
           "title_ascii": "banh can da lat",
-          "short_desc": "Небольшие рисовые оладьи, запечённые в глиняных формах на углях с перепелиным или куриным яйцом, говядиной или морепродуктами.",
-          "how_to_eat": "Ешьте горячими на завтрак или перекус, обмакивая в тёплый рыбный соус с зелёным луком и фрикадельками или в соус мам нем.",
+          "short_desc": "Пришедшие с побережья рисовые лепёшки из глиняных форм стали хитом прохладного Далата: обычно с перепелиным, куриным или утиным яйцом, реже с говядиной — подают с пылу с жару.",
+          "how_to_eat": "Ешьте горячими на завтрак или перекус в миске с горячим рыбным соусом, зелёным луком и фрикадельками (xíu mại) — или с соусом mắm nêm.",
           "search_tokens": [
             "banh can da lat",
             "bánh căn đà lạt",
@@ -1823,16 +1824,17 @@
           ],
           "verified": false,
           "title_en": "Da Lat Banh Can (mini clay-pan rice pancakes)",
-          "short_desc_en": "Bite-sized rice-flour pancakes cooked over charcoal in terracotta molds with quail or chicken egg; a street-food staple of Da Lat that originated in neighboring regions.",
-          "how_to_eat_en": "Enjoy hot for breakfast by dipping the pancakes into scallion fish sauce or fermented anchovy dipping sauce.",
+          "short_desc_en": "Originally from the south-central coast, these piping-hot clay-mold rice cakes are a beloved cool-weather staple in Da Lat, filled mostly with quail, chicken or duck egg (sometimes beef).",
+          "how_to_eat_en": "Eat piping hot in a bowl of warm scallion fish sauce with pork meatballs (xíu mại), or dip into fermented anchovy sauce (mắm nêm).",
           "sources": [
             "https://rewrew.vn/blog/20-best-dishes-to-eat-in-da-lat-vietnam/",
-            "https://vnexpress.net/chu-de/banh-trang-nuong-da-lat-3853"
+            "https://mia.vn/cam-nang-du-lich/banh-can-da-lat-top-nhung-quan-ngon-nhat-tai-thanh-pho-suong-mu-1343",
+            "https://bazantravel.com/banh-can-da-lat/"
           ],
           "venue_tokens": [
             "banh can"
           ],
-          "locality_type": "regional"
+          "locality_type": "local_favorite"
         },
         {
           "id": "banh_uot_long_ga_da_lat",

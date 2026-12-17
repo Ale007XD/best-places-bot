@@ -618,9 +618,8 @@ def dishes_block(
     summary = f"🍜 {get_string('rich_try_here', lang=lang)}: {', '.join(names[:3])}"
     summary += "…" if len(names) > 3 else ""
     items = []
-    by_id: dict[str, dict[str, Any]] = {}
+    by_id: dict[str, dict[str, Any]] = {d["id"]: d for d in dishes}
     for d in dishes[:5]:
-        by_id[d["id"]] = d
         cb = f"{specialties.DISH_PREFIX}{city['id']}:{d['id']}"
         local = truncate(clean(d["title_local"]), 28)
         alt = clean(d["title_ru"] if ru else d.get("title_en") or d["title_ru"])
