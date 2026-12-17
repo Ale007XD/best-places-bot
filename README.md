@@ -30,8 +30,8 @@ curl -s "https://places-api.foursquare.com/places/search?ll=10.7769,106.7009&rad
   -H "Authorization: Bearer $FSQ_API_KEY" -H "X-Places-Api-Version: 2025-06-17"
 ```
 
-Команды бота: `/start`, `/me`, `/buy`, `/language`, `/paysupport`, `/terms`, `/deleteme`.  
-Админ (`ADMIN_ID`): `/offers` (реестр B2B-офферов и CPA-статистика), `/layout` (`smart | rich | classic | compact`), `/money` (монетизация и лимиты), `/diag` (проверка сервисов), `/stats` (метрики и `p95`), `/feedback`, `/refund <charge_id>`, `/closed` и `/unhide <place_id>`.
+Команды бота: `/start`, `/me`, `/buy`, `/language`, `/paysupport`, `/terms`, `/deleteme`, `/feedback`.  
+Админ (`ADMIN_ID`): `/admin` (интерактивная справка по всем админ-командам и серверному CLI + персональное `/` меню), `/offers` (реестр B2B-офферов, CPA-статистика и отчёты), `/layout` (`smart | rich | classic | compact`), `/money` (монетизация и лимиты), `/diag` (проверка сервисов), `/stats` (метрики и `p95`), `/refund <charge_id>`, `/closed` и `/unhide <place_id>`.
 
 ---
 
@@ -47,14 +47,17 @@ bot/
 │   ├── specialties.json    # словарь «что попробовать здесь»
 │   ├── offers.json         # статический реестр B2B-офферов (слоты 1–2, top3, купоны)
 │   ├── cpa.json            # справочник городов для CPA (Tripster, Klook, Airalo, GYG)
+│   ├── admin_commands.json # декларативный реестр админ-команд и CLI-шпаргалки
 │   └── bot_profile.json    # меню команд и описания бота по языкам (применяются при старте)
 ├── handlers/
-│   ├── user_handlers.py      # диалог, экран параметров, поиск, /layout, /feedback, /stats
-│   ├── account_handlers.py   # /me, /buy, paywall, оплата Stars, /refund, /money
+│   ├── user_handlers.py      # диалог, экран параметров, поиск, /feedback, /stats
+│   ├── account_handlers.py   # /me, /buy, paywall, оплата Stars, /layout, /diag, /money, /refund, /closed, /unhide
+│   ├── admin_handlers.py     # /admin [команда | cli] и inline-навигация ah:*
 │   ├── community_handlers.py # отметки 👍/👎, widget_query, жалобы «🚫 Закрыто», купон за 👍
-│   ├── offers_handlers.py    # /offers (list|add|toggle|del) и трекинг кликов ad:* / cpa:*
+│   ├── offers_handlers.py    # /offers (list|add|toggle|del|report) и трекинг кликов ad:* / cpa:*
 │   └── inline_handlers.py    # @бот в любом чате
 ├── services/
+│   ├── admin_help.py       # справка /admin, валидатор admin_commands.json, персональное `/` меню
 │   ├── cards.py            # Rich Messages (Bot API 10.3), HTML-виджет (10.4), classic/compact
 │   ├── results_view.py     # единая view-модель выдачи (места, блюда, офферы, CPA)
 │   ├── offers.py           # подбор B2B-слотов, валидация, Redis-счётчики без TTL

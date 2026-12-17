@@ -1,0 +1,268 @@
+{
+  "schema_version": "1.0",
+  "groups": [
+    {
+      "id": "diag",
+      "title": "📡 Диагностика и метрики"
+    },
+    {
+      "id": "ui_money",
+      "title": "🎛 Выдача и монетизация"
+    },
+    {
+      "id": "ads",
+      "title": "📢 Реклама и партнёры"
+    },
+    {
+      "id": "moderation",
+      "title": "🛡 Модерация мест"
+    }
+  ],
+  "commands": [
+    {
+      "command": "admin",
+      "group": "diag",
+      "menu_desc": "Справка по админ-командам",
+      "summary": "интерактивная справка по всем админ-командам и CLI",
+      "usage": "/admin [команда | cli]",
+      "subcommands": [
+        {
+          "cmd": "/admin",
+          "desc": "сводка всех команд по разделам с кнопками"
+        },
+        {
+          "cmd": "/admin <команда>",
+          "desc": "подробная справка, подкоманды и примеры для копирования"
+        },
+        {
+          "cmd": "/admin cli",
+          "desc": "шпаргалка по серверным CLI-командам (Docker / Overpass / кэш)"
+        }
+      ],
+      "examples": [
+        "/admin",
+        "/admin offers",
+        "/admin cli"
+      ],
+      "notes": [
+        "Видно только ADMIN_ID; обычным пользователям команда не отвечает."
+      ]
+    },
+    {
+      "command": "stats",
+      "group": "diag",
+      "menu_desc": "Метрики дня, кэш, p95 и Stars",
+      "summary": "DAU, поиски, кэш, ошибки провайдеров, latency avg/p95, Stars",
+      "usage": "/stats",
+      "examples": [
+        "/stats"
+      ],
+      "notes": [
+        "Считает агрегаты за текущие сутки UTC в Redis (без персональных данных)."
+      ]
+    },
+    {
+      "command": "diag",
+      "group": "diag",
+      "menu_desc": "Проверка Redis, Overpass, Geoapify, FSQ",
+      "summary": "живая проверка Redis, Telegram, FSQ, Geoapify, Overpass, Nominatim",
+      "usage": "/diag [premium]",
+      "subcommands": [
+        {
+          "cmd": "/diag",
+          "desc": "бесплатная проверка всех сервисов и зеркал с временем ответа"
+        },
+        {
+          "cmd": "/diag premium",
+          "desc": "то же + проверка платных полей Foursquare (рейтинги/фото)"
+        }
+      ],
+      "examples": [
+        "/diag",
+        "/diag premium"
+      ],
+      "notes": [
+        "/diag premium тратит 1 платный Premium-вызов Foursquare."
+      ]
+    },
+    {
+      "command": "layout",
+      "group": "ui_money",
+      "menu_desc": "Режим карточек: smart/rich/classic/compact",
+      "summary": "переключение формата выдачи на лету (хранится в Redis)",
+      "usage": "/layout [smart | rich | classic | compact]",
+      "subcommands": [
+        {
+          "cmd": "/layout",
+          "desc": "показать текущий режим"
+        },
+        {
+          "cmd": "/layout smart",
+          "desc": "Rich для базовой + HTML-виджет для платной в ЛС (фолбэк на Rich)"
+        },
+        {
+          "cmd": "/layout rich",
+          "desc": "Rich Message с кнопками внутри блоков для всей выдачи"
+        },
+        {
+          "cmd": "/layout classic",
+          "desc": "заголовок + отдельные фото-карточки (алиас: cards)"
+        },
+        {
+          "cmd": "/layout compact",
+          "desc": "одно HTML-сообщение со сворачиваемыми цитатами"
+        }
+      ],
+      "examples": [
+        "/layout",
+        "/layout smart",
+        "/layout compact"
+      ],
+      "notes": [
+        "Настройка переживает перезапуск контейнера (Redis)."
+      ]
+    },
+    {
+      "command": "money",
+      "group": "ui_money",
+      "menu_desc": "Управление paywall и лимитами Stars",
+      "summary": "вкл/выкл paywall, дневной тизер и обход лимита для админа",
+      "usage": "/money [status | on | off | free <N> | exempt on|off]",
+      "subcommands": [
+        {
+          "cmd": "/money",
+          "desc": "текущий статус монетизации и лимитов"
+        },
+        {
+          "cmd": "/money on / off",
+          "desc": "включить или выключить paywall рейтингового слоя"
+        },
+        {
+          "cmd": "/money free <N>",
+          "desc": "задать число бесплатных рейтинговых поисков в день"
+        },
+        {
+          "cmd": "/money exempt on|off",
+          "desc": "off — чтобы тестировать paywall с аккаунта админа"
+        }
+      ],
+      "examples": [
+        "/money",
+        "/money off",
+        "/money free 3",
+        "/money exempt off"
+      ],
+      "notes": [
+        "Хранится в Redis, переживает перезапуск.",
+        "При /money off в /buy остаётся 100%-маржинальная Stars-косметика."
+      ]
+    },
+    {
+      "command": "refund",
+      "group": "ui_money",
+      "menu_desc": "Возврат Stars по charge_id",
+      "summary": "возврат платежа Telegram Stars по telegram_payment_charge_id",
+      "usage": "/refund <telegram_payment_charge_id>",
+      "examples": [
+        "/refund stx_example_charge_id"
+      ],
+      "notes": [
+        "Платёж ищется по ключу payment:<charge_id> в Redis.",
+        "Выданный товар (Pro/пакет/бейдж) автоматически НЕ отзывается."
+      ]
+    },
+    {
+      "command": "offers",
+      "group": "ads",
+      "menu_desc": "B2B-офферы, CPA-метрики и отчёты",
+      "summary": "реестр B2B-офферов без редеплоя, CPA-сводка и отчёты партнёрам",
+      "usage": "/offers [list | add <json> | toggle <id> | del <id> | report [id|send]]",
+      "subcommands": [
+        {
+          "cmd": "/offers",
+          "desc": "список офферов со статистикой (views/routes/clicks/promo/CTR) + CPA"
+        },
+        {
+          "cmd": "/offers add <json>",
+          "desc": "добавить/обновить оффер в Redis без редеплоя (с валидацией)"
+        },
+        {
+          "cmd": "/offers toggle <id>",
+          "desc": "включить или поставить на паузу (работает и для offers.json)"
+        },
+        {
+          "cmd": "/offers del <id>",
+          "desc": "удалить динамический оффер из Redis"
+        },
+        {
+          "cmd": "/offers report [id | send]",
+          "desc": "недельная сводка / отчёт по 1 офферу / ручная рассылка партнёрам"
+        }
+      ],
+      "examples": [
+        "/offers",
+        "/offers toggle nt-exch-01",
+        "/offers report",
+        "/offers report send",
+        "/offers add {\"id\":\"nt-exch-01\",\"city\":\"nha_trang\",\"lat\":12.2388,\"lon\":109.1967,\"radius_m\":400,\"category\":\"exchange\",\"title_ru\":\"Обмен у Чо Дам\",\"text_ru\":\"Без комиссии по промокоду\",\"url\":\"https://t.me/partner\",\"promo_code\":\"BEST10\",\"active\":true}"
+      ],
+      "notes": [
+        "Ограничения: radius_m <= 3000, url с https://, без пересечения активных офферов одной категории.",
+        "Статические офферы из bot/data/offers.json отключаются через /offers toggle <id>."
+      ]
+    },
+    {
+      "command": "closed",
+      "group": "moderation",
+      "menu_desc": "Список мест, скрытых жалобами",
+      "summary": "последние 10 мест, скрытых жалобами «закрыто» (проверка накрутки)",
+      "usage": "/closed",
+      "examples": [
+        "/closed"
+      ],
+      "notes": [
+        "Жалоба от ADMIN_ID скрывает место сразу без дневного лимита."
+      ]
+    },
+    {
+      "command": "unhide",
+      "group": "moderation",
+      "menu_desc": "Снять скрытие места по place_id",
+      "summary": "вернуть место в выдачу и очистить жалобы «закрыто»",
+      "usage": "/unhide <place_id>",
+      "examples": [
+        "/unhide osm:node/123456789"
+      ],
+      "notes": [
+        "place_id копируется из вывода /closed."
+      ]
+    }
+  ],
+  "cli": [
+    {
+      "title": "Диагностика сервисов (CLI)",
+      "cmd": "docker compose exec telegram-bot python -m bot.diag",
+      "desc": "Проверка Redis, FSQ, Geoapify, Overpass (включая локальное зеркало) и Nominatim."
+    },
+    {
+      "title": "Безопасный сброс кэша мест",
+      "cmd": "docker compose exec telegram-bot python -m bot.diag flush-cache --apply",
+      "desc": "Чистит только places:v5:* (без --apply — dry-run); голоса, жалобы, офферы и CPA не трогает."
+    },
+    {
+      "title": "Аудит покрытия OSM по городам",
+      "cmd": "docker compose exec telegram-bot python -m scripts.city_audit",
+      "desc": "Сверяет плотность POI, часов работы и категорий через текущее зеркало Overpass."
+    },
+    {
+      "title": "Обновление зеркала Overpass",
+      "cmd": "/srv/overpass/reinit.sh",
+      "desc": "Blue-green пересборка базы Вьетнама без простоя (--skip-download пропускает скачивание PBF)."
+    },
+    {
+      "title": "Бенчмарк зеркала Overpass",
+      "cmd": "python3 ~/best-places-bot/deploy/overpass/bench.py http://127.0.0.1:8088/api/interpreter",
+      "desc": "Замер p50/p95 задержки по 20 запросам (критерий GO: p95 < 300 мс)."
+    }
+  ]
+}

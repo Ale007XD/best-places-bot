@@ -29,9 +29,10 @@ class FakeBot:
             raise TelegramAPIError(method=None, message="boom")  # type: ignore[arg-type]
         return True
 
-    async def set_my_commands(self, commands, language_code=None):
-        res = await self._call("commands", commands, language_code)
-        self._cmds[language_code] = list(commands)
+    async def set_my_commands(self, commands, language_code=None, scope=None):
+        res = await self._call("commands", commands, language_code if scope is None else f"scope:{scope.chat_id}")
+        if scope is None:
+            self._cmds[language_code] = list(commands)
         return res
 
     async def set_my_description(self, description, language_code=None):
@@ -78,9 +79,9 @@ async def main() -> None:
     assert any("default_language" in e for e in errs(lambda d: d.update(default_language="de")))
     assert any("две строчные" in e for e in errs(lambda d: d["languages"].update({"EN-us": d["languages"]["en"]})))
 
-    # 2. apply: все языки и методы; язык по умолчанию — и без language_code, и в свой слот
+    # 2. apply: все языки и методы; язык по умолчанию — и без language_code, и в свой слот; без ADMIN_ID — 12 вызовов
     bot = FakeBot()
-    assert await bp.apply(bot) == []
+    assert await bp.apply(bot, admin_id=0) == []
     assert len(bot.calls) == 12
     by_code = {(name, code) for name, _p, code in bot.calls}
     assert {
@@ -90,9 +91,17 @@ async def main() -> None:
     ru_cmds = next(p for n, p, c in bot.calls if n == "commands" and c == "ru")
     assert ru_cmds[0].command == "start" and ru_cmds[0].description == "Найти места рядом"
 
+    # 2b. с ADMIN_ID — персональное меню `/` для админа через BotCommandScopeChat
+    bot_adm = FakeBot()
+    assert await bp.apply(bot_adm, admin_id=777) == []
+    assert len(bot_adm.calls) == 13
+    adm_cmds = next(p for n, p, c in bot_adm.calls if n == "commands" and c == "scope:777")
+    adm_names = {c.command for c in adm_cmds}
+    assert {"start", "admin", "offers", "diag", "stats"} <= adm_names
+
     # 3. сбой одного вызова не останавливает остальные и попадает в список ошибок
     bot = FakeBot(fail=("description",))
-    result = await bp.apply(bot)
+    result = await bp.apply(bot, admin_id=0)
     assert len(bot.calls) == 12 and len(result) >= 4 and all("description" in r for r in result), result
 
     # 4. /terms и /paysupport: ссылки на сайт на языке пользователя (zh → en); без SITE_URL — как раньше

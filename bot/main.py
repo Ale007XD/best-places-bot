@@ -8,6 +8,7 @@ from aiogram.fsm.storage.redis import RedisStorage
 from bot.config import settings
 from bot.handlers import (
     account_handlers,
+    admin_handlers,
     community_handlers,
     inline_handlers,
     offers_handlers,
@@ -50,6 +51,7 @@ async def main():
     dp.update.middleware(I18nMiddleware(redis_conn))
     # account_handlers — первым: у user_handlers в конце есть catch-all хендлеры
     dp.include_router(account_handlers.router)
+    dp.include_router(admin_handlers.router)
     dp.include_router(offers_handlers.router)
     dp.include_router(community_handlers.router)
     dp.include_router(inline_handlers.router)

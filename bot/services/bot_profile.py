@@ -19,7 +19,10 @@ from typing import Any
 
 from aiogram import Bot
 from aiogram.exceptions import TelegramAPIError, TelegramRetryAfter
-from aiogram.types import BotCommand
+from aiogram.types import BotCommand, BotCommandScopeChat
+
+from bot.config import settings
+from bot.services import admin_help
 
 logger = logging.getLogger(__name__)
 
@@ -101,7 +104,20 @@ async def _call(make: Callable[[], Awaitable[Any]]) -> Any:
         return await make()
 
 
-async def apply(bot: Bot) -> list[str]:
+def _admin_menu(data: dict[str, Any]) -> list[BotCommand]:
+    """Команды для персонального `/` меню админа: пользовательские (ru или default) + админские."""
+    langs = data["languages"]
+    base_lang = "ru" if "ru" in langs else data["default_language"]
+    combined: list[BotCommand] = [BotCommand(**c) for c in langs[base_lang]["commands"]]
+    seen = {c.command for c in combined}
+    for cmd in admin_help.bot_commands():
+        if cmd.command not in seen:
+            combined.append(cmd)
+            seen.add(cmd.command)
+    return combined[:100]
+
+
+async def apply(bot: Bot, admin_id: int | None = None) -> list[str]:
     """Отправляет профиль в Telegram, затем сверяет результат. Ошибка одного вызова не останавливает остальные.
 
     Возвращает список проблем (пустой — всё применено и сверено)."""
@@ -128,6 +144,20 @@ async def apply(bot: Bot) -> list[str]:
             except TelegramAPIError as e:
                 errors.append(f"{label}/{what}: {e}")
                 logger.warning("bot profile %s/%s failed: %s", label, what, e)
+
+    target_admin = settings.ADMIN_ID if admin_id is None else admin_id
+    if target_admin:
+        try:
+            menu = _admin_menu(data)
+            await _call(
+                lambda: bot.set_my_commands(
+                    menu, scope=BotCommandScopeChat(chat_id=target_admin)
+                )
+            )
+        except (OSError, ValueError, TelegramAPIError) as e:
+            errors.append(f"admin/commands: {e}")
+            logger.warning("bot profile admin/commands failed: %s", e)
+
     errors += await audit(bot, data)
     return errors
 
