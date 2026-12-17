@@ -196,5 +196,14 @@
   "cpa_btn_airalo": "📶 eSIM",
   "cpa_open_link": "打开",
   "likely_closed_badge": "⚠️ 可能已歇业",
-  "community_rating_label": "大众评分"
+  "community_rating_label": "大众评分",
+  "buy_cosmetic_header": "搜索完全免费！你可以用 Stars 保护连签或支持项目：",
+  "btn_tip_coffee": "☕ 请喝咖啡 · {price} ⭐",
+  "btn_tip_supporter": "🌟 支持者徽章 · {price} ⭐",
+  "prod_tip_coffee_title": "☕ 请团队喝咖啡",
+  "prod_tip_coffee_desc": "支持免费搜索并在 /me 中获得 ☕ 徽章",
+  "prod_tip_supporter_title": "🌟 机器人支持者",
+  "prod_tip_supporter_desc": "支持项目发展并在 /me 中获得 🌟 徽章",
+  "pay_thanks_tip": "感谢支持！{badge} 徽章已添加到你的 /me 资料中。",
+  "me_supporter_badge": "项目支持者"
 }

@@ -80,19 +80,24 @@ def format_footer(lang_code: str, status: quota.Status, streak_days: int) -> str
     return _("quota_footer").format(left=status.left_total, days=streak_days)
 
 
-def _prices() -> dict[str, int]:
-    return {key: products.price(key) for key in products.PRODUCT_KEYS}
+def _prices(keys: tuple[str, ...] = products.PAYWALL_KEYS) -> dict[str, int]:
+    return {key: products.price(key) for key in keys}
 
 
 async def show_paywall(
-    message: Message, bot: Bot, lang_code: str, uid: int, header_key: str
+    message: Message,
+    bot: Bot,
+    lang_code: str,
+    uid: int,
+    header_key: str,
+    keys: tuple[str, ...] = products.PAYWALL_KEYS,
 ) -> None:
     _ = _t(lang_code)
     await message.answer(
         _(header_key),
         reply_markup=kb.get_paywall_keyboard(
             _,
-            _prices(),
+            _prices(keys),
             await invite_url(bot, uid, lang_code),
             settings.REFERRAL_BONUS,
         ),
@@ -109,6 +114,8 @@ async def cmd_me(message: Message, bot: Bot, lang_code: str, redis_conn):
     uid = message.from_user.id
     _ = _t(lang_code)
     st = await quota.get_status(redis_conn, uid)
+    badge = await products.supporter_badge(redis_conn, uid)
+    badge_line = f"\n{badge} {_('me_supporter_badge')}" if badge else ""
     plan = (
         _("plan_pro").format(date=fmt_date(st.pro_until)) if st.is_pro else _("plan_free")
     )
@@ -117,7 +124,7 @@ async def cmd_me(message: Message, bot: Bot, lang_code: str, redis_conn):
             days=st.streak_days,
             refs=await quota.referral_count(redis_conn, uid),
             link=await ref_link(bot, uid),
-        )
+        ) + badge_line
         await message.answer(text, parse_mode="HTML", disable_web_page_preview=True)
         return
     text = _("me_text").format(
@@ -130,7 +137,7 @@ async def cmd_me(message: Message, bot: Bot, lang_code: str, redis_conn):
         freezes=st.freezes,
         refs=await quota.referral_count(redis_conn, uid),
         link=await ref_link(bot, uid),
-    )
+    ) + badge_line
     await message.answer(text, parse_mode="HTML", disable_web_page_preview=True)
 
 
@@ -139,7 +146,14 @@ async def cmd_buy(message: Message, bot: Bot, lang_code: str, redis_conn):
     if message.from_user is None:
         return
     if not (await quota.get_config(redis_conn)).enabled:
-        await message.answer(get_string("buy_disabled", lang=lang_code))
+        await show_paywall(
+            message,
+            bot,
+            lang_code,
+            message.from_user.id,
+            "buy_cosmetic_header",
+            keys=products.COSMETIC_KEYS,
+        )
         return
     await show_paywall(message, bot, lang_code, message.from_user.id, "buy_header")
 
@@ -468,6 +482,8 @@ async def successful_payment(
         text = _("pay_thanks_pack20").format(**granted)
     elif key == "freeze":
         text = _("pay_thanks_freeze").format(**granted)
+    elif key in ("tip_coffee", "tip_supporter"):
+        text = _("pay_thanks_tip").format(**granted)
     else:
         text = _("pay_thanks_pro").format(date=fmt_date(granted["pro_until"]))
     await message.answer(text)

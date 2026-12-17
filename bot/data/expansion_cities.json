@@ -1,0 +1,91 @@
+{
+  "schema": "expansion/1",
+  "benchmark_city": "nha_trang",
+  "go_threshold_pct": 50.0,
+  "cities": {
+    "nha_trang": {
+      "name_ru": "Нячанг",
+      "tier": 1,
+      "priority": 1,
+      "bbox": [12.19, 109.16, 12.30, 109.23],
+      "osm_baseline": {
+        "food_total": 956,
+        "hours_pct": 24.4,
+        "cuisine_pct": 43.2,
+        "name_ru": 31,
+        "exchanges": 7,
+        "rentals": 1
+      }
+    },
+    "da_nang": {
+      "name_ru": "Дананг",
+      "tier": 1,
+      "priority": 2,
+      "bbox": [16.00, 108.16, 16.11, 108.26],
+      "osm_baseline": {
+        "food_total": 1927,
+        "hours_pct": 21.5,
+        "cuisine_pct": 49.9,
+        "name_ru": 2,
+        "exchanges": 9,
+        "rentals": 0
+      }
+    },
+    "phuket": {
+      "name_ru": "Пхукет",
+      "tier": 1,
+      "priority": 3,
+      "bbox": [7.77, 98.26, 8.15, 98.44],
+      "osm_baseline": {
+        "food_total": 3322,
+        "hours_pct": 30.2,
+        "cuisine_pct": 48.5,
+        "name_ru": 84,
+        "exchanges": 190,
+        "rentals": 2
+      }
+    },
+    "phu_quoc": {
+      "name_ru": "Фукуок",
+      "tier": 2,
+      "priority": 4,
+      "bbox": [10.02, 103.85, 10.35, 104.06],
+      "osm_baseline": {
+        "food_total": 601,
+        "hours_pct": 10.5,
+        "cuisine_pct": 28.8,
+        "name_ru": 15,
+        "exchanges": 11,
+        "rentals": 18
+      }
+    },
+    "phan_thiet": {
+      "name_ru": "Фантьет",
+      "tier": 2,
+      "priority": 5,
+      "bbox": [10.88, 108.05, 10.99, 108.33],
+      "osm_baseline": {
+        "food_total": 422,
+        "hours_pct": 12.2,
+        "cuisine_pct": 28.1,
+        "name_ru": 19,
+        "exchanges": 1,
+        "rentals": 4
+      }
+    },
+    "phan_rang": {
+      "name_ru": "Фанранг",
+      "tier": 2,
+      "priority": 6,
+      "bbox": [11.52, 108.95, 11.62, 109.05],
+      "osm_baseline": {
+        "food_total": 105,
+        "hours_pct": 5.2,
+        "cuisine_pct": 22.4,
+        "name_ru": 0,
+        "exchanges": 0,
+        "rentals": 0
+      }
+    }
+  }
+}

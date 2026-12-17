@@ -196,5 +196,14 @@
   "cpa_btn_airalo": "📶 eSIM",
   "cpa_open_link": "Open",
   "likely_closed_badge": "⚠️ Might be closed",
-  "community_rating_label": "Community"
+  "community_rating_label": "Community",
+  "buy_cosmetic_header": "Search is 100% free! You can protect your streak or support the project with Stars:",
+  "btn_tip_coffee": "☕ Buy a coffee · {price} ⭐",
+  "btn_tip_supporter": "🌟 Supporter badge · {price} ⭐",
+  "prod_tip_coffee_title": "☕ Coffee for the team",
+  "prod_tip_coffee_desc": "Support free search and unlock a ☕ badge in /me",
+  "prod_tip_supporter_title": "🌟 Bot Supporter",
+  "prod_tip_supporter_desc": "Support the project and unlock a 🌟 badge in /me",
+  "pay_thanks_tip": "Thank you for supporting the project! {badge} Badge added to your /me profile.",
+  "me_supporter_badge": "Bot Supporter"
 }

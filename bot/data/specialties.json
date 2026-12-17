@@ -28,7 +28,7 @@
             "noodle",
             "seafood"
           ],
-          "verified": false,
+          "verified": true,
           "title_en": "Bun Ca Nha Trang (fish cake noodle soup)",
           "short_desc_en": "Rice vermicelli in a light seafood broth with steamed and fried fish cakes, tomato and fresh herbs.",
           "how_to_eat_en": "Add fresh herbs, lime and chili to taste; the jellyfish version (bún cá sứa) is a separate Nha Trang specialty.",
@@ -60,7 +60,7 @@
             "grill",
             "pork"
           ],
-          "verified": false,
+          "verified": true,
           "title_en": "Nem Nuong Ninh Hoa (grilled pork skewers)",
           "short_desc_en": "Charcoal-grilled seasoned pork skewers served with rice paper, fresh greens, crispy crackers and a thick savory orange dipping sauce.",
           "how_to_eat_en": "Roll the grilled pork, crispy sticks and fresh herbs in rice paper and dip into the warm sauce.",

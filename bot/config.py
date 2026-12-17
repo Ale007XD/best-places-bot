@@ -106,6 +106,8 @@ class Settings(BaseSettings):
     STARS_PRICE_PRO_WEEK: int = 100
     STARS_PRICE_PRO_MONTH: int = 300
     STARS_PRICE_FREEZE: int = 15
+    STARS_PRICE_TIP_COFFEE: int = 25
+    STARS_PRICE_TIP_SUPPORTER: int = 100
 
     # Поиск по адресу/названию (OpenStreetMap Nominatim, текст запроса уходит на их сервер)
     GEOCODER_ENABLED: bool = True

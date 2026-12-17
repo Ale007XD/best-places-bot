@@ -196,5 +196,14 @@
   "cpa_btn_airalo": "📶 eSIM",
   "cpa_open_link": "Открыть",
   "likely_closed_badge": "⚠️ Похоже, закрыто",
-  "community_rating_label": "Народный рейтинг"
+  "community_rating_label": "Народный рейтинг",
+  "buy_cosmetic_header": "Поиск в боте полностью бесплатный! Вы можете защитить серию или поддержать проект за Stars:",
+  "btn_tip_coffee": "☕ Угостить кофе · {price} ⭐",
+  "btn_tip_supporter": "🌟 Бейдж «Друг бота» · {price} ⭐",
+  "prod_tip_coffee_title": "☕ Кофе команде",
+  "prod_tip_coffee_desc": "Поддержка бесплатного поиска и бейдж ☕ в профиле /me",
+  "prod_tip_supporter_title": "🌟 Друг бота",
+  "prod_tip_supporter_desc": "Поддержка развития бота и бейдж 🌟 в профиле /me",
+  "pay_thanks_tip": "Спасибо за поддержку! {badge} Бейдж добавлен в ваш профиль /me.",
+  "me_supporter_badge": "Друг бота"
 }

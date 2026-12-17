@@ -178,15 +178,14 @@ scripts/ai/                 # ИИ-конвейеры на OpenRouter: объя�
 - Включается только при заданных маркерах в `.env` (`CPA_TRAVELPAYOUTS_MARKER`, `CPA_TRAVELPAYOUTS_TRS`, `CPA_GYG_PARTNER_ID`, `CPA_AIRALO_REF`, `CPA_KLOOK_AID`) или заполненном `short_url` в `cpa.json`.
 - Все клики идут через callback `cpa:<city>:<network>` → инкремент в Redis (`cpa:views:*`, `cpa:clicks:*`) → прямая UTM-ссылка.
 
-### 3. Telegram Stars, серия и рефералы
+### 3. Telegram Stars (косметика), серия и рефералы
 
 **По умолчанию paywall ВЫКЛЮЧЕН (`QUOTA_ENABLED=false`, `FSQ_PREMIUM_ENABLED=false`)** — поиск полностью бесплатный.
-Админ при необходимости управляет на лету командой `/money`: `/money` — статус, `/money on` / `/money off`,
-`/money free N`, `/money exempt off`.
+Команда `/buy` при этом открывает витрину **100%-маржинальной Stars-косметики** (заморозка серии + «Угостить кофе» + бейдж `🌟 Друг бота` в `/me`). Админ при необходимости управляет пейволлом на лету командой `/money`: `/money` — статус, `/money on` / `/money off`, `/money free N`, `/money exempt off`.
 
-- **Stars (XTR):** поддержка проекта, заморозка серии, а при включённом `FSQ_PREMIUM_ENABLED=true` и `/money on` — пакеты поисков с платными рейтингами/фото и Pro (потолок `PRO_DAILY_LIMIT`). Цены — `STARS_PRICE_*`.
+- **Stars (XTR):** косметика/поддержка (`STARS_PRICE_FREEZE`, `STARS_PRICE_TIP_COFFEE`, `STARS_PRICE_TIP_SUPPORTER`), а при включённом `FSQ_PREMIUM_ENABLED=true` и `/money on` — пакеты поисков с платными рейтингами/фото и Pro (потолок `PRO_DAILY_LIMIT`).
 - **Серия (streak):** день засчитывается за успешный поиск; награды за 3/7/14/30 дней; заморозка спасает серию при одном пропущенном дне.
-- **Рефералы:** `t.me/<bot>?start=ref_<id>` (в `/me` и на paywall). Оба получают `REFERRAL_BONUS` после первого успешного поиска приглашённого; потолок `REFERRAL_MAX_REWARDED`.
+- **Рефералы:** `t.me/<bot>?start=ref_<id>` (в `/me` и на `/buy`). Оба получают `REFERRAL_BONUS` после первого успешного поиска приглашённого; потолок `REFERRAL_MAX_REWARDED`.
 - **Платежи:** `pre_checkout_query` проверяет цену и владельца, `successful_payment` идемпотентен (`payment:{charge_id}`). Возврат: `/refund <charge_id>`.
 
 ---
@@ -474,6 +473,8 @@ python -m scripts.test_dictionary    # валидация и слияние сл
 python -m scripts.test_cards_ui      # Rich Messages, HTML-виджет, фолбэк и микросостояния
 python -m scripts.test_offers        # B2B-слоты, CPA-ссылки, top3, купон за 👍, /offers
 python -m scripts.test_community     # народный рейтинг %, «Похоже, закрыто», flush-cache
+python -m scripts.test_sprint6       # Stars-косметика без paywall и аудит экспансии городов
+python -m scripts.city_audit         # чек-лист готовности городов (--live — живой Overpass)
 ```
 
 Те же шаги выполняет CI (`.github/workflows/ci.yml`).
