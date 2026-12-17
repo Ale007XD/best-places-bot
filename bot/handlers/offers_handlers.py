@@ -143,7 +143,10 @@ async def cmd_offers(message: Message, command: CommandObject, redis_conn):
         for cid, st in cpa_stats.items():
             clicks = " · ".join(f"{n}: {st[n]}" for n in nets if st.get(n))
             lines.append(f"• <b>{esc(cid)}</b>: 👁 {st['views']}" + (f" · {clicks}" if clicks else ""))
-    lines.append("\n/offers toggle <id> · /offers add <json> · /offers del <id> · /offers report [id|send]")
+    lines.append(
+        "\n<code>/offers toggle &lt;id&gt;</code> · <code>/offers add &lt;json&gt;</code> · "
+        "<code>/offers del &lt;id&gt;</code> · <code>/offers report [id|send]</code>"
+    )
     await message.answer("\n".join(lines), parse_mode="HTML")
 
 

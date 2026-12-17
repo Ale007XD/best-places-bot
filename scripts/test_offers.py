@@ -157,10 +157,11 @@ async def test_redis_counters_and_admin_commands():
     # Ключи не имеют TTL (-1)
     assert await r.ttl("ad:views:nt-exch-01") == -1
 
-    # 3. /offers list показывает сводку счётчиков
+    # 3. /offers list показывает сводку счётчиков (и валидный Telegram HTML без сырых <id>/<json>)
     await oh.cmd_offers(admin_msg, SimpleNamespace(args="list"), r)
     out = admin_msg.answer.await_args.args[0]
     assert "nt-exch-01" in out and "👁 2" in out and "👆 1" in out and "🗺 1" in out
+    assert "<id>" not in out and "<json>" not in out and "&lt;id&gt;" in out
 
     # 4. /offers toggle выключает оффер
     await oh.cmd_offers(admin_msg, SimpleNamespace(args="toggle nt-exch-01"), r)
