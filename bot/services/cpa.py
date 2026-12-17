@@ -46,24 +46,24 @@ def _utm(city_id: str, network: str) -> dict[str, str]:
     }
 
 
-_TP_PROMO_ID: dict[str, int] = {
-    "tripster": 652,
-    "klook": 4110,
-    "airalo": 8310,
-}
-
-
-def _tp_wrap(target_url: str, marker: str, promo_id: int, sub_id: str) -> str:
-    """Обёртка редиректа Travelpayouts с обязательным p (promo_id), marker, опциональным trs и sub_id."""
+def _tp_wrap(target_url: str, marker: str, network: str, sub_id: str) -> str | None:
+    """Обёртка редиректа Travelpayouts: promo_id (p) и redirect_url читаются из bot/data/cpa.json."""
+    tp_cfg = load().get("travelpayouts") or {}
+    promo_id = (tp_cfg.get("promo_ids") or {}).get(network)
+    if not promo_id:
+        return None
+    redirect_url = str(tp_cfg.get("redirect_url") or "").strip()
+    if not redirect_url:
+        return None
     params: dict[str, Any] = {"marker": marker, "p": promo_id, "u": target_url, "sub_id": sub_id}
     trs = (settings.CPA_TRAVELPAYOUTS_TRS or "").strip()
     if trs:
         params["trs"] = trs
-    return f"https://tp.media/r?{urlencode(params)}"
+    return f"{redirect_url}?{urlencode(params)}"
 
 
 def build_url(city_id: str, network: str) -> str | None:
-    """Партнёрская ссылка с UTM для города и сети, или None если маркер не задан."""
+    """Партнёрская ссылка с UTM для города и сети, или None если маркер или promo_id не задан."""
     city = load().get("cities", {}).get(city_id)
     if not city:
         return None
@@ -75,7 +75,7 @@ def build_url(city_id: str, network: str) -> str | None:
     if network == "tripster" and tp_marker:
         slug = city.get("tripster_slug") or city_id
         base = f"https://experience.tripster.ru/experience/{slug}/?{urlencode(utm)}"
-        return _tp_wrap(base, tp_marker, _TP_PROMO_ID["tripster"], f"{city_id}_tripster")
+        return _tp_wrap(base, tp_marker, "tripster", f"{city_id}_tripster")
 
     if network == "gyg" and gyg_id:
         q = urlencode({"q": city.get("gyg_query") or city["name_en"], "partner_id": gyg_id, **utm})
@@ -84,7 +84,7 @@ def build_url(city_id: str, network: str) -> str | None:
     if network == "klook" and tp_marker:
         slug = city.get("klook_slug") or city_id
         base = f"https://www.klook.com/en-US/city/{slug}/?{urlencode(utm)}"
-        return _tp_wrap(base, tp_marker, _TP_PROMO_ID["klook"], f"{city_id}_klook")
+        return _tp_wrap(base, tp_marker, "klook", f"{city_id}_klook")
 
     if network == "airalo" and (airalo_ref or tp_marker):
         country = city.get("country") or "vietnam"
@@ -93,7 +93,7 @@ def build_url(city_id: str, network: str) -> str | None:
             params["ref"] = airalo_ref
         base = f"https://www.airalo.com/{country}-esim?{urlencode(params)}"
         return (
-            _tp_wrap(base, tp_marker, _TP_PROMO_ID["airalo"], f"{city_id}_airalo")
+            _tp_wrap(base, tp_marker, "airalo", f"{city_id}_airalo")
             if tp_marker and not airalo_ref
             else base
         )

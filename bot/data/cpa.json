@@ -1,5 +1,13 @@
 {
   "schema": "cpa/1",
+  "travelpayouts": {
+    "redirect_url": "https://tp.media/r",
+    "promo_ids": {
+      "tripster": 652,
+      "klook": 4110,
+      "airalo": 8310
+    }
+  },
   "cities": {
     "nha_trang": {
       "name_ru": "Нячанг",
