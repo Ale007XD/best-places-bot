@@ -17,7 +17,7 @@
           "title_ru": "Бун Ка Нячанга (рыбный суп с лапшой)",
           "title_local": "Bún cá Nha Trang",
           "title_ascii": "bun ca nha trang",
-          "short_desc": "Лёгкий рыбный бульон с тонкой рисовой лапшой и рыбными котлетами; состав и вид рыбы зависят от конкретной версии.",
+          "short_desc": "Лёгкий рыбный бульон с тонкой рисовой лапшой, томатами и рыбными котлетами chả cá — паровыми и жареными; вид рыбы зависит от заведения.",
           "how_to_eat": "Добавьте свежую зелень и приправы по вкусу. Вариант с медузой выделен отдельно как bún cá sứa.",
           "search_tokens": [
             "bun ca nha trang",
@@ -35,8 +35,8 @@
           "how_to_eat_en": "Add fresh herbs, lime and chili to taste; the jellyfish version (bún cá sứa) is a separate Nha Trang specialty.",
           "sources": [
             "https://vietnamnet.vn/nhung-mon-an-via-he-nghe-ten-da-thay-them-o-nha-trang-343370.html",
-            "https://mia.vn/cam-nang-du-lich/bun-cha-ca-dac-san-nha-trang-dam-da-huong-vi-mien-bien-800",
-            "https://bazantravel.com/bun-cha-ca-nha-trang/"
+            "https://vnexpress.net/quan-bun-cha-ca-nha-trang-chi-dan-dia-phuong-moi-biet-3575427.html",
+            "https://mia.vn/cam-nang-du-lich/bun-cha-ca-dac-san-nha-trang-dam-da-huong-vi-mien-bien-800"
           ],
           "venue_tokens": [
             "bun ca"
@@ -48,7 +48,7 @@
           "title_ru": "Нем Ныонг (свиные колбаски на гриле)",
           "title_local": "Nem nướng Ninh Hòa",
           "title_ascii": "nem nuong ninh hoa",
-          "short_desc": "Обжаренные на гриле свиные рулетики или колбаски, которые подают с рисовой бумагой, зеленью и густым соусом для макания.",
+          "short_desc": "Обжаренные на углях свиные колбаски на бамбуковых шампурах, которые подают с рисовой бумагой, зеленью и густым тёплым соусом для макания.",
           "how_to_eat": "Заворачивайте все ингредиенты в рисовую бумагу и макайте в теплый соус.",
           "search_tokens": [
             "nem nuong",
@@ -82,7 +82,7 @@
           "title_ru": "Бань Кан (мини-оладьи в глиняных формах)",
           "title_local": "Bánh căn",
           "title_ascii": "banh can",
-          "short_desc": "Лёгкие пористые рисовые лепёшки из глиняных форм без масла на углях; нячангская версия регионального блюда с акцентом на свежие морепродукты (креветки, мелкий кальмар, осьминог), яйцо или говядину.",
+          "short_desc": "Лёгкие пористые рисовые лепёшки из глиняных форм без масла на углях; нячангская версия регионального блюда с акцентом на свежие морепродукты (креветки, мелкий кальмар), яйцо или говядину.",
           "how_to_eat": "Ешьте горячими с тёртым зелёным манго, макая в сладковато-острый рыбный соус (nước mắm) или ферментированный анчоусный mắm nêm.",
           "search_tokens": [
             "banh can",
@@ -96,13 +96,12 @@
           ],
           "verified": false,
           "title_en": "Banh Can Nha Trang (mini clay-mold rice cakes)",
-          "short_desc_en": "Light, airy rice-flour cakes baked oil-free in clay molds over charcoal; Nha Trang's coastal take on the regional dish focuses on fresh shrimp, baby squid or octopus, plus egg or beef.",
+          "short_desc_en": "Light, airy rice-flour cakes baked oil-free in clay molds over charcoal; Nha Trang's coastal take on the regional dish focuses on fresh shrimp or baby squid, plus egg or beef.",
           "how_to_eat_en": "Eat piping hot with shredded green mango, dipping into sweet-spicy fish sauce (nước mắm) or fermented anchovy sauce (mắm nêm).",
           "sources": [
             "https://vnexpress.net/banh-can-muc-nha-trang-an-mot-lan-nho-mai-4342863.html",
             "https://vietnamnet.vn/dac-san-nha-trang-an-ca-chuc-cai-moi-no-chu-quan-ban-hon-1000-caingay-732428.html",
-            "https://mia.vn/cam-nang-du-lich/bo-tui-10-quan-banh-can-nha-trang-ngon-nuc-long-thuc-khach-686",
-            "https://bazantravel.com/banh-can-nha-trang/"
+            "https://mia.vn/cam-nang-du-lich/bo-tui-10-quan-banh-can-nha-trang-ngon-nuc-long-thuc-khach-686"
           ],
           "venue_tokens": [
             "banh can"
@@ -114,7 +113,7 @@
           "title_ru": "Бань Сео с кальмаром",
           "title_local": "Bánh xèo mực",
           "title_ascii": "banh xeo muc",
-          "short_desc": "Маленькие хрустящие блинчики из рисовой муки с целыми мелкими кальмарами, ростками фасоли и луком.",
+          "short_desc": "Маленькие хрустящие блинчики из рисовой муки с куркумой и яйцом, с целыми мелкими кальмарами, ростками фасоли и луком.",
           "how_to_eat": "Подают горячими со свежей зеленью и кисло-сладким соусом; многие уличные точки работают во второй половине дня и вечером.",
           "search_tokens": [
             "banh xeo muc",
@@ -135,8 +134,7 @@
           "sources": [
             "https://vnexpress.net/ba-mon-ngon-cho-cuoi-tuan-o-bien-nha-trang-3379756.html",
             "https://thanhnien.vn/360-do-ngon-binh-dan-banh-xeo-muc-nha-trang-1851216725.htm",
-            "https://mia.vn/cam-nang-du-lich/top-10-quan-banh-xeo-muc-nha-trang-thom-ngon-hap-dan-680",
-            "https://bazantravel.com/banh-xeo-tom-muc-nha-trang/"
+            "https://mia.vn/cam-nang-du-lich/top-10-quan-banh-xeo-muc-nha-trang-thom-ngon-hap-dan-680"
           ],
           "venue_tokens": [
             "banh xeo"
@@ -148,8 +146,8 @@
           "title_ru": "Гой Ка Май (салат из мелкой морской рыбы)",
           "title_local": "Gỏi cá mai",
           "title_ascii": "goi ca mai",
-          "short_desc": "Блюдо из мелкой рыбы cá mai, подготовленной без крупных костей и поданной с травами, арахисом и соусами; способ предварительной обработки и заправка могут различаться.",
-          "how_to_eat": "Заворачивайте рыбу с зеленью в рисовую бумагу и макайте в кисло-сладкий соус с арахисом или в ферментированный соус мам нем.",
+          "short_desc": "Салат из мелкой плоской рыбы cá mai без чешуи: ломтики маринуют кислым соком (лайм, тамаринд) с имбирём; подают с зелёным манго, арахисом, травами и рисовой бумагой.",
+          "how_to_eat": "Заворачивайте рыбу с зеленью в рисовую бумагу и макайте в густой кисло-сладкий арахисовый соус на рыбном бульоне.",
           "search_tokens": [
             "goi ca mai",
             "goi ca mai nha trang",
@@ -160,14 +158,13 @@
             "seafood"
           ],
           "verified": false,
-          "title_en": "Goi Ca Mai (marinated silverfish salad)",
-          "short_desc_en": "Thin silverfish fillets cured in lime juice, tossed with herbs, onions and roasted peanuts, served with rice paper.",
-          "how_to_eat_en": "Wrap the fish and herbs in rice paper and dip into the sweet-and-sour peanut sauce or fermented anchovy sauce.",
+          "title_en": "Goi Ca Mai (marinated cá mai fish salad)",
+          "short_desc_en": "Thin slices of cá mai — a small scaleless flatfish — cured in lime or tamarind juice with ginger, tossed with herbs, onions and roasted peanuts; served with rice paper.",
+          "how_to_eat_en": "Wrap the fish and herbs in rice paper and dip into the rich sweet-and-sour peanut sauce.",
           "sources": [
             "https://vietnamnet.vn/dac-san-nha-trang-thom-ngon-hap-dan-du-khach-gan-xa-2139981.html",
             "https://tuoitre.vn/dulichtphcm/nho-quay-quat-mon-goi-ca-mai-che-trai-cay-nha-trang-10730901.htm",
-            "https://mia.vn/cam-nang-du-lich/quan-goi-ca-mai-nha-trang-21154",
-            "https://bazantravel.com/goi-ca-mai-nha-trang/"
+            "https://mia.vn/cam-nang-du-lich/quan-goi-ca-mai-nha-trang-21154"
           ],
           "venue_tokens": [
             "goi ca mai"
@@ -179,7 +176,7 @@
           "title_ru": "Бун Ка Суа (рыбный суп с медузой)",
           "title_local": "Bún cá sứa",
           "title_ascii": "bun ca sua",
-          "short_desc": "Вариант рыбного супа Нячанга с рисовой лапшой, рыбным бульоном и кусочками медузы; состав дополнений зависит от заведения.",
+          "short_desc": "Вариант рыбного супа Нячанга с рисовой лапшой, рыбными котлетами chả cá и хрустящей медузой в прозрачном бульоне; добавки различаются по заведениям.",
           "how_to_eat": "Добавляйте зелень и приправы непосредственно перед едой; медуза придаёт блюду характерную упругую текстуру.",
           "search_tokens": [
             "bun ca sua",
@@ -201,6 +198,7 @@
           "sources": [
             "https://vietnamnet.vn/mon-bun-giai-nhiet-dai-gion-san-sat-khach-moi-rang-thuong-thuc-o-nha-trang-802144.html",
             "https://tuoitre.vn/am-thuc/bun-sua-nha-trang-mon-qua-tu-bien-ca-736997.htm",
+            "https://www.24h.com.vn/am-thuc/ghien-bun-ca-sua-nha-trang-c460a1544509.html",
             "https://mia.vn/cam-nang-du-lich/truy-lung-top-10-quan-bun-sua-nha-trang-thu-hut-hang-ngan-du-khach-828"
           ],
           "venue_tokens": [
