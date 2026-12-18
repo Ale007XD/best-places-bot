@@ -37,11 +37,14 @@ def main() -> None:
     assert sp.detect_city(14.707, 107.692) is None  # Кон Тум: города нет в таблице
     assert "id" not in data["cities"]["phan_rang"]  # исходный словарь не изменяется
 
-    # 2. непроверенные блюда скрыты по умолчанию (в словаре все verified=false)
+    # 2. непроверенные блюда скрыты по умолчанию
     hcmc = sp.detect_city(*HCMC)
-    assert sp.visible_dishes(hcmc, show_unverified=False) == []
-    assert sp.render("ru", hcmc, show_unverified=False) is None
-    assert not sp.has_dishes(*HCMC)
+    unver = copy.deepcopy(hcmc)
+    for d in unver["specialties"]:
+        d["verified"] = False
+    assert sp.visible_dishes(unver, show_unverified=False) == []
+    assert sp.render("ru", unver, show_unverified=False) is None
+    assert sp.has_dishes(*HCMC) is bool(sp.visible_dishes(hcmc, show_unverified=False))
 
     # 3. карточка: языки, лимит сообщения, формат блюда
     for lang in ("ru", "en", "zh"):
@@ -95,6 +98,8 @@ def main() -> None:
 
     # 6. verified=true с источником показывается без флага
     ok = copy.deepcopy(data)
+    for d in ok["cities"]["ho_chi_minh"]["specialties"]:
+        d["verified"] = False
     dish = ok["cities"]["ho_chi_minh"]["specialties"][0]
     dish.update(verified=True, sources=["https://example.org/x"])
     assert sp.validate(ok) == []

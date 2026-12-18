@@ -941,8 +941,8 @@
           "title_ru": "Куай Тиеу Руа (лодочная лапша)",
           "title_local": "ก๋วยเตี๋ยวเรือ",
           "title_ascii": "kuay teow ruea",
-          "short_desc": "Темный густой пряный бульон с рисовой лапшой, свининой или говядиной, шариками и хрустящими шкварками.",
-          "how_to_eat": "Подается микро-порциями — берите сразу 3–4 пиалы у Монумента Победы (Victory Monument).",
+          "short_desc": "Темный густой пряный бульон с рисовой лапшой, свининой или говядиной, фрикадельками, водяным шпинатом и хрустящими свиными шкварками.",
+          "how_to_eat": "Подают крошечными порциями — берите сразу 3–4 пиалы; классика — переулок лодочной лапши у Монумента Победы (Victory Monument).",
           "search_tokens": [
             "kuay teow ruea",
             "boat noodles",
@@ -957,18 +957,20 @@
           ],
           "verified": false,
           "title_en": "Kuay Teow Ruea (Bangkok boat noodles)",
-          "short_desc_en": "Rice noodles in a dark, richly spiced broth with pork or beef, meatballs and morning glory, served in small bowls.",
+          "short_desc_en": "Rice noodles in a dark, richly spiced broth with pork or beef, meatballs, morning glory and crispy pork rinds, served in small bowls.",
           "how_to_eat_en": "Served in small portions so you can order several — the boat noodle alleys around Victory Monument are the classic spot.",
           "sources": [
-            "https://asiatrip.pl/en/bangkok-street-food-a-complete-guide-to-what-to-eat/",
-            "https://vayango.com/blog/bangkok/food-guide/"
+            "https://www.sbs.com.au/food/article/the-sinking-history-of-thai-boat-noodles/8l34vxq2r",
+            "https://namjai-thailand.com/en/articles/kuay-teow-guide",
+            "https://www.eatingthaifood.com/restaurants/thai-boat-noodles-doy-kuay-teow-reua/",
+            "https://migrationology.com/best-of-the-boat-noodles/"
           ],
           "venue_tokens": [
             "ก๋วยเตี๋ยวเรือ",
             "boat noodles",
             "boat noodle"
           ],
-          "locality_type": "city_specialty"
+          "locality_type": "regional"
         },
         {
           "id": "pad_kra_pao_bangkok",
@@ -992,10 +994,11 @@
           "verified": false,
           "title_en": "Pad Kra Pao (holy basil stir-fry)",
           "short_desc_en": "Minced pork or chicken flash-fried in a hot wok with Thai holy basil, garlic and bird's eye chilies, served over rice.",
-          "how_to_eat_en": "Order it with a crispy fried egg (kai dao) on top; specify your spice level when ordering.",
+          "how_to_eat_en": "Usually served over rice; a crispy fried egg (kai dao) on top is a popular optional extra.",
           "sources": [
-            "https://asiatrip.pl/en/bangkok-street-food-a-complete-guide-to-what-to-eat/",
-            "https://vayango.com/blog/bangkok/food-guide/"
+            "https://en.wikipedia.org/wiki/Phat_kaphrao",
+            "https://www.thaipbsworld.com/social-media/pad-thai-makes-list-of-five-best-stir-fry-dishes-globally",
+            "https://www.eatingthaifood.com/food-photo-runny-yolk-pad-kra-pao/"
           ],
           "venue_tokens": [
             "กะเพรา",
@@ -1003,14 +1006,14 @@
             "krapao",
             "krapow"
           ],
-          "locality_type": "local_favorite"
+          "locality_type": "generic"
         },
         {
           "id": "tom_yum_kung_bangkok",
           "title_ru": "Том Ям Кунг Нам Кхон (сливочный том ям)",
           "title_local": "ต้มยำกุ้งน้ำข้น",
           "title_ascii": "tom yum kung nam khon",
-          "short_desc": "Остро-кислый креветочный суп с лемонграссом, галангалом и пастой чили; в версии nam khon бульон делают более насыщенным, часто добавляя evaporated milk (несладкое концентрированное молоко).",
+          "short_desc": "Остро-кислый креветочный суп с лемонграссом, галангалом и листьями каффир-лайма; в сливочной версии нам кхон бульон гуще — с чили-пастой и кокосовым или несладким концентрированным молоком.",
           "how_to_eat": "Ешьте с порцией простого белого жасминового риса, чтобы сбалансировать яркую остроту.",
           "search_tokens": [
             "tom yum kung",
@@ -1026,14 +1029,16 @@
             "spicy"
           ],
           "verified": false,
-          "title_en": "Tom Yum Kung (hot and sour prawn soup)",
+          "title_en": "Tom Yum Kung Nam Khon (creamy hot and sour prawn soup)",
           "short_desc_en": "Hot and sour prawn soup infused with lemongrass, galangal and kaffir lime leaves; the creamy nam khon version adds chili paste and evaporated or coconut milk.",
           "how_to_eat_en": "Order with a plate of plain jasmine rice to balance the bold sourness and chili heat.",
           "sources": [
+            "https://ich.unesco.org/en/RL/tomyum-kung-01879",
             "https://en.wikipedia.org/wiki/Tom_yum_kung",
-            "https://asiatrip.pl/en/bangkok-street-food-a-complete-guide-to-what-to-eat/"
+            "https://www.thaipbsworld.com/world/spicy-and-iconic-tom-yum-kung-earns-spot-on-unesco-heritage-list"
           ],
           "venue_tokens": [
+            "ต้มยำกุ้ง",
             "ต้มยำ",
             "tom yum"
           ],
@@ -1045,7 +1050,7 @@
           "title_local": "ไข่เจียวปู",
           "title_ascii": "kai jeow poo",
           "short_desc": "Хрустящий снаружи и нежный внутри тайский омлет во фритюре, щедро начиненный кусками сладкого крабового мяса.",
-          "how_to_eat": "Подают горячим с белым рисом и острым соусом; в Бангкоке блюдо особенно известно по уличным точкам старого города.",
+          "how_to_eat": "Подают горячим с белым рисом и острым соусом; всемирную славу блюду принесла Джей Фай (Jay Fai) в старом городе.",
           "search_tokens": [
             "kai jeow poo",
             "ไข่เจียวปู",
@@ -1061,16 +1066,18 @@
           "verified": false,
           "title_en": "Kai Jeow Poo (Thai crab omelette)",
           "short_desc_en": "A puffed, golden deep-fried Thai omelette packed with chunks of sweet crab meat, served with rice and chili sauce.",
-          "how_to_eat_en": "Eat hot with steamed rice and a side of chili sauce; famously served at street eateries like Jay Fai in Bangkok's old town.",
+          "how_to_eat_en": "Eat hot with steamed rice and chili sauce; Jay Fai's old-town eatery made this dish world-famous.",
           "sources": [
-            "https://www.taufulou.com/famous-jay-fai-crab-omelette-bangkok/",
-            "https://asiatrip.pl/en/bangkok-street-food-a-complete-guide-to-what-to-eat/"
+            "https://guide.michelin.com/th/en/article/people/the-must-try-dishes-at-jay-fai",
+            "https://www.thaipbsworld.com/around-thailand/street-food-queen-jay-fai-not-ready-to-hang-up-her-wok-yet",
+            "https://www.taufulou.com/famous-jay-fai-crab-omelette-bangkok/"
           ],
           "venue_tokens": [
             "ไข่เจียวปู",
-            "kai jeow poo"
+            "kai jeow poo",
+            "ไข่เจียว"
           ],
-          "locality_type": "local_favorite"
+          "locality_type": "generic"
         },
         {
           "id": "mango_sticky_rice_bangkok",
@@ -1078,7 +1085,7 @@
           "title_local": "ข้าวเหนียวมะม่วง",
           "title_ascii": "khao niao mamuang",
           "short_desc": "Теплый сладкий клейкий рис в кокосовом молоке со спелым желтым манго и хрустящими бобами мунг.",
-          "how_to_eat": "Полейте рис соленоватым кокосовым кремом из отдельного пакетика прямо перед едой.",
+          "how_to_eat": "Полейте рис соленоватым кокосовым кремом перед едой; пик сезона — апрель–май, когда манго спелые.",
           "search_tokens": [
             "khao niao mamuang",
             "mango sticky rice",
@@ -1095,8 +1102,9 @@
           "short_desc_en": "Sweet glutinous rice steeped in coconut milk, served with ripe mango slices and often crunchy toasted mung beans.",
           "how_to_eat_en": "Drizzle the salted coconut cream over the rice before eating so the grains stay rich and glossy.",
           "sources": [
-            "https://asiatrip.pl/en/bangkok-street-food-a-complete-guide-to-what-to-eat/",
-            "https://vayango.com/blog/bangkok/food-guide/"
+            "https://en.wikipedia.org/wiki/Mango_sticky_rice",
+            "https://www.thaipbsworld.com/detail/lifestyle/mango-sticky-rice-rated-worlds-second-best-mango-dish",
+            "https://www.eatingthaifood.com/thai-mango-sticky-rice-recipe/"
           ],
           "venue_tokens": [
             "ข้าวเหนียวมะม่วง",
