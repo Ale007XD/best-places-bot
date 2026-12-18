@@ -66,6 +66,7 @@ def test_llm() -> None:
         {"id": "c/mid:free", "pricing": {"prompt": "0", "completion": "0"}, "context_length": 32000},
         {"id": "d/paid", "pricing": {"prompt": "0", "completion": "0"}, "context_length": 99999},
         {"id": "e/trap:free", "pricing": {"prompt": "0.5", "completion": "0"}, "context_length": 99999},
+        {"id": "scaledown/toolcall-fast:free", "pricing": {"prompt": "0", "completion": "0"}, "context_length": 100000},
     ]}
     assert llm.free_models(catalog) == ["b/big:free", "c/mid:free"]
 
@@ -139,6 +140,7 @@ def test_llm() -> None:
     cg = Client("k", ["google/gemma-3-27b-it:free"], http=mock(gemma_handler), sleep=lambda _s: None)
     assert cg.complete([{"role": "system", "content": "SYS"}, {"role": "user", "content": "USR"}]) == "gemma ok"
     assert sent_bodies[0]["messages"] == [{"role": "user", "content": "SYS\n\nUSR"}]
+    assert sent_bodies[0]["reasoning"] == {"effort": "low"}
 
     # Отчёт об ошибках перечисляет ВСЕ модели цепочки (с деталями HTTP error и reasoning)
     fail_seq = iter([

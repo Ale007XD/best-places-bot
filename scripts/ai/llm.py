@@ -37,10 +37,16 @@ def free_models(catalog: dict[str, Any], limit: int = MAX_MODELS) -> list[str]:
     """Бесплатные модели каталога OpenRouter (id с «:free», цена 0), по убыванию контекста."""
     found = []
     for m in catalog.get("data", []):
+        mid = str(m.get("id", ""))
         pricing = m.get("pricing") or {}
         free = str(pricing.get("prompt")) == "0" and str(pricing.get("completion")) == "0"
-        if m.get("id", "").endswith(":free") and free and int(m.get("context_length") or 0) >= MIN_CONTEXT:
-            found.append((int(m["context_length"]), m["id"]))
+        if (
+            mid.endswith(":free")
+            and "toolcall" not in mid.lower()
+            and free
+            and int(m.get("context_length") or 0) >= MIN_CONTEXT
+        ):
+            found.append((int(m["context_length"]), mid))
     return [mid for _ctx, mid in sorted(found, reverse=True)[:limit]]
 
 
@@ -157,7 +163,7 @@ class Client:
             raise LLMError("в каталоге OpenRouter нет подходящих бесплатных моделей; задайте OPENROUTER_MODELS")
         return models
 
-    def complete(self, messages: list[dict[str, str]], *, max_tokens: int = 2500, temperature: float = 0.2) -> str:
+    def complete(self, messages: list[dict[str, str]], *, max_tokens: int = 4096, temperature: float = 0.2) -> str:
         """Текст ответа первой модели цепочки, которая ответила; остальные — запасные."""
         errors: list[str] = []
         for model in self.models:
@@ -167,7 +173,13 @@ class Client:
                 r = self._http.post(
                     f"{BASE_URL}/chat/completions",
                     headers=self._headers,
-                    json={"model": model, "messages": payload_msgs, "max_tokens": max_tokens, "temperature": temperature},
+                    json={
+                        "model": model,
+                        "messages": payload_msgs,
+                        "max_tokens": max_tokens,
+                        "temperature": temperature,
+                        "reasoning": {"effort": "low"},
+                    },
                 )
             except httpx.HTTPError as e:
                 errors.append(f"{model}: {type(e).__name__}")
@@ -200,7 +212,7 @@ class Client:
         messages: list[dict[str, str]],
         check: Callable[[Any], list[str]],
         *,
-        max_tokens: int = 2500,
+        max_tokens: int = 4096,
         retries: int = 1,
     ) -> Any:
         """JSON-ответ, прошедший check (возвращает список ошибок). При ошибках просит исправить —
