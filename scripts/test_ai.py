@@ -419,6 +419,8 @@ def test_workflows() -> None:
             assert not any("${{" in b for b in body), (name, body)
     ann = (ROOT / ".github/workflows/announce.yml").read_text(encoding="utf-8")
     assert "ANNOUNCE_MODE: ${{ inputs.mode || vars.ANNOUNCE_MODE || 'approval' }}" in ann  # по умолчанию — подтверждение
+    assert "ADMIN_ID: ${{ secrets.ADMIN_ID || vars.ADMIN_ID }}" in ann
+    assert "CHANNEL_ID: ${{ secrets.CHANNEL_ID || vars.CHANNEL_ID }}" in ann
     assert subprocess.run(["bash", "-n", str(ROOT / "scripts/ai/open_pr.sh")], check=False).returncode == 0
 
 

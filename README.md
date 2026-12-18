@@ -320,8 +320,8 @@ Desktop — нет, поэтому нужен фолбэк на последню
 `CHANNEL_ID`; для публикации бот должен быть администратором канала с правом писать посты.
 
 **Настройка один раз:** Settings → Secrets and variables → Actions:
-секреты `OPENROUTER_API_KEY` и `BOT_TOKEN`; переменные `ADMIN_ID`, `CHANNEL_ID` (`@username` канала),
-`ANNOUNCE_MODE`, при необходимости `OPENROUTER_MODELS` (id моделей через запятую; если пусто, берутся
+секреты `OPENROUTER_API_KEY` и `BOT_TOKEN`; `ADMIN_ID` и `CHANNEL_ID` (`@username` канала) — в Secrets или Variables;
+переменные `ANNOUNCE_MODE`, при необходимости `OPENROUTER_MODELS` (id моделей через запятую; если пусто, берутся
 бесплатные из каталога OpenRouter). Для PR: Settings → Actions → General → «Allow GitHub Actions to
 create and approve pull requests». Pull request, созданный от `GITHUB_TOKEN`, сам не запускает CI —
 откройте его и нажмите Re-run (или используйте PAT).
