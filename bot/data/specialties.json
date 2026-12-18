@@ -561,8 +561,8 @@
           "title_ru": "Ми Куанг (желтая лапша с минимумом бульона)",
           "title_local": "Mì Quảng",
           "title_ascii": "mi quang",
-          "short_desc": "Широкая рисовая лапша с куркумой, креветками, свининой или курицей в концентрированном пряном бульоне.",
-          "how_to_eat": "Подают с жареным рисовым крекером бань чанг, арахисом и большим блюдом свежих трав.",
+          "short_desc": "Широкая рисовая лапша с куркумой, креветками, свининой или курицей и минимумом пряного бульона — ровно столько, чтобы пропитать лапшу.",
+          "how_to_eat": "Добавьте печёный кунжутный рисовый крекер, жареный арахис и свежие травы, затем перемешайте лапшу с бульоном на дне миски.",
           "search_tokens": [
             "mi quang",
             "my quang",
@@ -588,7 +588,7 @@
             "mi quang",
             "my quang"
           ],
-          "locality_type": "regional"
+          "locality_type": "city_specialty"
         },
         {
           "id": "banh_trang_cuon_thit_heo_da_nang",
@@ -627,7 +627,7 @@
           "title_ru": "Бун Ча Ка по-данангски",
           "title_local": "Bún chả cá Đà Nẵng",
           "title_ascii": "bun cha ca da nang",
-          "short_desc": "Насыщенный томатно-тыквенный рыбный бульон с рисовой лапшой, рыбными котлетами и маринованным луком.",
+          "short_desc": "Насыщенный томатно-тыквенный рыбный бульон с рисовой лапшой, паровыми и жареными рыбными котлетами и маринованным луком.",
           "how_to_eat": "Подают горячим со свежей зеленью, маринованным луком и острой пастой чили; по вкусу добавляют ложку креветочной пасты.",
           "search_tokens": [
             "bun cha ca",
@@ -646,6 +646,7 @@
           "how_to_eat_en": "Enjoy hot with fresh herbs, pickled onions and chili paste; a spoonful of shrimp paste can be added for extra savor.",
           "sources": [
             "https://vnexpress.net/quan-bun-cha-ca-hon-50-nam-o-da-nang-4798448.html",
+            "https://www.tasteatlas.com/bun-cha-ca",
             "https://tuoitre.vn/thanh-ngot-bun-cha-ca-da-nang-553270.htm",
             "https://thanhnien.vn/ngan-ngo-nho-vi-bun-cha-ca-da-nang-185216226.htm",
             "https://mia.vn/cam-nang-du-lich/bun-cha-ca-da-nang-ban-se-bo-lo-dieu-gi-neu-chua-thuong-thuc-mon-dac-san-tuyet-voi-nay-1989"
@@ -658,9 +659,9 @@
         {
           "id": "banh_beo_nam_loc_da_nang",
           "title_ru": "Бань Бео, Бань Нам и Бань Лок (ассорти центрального Вьетнама)",
-          "title_local": "Bánh bèo, bánh nậm, bánh lọc",
+          "title_local": "Bánh bèo, bánh nậm, bánh bột lọc",
           "title_ascii": "banh beo banh nam banh loc",
-          "short_desc": "Ассорти небольших блюд центрального Вьетнама: паровые рисовые лепёшки bánh bèo, bánh nậm и изделия bánh lọc из тапиокового теста; начинки и подача различаются.",
+          "short_desc": "Ассорти закусок центрального Вьетнама: паровые рисовые лепёшки бань бео с креветкой, бань нам в банановых листьях и прозрачные бань лок из тапиоки с креветкой и свининой.",
           "how_to_eat": "Полейте сладковато-острым рыбным соусом; бань бео удобно есть ложкой прямо из пиалы.",
           "search_tokens": [
             "banh beo",
@@ -668,7 +669,9 @@
             "banh loc",
             "bánh bèo",
             "bánh nậm",
-            "bánh lọc"
+            "bánh lọc",
+            "banh bot loc",
+            "bánh bột lọc"
           ],
           "cuisine_tags": [
             "vietnamese",
@@ -687,7 +690,8 @@
           "venue_tokens": [
             "banh beo",
             "banh nam",
-            "banh loc"
+            "banh loc",
+            "banh bot loc"
           ],
           "locality_type": "regional"
         },
@@ -696,7 +700,7 @@
           "title_ru": "Бун Мам Нем (лапша с ферментированным соусом)",
           "title_local": "Bún mắm nêm",
           "title_ascii": "bun mam nem",
-          "short_desc": "Холодная рисовая вермишель с жареной свининой, молодым джекфрутом, арахисом и соусом из анчоусов.",
+          "short_desc": "Холодная рисовая вермишель с варёной или жареной свининой, молодым джекфрутом, зеленью и арахисом под ферментированным анчоусным соусом.",
           "how_to_eat": "Тщательно перемешайте всю миску перед едой, чтобы соус равномерно покрыл лапшу.",
           "search_tokens": [
             "bun mam nem",
@@ -715,11 +719,12 @@
           "sources": [
             "https://vnexpress.net/bun-mam-nem-mon-dac-san-gia-binh-dan-o-da-nang-3870051.html",
             "https://thanhnien.vn/ve-da-nang-an-bun-mam-nem-1851478320.htm",
+            "https://kenh14.vn/bun-mam-nem-da-nang-he-xa-la-nho-he-an-la-ghien-20221011120821122.chn",
             "https://visitdanang.travel/en/specialty-of-da-nang-bun-mam-nem-addictive-after-eating-5447",
             "https://mia.vn/cam-nang-du-lich/bun-mam-nem-da-nang-do-guc-truoc-huong-vi-dac-sac-khong-noi-nao-sanh-bang-1998"
           ],
           "venue_tokens": [
-            "bun mam"
+            "bun mam nem"
           ],
           "locality_type": "city_specialty"
         }
