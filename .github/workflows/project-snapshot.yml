@@ -17,7 +17,6 @@ jobs:
       - name: Install tools
         run: sudo apt-get update && sudo apt-get install -y tree jq
 
-      # ИСПРАВЛЕНО: добавлено отсутствующее свойство name
       - name: Generate tree.json
         run: tree -I '.git|node_modules|dist|build|*.log' -a -J > tree.json
 
@@ -25,7 +24,6 @@ jobs:
         run: |
           git ls-files --cached --exclude-standard > files_list.txt
 
-          # ИСПРАВЛЕНО: добавлена инициализация с пустым массивом файлов
           echo '{"commit": "'$(git rev-parse HEAD)'", "branch": "'$(git branch --show-current)'", "files": []}' > project-snapshot.json
 
           while IFS= read -r file; do
@@ -37,15 +35,12 @@ jobs:
               else
                 content="[File excluded or too large]"
               fi
-              # ИСПРАВЛЕНО: оптимизирована запись в JSON через sponge (из пакета moreutils)
-              # Альтернатива без sponge: использование временного файла
               jq --arg path "$file" --arg content "$content" --arg size "$size" \
                 '.files += [{path: $path, size: ($size | tonumber), content: $content}]' \
                 project-snapshot.json > tmp.json && mv tmp.json project-snapshot.json
             fi
           done < files_list.txt
 
-          # ИСПРАВЛЕНО: удаление временных файлов
           rm -f files_list.txt
 
       - name: Generate MD dump
@@ -59,8 +54,6 @@ jobs:
           tree -I '.git|node_modules|dist|build|*.log' -a >> project-snapshot.md
           echo "" >> project-snapshot.md
 
-          # ИСПРАВЛЕНО: исправлен синтаксис jq - select вместо незавершенного условия
-          # ИСПРАВЛЕНО: правильная декодировка base64 и форматирование
           jq -r '.files[] | select(.content != "[File excluded or too large]") | 
             "## \(.path) (размер: \(.size) bytes)\n```\n\(.content | @base64d)\n```"' \
             project-snapshot.json >> project-snapshot.md

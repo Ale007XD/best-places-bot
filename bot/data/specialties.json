@@ -10,6 +10,7 @@
         "lon": 109.1967
       },
       "radius_km": 15.0,
+      "tz_offset": 7,
       "specialties": [
         {
           "id": "bun_ca_nha_trang",
@@ -213,6 +214,7 @@
         "lon": 105.8542
       },
       "radius_km": 20.0,
+      "tz_offset": 7,
       "specialties": [
         {
           "id": "bun_cha_hanoi",
@@ -378,6 +380,7 @@
         "lon": 106.7009
       },
       "radius_km": 25.0,
+      "tz_offset": 7,
       "specialties": [
         {
           "id": "com_tam_saigon",
@@ -547,6 +550,7 @@
         "lon": 108.2022
       },
       "radius_km": 18.0,
+      "tz_offset": 7,
       "specialties": [
         {
           "id": "mi_quang_da_nang",
@@ -720,6 +724,7 @@
         "lon": 108.9886
       },
       "radius_km": 15.0,
+      "tz_offset": 7,
       "specialties": [
         {
           "id": "com_ga_phan_rang",
@@ -889,6 +894,7 @@
         "lon": 100.5018
       },
       "radius_km": 25.0,
+      "tz_offset": 7,
       "specialties": [
         {
           "id": "kuay_teow_ruea_bangkok",
@@ -1070,6 +1076,7 @@
         "lon": 98.9853
       },
       "radius_km": 18.0,
+      "tz_offset": 7,
       "specialties": [
         {
           "id": "khao_soi_chiang_mai",
@@ -1314,6 +1321,7 @@
         "lon": 98.3923
       },
       "radius_km": 20.0,
+      "tz_offset": 7,
       "specialties": [
         {
           "id": "mee_hokkien_phuket",
@@ -1530,6 +1538,7 @@
         "lon": 108.338
       },
       "radius_km": 7.0,
+      "tz_offset": 7,
       "specialties": [
         {
           "id": "cao_lau_hoi_an",
@@ -1737,6 +1746,7 @@
         "lon": 108.4583
       },
       "radius_km": 12.0,
+      "tz_offset": 7,
       "specialties": [
         {
           "id": "banh_trang_nuong_da_lat",

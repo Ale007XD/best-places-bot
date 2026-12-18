@@ -78,7 +78,9 @@ def view_place(
     if place.get("photo_url"):
         vp["photo"] = place["photo_url"]
     if place.get("opening_hours"):
-        formatted = hours.format_hours(place["opening_hours"], lang)
+        h_lat = float(place["lat"]) if place.get("lat") is not None else user_lat
+        h_lon = float(place["lon"]) if place.get("lon") is not None else user_lon
+        formatted = hours.format_hours(place["opening_hours"], lang, lat=h_lat, lon=h_lon)
         if formatted:
             vp["hours"] = formatted
     if place.get("likely_closed"):

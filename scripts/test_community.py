@@ -145,6 +145,16 @@ def test_opening_hours_parser():
     assert hours.format_hours("07:00-22:00", "en", mon_day) == "07:00-22:00 (open)"
     assert hours.format_hours("", "ru", mon_day) == ""
 
+    # Часовой пояс города: _local_now уважает tz_offset и specialties.tz_offset_for_point
+    from bot.services import specialties
+
+    assert specialties.tz_offset_for_point(LAT, LON) == 7.0
+    assert specialties.tz_offset_for_point(0.0, 0.0) is None
+    t_utc0 = hours._local_now(0)
+    t_utc8 = hours._local_now(8)
+    assert t_utc0.utcoffset().total_seconds() == 0
+    assert t_utc8.utcoffset().total_seconds() == 8 * 3600
+
 
 async def test_concurrent_vote_and_closed_atomicity():
     r = fakeredis.FakeRedis(decode_responses=True)
@@ -156,10 +166,69 @@ async def test_concurrent_vote_and_closed_atomicity():
     assert all(res.total == 1 for res in results)
 
 
+async def test_watch_retry_exhaustion_no_phantom_reward():
+    """Если все 5 WATCH-попыток словили WatchError, награда и успех НЕ засчитываются."""
+    from redis.exceptions import WatchError
+
+    r = fakeredis.FakeRedis(decode_responses=True)
+
+    class AlwaysConflictPipe:
+        async def __aenter__(self):
+            return self
+
+        async def __aexit__(self, *_exc):
+            return False
+
+        async def watch(self, *_keys):
+            return None
+
+        async def unwatch(self):
+            return None
+
+        async def hget(self, *_args):
+            return None
+
+        async def hvals(self, *_args):
+            return []
+
+        async def get(self, *_args):
+            return None
+
+        def multi(self):
+            return None
+
+        def hset(self, *_args):
+            return None
+
+        def hincrby(self, *_args):
+            return None
+
+        def expire(self, *_args):
+            return None
+
+        def incr(self, *_args):
+            return None
+
+        async def execute(self):
+            raise WatchError("conflict")
+
+    orig_pipeline = r.pipeline
+    r.pipeline = lambda *a, **kw: AlwaysConflictPipe()
+    try:
+        v = await community.record_vote(r, 777, "osm:n/conflict", "up")
+        assert not v.changed and not v.first_vote and not v.rewarded, v
+
+        c = await community.report_closed(r, 777, "osm:n/conflict")
+        assert not c.first and not c.rewarded and not c.hidden, c
+    finally:
+        r.pipeline = orig_pipeline
+
+
 def main():
     test_opening_hours_parser()
     asyncio.run(test_community_rating_likely_closed_and_flush())
     asyncio.run(test_concurrent_vote_and_closed_atomicity())
+    asyncio.run(test_watch_retry_exhaustion_no_phantom_reward())
     print("community ok")
 
 

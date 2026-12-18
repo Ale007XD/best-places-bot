@@ -16,11 +16,14 @@
   vote_rewards:{uid}:{день} — выдано наград за отметки сегодня
 """
 
+import logging
 import time
 from typing import Any, NamedTuple
 
 from bot.config import settings
 from bot.services import quota
+
+logger = logging.getLogger(__name__)
 
 _DAY = 86400
 HIDDEN_INDEX = "closed:hidden"
@@ -113,6 +116,10 @@ async def record_vote(r, uid: int, pid: str, direction: str) -> VoteResult:
                 break
             except WatchError:
                 continue
+    else:
+        logger.warning("record_vote: WATCH retries exhausted for uid=%s pid=%s", uid, pid)
+        changed = False
+        prev = None
 
     h = await r.hgetall(votes_key)
     up, down = max(int(h.get("up", 0)), 0), max(int(h.get("down", 0)), 0)
@@ -140,6 +147,7 @@ async def report_closed(r, uid: int, pid: str, weight: int = 1) -> ClosedResult:
     counter = f"closed_reports:{uid}:{quota.local_today().isoformat()}"
     first = False
     before = 0
+    committed = False
 
     for _ in range(5):
         async with r.pipeline() as pipe:
@@ -160,12 +168,16 @@ async def report_closed(r, uid: int, pid: str, weight: int = 1) -> ClosedResult:
                     await pipe.execute()
                 else:
                     await pipe.unwatch()
+                committed = True
                 break
             except WatchError:
                 continue
+    else:
+        logger.warning("report_closed: WATCH retries exhausted for uid=%s pid=%s", uid, pid)
+        first = False
 
     total = sum(int(v) for v in (await r.hvals(key)))
-    if before < need <= total:  # место только что скрыто — запоминаем для админ-просмотра
+    if committed and before < need <= total:  # место только что скрыто — запоминаем для админ-просмотра
         await r.zadd(HIDDEN_INDEX, {pid: time.time()})
     rewarded = await _maybe_reward(r, uid) if first else False
     return ClosedResult(total, total >= need, first, rewarded)

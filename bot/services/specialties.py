@@ -43,7 +43,7 @@ DESC_LIMIT = 220
 TIP_LIMIT = 160
 _SLUG = re.compile(r"^[a-z0-9]+(?:_[a-z0-9]+)*$")
 
-_CITY_KEYS = {"name_ru", "name_en", "country_code", "center", "radius_km", "specialties"}
+_CITY_KEYS = {"name_ru", "name_en", "country_code", "center", "radius_km", "specialties", "tz_offset"}
 _DISH_REQUIRED = {
     "id", "title_ru", "title_local", "title_ascii", "short_desc", "how_to_eat",
     "search_tokens", "cuisine_tags", "verified",
@@ -101,6 +101,10 @@ def _validate_city(cid: Any, c: Any) -> list[str]:
     rad = c.get("radius_km")
     if not (isinstance(rad, (int, float)) and 2 <= rad <= 150):
         errs.append(f"{tag}: radius_km должен быть 2..150")
+    if "tz_offset" in c:
+        tzo = c["tz_offset"]
+        if not (isinstance(tzo, (int, float)) and not isinstance(tzo, bool) and -12 <= tzo <= 14):
+            errs.append(f"{tag}: tz_offset должен быть числом -12..14")
     dishes = c.get("specialties")
     if not isinstance(dishes, list) or not 1 <= len(dishes) <= 12:
         errs.append(f"{tag}: specialties — от 1 до 12 блюд")
@@ -194,6 +198,19 @@ def detect_city(lat: float, lon: float, data: dict[str, Any] | None = None) -> d
         if ratio <= best_ratio:
             best, best_id, best_ratio = c, cid, ratio
     return {**best, "id": best_id} if best else None
+
+
+def tz_offset_for_point(
+    lat: float, lon: float, data: dict[str, Any] | None = None
+) -> float | None:
+    """UTC-смещение (в часах) для города точки из specialties.json, или None если не задано."""
+    city = detect_city(lat, lon, data)
+    if not city:
+        return None
+    tzo = city.get("tz_offset")
+    if isinstance(tzo, (int, float)) and not isinstance(tzo, bool):
+        return float(tzo)
+    return None
 
 
 def visible_dishes(city: dict[str, Any], show_unverified: bool | None = None) -> list[dict[str, Any]]:

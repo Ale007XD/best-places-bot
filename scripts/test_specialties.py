@@ -87,6 +87,9 @@ def main() -> None:
     assert any("дубль" in e for e in errs_of(lambda d: d["cities"]["hanoi"]["specialties"].append(dict(first(d)))))
     assert any("search_tokens" in e for e in errs_of(lambda d: first(d).update(search_tokens=[])))
     assert any("center" in e for e in errs_of(lambda d: d["cities"]["hanoi"].update(center={"lat": 99, "lon": 0})))
+    assert any("tz_offset" in e for e in errs_of(lambda d: d["cities"]["hanoi"].update(tz_offset=99)))
+    assert any("tz_offset" in e for e in errs_of(lambda d: d["cities"]["hanoi"].update(tz_offset=True)))
+    assert not any("tz_offset" in e for e in errs_of(lambda d: d["cities"]["hanoi"].update(tz_offset=5.5)))
     assert any("schema_version" in e for e in errs_of(lambda d: d.update(schema_version="2.0")))
     assert any("cities" in e for e in sp.validate({"schema_version": "1.0", "cities": []}))
 

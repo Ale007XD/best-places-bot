@@ -33,8 +33,9 @@ class HoursStatus(NamedTuple):
     raw: str
 
 
-def _local_now() -> datetime:
-    tz = timezone(timedelta(hours=settings.QUOTA_UTC_OFFSET_HOURS))
+def _local_now(tz_offset: float | None = None) -> datetime:
+    offset = settings.QUOTA_UTC_OFFSET_HOURS if tz_offset is None else tz_offset
+    tz = timezone(timedelta(hours=offset))
     return datetime.now(tz)
 
 
@@ -90,7 +91,9 @@ def _in_ranges(minute: int, ranges: list[tuple[int, int]], prev_day: bool = Fals
     return False
 
 
-def parse_opening_hours(raw: object, now: datetime | None = None) -> HoursStatus:
+def parse_opening_hours(
+    raw: object, now: datetime | None = None, *, tz_offset: float | None = None
+) -> HoursStatus:
     """Определяет статус работы (open / closed / unknown) по OSM-строке opening_hours."""
     text = clean(raw)
     if not text:
@@ -99,7 +102,7 @@ def parse_opening_hours(raw: object, now: datetime | None = None) -> HoursStatus
     if low == "24/7":
         return HoursStatus("open", text)
 
-    dt = now or _local_now()
+    dt = now or _local_now(tz_offset)
     today = dt.weekday()
     yesterday = (today - 1) % 7
     minute = dt.hour * 60 + dt.minute
@@ -147,9 +150,26 @@ def parse_opening_hours(raw: object, now: datetime | None = None) -> HoursStatus
     return HoursStatus(state or "closed", text)
 
 
-def format_hours(raw: object, lang: str, now: datetime | None = None, max_len: int = 36) -> str:
-    """Форматирует часы работы для карточки: «07:00-22:00 (открыто)» или сырой текст при unknown."""
-    st = parse_opening_hours(raw, now=now)
+def format_hours(
+    raw: object,
+    lang: str,
+    now: datetime | None = None,
+    max_len: int = 36,
+    *,
+    lat: float | None = None,
+    lon: float | None = None,
+    tz_offset: float | None = None,
+) -> str:
+    """Форматирует часы работы для карточки: «07:00-22:00 (открыто)» или сырой текст при unknown.
+
+    Если `now` и `tz_offset` не заданы, но переданы координаты, берёт `tz_offset` города
+    из `bot/data/specialties.json` (фолбэк — `QUOTA_UTC_OFFSET_HOURS`)."""
+    eff_tz = tz_offset
+    if now is None and eff_tz is None and lat is not None and lon is not None:
+        from bot.services import specialties
+
+        eff_tz = specialties.tz_offset_for_point(lat, lon)
+    st = parse_opening_hours(raw, now=now, tz_offset=eff_tz)
     if not st.raw:
         return ""
     short = truncate(st.raw, max_len)
