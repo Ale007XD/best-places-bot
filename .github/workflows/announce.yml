@@ -21,6 +21,10 @@ on:
         description: Только показать текст
         type: boolean
         default: true
+      notes:
+        description: Заметки релиза (опционально для ручного запуска)
+        required: false
+        default: ""
 
 permissions:
   contents: read
@@ -37,7 +41,7 @@ jobs:
       ANNOUNCE_MODE: ${{ inputs.mode || vars.ANNOUNCE_MODE || 'approval' }}
       DRY_RUN: ${{ inputs.dry_run }}
       TAG: ${{ inputs.tag || github.event.release.tag_name }}
-      RELEASE_NOTES: ${{ github.event.release.body }}
+      RELEASE_NOTES: ${{ inputs.notes || github.event.release.body }}
     steps:
       - uses: actions/checkout@v7
         with:

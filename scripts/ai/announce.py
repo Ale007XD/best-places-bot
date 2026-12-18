@@ -38,13 +38,23 @@ SYSTEM = (
 
 
 def commit_subjects(tag: str, prev: str | None = None) -> list[str]:
-    """Темы коммитов между предыдущим тегом и tag (пусто, если git недоступен)."""
+    """Темы коммитов между предыдущим тегом и tag (для первого тега — последние 40 коммитов)."""
     try:
-        base = prev or subprocess.run(
-            ["git", "describe", "--tags", "--abbrev=0", f"{tag}^"], capture_output=True, text=True, check=True
-        ).stdout.strip()
+        base = prev
+        if not base:
+            desc = subprocess.run(
+                ["git", "describe", "--tags", "--abbrev=0", f"{tag}^"],
+                capture_output=True,
+                text=True,
+                check=False,
+            )
+            base = desc.stdout.strip() if desc.returncode == 0 else ""
+        rev_range = f"{base}..{tag}" if base else tag
         out = subprocess.run(
-            ["git", "log", "--pretty=%s", f"{base}..{tag}"], capture_output=True, text=True, check=True
+            ["git", "log", "--pretty=%s", "-n", "40", rev_range],
+            capture_output=True,
+            text=True,
+            check=True,
         ).stdout
     except (subprocess.CalledProcessError, FileNotFoundError):
         return []
