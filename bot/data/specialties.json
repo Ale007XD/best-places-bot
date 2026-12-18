@@ -225,8 +225,8 @@
           "title_ru": "Бун Ча (свинина на углях с лапшой)",
           "title_local": "Bún chả",
           "title_ascii": "bun cha",
-          "short_desc": "Ароматные свиные котлетки и бекон на углях в теплом кисло-сладком бульоне с холодной рисовой вермишелью.",
-          "how_to_eat": "Окунайте рисовую лапшу и зелень в миску с тёплым кисло-сладким соусом и свининой; блюдо часто едят в обед, но время подачи зависит от заведения.",
+          "short_desc": "Свиные котлетки и ломтики бекона с угля в тёплом кисло-сладком рыбном бульоне с холодной рисовой вермишелью.",
+          "how_to_eat": "Окунайте лапшу и зелень в тёплый кисло-сладкий соус со свининой; блюдо традиционно едят в обед, добавляя маринованные овощи и чеснок.",
           "search_tokens": [
             "bun cha",
             "bun cha ha noi",
@@ -243,9 +243,10 @@
           "short_desc_en": "Charcoal-grilled pork patties and belly in a warm sweet-and-sour fish sauce broth, served with cold rice vermicelli and fresh herbs.",
           "how_to_eat_en": "Dip the vermicelli and herbs into the warm broth with the grilled pork; mix in pickled vegetables and garlic if you like.",
           "sources": [
-            "https://chungtatravel.com/en/blogs/travel-tips/hanoi-food-guide-pho-bun-cha-street-food",
-            "https://vietnamplays.com/hanoi-food-guide-pho-bun-cha-egg-coffee/",
-            "https://www.vietnamairlines.com/la/en/plan-book/travel/travel-guide/best-food-in-hanoi-old-quarter"
+            "https://en.wikipedia.org/wiki/Bun_cha",
+            "https://www.tasteatlas.com/bun-cha",
+            "https://e.vnexpress.net/news/food-recipes/hanois-10-most-iconic-dishes-4579290.html",
+            "https://vietnamplays.com/hanoi-food-guide-pho-bun-cha-egg-coffee/"
           ],
           "venue_tokens": [
             "bun cha"
@@ -257,7 +258,7 @@
           "title_ru": "Фо Бо (ханойский говяжий суп)",
           "title_local": "Phở bò",
           "title_ascii": "pho bo",
-          "short_desc": "Эталонный прозрачный говяжий бульон со специями, плоской рисовой лапшой, тонкой говядиной и зеленым луком.",
+          "short_desc": "Прозрачный говяжий бульон со специями, плоская рисовая лапша, тонко нарезанная говядина и зелёный лук.",
           "how_to_eat": "Традиционное утреннее блюдо Ханоя; к супу часто берут хрустящие жареные палочки куай (quẩy), лайм и приправы по вкусу.",
           "search_tokens": [
             "pho bo",
@@ -275,21 +276,23 @@
           "short_desc_en": "Clear, lightly spiced beef bone broth over flat rice noodles with thinly sliced beef and scallions.",
           "how_to_eat_en": "Widely eaten in the morning; pair with crispy fried dough sticks (quẩy) and a squeeze of lime, and season with chili or vinegar garlic.",
           "sources": [
-            "https://www.vietnamairlines.com/la/en/plan-book/travel/travel-guide/best-food-in-hanoi-old-quarter",
-            "https://chungtatravel.com/en/blogs/travel-tips/hanoi-food-guide-pho-bun-cha-street-food"
+            "https://en.wikipedia.org/wiki/Pho",
+            "https://www.tasteatlas.com/pho",
+            "https://e.vnexpress.net/news/food-recipes/hanois-10-most-iconic-dishes-4579290.html",
+            "https://vietnamplays.com/hanoi-food-guide-pho-bun-cha-egg-coffee/"
           ],
           "venue_tokens": [
             "pho"
           ],
-          "locality_type": "city_origin"
+          "locality_type": "regional"
         },
         {
           "id": "cha_ca_la_vong_hanoi",
           "title_ru": "Ча Ка Ла Вонг (жареная рыба с укропом)",
           "title_local": "Chả cá Lã Vọng",
           "title_ascii": "cha ca la vong",
-          "short_desc": "Кусочки сома в куркуме, которые дожаривают прямо за столом в сковороде с горой укропа и зеленого лука.",
-          "how_to_eat": "Смешайте в пиале лапшу, рыбу, укроп, жареный арахис и каплю креветочной пасты мам том.",
+          "short_desc": "Кусочки сома-ланга (cá lăng) в куркуме, дожариваемые за столом в сковороде с укропом и зелёным луком.",
+          "how_to_eat": "Смешайте в пиале лапшу, рыбу, укроп, жареный арахис и каплю креветочной пасты мам том (mắm tôm).",
           "search_tokens": [
             "cha ca la vong",
             "cha ca ha noi",
@@ -305,8 +308,9 @@
           "short_desc_en": "Turmeric-marinated fish sizzling at the table in a hot pan with fresh dill and spring onions, eaten with rice vermicelli and peanuts.",
           "how_to_eat_en": "Combine vermicelli, fish, dill, roasted peanuts and a little fermented shrimp paste (mắm tôm) in your bowl.",
           "sources": [
-            "https://vietnamplays.com/hanoi-food-guide-pho-bun-cha-egg-coffee/",
-            "https://www.vietnamairlines.com/la/en/plan-book/travel/travel-guide/best-food-in-hanoi-old-quarter"
+            "https://en.wikipedia.org/wiki/Cha_Ca_La_Vong",
+            "https://e.vnexpress.net/news/food-recipes/hanois-10-most-iconic-dishes-4579290.html",
+            "https://vietnamplays.com/hanoi-food-guide-pho-bun-cha-egg-coffee/"
           ],
           "venue_tokens": [
             "cha ca",
@@ -319,7 +323,7 @@
           "title_ru": "Бань Куон (паровые рисовые роллы)",
           "title_local": "Bánh cuốn",
           "title_ascii": "banh cuon",
-          "short_desc": "Тончайшие блинчики из рисового теста на пару с фаршем из свинины и древесных грибов под жареным луком.",
+          "short_desc": "Тончайшие блинчики из рисового теста на пару с фаршем из свинины и древесных грибов под жареным луком-шалотом.",
           "how_to_eat": "Подают на завтрак со сладковатым рыбным соусом и ломтиками вареной колбасы ча луа.",
           "search_tokens": [
             "banh cuon",
@@ -338,20 +342,22 @@
           "short_desc_en": "Paper-thin steamed rice batter rolls filled with minced pork and wood-ear mushrooms, topped with crispy fried shallots.",
           "how_to_eat_en": "Commonly served for breakfast with light sweet-savory fish sauce and slices of Vietnamese pork sausage (chả lụa).",
           "sources": [
-            "https://vietnamplays.com/hanoi-food-guide-pho-bun-cha-egg-coffee/",
-            "https://chungtatravel.com/en/blogs/travel-tips/hanoi-food-guide-pho-bun-cha-street-food"
+            "https://en.wikipedia.org/wiki/B%C3%A1nh_cu%E1%BB%91n",
+            "https://e.vnexpress.net/news/food-recipes/hanois-10-most-iconic-dishes-4579290.html",
+            "https://www.tasteatlas.com/banh-cuon",
+            "https://vietnamplays.com/hanoi-food-guide-pho-bun-cha-egg-coffee/"
           ],
           "venue_tokens": [
             "banh cuon"
           ],
-          "locality_type": "city_specialty"
+          "locality_type": "regional"
         },
         {
           "id": "ca_phe_trung_hanoi",
           "title_ru": "Ка Фе Чынг (яичный кофе)",
           "title_local": "Cà phê trứng",
           "title_ascii": "ca phe trung",
-          "short_desc": "Крепкий вьетнамский робуста под густой сладкой шапкой из взбитого со сгущенкой яичного желтка.",
+          "short_desc": "Крепкий кофе из вьетнамской робусты под густой сладкой шапкой взбитого со сгущёнкой яичного желтка.",
           "how_to_eat": "Подают в кофейнях Старого квартала горячим или со льдом; сладкую яичную пену можно попробовать ложкой или размешать с кофе.",
           "search_tokens": [
             "ca phe trung",
@@ -368,10 +374,18 @@
           "short_desc_en": "Strong Vietnamese coffee crowned with a thick, sweet foam whipped from egg yolk and condensed milk.",
           "how_to_eat_en": "Served hot or iced in Old Quarter cafes; taste the egg foam with a spoon or stir it into the coffee.",
           "sources": [
-            "https://vietnamplays.com/hanoi-food-guide-pho-bun-cha-egg-coffee/",
-            "https://chungtatravel.com/en/blogs/travel-tips/hanoi-food-guide-pho-bun-cha-street-food"
+            "https://en.wikipedia.org/wiki/Egg_coffee",
+            "https://www.atlasobscura.com/foods/vietnamese-egg-coffee",
+            "https://e.vnexpress.net/news/travel/food-recipes/hanoi-among-world-s-best-places-for-coffee-cnn-3992027.html",
+            "https://vietnamnet.vn/en/wake-up-and-smell-the-egg-coffee-647728.html",
+            "https://vietnamplays.com/hanoi-food-guide-pho-bun-cha-egg-coffee/"
           ],
-          "locality_type": "city_origin"
+          "locality_type": "city_origin",
+          "venue_tokens": [
+            "ca phe trung",
+            "cafe giang",
+            "cafe dinh"
+          ]
         }
       ]
     },

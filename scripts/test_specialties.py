@@ -175,7 +175,7 @@ def main() -> None:
             for token in dish_.get("venue_tokens", []):
                 assert fold(token) not in GENERIC and len(fold(token)) >= 2, (cid, dish_["id"], token)
     without = [d["id"] for c in data["cities"].values() for d in c["specialties"] if "venue_tokens" not in d]
-    assert without == ["ca_phe_trung_hanoi"], without  # кофе в Ханое по названию заведения не опознать
+    assert without == [], without
 
     def venue_hits(dish_id: str, name: str) -> bool:
         for c in data["cities"].values():
@@ -186,6 +186,7 @@ def main() -> None:
 
     for dish_id, name in (
         ("pho_bo_hanoi", "Phở Thìn Lò Đúc"), ("pho_bo_hanoi", "PHỞ BÁT ĐÀN"), ("bun_cha_hanoi", "Bún Chả Hương Liên"),
+        ("ca_phe_trung_hanoi", "Cafe Giảng"),
         ("com_tam_saigon", "Cơm Tấm Ba Ghiền"), ("mi_quang_da_nang", "Mì Quảng Bà Mua"), ("cao_lau_hoi_an", "Cao Lầu Thanh"),
         ("banh_xeo_muc_nha_trang", "Bánh Xèo 46A"), ("kuay_teow_ruea_bangkok", "ก๋วยเตี๋ยวเรืออยุธยา"),
         ("khao_soi_chiang_mai", "Khao Soi Khun Yai"), ("pad_kra_pao_bangkok", "ร้านกะเพราเด็ด"),
