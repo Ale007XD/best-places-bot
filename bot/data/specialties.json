@@ -1798,7 +1798,7 @@
             "snack",
             "grill"
           ],
-          "verified": false,
+          "verified": true,
           "title_en": "Banh Trang Nuong (charcoal-grilled rice paper)",
           "short_desc_en": "A crisp sheet of rice paper grilled over charcoal with egg, scallions, dried shrimp, minced meat, cheese, and chili sauce.",
           "how_to_eat_en": "Eat hot straight off the grill, folded or rolled up, with chili sauce; a handy street snack for the cool highland evenings.",
@@ -1831,7 +1831,7 @@
             "pork",
             "soup"
           ],
-          "verified": false,
+          "verified": true,
           "title_en": "Banh Mi Xiu Mai (baguette with meatball broth)",
           "short_desc_en": "A steaming bowl of savory broth filled with tender pork meatballs and scallions, served alongside a crisp warm baguette.",
           "how_to_eat_en": "A popular breakfast: tear pieces of the warm baguette and dip them into the hot meatball broth; add chili paste to taste.",
@@ -1865,7 +1865,7 @@
             "street_food",
             "regional"
           ],
-          "verified": false,
+          "verified": true,
           "title_en": "Da Lat Banh Can (mini clay-pan rice pancakes)",
           "short_desc_en": "Originally from the south-central coast, these piping-hot clay-mold rice cakes are a beloved cool-weather staple in Da Lat, filled mostly with quail, chicken or duck egg (sometimes beef).",
           "how_to_eat_en": "Eat piping hot in a bowl of warm scallion fish sauce with pork meatballs (xíu mại), or dip into fermented anchovy sauce (mắm nêm).",
@@ -1898,7 +1898,7 @@
             "breakfast",
             "regional"
           ],
-          "verified": false,
+          "verified": true,
           "title_en": "Banh Uot Long Ga (steamed rice sheets with chicken)",
           "short_desc_en": "Warm steamed rice sheets with shredded chicken, chicken offal, pickled onions, herbs and crispy shallots, dressed with sweet-sour fish sauce.",
           "how_to_eat_en": "Dress with the tangy sweet-and-sour garlic fish sauce and toss before eating; you can request chicken meat without offal.",
@@ -1933,7 +1933,7 @@
             "soup",
             "regional"
           ],
-          "verified": false,
+          "verified": true,
           "title_en": "Lau Ga La E (chicken hotpot with wild lemon basil)",
           "short_desc_en": "Free-range chicken hotpot simmered with bamboo shoots, mushrooms, green chili, and fragrant wild lemon basil leaves; originally from Phu Yen, a Da Lat staple.",
           "how_to_eat_en": "Order to share for an evening meal, dipping the fresh lemon basil leaves briefly into the simmering broth alongside rice noodles.",
@@ -1968,7 +1968,7 @@
             "cafe",
             "street_food"
           ],
-          "verified": false,
+          "verified": true,
           "title_en": "Kem Bo (Da Lat avocado ice cream)",
           "short_desc_en": "Ripe local avocado mashed with condensed milk and coconut milk, topped with a scoop of ice cream, shredded coconut, and roasted peanuts.",
           "how_to_eat_en": "Served chilled in a tall glass; scoop both the creamy avocado base and ice cream together with a spoon.",
