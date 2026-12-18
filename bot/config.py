@@ -48,13 +48,12 @@ class Settings(BaseSettings):
     OSM_CACHE_TTL: int = 86400
     # OpenStreetMap (Overpass): бесплатный фолбэк без ключа, места без рейтинга
     OVERPASS_ENABLED: bool = True
-    # Один или несколько адресов через запятую; пробуются по порядку. Список — из вики OSM:
-    # основной сервер, VK Maps (глобальный), private.coffee (бывший kumi.systems), Япония
-    # (тестовый, ближе к Азии; может отключаться). Свои — через OVERPASS_URL в .env.
+    # Один или несколько адресов через запятую; пробуются по порядку.
+    # В проде первым стоит своё зеркало (OVERPASS_URL в .env), далее — аварийные публичные:
+    # private.coffee (бывший kumi.systems) и VK Maps (без лимита FOSSGIS overpass-api.de).
     OVERPASS_URL: str = (
-        "https://overpass-api.de/api/interpreter,"
-        "https://maps.mail.ru/osm/tools/overpass/api/interpreter,"
-        "https://overpass.private.coffee/api/interpreter"
+        "https://overpass.private.coffee/api/interpreter,"
+        "https://maps.vk.com/osm/tools/overpass/api/interpreter"
     )
     ADMIN_ID: int = 0  # Telegram user_id: /feedback и /stats (0 = выключено)
     REDIS_URL: str = "redis://redis:6379/0"

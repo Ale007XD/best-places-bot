@@ -34,6 +34,8 @@ _TYPES = {
     "bar": "Bar",
     "pub": "Pub",
     "fast_food": "Fast food",
+    "food_court": "Food court",
+    "ice_cream": "Ice cream",
 }
 
 _ATTEMPT_TIMEOUT_SEC = 7.0
@@ -84,9 +86,9 @@ def _normalize(el: dict[str, Any]) -> dict[str, Any] | None:
 
 
 _KIND_AMENITIES = {
-    "all": "restaurant|cafe|bar|pub|fast_food",
-    "cafe": "cafe",
-    "restaurant": "restaurant|fast_food",
+    "all": "restaurant|cafe|bar|pub|fast_food|food_court|ice_cream",
+    "cafe": "cafe|ice_cream",
+    "restaurant": "restaurant|fast_food|food_court",
     "bar": "bar|pub",
 }
 

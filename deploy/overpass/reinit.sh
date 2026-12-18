@@ -21,13 +21,12 @@ done
 
 BASE_DIR="${OVERPASS_BASE_DIR:-/srv/overpass}"
 DATA_DIR="$BASE_DIR/data"
-COUNTRY="${OVERPASS_COUNTRY:-vietnam}"
+COUNTRIES_RAW="${OVERPASS_COUNTRIES:-${OVERPASS_COUNTRY:-vietnam,thailand}}"
+IFS=',' read -r -a COUNTRIES <<< "$COUNTRIES_RAW"
 PBF_HOST="download.geofabrik.de"
-PBF_URL="https://${PBF_HOST}/asia/${COUNTRY}-latest.osm.pbf"
 IMAGE="${OVERPASS_IMAGE:-wiktorn/overpass-api:latest}"
-RAW_PBF="$DATA_DIR/${COUNTRY}-raw.osm.pbf"
-POI_BZ2="$DATA_DIR/${COUNTRY}-poi.osm.bz2"
-POI_TMP="$DATA_DIR/${COUNTRY}-poi.tmp.osm.bz2"
+POI_BZ2="$DATA_DIR/region-poi.osm.bz2"
+POI_TMP="$DATA_DIR/region-poi.tmp.osm.bz2"
 T_START=$SECONDS
 
 step() {
@@ -48,28 +47,57 @@ else
   OSMIUM_FLAGS=(--no-progress)
 fi
 
-if [ "$SKIP_DOWNLOAD" -eq 1 ] && [ -s "$RAW_PBF" ]; then
-  step "[1/5] Skipping download (using existing $(du -h "$RAW_PBF" | cut -f1) raw dump)"
-else
-  step "[1/5] Downloading ${COUNTRY}-latest.osm.pbf..."
-  wget "${WGET_FLAGS[@]}" "$PBF_URL" -O "${RAW_PBF}.tmp"
-  mv "${RAW_PBF}.tmp" "$RAW_PBF"
-  echo "Downloaded: $(du -h "$RAW_PBF" | cut -f1)"
+step "[1/5] Downloading Geofabrik dumps (${COUNTRIES_RAW})..."
+RAW_FILES=()
+for raw_c in "${COUNTRIES[@]}"; do
+  c="$(echo "$raw_c" | xargs)"
+  [ -z "$c" ] && continue
+  raw_pbf="$DATA_DIR/${c}-raw.osm.pbf"
+  pbf_url="https://${PBF_HOST}/asia/${c}-latest.osm.pbf"
+  if [ "$SKIP_DOWNLOAD" -eq 1 ] && [ -s "$raw_pbf" ]; then
+    echo "Skipping ${c} (using existing $(du -h "$raw_pbf" | cut -f1) raw dump)"
+  else
+    echo "Downloading ${c}-latest.osm.pbf..."
+    wget "${WGET_FLAGS[@]}" "$pbf_url" -O "${raw_pbf}.tmp"
+    mv "${raw_pbf}.tmp" "$raw_pbf"
+    echo "Downloaded ${c}: $(du -h "$raw_pbf" | cut -f1)"
+  fi
+  RAW_FILES+=("$c:$raw_pbf")
+done
+
+if [ "${#RAW_FILES[@]}" -eq 0 ]; then
+  echo "[$(date -Is)] ERROR: OVERPASS_COUNTRIES is empty" >&2
+  exit 1
 fi
 
-step "[2/5] Filtering POIs with osmium tags-filter -> .osm.bz2..."
-osmium tags-filter "${OSMIUM_FLAGS[@]}" "$RAW_PBF" \
-  nwr/amenity=restaurant,cafe,fast_food,bar,pub,biergarten,ice_cream,food_court,pharmacy,clinic,hospital,bureau_de_change,bank,atm,bicycle_rental,motorcycle_rental,car_rental \
-  nwr/shop=bakery,coffee,tea,pastry,supermarket,convenience \
-  nwr/tourism=information \
-  --overwrite -o "$POI_TMP"
+step "[2/5] Filtering POIs with osmium tags-filter and merging -> .osm.bz2..."
+FILTERED_PBF=()
+for entry in "${RAW_FILES[@]}"; do
+  c="${entry%%:*}"
+  raw_pbf="${entry#*:}"
+  part_pbf="$DATA_DIR/${c}-poi.osm.pbf"
+  echo "Filtering ${c}..."
+  osmium tags-filter "${OSMIUM_FLAGS[@]}" "$raw_pbf" \
+    nwr/amenity=restaurant,cafe,fast_food,bar,pub,biergarten,ice_cream,food_court,pharmacy,clinic,hospital,bureau_de_change,bank,atm,bicycle_rental,motorcycle_rental,car_rental \
+    nwr/shop=bakery,coffee,tea,pastry,supermarket,convenience \
+    nwr/tourism=information \
+    --overwrite -o "$part_pbf"
+  echo "Filtered ${c}: $(du -h "$part_pbf" | cut -f1)"
+  FILTERED_PBF+=("$part_pbf")
+done
+
+if [ "${#FILTERED_PBF[@]}" -eq 1 ]; then
+  osmium cat "${OSMIUM_FLAGS[@]}" "${FILTERED_PBF[0]}" --overwrite -o "$POI_TMP"
+else
+  osmium merge "${OSMIUM_FLAGS[@]}" "${FILTERED_PBF[@]}" --overwrite -o "$POI_TMP"
+fi
 
 # Сохраняем копию предыдущего отфильтрованного дампа ДО перезаписи новым
 if [ -f "$POI_BZ2" ]; then
-  cp -f "$POI_BZ2" "$DATA_DIR/${COUNTRY}-poi-prev.osm.bz2"
+  cp -f "$POI_BZ2" "$DATA_DIR/region-poi-prev.osm.bz2"
 fi
 mv "$POI_TMP" "$POI_BZ2"
-echo "Filtered POI dump: $(du -h "$POI_BZ2" | cut -f1) (raw was $(du -h "$RAW_PBF" | cut -f1))"
+echo "Combined POI dump: $(du -h "$POI_BZ2" | cut -f1)"
 
 step "[3/5] Building new Overpass DB into db_next (live mirror stays up)..."
 rm -rf "$BASE_DIR/db_next"
@@ -83,7 +111,7 @@ docker run --rm \
   -e OVERPASS_USE_AREAS=false \
   -e OVERPASS_MAX_TIMEOUT=300s \
   -e OVERPASS_SPACE=4294967296 \
-  -e "OVERPASS_PLANET_URL=file:///data/${COUNTRY}-poi.osm.bz2" \
+  -e "OVERPASS_PLANET_URL=file:///data/region-poi.osm.bz2" \
   -e OVERPASS_STOP_AFTER_INIT=true \
   "$IMAGE"
 

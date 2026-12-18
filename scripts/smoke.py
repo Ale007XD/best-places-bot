@@ -161,8 +161,8 @@ def check_overpass_and_fill() -> None:
     q = overpass_api.build_query(10.0, 106.0, 300, 5)
     assert "node(around:300,10.0,106.0)" in q and "way(around:300,10.0,106.0)" in q and "out center 5" in q
     mirrors = [u.strip() for u in _st.OVERPASS_URL.split(",")]
-    assert len(mirrors) >= 3 and all(u.startswith("https://") and u.endswith("/interpreter") for u in mirrors)
-    assert not any("kumi.systems" in u for u in mirrors) and overpass_api.cooldowns() == {}
+    assert len(mirrors) >= 2 and all(u.startswith("https://") and u.endswith("/interpreter") for u in mirrors)
+    assert not any("kumi.systems" in u or "overpass-api.de" in u for u in mirrors) and overpass_api.cooldowns() == {}
 
     # мало мест с рейтингом → добираем ближайшими без рейтинга (флаг relaxed)
     raw = [_p("R", 4.8, 0.0003), _p("U1", None, 0.0002), _p("U2", None, 0.0004)]

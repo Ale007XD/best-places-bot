@@ -39,7 +39,7 @@ def _textnorm():
 def build_overpass_names_query(lat: float, lon: float, radius_m: int, timeout: int = 25) -> str:
     return (
         f"[out:json][timeout:{timeout}][maxsize:67108864];"
-        f'nwr["amenity"~"^(restaurant|cafe|bar|pub|fast_food)$"]["name"](around:{radius_m},{lat:.5f},{lon:.5f});'
+        f'nwr["amenity"~"^(restaurant|cafe|bar|pub|fast_food|food_court|ice_cream)$"]["name"](around:{radius_m},{lat:.5f},{lon:.5f});'
         f"out tags;"
     )
 

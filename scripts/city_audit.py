@@ -147,7 +147,7 @@ async def _main() -> None:
     if live:
         import os
 
-        url = (os.getenv("OVERPASS_URL") or "https://overpass-api.de/api/interpreter").split(",")[0].strip()
+        url = (os.getenv("OVERPASS_URL") or "https://overpass.private.coffee/api/interpreter").split(",")[0].strip()
         exp = _load_json(EXPANSION_PATH)
         for cid, cfg in (exp.get("cities") or {}).items():
             if city_filter and cid != city_filter:
