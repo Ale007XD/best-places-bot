@@ -25,6 +25,7 @@ from scripts.ai.llm import Client, LLMError, QuotaExhausted
 
 ROOT = Path(__file__).resolve().parent.parent.parent
 BACKLOG = ROOT / "bot" / "data" / "city_backlog.json"
+SOURCE_RULES = ROOT / "bot" / "data" / "source_rules.json"
 
 GENERIC = frozenset({
     "cafe", "coffee", "quan", "nha hang", "restaurant", "bar", "food", "shop", "house", "kitchen",
@@ -34,8 +35,30 @@ DISH_KEYS = {
     "id", "title_ru", "title_local", "title_ascii", "short_desc", "how_to_eat", "search_tokens",
     "cuisine_tags", "title_en", "short_desc_en", "how_to_eat_en", "venue_tokens", "sources",
 }  # fmt: skip
-MIN_SOURCES = 2
+MIN_SOURCES = 3
 UA = "Mozilla/5.0 (compatible; NearbyNinja-dictionary-bot; +https://github.com/Ale007XD/best-places-bot)"
+
+
+def load_source_rules(path: Path | None = None) -> tuple[int, frozenset[str]]:
+    """Читает min_sources и стоп-лист доменов из bot/data/source_rules.json (минимум хардкода)."""
+    p = path or SOURCE_RULES
+    if not p.exists():
+        return MIN_SOURCES, frozenset()
+    data = json.loads(p.read_text(encoding="utf-8"))
+    min_src = max(1, int(data.get("min_sources") or MIN_SOURCES))
+    blocked = frozenset(str(d).strip().lower().removeprefix("www.") for d in (data.get("blocked_domains") or []) if d)
+    return min_src, blocked
+
+
+def _domain(url: str) -> str:
+    return urlparse(url).netloc.lower().removeprefix("www.")
+
+
+def is_blocked_domain(url: str, blocked: frozenset[str] | None = None) -> bool:
+    if blocked is None:
+        _, blocked = load_source_rules()
+    dom = _domain(url)
+    return any(dom == b or dom.endswith("." + b) for b in blocked)
 
 
 def _specialties():
@@ -56,6 +79,7 @@ def next_city(dictionary: dict[str, Any], backlog: dict[str, Any]) -> dict[str, 
 
 
 def city_messages(city: dict[str, Any]) -> list[dict[str, str]]:
+    min_src, _ = load_source_rules()
     system = (
         "Ты помогаешь составить справочник «что попробовать» для Telegram-бота по поиску кафе. Нужны только "
         "блюда и напитки, которые реально едят местные жители и которые есть в обычных кафе и на уличных "
@@ -63,10 +87,10 @@ def city_messages(city: dict[str, Any]) -> list[dict[str, str]]:
     )
     user = f"""Город: id {city['id']}, {city['name_ru']} / {city['name_en']} ({city['country_code']}).
 {city.get('hint', '')}
-Дай 5–7 блюд (если надёжных меньше — меньше). Для КАЖДОГО блюда: минимум 2 источника на разных сайтах
-(только реальные URL, где блюдо упомянуто в связи с этим городом; выдумывать ссылки нельзя).
+Дай 5–7 блюд (если надёжных меньше — меньше). Для КАЖДОГО блюда: минимум {min_src} независимых источника на разных сайтах
+(национальные СМИ, кулинарные справочники, редакционные тревел-гиды; без сайтов туроператоров, агрегаторов туров и саморекламы; выдумывать ссылки нельзя).
 Поля блюда: id (латиница, цифры, подчёркивания), title_ru («Транскрипция (пояснение)»), title_local (как в
-меню, местным письмом), title_ascii, short_desc и how_to_eat (по 1–2 предложения на русском, 10–300 знаков;
+меню, местным письмом), title_ascii, short_desc и how_to_eat (по 1–2 предложения на русском, 10–220 / 10–160 знаков;
 how_to_eat только подтверждённое), title_en, short_desc_en, how_to_eat_en, search_tokens (1–8 написаний
 блюда), cuisine_tags (до 6), venue_tokens (1–6 отличительных слов из НАЗВАНИЙ заведений этого блюда;
 латиница без диакритики + местное письмо; без общих слов вроде cafe, quán, ร้าน), sources.
@@ -104,12 +128,19 @@ def check_payload(city: dict[str, Any]):
     return check
 
 
-def verify_sources(http: httpx.Client, dish: dict[str, Any]) -> tuple[list[str], list[str]]:
-    """(рабочие ссылки, строки отчёта). Рабочая: открылась (< 400), HTML и содержит название блюда."""
+def verify_sources(
+    http: httpx.Client, dish: dict[str, Any], *, blocked: frozenset[str] | None = None
+) -> tuple[list[str], list[str]]:
+    """(рабочие ссылки, строки отчёта). Рабочая: не в стоп-листе, открылась (< 400), HTML и содержит название блюда."""
     specialties, fold = _specialties()
+    if blocked is None:
+        _, blocked = load_source_rules()
     needles = [n for n in (*specialties.dish_needles(dish), fold(dish.get("title_en", ""))) if len(n) >= 3]
     kept, report = [], []
     for url in dish.get("sources", []):
+        if is_blocked_domain(url, blocked):
+            report.append(f"✗ {url} — домен в стоп-листе (туроператор/агрегатор)")
+            continue
         try:
             r = http.get(url, headers={"User-Agent": UA}, follow_redirects=True, timeout=15)
         except httpx.HTTPError as e:
@@ -127,21 +158,29 @@ def verify_sources(http: httpx.Client, dish: dict[str, Any]) -> tuple[list[str],
     return kept, report
 
 
-def enough_sources(urls: list[str]) -> bool:
-    return len(urls) >= MIN_SOURCES and len({urlparse(u).netloc.removeprefix("www.") for u in urls}) >= MIN_SOURCES
+def enough_sources(
+    urls: list[str], *, min_sources: int | None = None, blocked: frozenset[str] | None = None
+) -> bool:
+    cfg_min, cfg_blocked = load_source_rules()
+    need = cfg_min if min_sources is None else min_sources
+    bl = cfg_blocked if blocked is None else blocked
+    clean = [u for u in urls if not is_blocked_domain(u, bl)]
+    return len(clean) >= need and len({_domain(u) for u in clean}) >= need
 
 
 def run_city(dictionary: dict[str, Any], city: dict[str, Any], llm: Client, http: httpx.Client) -> tuple[dict[str, Any], str]:
     """Возвращает (новый словарь, отчёт в Markdown). Исходный словарь не изменяется."""
     specialties, _fold = _specialties()
+    min_src, blocked = load_source_rules()
     payload = llm.json(city_messages(city), check_payload(city))
     notes = payload.get("notes") if isinstance(payload.get("notes"), dict) else {}
     kept_dishes, lines = [], [f"## {city['name_ru']} ({city['id']}) — предложено блюд: {len(payload['specialties'])}", ""]
     for dish in payload["specialties"]:
-        good, report = verify_sources(http, dish)
-        status = "принято (verified=false)" if enough_sources(good) else "ОТБРОШЕНО: нет двух рабочих источников"
+        good, report = verify_sources(http, dish, blocked=blocked)
+        ok = enough_sources(good, min_sources=min_src, blocked=blocked)
+        status = "принято (verified=false)" if ok else f"ОТБРОШЕНО: нужно ≥ {min_src} независимых источников"
         lines += [f"### {dish.get('title_local')} — {status}", f"Тип/обоснование модели: {notes.get(dish.get('id'), '—')}", *[f"- {r}" for r in report], ""]
-        if enough_sources(good):
+        if ok:
             kept_dishes.append({**dish, "sources": good})
     if not kept_dishes:
         raise LLMError("ни одно блюдо не прошло проверку источников")

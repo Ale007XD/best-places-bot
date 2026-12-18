@@ -94,7 +94,7 @@
             "seafood",
             "street_food"
           ],
-          "verified": false,
+          "verified": true,
           "title_en": "Banh Can Nha Trang (mini clay-mold rice cakes)",
           "short_desc_en": "Light, airy rice-flour cakes baked oil-free in clay molds over charcoal; Nha Trang's coastal take on the regional dish focuses on fresh shrimp or baby squid, plus egg or beef.",
           "how_to_eat_en": "Eat piping hot with shredded green mango, dipping into sweet-spicy fish sauce (nước mắm) or fermented anchovy sauce (mắm nêm).",
@@ -127,7 +127,7 @@
             "seafood",
             "pancake"
           ],
-          "verified": false,
+          "verified": true,
           "title_en": "Banh Xeo Muc (crispy squid mini crepes)",
           "short_desc_en": "Small, crisp turmeric rice-flour crepes pan-fried with baby squid, sprouts and scallions — Nha Trang's smaller seafood take on bánh xèo.",
           "how_to_eat_en": "Eat hot with fresh greens and sweet-and-sour chili dipping sauce; many stalls open in the late afternoon and evening.",
@@ -157,7 +157,7 @@
             "vietnamese",
             "seafood"
           ],
-          "verified": false,
+          "verified": true,
           "title_en": "Goi Ca Mai (marinated cá mai fish salad)",
           "short_desc_en": "Thin slices of cá mai — a small scaleless flatfish — cured in lime or tamarind juice with ginger, tossed with herbs, onions and roasted peanuts; served with rice paper.",
           "how_to_eat_en": "Wrap the fish and herbs in rice paper and dip into the rich sweet-and-sour peanut sauce.",
@@ -191,7 +191,7 @@
             "seafood",
             "regional"
           ],
-          "verified": false,
+          "verified": true,
           "title_en": "Bun Ca Sua (fish and jellyfish noodle soup)",
           "short_desc_en": "Coastal rice noodle soup combining clear fish broth, fish cakes and crunchy fresh jellyfish, with herbs and chili on the side.",
           "how_to_eat_en": "Top the hot soup with fresh herbs, bean sprouts, lime and chili just before eating.",
@@ -575,7 +575,7 @@
             "noodle",
             "regional"
           ],
-          "verified": false,
+          "verified": true,
           "title_en": "Mi Quang (Da Nang turmeric noodles)",
           "short_desc_en": "Wide turmeric-tinted rice noodles with shrimp, pork or chicken in just a ladle of rich broth, served with sesame rice crackers, peanuts and fresh herbs.",
           "how_to_eat_en": "Mix in the herbs, peanuts and crumbled rice crackers and toss the noodles with the small amount of broth at the bottom.",
@@ -607,7 +607,7 @@
             "pork",
             "regional"
           ],
-          "verified": false,
+          "verified": true,
           "title_en": "Banh Trang Cuon Thit Heo (pork rice paper rolls)",
           "short_desc_en": "Thinly sliced boiled pork rolled at the table in soft rice paper with fresh herbs, cucumber and green banana, dipped in pungent mắm nêm sauce.",
           "how_to_eat_en": "Assemble your own rolls at the table and dip them into the fermented anchovy sauce (mắm nêm).",
@@ -640,7 +640,7 @@
             "noodle",
             "seafood"
           ],
-          "verified": false,
+          "verified": true,
           "title_en": "Bun Cha Ca Da Nang (fish cake noodle soup)",
           "short_desc_en": "Rice vermicelli in a savory tomato-and-pumpkin broth with fried and steamed fish cakes, pickled shallots and fresh herbs.",
           "how_to_eat_en": "Enjoy hot with fresh herbs, pickled onions and chili paste; a spoonful of shrimp paste can be added for extra savor.",
@@ -678,7 +678,7 @@
             "street_food",
             "dumpling"
           ],
-          "verified": false,
+          "verified": true,
           "title_en": "Banh Beo, Banh Nam & Banh Loc (steamed rice cakes)",
           "short_desc_en": "A trio of Central Vietnamese bites: steamed rice cakes in small dishes topped with shrimp (bánh bèo), leaf-wrapped steamed rice cakes (bánh nậm) and translucent tapioca dumplings (bánh bột lọc).",
           "how_to_eat_en": "Drizzle with sweet-spicy fish sauce; scoop bánh bèo directly from its little dish with the spoon provided.",
@@ -712,7 +712,7 @@
             "noodle",
             "pork"
           ],
-          "verified": false,
+          "verified": true,
           "title_en": "Bun Mam Nem (noodles with anchovy sauce)",
           "short_desc_en": "Room-temperature rice vermicelli with crispy roast or boiled pork, young jackfruit, herbs and peanuts, dressed with bold fermented anchovy sauce.",
           "how_to_eat_en": "Mix the whole bowl thoroughly before eating so the sauce coats the noodles evenly.",

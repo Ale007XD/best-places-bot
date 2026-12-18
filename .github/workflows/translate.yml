@@ -30,6 +30,9 @@ jobs:
     runs-on: ubuntu-latest
 
     env:
+      LLM_PROVIDER: ${{ vars.LLM_PROVIDER || 'auto' }}
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      GEMINI_MODELS: ${{ secrets.GEMINI_MODELS || vars.GEMINI_MODELS }}
       OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
       OPENROUTER_MODELS: ${{ secrets.OPENROUTER_MODELS || vars.OPENROUTER_MODELS }}
       LANGS: ${{ inputs.langs }}

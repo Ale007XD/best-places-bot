@@ -41,6 +41,9 @@ jobs:
     timeout-minutes: 30
 
     env:
+      LLM_PROVIDER: ${{ vars.LLM_PROVIDER || 'auto' }}
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      GEMINI_MODELS: ${{ secrets.GEMINI_MODELS || vars.GEMINI_MODELS }}
       OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
       OPENROUTER_MODELS: ${{ secrets.OPENROUTER_MODELS || vars.OPENROUTER_MODELS }}
       MODE: ${{ github.event.inputs.mode || 'city' }}
@@ -63,8 +66,8 @@ jobs:
         run: |
           set -euo pipefail
 
-          if [ -z "$OPENROUTER_API_KEY" ]; then
-            echo "::error::OPENROUTER_API_KEY secret is missing"
+          if [ -z "${GEMINI_API_KEY:-}" ] && [ -z "${OPENROUTER_API_KEY:-}" ]; then
+            echo "::error::Neither GEMINI_API_KEY nor OPENROUTER_API_KEY secret is set"
             exit 1
           fi
 

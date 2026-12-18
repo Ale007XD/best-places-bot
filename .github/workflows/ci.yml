@@ -91,6 +91,7 @@ jobs:
           python -m scripts.test_community
           python -m scripts.test_sprint6
           python -m scripts.test_admin_help
+          python -m scripts.test_venue_tokens_audit
 
   docker:
     runs-on: ubuntu-latest

@@ -155,6 +155,71 @@ def test_llm() -> None:
         msg = str(e)
         assert "m1:free: HTTP 400: bad model" in msg and "m2:free: пустой content (reasoning/length)" in msg, msg
 
+    # GeminiClient: ключ в заголовке x-goog-api-key, systemInstruction, responseMimeType в json(), фолбэк моделей
+    gem_seen: list[tuple[str, str, dict]] = []
+
+    def gem_handler(request: httpx.Request) -> httpx.Response:
+        body = json.loads(request.content)
+        gem_seen.append((str(request.url), request.headers.get("x-goog-api-key", ""), body))
+        if "gemini-2.5-flash:" in str(request.url):
+            return httpx.Response(503, json={"error": {"message": "overloaded"}})
+        return httpx.Response(
+            200,
+            json={"candidates": [{"content": {"parts": [{"text": '{"ok": true}'}]}, "finishReason": "STOP"}]},
+        )
+
+    gc = llm.GeminiClient("GEM-SECRET", ["gemini-2.5-flash", "gemini-2.5-flash-lite"], http=mock(gem_handler), sleep=lambda _s: None)
+    res = gc.json([{"role": "system", "content": "SYS"}, {"role": "user", "content": "USR"}], lambda d: [])
+    assert res == {"ok": True} and gc.requests == 2
+    assert gem_seen[0][1] == "GEM-SECRET" and "GEM-SECRET" not in gem_seen[0][0]
+    assert gem_seen[0][2]["systemInstruction"] == {"parts": [{"text": "SYS"}]}
+    assert gem_seen[0][2]["generationConfig"]["responseMimeType"] == "application/json"
+
+    # GeminiClient: 403 не раскрывает ключ; daily 429 → QuotaExhausted
+    gc_auth = llm.GeminiClient("GEM-SECRET", ["m1"], http=mock(lambda r: httpx.Response(403, text="denied")), sleep=lambda _s: None)
+    try:
+        gc_auth.complete([{"role": "user", "content": "x"}])
+        raise AssertionError
+    except LLMError as e:
+        assert "GEM-SECRET" not in str(e)
+
+    gc_quota = llm.GeminiClient("k", ["m1"], http=mock(lambda r: httpx.Response(429, text="GenerateRequestsPerDay")), sleep=lambda _s: None)
+    try:
+        gc_quota.complete([{"role": "user", "content": "x"}])
+        raise AssertionError
+    except QuotaExhausted:
+        pass
+
+    # FallbackClient + Client.from_env(): Gemini → OpenRouter при сбое основного
+    import os
+
+    saved_env = {k: os.environ.get(k) for k in ("LLM_PROVIDER", "GEMINI_API_KEY", "GEMINI_MODELS", "OPENROUTER_API_KEY", "OPENROUTER_MODELS")}
+    try:
+        os.environ["LLM_PROVIDER"] = "auto"
+        os.environ["GEMINI_API_KEY"] = "g-key"
+        os.environ["GEMINI_MODELS"] = "gemini-2.5-flash"
+        os.environ["OPENROUTER_API_KEY"] = "or-key"
+        os.environ["OPENROUTER_MODELS"] = "m1:free"
+
+        def both_handler(request: httpx.Request) -> httpx.Response:
+            if "generativelanguage.googleapis.com" in str(request.url):
+                return httpx.Response(500, text="gem down")
+            return reply("from openrouter")
+
+        fb = Client.from_env(http=mock(both_handler), sleep=lambda _s: None)
+        assert isinstance(fb, llm.FallbackClient)
+        assert fb.complete([{"role": "user", "content": "hi"}]) == "from openrouter" and fb.requests == 2
+
+        os.environ["LLM_PROVIDER"] = "openrouter"
+        or_only = Client.from_env(http=mock(both_handler), sleep=lambda _s: None)
+        assert isinstance(or_only, Client) and not isinstance(or_only, llm.FallbackClient)
+    finally:
+        for k, v in saved_env.items():
+            if v is None:
+                os.environ.pop(k, None)
+            else:
+                os.environ[k] = v
+
 
 def test_announce() -> None:
     ok = {"ru": "Теперь бот скрывает <b>закрытые</b> места.", "en": "The bot now hides <b>closed</b> places."}
@@ -331,10 +396,12 @@ def test_dictionary() -> None:
     pages = {  # url → (status, текст)
         "https://a.example/pad": (200, "<html>Best Pad Thai in town</html>"),
         "https://b.example/pad": (200, "<html>pad thai guide</html>"),
+        "https://f.example/pad": (200, "<html>authentic pad thai</html>"),
         "https://a.example/pad2": (200, "<html>another pad thai page</html>"),
         "https://c.example/404": (404, "nope"),
         "https://d.example/other": (200, "<html>about something else</html>"),
         "https://e.example/som": (200, "<html>som tam recipe</html>"),
+        "https://bazantravel.com/pad-thai/": (200, "<html>Pad Thai tour</html>"),
     }
 
     def site(request: httpx.Request) -> httpx.Response:
@@ -342,24 +409,42 @@ def test_dictionary() -> None:
         return httpx.Response(status, text=body, headers={"content-type": "text/html"})
 
     http = mock(site)
-    pad = dish("pad_thai", "ผัดไทย", "Pad Thai", ["https://a.example/pad", "https://b.example/pad"], venue_tokens=["pad thai"])
-    same_domain = dish("pad_same", "ผัดไทย2", "Pad Thai", ["https://a.example/pad", "https://a.example/pad2"])
+    pad = dish(
+        "pad_thai",
+        "ผัดไทย",
+        "Pad Thai",
+        ["https://a.example/pad", "https://b.example/pad", "https://f.example/pad"],
+        venue_tokens=["pad thai"],
+    )
+    blocked_tour = dish(
+        "pad_blocked",
+        "ผัดไทย3",
+        "Pad Thai",
+        ["https://a.example/pad", "https://b.example/pad", "https://bazantravel.com/pad-thai/"],
+    )
+    same_domain = dish("pad_same", "ผัดไทย2", "Pad Thai", ["https://a.example/pad", "https://a.example/pad2", "https://b.example/pad"])
     dead = dish("som_tam", "ส้มตำ", "Som Tam", ["https://c.example/404", "https://e.example/som"])
     unrelated = dish("khao_soi", "ข้าวซอย", "Khao Soi", ["https://d.example/other", "https://a.example/pad"])
 
     kept, report = dictionary.verify_sources(http, pad)
     assert kept == pad["sources"] and all(r.startswith("✓") for r in report)
+    kept, report = dictionary.verify_sources(http, blocked_tour)
+    assert len(kept) == 2 and any("стоп-листе" in r for r in report)
+    assert dictionary.is_blocked_domain("https://www.bazantravel.com/x")
+    assert dictionary.is_blocked_domain("https://sub.vietnambooking.com/y")
+    assert not dictionary.is_blocked_domain("https://vnexpress.net/x")
     kept, report = dictionary.verify_sources(http, dead)
     assert kept == ["https://e.example/som"] and "HTTP 404" in report[0]
     kept, report = dictionary.verify_sources(http, unrelated)
     assert "название блюда на странице не найдено" in report[0]
-    assert dictionary.enough_sources(["https://a.example/1", "https://b.example/2"])
-    assert not dictionary.enough_sources(["https://a.example/1", "https://www.a.example/2"])  # один сайт
-    assert not dictionary.enough_sources(["https://a.example/1"])
+    assert dictionary.enough_sources(["https://a.example/1", "https://b.example/2", "https://c.example/3"])
+    assert not dictionary.enough_sources(["https://a.example/1", "https://b.example/2"])  # нужно ≥ 3
+    assert not dictionary.enough_sources(["https://a.example/1", "https://www.a.example/2", "https://b.example/3"])  # 2 сайта
+    assert not dictionary.enough_sources(["https://a.example/1", "https://b.example/2", "https://bazantravel.com/3"])  # стоп-лист
 
-    # город: в словарь попадают только блюда с ≥ 2 рабочими источниками на разных сайтах;
+    # город: в словарь попадают только блюда с ≥ 3 рабочими источниками на разных сайтах (без стоп-листа);
     # verified принудительно false; лишние поля модели отбрасываются
-    payload = {"specialties": [pad, same_domain, dead, unrelated], "notes": {"pad_thai": "тип в: везде есть"}}
+    payload = {"specialties": [pad, blocked_tour, same_domain, dead, unrelated], "notes": {"pad_thai": "тип в: везде есть"}}
     payload["specialties"][0]["лишнее"] = "x"
     merged, report_md = dictionary.run_city(base, city, StubLLM(payload), http)
     added = merged["cities"]["pattaya"]["specialties"]
@@ -477,6 +562,8 @@ def test_workflows() -> None:
     for wf in ("announce.yml", "dictionary.yml", "translate.yml"):
         wf_text = (ROOT / ".github/workflows" / wf).read_text(encoding="utf-8")
         assert "OPENROUTER_MODELS: ${{ secrets.OPENROUTER_MODELS || vars.OPENROUTER_MODELS }}" in wf_text, wf
+        assert "GEMINI_MODELS: ${{ secrets.GEMINI_MODELS || vars.GEMINI_MODELS }}" in wf_text, wf
+        assert "LLM_PROVIDER: ${{ vars.LLM_PROVIDER || 'auto' }}" in wf_text, wf
     assert subprocess.run(["bash", "-n", str(ROOT / "scripts/ai/open_pr.sh")], check=False).returncode == 0
 
 

@@ -1,0 +1,11 @@
+{
+  "min_sources": 3,
+  "blocked_domains": [
+    "bazantravel.com",
+    "vietnambooking.com",
+    "klook.com",
+    "getyourguide.com",
+    "viator.com",
+    "tripadvisor.com"
+  ]
+}
