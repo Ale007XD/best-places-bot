@@ -1155,7 +1155,9 @@
           "venue_tokens": [
             "ข้าวซอย",
             "khao soi",
-            "khao soy"
+            "khao soy",
+            "khaosoi",
+            "kao soi"
           ],
           "locality_type": "regional"
         },
@@ -1280,6 +1282,7 @@
           "verified": false,
           "venue_tokens": [
             "ข้าวขาหมู",
+            "ขาหมู",
             "khao kha moo",
             "kha moo",
             "kaw kha moo"
@@ -1354,7 +1357,8 @@
           "venue_tokens": [
             "ขนมจีนน้ำเงี้ยว",
             "nam ngiao",
-            "น้ำเงี้ยว"
+            "น้ำเงี้ยว",
+            "ขนมจีน"
           ],
           "locality_type": "regional"
         }
@@ -1401,8 +1405,10 @@
           ],
           "venue_tokens": [
             "หมี่ฮกเกี้ยน",
+            "ฮกเกี้ยน",
             "mee hokkien",
-            "hokkien mee"
+            "hokkien mee",
+            "mee sapam"
           ],
           "locality_type": "city_specialty"
         },
