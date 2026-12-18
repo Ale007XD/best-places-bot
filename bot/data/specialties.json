@@ -405,8 +405,8 @@
           "title_ru": "Ком Там (дробленый рис со свининой)",
           "title_local": "Cơm tấm",
           "title_ascii": "com tam",
-          "short_desc": "Рассыпчатый дробленый рис с карамелизированной свиной отбивной на гриле, паровым омлетом и свиной шкуркой.",
-          "how_to_eat": "Перед едой рис поливают сладковатым рыбным соусом; едят с маринованными овощами.",
+          "short_desc": "Рассыпчатый дробленый рис с карамелизированной свиной отбивной на гриле, паровой яичной запеканкой (chả trứng), стружкой свиной шкурки (bì) и луковым маслом.",
+          "how_to_eat": "Перед едой рис поливают сладковато-солёным рыбным соусом; едят с маринованными овощами.",
           "search_tokens": [
             "com tam",
             "cơm tấm",
@@ -420,12 +420,15 @@
             "grill",
             "pork"
           ],
-          "verified": false,
+          "verified": true,
           "title_en": "Com Tam (Saigon broken rice with pork)",
           "short_desc_en": "Steamed broken rice with caramelized grilled pork chop, egg meatloaf, shredded pork skin and scallion oil — a Saigon classic.",
           "how_to_eat_en": "Spoon the sweet-savory fish sauce over the rice and eat with the pickled vegetables served alongside.",
           "sources": [
-            "https://www.vietnamairlines.com/se/en/plan-book/travel/travel-guide/vietnam-food-dishes",
+            "https://en.wikipedia.org/wiki/C%C6%A1m_t%E1%BA%A5m",
+            "https://www.tasteatlas.com/com-tam",
+            "https://e.vnexpress.net/news/food-recipes/ho-chi-minh-citys-10-best-dishes-4691798.html",
+            "https://migrationology.com/vietnamese-food-guide-saigon",
             "https://www.legalnomads.com/saigon-street-food/"
           ],
           "venue_tokens": [
@@ -435,10 +438,10 @@
         },
         {
           "id": "hu_tieu_nam_vang_hcmc",
-          "title_ru": "Ху Тьеу Нам Ванг (южный суп с лапшой)",
+          "title_ru": "Ху Тьеу Нам Ванг (пномпеньский суп с лапшой)",
           "title_local": "Hủ tiếu Nam Vang",
           "title_ascii": "hu tieu nam vang",
-          "short_desc": "Суп в стиле Nam Vang с бульоном и рисовой лапшой; добавки могут включать свинину, креветки, фарш и перепелиное яйцо. Состав и тип лапши различаются.",
+          "short_desc": "Суп по-пномпеньски: рисовая лапша в светлом сладковатом бульоне со свининой и креветками; добавки — фарш, ломтики свинины, потроха, перепелиное яйцо. Родом из Камбоджи.",
           "how_to_eat": "Можно заказать вариант «khô»: лапшу подают отдельно с соусом, а бульон — в отдельной пиале.",
           "search_tokens": [
             "hu tieu nam vang",
@@ -450,13 +453,15 @@
             "noodle",
             "soup"
           ],
-          "verified": false,
+          "verified": true,
           "title_en": "Hu Tieu Nam Vang (Phnom Penh noodle soup)",
           "short_desc_en": "Chewy rice noodles in a light sweet pork-and-shrimp broth with minced pork, prawns and quail egg — a Saigon breakfast favorite of Cambodian-Chinese origin.",
           "how_to_eat_en": "Try the dry version (khô): seasoned noodles with sauce and the hot broth served separately.",
           "sources": [
-            "https://vinpearl.com/vi/vuong-van-hu-tieu-nam-vang-sai-gon-ngon-duom-vi",
-            "https://www.vietnamairlines.com/se/en/plan-book/travel/travel-guide/vietnam-food-dishes",
+            "https://www.tasteatlas.com/hu-tieu-nam-vang",
+            "https://vnexpress.net/8-phien-ban-hu-tieu-o-sai-gon-4476486.html",
+            "https://en.wikipedia.org/wiki/H%E1%BB%A7_ti%E1%BA%BFu",
+            "https://migrationology.com/vietnamese-food-guide-saigon",
             "https://www.legalnomads.com/saigon-street-food/"
           ],
           "venue_tokens": [
@@ -470,7 +475,7 @@
           "title_ru": "Бань Ми по-сайгонски",
           "title_local": "Bánh mì Sài Gòn",
           "title_ascii": "banh mi sai gon",
-          "short_desc": "Воздушный хрустящий багет с паштетом, мясной нарезкой, маринованной морковью, кинзой и соусом чили.",
+          "short_desc": "Воздушный хрустящий багет с паштетом, мясной нарезкой, маринованными морковью и дайконом, кинзой и соусом чили.",
           "how_to_eat": "Едят свежим как перекус или завтрак; при заказе можно попросить без острого перца.",
           "search_tokens": [
             "banh mi",
@@ -484,13 +489,14 @@
             "sandwich",
             "street_food"
           ],
-          "verified": false,
+          "verified": true,
           "title_en": "Banh Mi Saigon (stuffed baguette sandwich)",
           "short_desc_en": "An airy, crisp baguette stuffed with pate, cold cuts or roast pork, pickled carrot and daikon, cilantro and chili sauce.",
           "how_to_eat_en": "Eaten fresh as a quick snack or breakfast; ask the vendor to hold the chili for a milder sandwich.",
           "sources": [
-            "https://migrationology.com/best-banh-mi-saigon-ho-chi-minh-city/",
-            "https://www.vietnamairlines.com/se/en/plan-book/travel/travel-guide/vietnam-food-dishes"
+            "https://en.wikipedia.org/wiki/B%C3%A1nh_m%C3%AC",
+            "https://e.vnexpress.net/news/food-recipes/ho-chi-minh-citys-10-best-dishes-4691798.html",
+            "https://migrationology.com/best-banh-mi-saigon-ho-chi-minh-city/"
           ],
           "venue_tokens": [
             "banh mi"
@@ -502,7 +508,7 @@
           "title_ru": "Бань Чанг Чон (салат из рисовой бумаги)",
           "title_local": "Bánh tráng trộn",
           "title_ascii": "banh trang tron",
-          "short_desc": "Полоски рисовой бумаги, смешанные с вяленой говядиной, зеленым манго, перепелиными яйцами и маслом чили.",
+          "short_desc": "Полоски рисовой бумаги, смешанные с вяленой говядиной, зелёным манго, перепелиными яйцами, арахисом и маслом чили.",
           "how_to_eat": "Подают как уличный перекус в пакете или миске; перед едой рисовую бумагу хорошо перемешивают с соусом, манго, зеленью и лаймом.",
           "search_tokens": [
             "banh trang tron",
@@ -514,13 +520,14 @@
             "street_food",
             "snack"
           ],
-          "verified": false,
+          "verified": true,
           "title_en": "Banh Trang Tron (mixed rice paper salad)",
-          "short_desc_en": "Snipped rice paper strips tossed with dried beef, shredded green mango, quail eggs, peanuts and chili oil — a popular Vietnamese street snack.",
+          "short_desc_en": "Snipped rice paper strips tossed with dried beef, shredded green mango, quail eggs, peanuts and chili oil — a beloved Saigon street snack.",
           "how_to_eat_en": "Toss the strips thoroughly with the dressing and lime, then eat from the bag with skewers.",
           "sources": [
-            "https://misssaigontours.com/night-markets-ho-chi-minh-city/",
-            "https://www.vietnamairlines.com/se/en/plan-book/travel/travel-guide/vietnam-food-dishes"
+            "https://e.vnexpress.net/news/food-recipes/ho-chi-minh-citys-10-best-dishes-4691798.html",
+            "https://en.wikipedia.org/wiki/B%C3%A1nh_tr%C3%A1ng_tr%E1%BB%99n",
+            "https://migrationology.com/vietnamese-food-guide-saigon"
           ],
           "venue_tokens": [
             "banh trang tron"
@@ -529,11 +536,11 @@
         },
         {
           "id": "oc_saigon_hcmc",
-          "title_ru": "Ок (вьетнамские моллюски и улитки)",
+          "title_ru": "Ок (уличные улитки и моллюски Сайгона)",
           "title_local": "Ốc",
           "title_ascii": "oc",
           "short_desc": "Общее название уличной категории блюд из улиток, моллюсков и других морепродуктов, которые готовят разными способами: с чесноком, лемонграссом, тамариндом и другими добавками.",
-          "how_to_eat": "Заказывайте конкретный вид моллюсков и способ приготовления; вечером такие заведения встречаются, в частности, в районе 4.",
+          "how_to_eat": "Заказывайте конкретный вид моллюсков и способ приготовления; вечером идите на улицу Винь Кхань в районе 4; кусочками багета собирают соус.",
           "search_tokens": [
             "oc",
             "quan oc",
@@ -544,13 +551,15 @@
             "seafood",
             "street_food"
           ],
-          "verified": false,
+          "verified": true,
           "title_en": "Oc Saigon (street-style sea snails)",
           "short_desc_en": "A wide variety of sea snails and shellfish steamed with lemongrass or stir-fried with garlic butter, chili or tamarind, at street eateries.",
           "how_to_eat_en": "Head to Vinh Khanh street in District 4 in the evening; use pieces of baguette to soak up the cooking sauces.",
           "sources": [
-            "https://vinpearl.com/en/vinh-khanh-food-street-saigon",
-            "https://misssaigontours.com/night-markets-ho-chi-minh-city/"
+            "https://e.vnexpress.net/news/food-recipes/ho-chi-minh-citys-10-best-dishes-4691798.html",
+            "https://e.vnexpress.net/photo/food-recipes/ho-chi-minh-city-snail-street-one-of-worlds-coolest-draws-crowds-after-dark-5014613.html",
+            "https://www.vietnamcoracle.com/snails-shell-tapas",
+            "https://migrationology.com/vietnamese-food-guide-saigon"
           ],
           "venue_tokens": [
             "oc"
