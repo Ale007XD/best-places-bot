@@ -95,6 +95,9 @@ def main() -> None:
 
         # 6. гиды: на сайт попадают только вычитанные блюда (verified=true + источники)
         data = copy.deepcopy(specialties.load())
+        for c in data["cities"].values():
+            for d in c["specialties"]:
+                d["verified"] = False
         city = data["cities"]["hanoi"]
         city["specialties"][0].update(verified=True, sources=["https://example.org/a", "https://example.org/b"])
         city["specialties"][0]["title_en"] = "Beef pho"

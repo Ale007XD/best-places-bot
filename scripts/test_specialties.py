@@ -127,7 +127,8 @@ def main() -> None:
     review["additions"]["test_city"]["specialties"][0]["sources"] = ["https://a.org/x"]
     merged, report = merge(data, review)
     h = merged["cities"]["hanoi"]["specialties"][0]
-    assert h["title_en"] == "Pho" and h["sources"] == ["https://a.org/x", "https://b.org/y"] and h["verified"] is False
+    orig_verified = data["cities"]["hanoi"]["specialties"][0]["verified"]
+    assert h["title_en"] == "Pho" and h["sources"] == ["https://a.org/x", "https://b.org/y"] and h["verified"] is orig_verified
     assert "status" not in h and "note" not in h
     assert merged["cities"]["test_city"]["specialties"][0]["verified"] is False
     assert any("нет блюда" in r for r in report) and any("removals" in r for r in report)
@@ -150,7 +151,8 @@ def main() -> None:
     hit = sp.resolve_dish("PHỞ bò", 21.03, 105.85, show_unverified=True)  # регистр и диакритика не важны
     assert hit and hit[1]["id"] == "pho_bo_hanoi"
     assert sp.resolve_dish("Nguyen Hue street", 21.03, 105.85, show_unverified=True) is None
-    assert sp.resolve_dish("pho bo", 21.03, 105.85, show_unverified=False) is None  # не вычитано — скрыто
+    assert (sp.resolve_dish("pho bo", 21.03, 105.85, show_unverified=False) is not None) is bool(pho["verified"])
+    assert sp.visible_dishes({"specialties": [{**pho, "verified": False}]}, False) == []  # не вычитано — скрыто
     assert sp.resolve_dish("pho bo", 14.7, 107.7, show_unverified=True) is None  # города в таблице нет
     assert sp.venue_needles(pho) == ("pho",)  # слова из названий заведений, а не фраза «pho bo»
     no_vt = {k: v for k, v in pho.items() if k != "venue_tokens"}

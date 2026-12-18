@@ -1801,10 +1801,11 @@
           "verified": false,
           "title_en": "Banh Trang Nuong (charcoal-grilled rice paper)",
           "short_desc_en": "A crisp sheet of rice paper grilled over charcoal with egg, scallions, dried shrimp, minced meat, cheese, and chili sauce.",
-          "how_to_eat_en": "Eat hot straight off the grill, folded or rolled in paper so you can snack on it easily in the cool highland air.",
+          "how_to_eat_en": "Eat hot straight off the grill, folded or rolled up, with chili sauce; a handy street snack for the cool highland evenings.",
           "sources": [
-            "https://rewrew.vn/blog/20-best-dishes-to-eat-in-da-lat-vietnam/",
-            "https://vnexpress.net/chu-de/banh-trang-nuong-da-lat-3853"
+            "https://vnexpress.net/5-dia-chi-ban-banh-trang-nuong-cho-chieu-lang-thang-da-lat-3961055.html",
+            "https://tuoitre.vn/phunuonline/muon-kieu-banh-trang-nuong-ngon-la-mat-1101492606.htm",
+            "https://vi.wikipedia.org/wiki/B%C3%A1nh_tr%C3%A1ng_n%C6%B0%E1%BB%9Bng"
           ],
           "venue_tokens": [
             "banh trang nuong"
@@ -1816,7 +1817,7 @@
           "title_ru": "Бань Ми Сиу Май (багет с супом и фрикадельками)",
           "title_local": "Bánh mì xíu mại",
           "title_ascii": "banh mi xiu mai",
-          "short_desc": "Горячая пиала ароматного бульона со свиными фрикадельками и зелёным луком, к которой подают хрустящий тёплый багет.",
+          "short_desc": "Горячая пиала ароматного бульона со свиными фрикадельками, зелёным луком и базиликом, к которой подают хрустящий тёплый багет.",
           "how_to_eat": "Популярный завтрак: отламывайте кусочки тёплого багета и макайте их в горячий бульон с фрикадельками; чили-пасту добавьте по вкусу.",
           "search_tokens": [
             "banh mi xiu mai",
@@ -1835,8 +1836,9 @@
           "short_desc_en": "A steaming bowl of savory broth filled with tender pork meatballs and scallions, served alongside a crisp warm baguette.",
           "how_to_eat_en": "A popular breakfast: tear pieces of the warm baguette and dip them into the hot meatball broth; add chili paste to taste.",
           "sources": [
-            "https://rewrew.vn/blog/20-best-dishes-to-eat-in-da-lat-vietnam/",
-            "https://vnexpress.net/chu-de/banh-trang-nuong-da-lat-3853"
+            "https://vnexpress.net/hang-banh-mi-xiu-mai-chua-day-2-met-vuong-noi-tieng-da-lat-3917473.html",
+            "https://vietnamnet.vn/5-mon-an-ban-sac-chi-nghe-ten-la-nghi-ngay-den-da-lat-314863.html",
+            "https://langthangdalat.com/blog/13-dia-chi-banh-mi-xiu-mai-da-lat-chat-luong-duoc-dan-ban-dia-yeu-thich/"
           ],
           "venue_tokens": [
             "xiu mai",
@@ -1870,8 +1872,7 @@
           "sources": [
             "https://vnexpress.net/banh-can-dung-di-o-xu-lanh-da-lat-3347062.html",
             "https://tuoitre.vn/am-thuc/dau-dong-len-da-lat-thuong-thuc-banh-can-nong-hoi-1026091.htm",
-            "https://mia.vn/cam-nang-du-lich/banh-can-da-lat-top-nhung-quan-ngon-nhat-tai-thanh-pho-suong-mu-1343",
-            "https://rewrew.vn/blog/20-best-dishes-to-eat-in-da-lat-vietnam/"
+            "https://mia.vn/cam-nang-du-lich/banh-can-da-lat-top-nhung-quan-ngon-nhat-tai-thanh-pho-suong-mu-1343"
           ],
           "venue_tokens": [
             "banh can"
@@ -1883,7 +1884,7 @@
           "title_ru": "Бань Ыот Лонг Га (рисовые блинчики с курицей)",
           "title_local": "Bánh ướt lòng gà",
           "title_ascii": "banh uot long ga",
-          "short_desc": "Тёплые мягкие паровые рисовые блинчики, нарезанные полосками и поданные с рваной курицей, куриными потрошками, зеленью и жареным луком.",
+          "short_desc": "Тёплые паровые рисовые блинчики с рваной курицей и потрошками, маринованным луком, зеленью, жареным луком и кисло-сладким рыбным соусом.",
           "how_to_eat": "Полейте блюдо кисло-сладким чесночно-рыбным соусом и перемешайте; если не любите потрошки, можно попросить порцию только с куриным мясом.",
           "search_tokens": [
             "banh uot long ga",
@@ -1899,11 +1900,13 @@
           ],
           "verified": false,
           "title_en": "Banh Uot Long Ga (steamed rice sheets with chicken)",
-          "short_desc_en": "Warm, silky steamed rice sheets tossed with shredded chicken, chicken offal, fresh herbs, pickled onions, and crispy shallots.",
+          "short_desc_en": "Warm steamed rice sheets with shredded chicken, chicken offal, pickled onions, herbs and crispy shallots, dressed with sweet-sour fish sauce.",
           "how_to_eat_en": "Dress with the tangy sweet-and-sour garlic fish sauce and toss before eating; you can request chicken meat without offal.",
           "sources": [
-            "https://rewrew.vn/blog/20-best-dishes-to-eat-in-da-lat-vietnam/",
-            "https://vnexpress.net/chu-de/banh-trang-nuong-da-lat-3853"
+            "https://vnexpress.net/banh-uot-long-ga-kieu-da-lat-4526649.html",
+            "https://znews.vn/truy-tim-4-quan-banh-uot-long-ga-ngon-kho-cuong-o-da-lat-post944718.html",
+            "https://eva.vn/di-dau-xem-gi/7-dac-san-ngon-bo-re-nhat-dinh-phai-thuong-thuc-khi-toi-da-lat-co-mon-vua-la-vua-quen-gia-chi-tu-10000-dong-c40a684500.html",
+            "https://langthangdalat.com/blog/15-dia-diem-an-banh-uot-long-ga-da-lat-ngon-khong-thu-la-tiec-hui-hui/"
           ],
           "venue_tokens": [
             "banh uot",
@@ -1913,10 +1916,10 @@
         },
         {
           "id": "lau_ga_la_e_da_lat",
-          "title_ru": "Лау Га Ла Э (куриный хотпот с лимонным базиликом)",
+          "title_ru": "Лау Га Ла Э (куриный хот-пот с лимонным базиликом)",
           "title_local": "Lẩu gà lá é",
           "title_ascii": "lau ga la e",
-          "short_desc": "Горячий горшочек с ароматным бульоном из фермерской курицы, побегов бамбука, грибов, зелёного чили и свежих листьев лимонного базилика ла э.",
+          "short_desc": "Горячий горшочек с бульоном из вольной курицы (gà ta), побегами бамбука, грибами, зелёным чили и листьями ла э; родом из Фуйена, культовое блюдо Далата.",
           "how_to_eat": "Блюдо обычно берут на компанию к ужину; листья ла э опускают в кипящий бульон непосредственно перед едой и подают с рисовой лапшой.",
           "search_tokens": [
             "lau ga la e",
@@ -1932,23 +1935,26 @@
           ],
           "verified": false,
           "title_en": "Lau Ga La E (chicken hotpot with wild lemon basil)",
-          "short_desc_en": "A highland chicken hotpot simmered with bamboo shoots, mushrooms, green chili, and fragrant wild lemon basil leaves.",
+          "short_desc_en": "Free-range chicken hotpot simmered with bamboo shoots, mushrooms, green chili, and fragrant wild lemon basil leaves; originally from Phu Yen, a Da Lat staple.",
           "how_to_eat_en": "Order to share for an evening meal, dipping the fresh lemon basil leaves briefly into the simmering broth alongside rice noodles.",
           "sources": [
-            "https://rewrew.vn/blog/20-best-dishes-to-eat-in-da-lat-vietnam/",
-            "https://vinpearl.com/vi/lau-ga-la-e-da-lat"
+            "https://laodong.vn/du-lich/am-thuc/dieu-it-biet-ve-nguon-goc-lau-ga-la-e-noi-tieng-o-da-lat-1197500.html",
+            "https://vnexpress.net/quan-lau-ban-moi-ngay-150-kg-ga-o-da-lat-3646075.html",
+            "https://vietnamnet.vn/lau-dac-san-noi-tieng-da-lat-di-may-bay-ra-ha-noi-dam-bao-con-boc-khoi-751086.html",
+            "https://langthangdalat.com/blog/13-dia-chi-thuong-thuc-lau-ga-la-e-da-lat-thom-ngon-dam-vi-an-la-ghien/"
           ],
           "venue_tokens": [
-            "lau ga"
+            "lau ga",
+            "la e"
           ],
-          "locality_type": "city_specialty"
+          "locality_type": "local_favorite"
         },
         {
           "id": "kem_bo_da_lat",
           "title_ru": "Кем Бо (десерт из авокадо с мороженым)",
           "title_local": "Kem bơ",
           "title_ascii": "kem bo",
-          "short_desc": "Густое пюре из спелого местного авокадо со сгущённым молоком, сверху дополненное шариком кокосового мороженого и кокосовой стружкой.",
+          "short_desc": "Густое пюре из спелого авокадо со сгущённым молоком и кокосовым молоком, сверху — шарик мороженого, кокосовая стружка и жареный арахис.",
           "how_to_eat": "Подают в высоком стакане; перемешайте мороженое с пюре из авокадо ложкой или ешьте слоями.",
           "search_tokens": [
             "kem bo",
@@ -1964,16 +1970,17 @@
           ],
           "verified": false,
           "title_en": "Kem Bo (Da Lat avocado ice cream)",
-          "short_desc_en": "Smoothly blended local Da Lat avocado puree topped with a scoop of coconut or vanilla ice cream and toasted coconut flakes.",
+          "short_desc_en": "Ripe local avocado mashed with condensed milk and coconut milk, topped with a scoop of ice cream, shredded coconut, and roasted peanuts.",
           "how_to_eat_en": "Served chilled in a tall glass; scoop both the creamy avocado base and ice cream together with a spoon.",
           "sources": [
-            "https://rewrew.vn/blog/20-best-dishes-to-eat-in-da-lat-vietnam/",
-            "https://vinpearl.com/vi/kem-bo-da-lat"
+            "https://vietnamnet.vn/da-lat-lanh-14-do-c-khach-van-xuyt-xoa-xep-hang-o-pho-kem-bo-2080453.html",
+            "https://tuoitre.vn/nld/du-lich/5-ngay-4-dem-an-choi-da-lat-voi-gan-3-trieu-dong-20200718140404928.htm",
+            "https://langthangdalat.com/blog/kem-bo-da-lat-an-o-dau-ngon-review-10-quan-duoc-thuc-khach-san-lung"
           ],
           "venue_tokens": [
             "kem bo"
           ],
-          "locality_type": "city_specialty"
+          "locality_type": "local_favorite"
         }
       ]
     }
