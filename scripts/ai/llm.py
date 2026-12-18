@@ -75,6 +75,57 @@ def extract_json(text: str) -> Any:
     raise ValueError("в ответе нет корректного JSON")
 
 
+def _messages_for_model(model: str, messages: list[dict[str, str]]) -> list[dict[str, str]]:
+    """Модели Gemma в Google AI Studio через OpenRouter отклоняют role='system' (HTTP 400).
+
+    Склеиваем system-инструкции в начало первого user-сообщения — без лишнего запроса."""
+    if "gemma" not in model.lower():
+        return messages
+    sys_parts = [m["content"].strip() for m in messages if m.get("role") == "system" and m.get("content")]
+    rest = [dict(m) for m in messages if m.get("role") != "system"]
+    if not sys_parts:
+        return messages
+    prefix = "\n\n".join(sys_parts)
+    if rest and rest[0].get("role") == "user":
+        rest[0]["content"] = f"{prefix}\n\n{rest[0]['content']}"
+        return rest
+    return [{"role": "user", "content": prefix}, *rest]
+
+
+def _extract_content(payload: Any) -> tuple[str, str]:
+    """Достаёт текст ответа (поддерживает и str, и список частей) + причину пустоты, если есть."""
+    try:
+        choice = payload["choices"][0]
+        msg = choice.get("message") or {}
+        raw = msg.get("content")
+    except (KeyError, IndexError, TypeError, AttributeError):
+        return "", "некорректный ответ"
+    if isinstance(raw, str):
+        text = raw
+    elif isinstance(raw, list):
+        text = "".join(
+            p.get("text", "") for p in raw if isinstance(p, dict) and isinstance(p.get("text"), str)
+        )
+    else:
+        text = ""
+    if text.strip():
+        return text, ""
+    if msg.get("reasoning") or choice.get("finish_reason") == "length":
+        return "", "пустой content (reasoning/length)"
+    return "", "пустой ответ"
+
+
+def _error_detail(r: httpx.Response) -> str:
+    try:
+        err = r.json().get("error") or {}
+        msg = err.get("message") if isinstance(err, dict) else str(err)
+        if msg:
+            return f"HTTP {r.status_code}: {str(msg).strip()[:100]}"
+    except ValueError:
+        pass
+    return f"HTTP {r.status_code}"
+
+
 class Client:
     def __init__(
         self,
@@ -108,38 +159,41 @@ class Client:
 
     def complete(self, messages: list[dict[str, str]], *, max_tokens: int = 2500, temperature: float = 0.2) -> str:
         """Текст ответа первой модели цепочки, которая ответила; остальные — запасные."""
-        last = "нет моделей"
+        errors: list[str] = []
         for model in self.models:
             self.requests += 1
+            payload_msgs = _messages_for_model(model, messages)
             try:
                 r = self._http.post(
                     f"{BASE_URL}/chat/completions",
                     headers=self._headers,
-                    json={"model": model, "messages": messages, "max_tokens": max_tokens, "temperature": temperature},
+                    json={"model": model, "messages": payload_msgs, "max_tokens": max_tokens, "temperature": temperature},
                 )
             except httpx.HTTPError as e:
-                last = f"{model}: {type(e).__name__}"
+                errors.append(f"{model}: {type(e).__name__}")
                 continue
             if r.status_code == 429:
                 body = r.text.lower()
                 if "per-day" in body or "per day" in body or "daily" in body:
                     raise QuotaExhausted(f"{model}: суточный лимит бесплатных запросов")
-                last = f"{model}: 429"
+                errors.append(f"{model}: 429")
                 self._sleep(3)
                 continue
             if r.status_code in (401, 402, 403):
                 raise LLMError(f"OpenRouter отказал ({r.status_code}): проверьте ключ и лимиты")
             if r.status_code >= 400:
-                last = f"{model}: HTTP {r.status_code}"
+                errors.append(f"{model}: {_error_detail(r)}")
                 continue
             try:
-                text = r.json()["choices"][0]["message"]["content"] or ""
-            except (KeyError, IndexError, ValueError, TypeError):
-                text = ""
+                data = r.json()
+            except ValueError:
+                errors.append(f"{model}: не JSON")
+                continue
+            text, reason = _extract_content(data)
             if text.strip():
                 return text
-            last = f"{model}: пустой ответ"
-        raise LLMError(f"ни одна модель не ответила ({last})")
+            errors.append(f"{model}: {reason}")
+        raise LLMError(f"ни одна модель не ответила ({'; '.join(errors) or 'нет моделей'})")
 
     def json(
         self,

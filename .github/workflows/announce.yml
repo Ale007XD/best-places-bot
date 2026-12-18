@@ -30,7 +30,7 @@ jobs:
     runs-on: ubuntu-latest
     env:
       OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
-      OPENROUTER_MODELS: ${{ vars.OPENROUTER_MODELS }}
+      OPENROUTER_MODELS: ${{ secrets.OPENROUTER_MODELS || vars.OPENROUTER_MODELS }}
       TELEGRAM_BOT_TOKEN: ${{ secrets.BOT_TOKEN }}
       ADMIN_ID: ${{ secrets.ADMIN_ID || vars.ADMIN_ID }}
       CHANNEL_ID: ${{ secrets.CHANNEL_ID || vars.CHANNEL_ID }}

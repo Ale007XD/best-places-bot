@@ -42,7 +42,7 @@ jobs:
 
     env:
       OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
-      OPENROUTER_MODELS: ${{ vars.OPENROUTER_MODELS }}
+      OPENROUTER_MODELS: ${{ secrets.OPENROUTER_MODELS || vars.OPENROUTER_MODELS }}
       MODE: ${{ github.event.inputs.mode || 'city' }}
       CITY_ID: ${{ github.event.inputs.city_id || 'next' }}
       GH_TOKEN: ${{ github.token }}

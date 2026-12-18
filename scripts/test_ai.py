@@ -128,6 +128,31 @@ def test_llm() -> None:
     except LLMError as e:
         assert "нужен b" in str(e) and c.requests == 2  # лимит расходуем экономно: 1 + 1 повтор
 
+    # Gemma: system-сообщение склеивается в user (Google AI Studio отклоняет role='system')
+    sent_bodies: list[dict] = []
+
+    def gemma_handler(request: httpx.Request) -> httpx.Response:
+        body = json.loads(request.content)
+        sent_bodies.append(body)
+        return reply("gemma ok")
+
+    cg = Client("k", ["google/gemma-3-27b-it:free"], http=mock(gemma_handler), sleep=lambda _s: None)
+    assert cg.complete([{"role": "system", "content": "SYS"}, {"role": "user", "content": "USR"}]) == "gemma ok"
+    assert sent_bodies[0]["messages"] == [{"role": "user", "content": "SYS\n\nUSR"}]
+
+    # Отчёт об ошибках перечисляет ВСЕ модели цепочки (с деталями HTTP error и reasoning)
+    fail_seq = iter([
+        httpx.Response(400, json={"error": {"message": "bad model"}}),
+        httpx.Response(200, json={"choices": [{"finish_reason": "length", "message": {"content": "", "reasoning": "thinking..."}}]}),
+    ])
+    cf = Client("k", ["m1:free", "m2:free"], http=mock(lambda r: next(fail_seq)), sleep=lambda _s: None)
+    try:
+        cf.complete([{"role": "user", "content": "x"}])
+        raise AssertionError
+    except LLMError as e:
+        msg = str(e)
+        assert "m1:free: HTTP 400: bad model" in msg and "m2:free: пустой content (reasoning/length)" in msg, msg
+
 
 def test_announce() -> None:
     ok = {"ru": "Теперь бот скрывает <b>закрытые</b> места.", "en": "The bot now hides <b>closed</b> places."}
@@ -421,6 +446,9 @@ def test_workflows() -> None:
     assert "ANNOUNCE_MODE: ${{ inputs.mode || vars.ANNOUNCE_MODE || 'approval' }}" in ann  # по умолчанию — подтверждение
     assert "ADMIN_ID: ${{ secrets.ADMIN_ID || vars.ADMIN_ID }}" in ann
     assert "CHANNEL_ID: ${{ secrets.CHANNEL_ID || vars.CHANNEL_ID }}" in ann
+    for wf in ("announce.yml", "dictionary.yml", "translate.yml"):
+        wf_text = (ROOT / ".github/workflows" / wf).read_text(encoding="utf-8")
+        assert "OPENROUTER_MODELS: ${{ secrets.OPENROUTER_MODELS || vars.OPENROUTER_MODELS }}" in wf_text, wf
     assert subprocess.run(["bash", "-n", str(ROOT / "scripts/ai/open_pr.sh")], check=False).returncode == 0
 
 
