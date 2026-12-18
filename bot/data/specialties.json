@@ -238,7 +238,7 @@
             "grill",
             "pork"
           ],
-          "verified": false,
+          "verified": true,
           "title_en": "Bun Cha (Hanoi grilled pork with noodles)",
           "short_desc_en": "Charcoal-grilled pork patties and belly in a warm sweet-and-sour fish sauce broth, served with cold rice vermicelli and fresh herbs.",
           "how_to_eat_en": "Dip the vermicelli and herbs into the warm broth with the grilled pork; mix in pickled vegetables and garlic if you like.",
@@ -271,7 +271,7 @@
             "soup",
             "beef"
           ],
-          "verified": false,
+          "verified": true,
           "title_en": "Pho Bo (Hanoi beef noodle soup)",
           "short_desc_en": "Clear, lightly spiced beef bone broth over flat rice noodles with thinly sliced beef and scallions.",
           "how_to_eat_en": "Widely eaten in the morning; pair with crispy fried dough sticks (quẩy) and a squeeze of lime, and season with chili or vinegar garlic.",
@@ -303,7 +303,7 @@
             "seafood",
             "fish"
           ],
-          "verified": false,
+          "verified": true,
           "title_en": "Cha Ca La Vong (turmeric fish with dill)",
           "short_desc_en": "Turmeric-marinated fish sizzling at the table in a hot pan with fresh dill and spring onions, eaten with rice vermicelli and peanuts.",
           "how_to_eat_en": "Combine vermicelli, fish, dill, roasted peanuts and a little fermented shrimp paste (mắm tôm) in your bowl.",
@@ -337,7 +337,7 @@
             "breakfast",
             "dumpling"
           ],
-          "verified": false,
+          "verified": true,
           "title_en": "Banh Cuon (steamed stuffed rice rolls)",
           "short_desc_en": "Paper-thin steamed rice batter rolls filled with minced pork and wood-ear mushrooms, topped with crispy fried shallots.",
           "how_to_eat_en": "Commonly served for breakfast with light sweet-savory fish sauce and slices of Vietnamese pork sausage (chả lụa).",
@@ -369,7 +369,7 @@
             "coffee_shop",
             "cafe"
           ],
-          "verified": false,
+          "verified": true,
           "title_en": "Ca Phe Trung (Hanoi egg coffee)",
           "short_desc_en": "Strong Vietnamese coffee crowned with a thick, sweet foam whipped from egg yolk and condensed milk.",
           "how_to_eat_en": "Served hot or iced in Old Quarter cafes; taste the egg foam with a spoon or stir it into the coffee.",
