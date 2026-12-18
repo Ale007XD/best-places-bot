@@ -106,6 +106,12 @@ class Site:
         )
         css = self.rel(path, "static/style.css")
         icon = self.rel(path, "static/favicon.svg")
+        pin_svg = (
+            '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" '
+            'stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
+            '<path d="M12 21s-6-5.2-6-10a6 6 0 1 1 12 0c0 4.8-6 10-6 10Z"/>'
+            '<circle cx="12" cy="11" r="2.2"/></svg>'
+        )
         self.pages[path] = f"""<!doctype html>
 <html lang="{lang}">
 <head>
@@ -121,7 +127,7 @@ class Site:
 </head>
 <body>
 <header class="top"><div class="wrap">
-<a class="brand" href="{self.rel(path, f"{lang}/index.html")}">🥷 {esc(self.cfg["brand"])}</a>
+<a class="brand" href="{self.rel(path, f"{lang}/index.html")}">{pin_svg}<span>{esc(self.cfg["brand"])}</span></a>
 <nav class="main">{nav}</nav><span class="lang">{switch}</span>
 </div></header>
 {body}
@@ -141,7 +147,7 @@ class Site:
         links.append((self.cfg["repo_url"], c["source"]))
         anchors = "".join(f'<a href="{esc(h)}">{esc(t)}</a>' for h, t in links)
         return (
-            f'<footer><div class="wrap"><p>{anchors}</p>'
+            f'<footer><div class="wrap"><nav class="footer-links">{anchors}</nav>'
             f'<p class="small">{esc(c["attribution"])}</p><p class="small">{esc(c["disclaimer"])}</p></div></footer>'
         )
 
@@ -153,37 +159,47 @@ class Site:
         def fill(text: str) -> str:
             return text.replace("{bot}", bot)
         cta = self.bot_url(f"site_{lang}")
+        arrow_svg = (
+            '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" '
+            'stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
+            '<path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>'
+        )
+        plus_svg = (
+            '<svg class="ico-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" '
+            'stroke-width="1.6" stroke-linecap="round" aria-hidden="true">'
+            '<path d="M12 5v14M5 12h14"/></svg>'
+        )
         steps = "".join(
-            f'<li class="card step"><h3>{esc(s["title"])}</h3><p>{esc(s["text"])}</p></li>' for s in c["how"]["steps"]
+            f'<li class="step"><h3>{esc(s["title"])}</h3><p>{esc(s["text"])}</p></li>' for s in c["how"]["steps"]
         )
         items = [i for i in c["pains"]["items"] if i.get("id") != "guides" or self.cities]
         pains = "".join(
-            f'<div class="card"><p class="pain">{esc(i["pain"])}</p><p>{esc(fill(i["fix"]))}</p></div>'
+            f'<div class="pain-item"><p class="pain">{esc(i["pain"])}</p><p>{esc(fill(i["fix"]))}</p></div>'
             for i in items
         )
         p = c["pricing"]
         pricing = (
-            f'<div class="card"><h3>{esc(p["free_title"])}</h3><p>{esc(p["free_text"])}</p></div>'
+            f'<div class="tier"><h3>{esc(p["free_title"])}</h3><p>{esc(p["free_text"])}</p></div>'
             if not self.cfg.get("money_enabled")
             else ""
-        ) + f'<div class="card"><h3>{esc(p["paid_title"])}</h3><p>{esc(p["paid_text"])}</p></div>'
+        ) + f'<div class="tier"><h3>{esc(p["paid_title"])}</h3><p>{esc(p["paid_text"])}</p></div>'
         faq = "".join(
-            f'<details><summary>{esc(i["q"])}</summary><p>{esc(fill(i["a"]))}</p></details>'
+            f'<details><summary><span>{esc(i["q"])}</span>{plus_svg}</summary><p>{esc(fill(i["a"]))}</p></details>'
             for i in c["faq"]["items"]
         )
         comm = ""
         labels = c["community"]
         for key, url in (("channel", "channel_url"), ("chat", "chat_url"), ("support", "support_url")):
             if self.cfg.get(url):
-                comm += f'<a class="btn" href="{esc(self.cfg[url])}">{esc(labels[key])}</a> '
-        community = f'<section id="community"><h2>{esc(labels["title"])}</h2><p>{comm}</p></section>' if comm else ""
+                comm += f'<a class="btn btn-secondary" href="{esc(self.cfg[url])}">{esc(labels[key])}</a>'
+        community = f'<section id="community"><h2>{esc(labels["title"])}</h2><div class="comm-links">{comm}</div></section>' if comm else ""
         body = f"""<main class="wrap">
 <section class="hero"><h1>{esc(c["hero"]["h1"])}</h1><p class="lead">{esc(c["hero"]["lead"])}</p>
-<a class="btn" href="{esc(cta)}">{esc(c["hero"]["cta"])}</a><p class="note">{esc(c["hero"]["cta_note"])}</p></section>
-<section id="pains"><h2>{esc(c["pains"]["title"])}</h2><p class="lede">{esc(c["pains"]["lead"])}</p><div class="grid">{pains}</div></section>
-<section id="how"><h2>{esc(c["how"]["title"])}</h2><ol class="steps grid">{steps}</ol></section>
-<section id="pricing"><h2>{esc(p["title"])}</h2><div class="grid">{pricing}</div></section>
-<section id="faq"><h2>{esc(c["faq"]["title"])}</h2>{faq}</section>
+<div class="cta-row"><a class="btn" href="{esc(cta)}"><span>{esc(c["hero"]["cta"])}</span>{arrow_svg}</a></div><p class="note">{esc(c["hero"]["cta_note"])}</p></section>
+<section id="pains"><h2>{esc(c["pains"]["title"])}</h2><p class="lede">{esc(c["pains"]["lead"])}</p><div class="pain-list">{pains}</div></section>
+<section id="how"><h2>{esc(c["how"]["title"])}</h2><ol class="steps">{steps}</ol></section>
+<section id="pricing"><h2>{esc(p["title"])}</h2><div class="tier-grid">{pricing}</div></section>
+<section id="faq"><h2>{esc(c["faq"]["title"])}</h2><div class="faq-list">{faq}</div></section>
 {community}
 </main>"""
         self.page(lang, f"{lang}/index.html", c["meta"]["title"], c["meta"]["description"], body)
@@ -208,12 +224,23 @@ class Site:
         g = load_content(lang)["guides"]
         ru = lang == "ru"
         index_path = f"{lang}/guide/index.html"
-        cards = "".join(
-            f'<a class="card" href="{self.rel(index_path, lang + "/guide/" + c["id"] + ".html")}" style="text-decoration:none">'
-            f'<h3>{esc(c["name_ru"] if ru else c["name_en"])}</h3><p>{len(c["_dishes"])}</p></a>'
+        chev_svg = (
+            '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" '
+            'stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
+            '<path d="m9 6 6 6-6 6"/></svg>'
+        )
+        arrow_svg = (
+            '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" '
+            'stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
+            '<path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>'
+        )
+        rows = "".join(
+            f'<a class="city-row" href="{self.rel(index_path, lang + "/guide/" + c["id"] + ".html")}">'
+            f'<span class="city-name">{esc(c["name_ru"] if ru else c["name_en"])}</span>'
+            f'<span class="city-meta"><span>{len(c["_dishes"])}</span>{chev_svg}</span></a>'
             for c in self.cities
         )
-        body = f'<main class="wrap"><article><h1>{esc(g["title"])}</h1><p>{esc(g["lead"])}</p><div class="grid">{cards}</div></article></main>'
+        body = f'<main class="wrap"><article><h1>{esc(g["title"])}</h1><p class="lede">{esc(g["lead"])}</p><div class="city-list">{rows}</div></article></main>'
         self.page(lang, index_path, g["title"], g["lead"], body)
         for city in self.cities:
             name = city["name_ru"] if ru else city["name_en"]
@@ -227,12 +254,12 @@ class Site:
                 )
                 blocks.append(
                     f'<div class="dish"><h3>{esc(specialties.dish_title(d, lang))}</h3><p>{esc(desc)}</p>'
-                    f'<p class="tip">💡 {esc(g["how_to_eat"])}: {esc(tip)}</p><ul class="small">{srcs}</ul></div>'
+                    f'<p class="tip"><strong>{esc(g["how_to_eat"])}:</strong> {esc(tip)}</p><ul class="sources">{srcs}</ul></div>'
                 )
-            cta = f'<p><a class="btn" href="{esc(self.bot_url(f"site_guide_{lang}"))}">{esc(g["open_bot"])}</a></p>'
-            back = f'<p><a href="{self.rel(path, index_path)}">← {esc(g["back"])}</a></p>'
+            cta = f'<a class="btn" href="{esc(self.bot_url(f"site_guide_{lang}"))}"><span>{esc(g["open_bot"])}</span>{arrow_svg}</a>'
+            back = f'<a class="back-link" href="{self.rel(path, index_path)}">← {esc(g["back"])}</a>'
             title = f"{name} — {g['title']}"
-            body = f'<main class="wrap"><article><h1>{esc(name)}</h1>{"".join(blocks)}{cta}{back}</article></main>'
+            body = f'<main class="wrap"><article><h1>{esc(name)}</h1>{"".join(blocks)}<div class="article-actions">{cta}{back}</div></article></main>'
             self.page(lang, path, title, f"{name}: {g['lead']}", body)
 
     def extras(self) -> dict[str, str]:
