@@ -1,9 +1,9 @@
 name: announce
 
-# Объявление о релизе: модель (OpenRouter, бесплатные модели) пишет черновик RU+EN.
-# ANNOUNCE_MODE=approval (по умолчанию): черновик приходит админу в Telegram с кнопками
-#   «Опубликовать» / «Отклонить». ANNOUNCE_MODE=auto: сразу в канал. Переключатель — переменная
-#   репозитория ANNOUNCE_MODE или поле mode при ручном запуске.
+# Объявление о релизе: модель (OpenRouter) готовит черновик RU+EN, решение всегда за админом.
+# Если черновик для этого тега с теми же исходными данными уже есть в кэше — OpenRouter не
+# вызывается повторно (токены не тратятся). Если исходная информация изменилась — генерируется
+# обновлённый черновик и отправляется только с подтверждения (approval).
 on:
   release:
     types: [published]
@@ -18,11 +18,15 @@ on:
         options: [approval, auto]
         default: approval
       dry_run:
-        description: Только показать текст
+        description: Только показать текст (не отправлять в Telegram)
         type: boolean
-        default: true
+        default: false
+      resend:
+        description: Повторно отправить сохранённый черновик без вызова модели
+        type: boolean
+        default: false
       notes:
-        description: Заметки релиза (опционально для ручного запуска)
+        description: Заметки релиза (опционально; если пусто — подтянем из GitHub Release)
         required: false
         default: ""
 
@@ -40,8 +44,11 @@ jobs:
       CHANNEL_ID: ${{ secrets.CHANNEL_ID || vars.CHANNEL_ID }}
       ANNOUNCE_MODE: ${{ inputs.mode || vars.ANNOUNCE_MODE || 'approval' }}
       DRY_RUN: ${{ inputs.dry_run }}
+      RESEND: ${{ inputs.resend }}
       TAG: ${{ inputs.tag || github.event.release.tag_name }}
       RELEASE_NOTES: ${{ inputs.notes || github.event.release.body }}
+      ANNOUNCE_CACHE_DIR: .announce-cache
+      GH_TOKEN: ${{ github.token }}
     steps:
       - uses: actions/checkout@v7
         with:
@@ -50,6 +57,17 @@ jobs:
         with:
           python-version: "3.11"
           cache: pip
+      - uses: actions/cache@v4
+        with:
+          path: .announce-cache
+          key: announce-${{ inputs.tag || github.event.release.tag_name }}-${{ github.run_id }}
+          restore-keys: |
+            announce-${{ inputs.tag || github.event.release.tag_name }}-
       - run: pip install -r requirements.txt
       - name: announce
-        run: python -m scripts.ai.announce
+        run: |
+          if [ -z "${RELEASE_NOTES:-}" ] && [ -n "${TAG:-}" ]; then
+            RELEASE_NOTES="$(gh release view "$TAG" --json body -q .body 2>/dev/null || true)"
+            export RELEASE_NOTES
+          fi
+          python -m scripts.ai.announce

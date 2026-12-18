@@ -12,10 +12,12 @@
 
 import argparse
 import html
+import json
 import os
 import re
 import subprocess
 import sys
+from pathlib import Path
 from typing import Any
 
 import httpx
@@ -61,13 +63,55 @@ def commit_subjects(tag: str, prev: str | None = None) -> list[str]:
     return [s for s in out.splitlines() if s.strip() and not _IGNORED_SUBJECTS.match(s.strip())]
 
 
+def source_hash(tag: str, notes: str, subjects: list[str]) -> str:
+    """Стабильный отпечаток входных данных релиза — чтобы не тратить токены повторно."""
+    import hashlib
+
+    payload = json.dumps(
+        {"tag": tag, "notes": notes.strip(), "subjects": subjects[:40]},
+        ensure_ascii=False,
+        sort_keys=True,
+    )
+    return hashlib.sha256(payload.encode("utf-8")).hexdigest()[:16]
+
+
+def _cache_path(cache_dir: str, tag: str) -> Path:
+    safe = re.sub(r"[^A-Za-z0-9._-]+", "_", tag).strip("_") or "release"
+    return Path(cache_dir) / f"{safe}.json"
+
+
+def load_cache(cache_dir: str, tag: str) -> dict[str, Any] | None:
+    if not cache_dir:
+        return None
+    p = _cache_path(cache_dir, tag)
+    if not p.exists():
+        return None
+    try:
+        data = json.loads(p.read_text(encoding="utf-8"))
+        return data if isinstance(data, dict) and isinstance(data.get("text"), str) else None
+    except (OSError, ValueError):
+        return None
+
+
+def save_cache(cache_dir: str, tag: str, digest: str, text: str, delivered: bool) -> None:
+    if not cache_dir:
+        return
+    p = _cache_path(cache_dir, tag)
+    p.parent.mkdir(parents=True, exist_ok=True)
+    p.write_text(
+        json.dumps({"tag": tag, "hash": digest, "text": text, "delivered": delivered}, ensure_ascii=False, indent=2),
+        encoding="utf-8",
+    )
+
+
 def build_messages(notes: str, subjects: list[str], tag: str) -> list[dict[str, str]]:
     material = f"Заметки релиза:\n{notes.strip() or '(пусто)'}\n\nТемы изменений:\n" + "\n".join(f"- {s}" for s in subjects[:40])
     user = (
         f"Релиз {tag}. Материал:\n{material}\n\nСоставь объявление на русском и на английском для подписчиков "
         f"канала. Требования: каждое до {MAX_PART} знаков; 2–5 коротких пунктов или абзацев; допустимо только "
-        "форматирование <b>, <i> и <a href=\"https://...\">; эмодзи умеренно. Если для обычных пользователей "
-        'ничего нового нет, верни {"ru": "", "en": ""}.\n'
+        "форматирование <b>, <i> и <a href=\"https://...\">; эмодзи умеренно. "
+        "Всегда составь черновик по этим изменениям — решение о публикации примет администратор; "
+        "не возвращай пустые строки.\n"
         'Верни ТОЛЬКО JSON: {"ru": "...", "en": "..."}'
     )
     return [{"role": "system", "content": SYSTEM}, {"role": "user", "content": user}]
@@ -99,8 +143,8 @@ def check(data: Any) -> list[str]:
     if not isinstance(data, dict) or not isinstance(data.get("ru"), str) or not isinstance(data.get("en"), str):
         return ['нужен объект {"ru": "...", "en": "..."}']
     errs = validate_part(data["ru"], "ru") + validate_part(data["en"], "en")
-    if bool(data["ru"].strip()) != bool(data["en"].strip()):
-        errs.append("заполнен только один язык")
+    if not data["ru"].strip() or not data["en"].strip():
+        errs.append("нужен непустой текст на обоих языках")
     if data["ru"].strip() and not re.search(r"[а-яё]", data["ru"], re.IGNORECASE):
         errs.append("ru: нет русского текста")
     if data["en"].strip() and re.search(r"[а-яё]", data["en"], re.IGNORECASE):
@@ -142,6 +186,8 @@ def main(argv: list[str] | None = None, http: httpx.Client | None = None, client
     ap.add_argument("--prev", default=None, help="предыдущий тег (по умолчанию — ближайший)")
     ap.add_argument("--mode", choices=["approval", "auto"], default=os.environ.get("ANNOUNCE_MODE", "approval") or "approval")
     ap.add_argument("--dry-run", action="store_true", default=os.environ.get("DRY_RUN") == "true", help="только показать текст, ничего не отправлять (или DRY_RUN=true)")
+    ap.add_argument("--cache-dir", default=os.environ.get("ANNOUNCE_CACHE_DIR", ""), help="папка кэша черновиков (чтобы не перегенерировать неизменённый релиз)")
+    ap.add_argument("--resend", action="store_true", default=os.environ.get("RESEND") == "true", help="повторно отправить сохранённый черновик без вызова модели")
     args = ap.parse_args(argv)
     if not args.tag:
         print("не указан --tag / TAG", file=sys.stderr)
@@ -151,31 +197,49 @@ def main(argv: list[str] | None = None, http: httpx.Client | None = None, client
     if not notes.strip() and not subjects:
         print("нет заметок релиза и значимых изменений — объявлять нечего")
         return 0
-    try:
-        llm = client or Client.from_env()
-        data = llm.json(build_messages(notes, subjects, args.tag), check)
-    except QuotaExhausted as e:
-        print(f"::warning::{e}; повторите завтра или задайте режим вручную")
-        return 0
-    except LLMError as e:
-        print(f"::error::{e}")
-        return 1
-    if not data["ru"].strip():
-        print("модель решила, что для пользователей нового нет — объявление не создаётся")
-        return 0
-    text = compose(data)
-    print(text)
-    if args.dry_run:
-        return 0
+
+    digest = source_hash(args.tag, notes, subjects)
+    cached = load_cache(args.cache_dir, args.tag)
+    effective_mode = args.mode
+
+    if cached and cached.get("hash") == digest:
+        # Информация не менялась: оставляем прежний черновик, токены OpenRouter не тратим.
+        text = cached["text"]
+        print(text)
+        if args.dry_run:
+            return 0
+        if cached.get("delivered") and not args.resend:
+            print(f"::notice::черновик для {args.tag} уже был отправлен и не изменился — оставляем без изменений")
+            return 0
+    else:
+        # Новый релиз или изменились заметки/коммиты → генерируем; при обновлении — только с подтверждения.
+        if cached is not None:
+            effective_mode = "approval"
+        try:
+            llm = client or Client.from_env()
+            data = llm.json(build_messages(notes, subjects, args.tag), check)
+        except QuotaExhausted as e:
+            print(f"::warning::{e}; повторите завтра или задайте режим вручную")
+            return 0
+        except LLMError as e:
+            print(f"::error::{e}")
+            return 1
+        text = compose(data)
+        save_cache(args.cache_dir, args.tag, digest, text, delivered=False)
+        print(text)
+        if args.dry_run:
+            return 0
+
     token = os.environ.get("TELEGRAM_BOT_TOKEN", "")
     if not token:
         print("::error::нет TELEGRAM_BOT_TOKEN")
         return 1
     try:
-        done = deliver(http or httpx.Client(timeout=30), token, text, args.mode, os.environ.get("ADMIN_ID", ""), os.environ.get("CHANNEL_ID", ""))
+        done = deliver(http or httpx.Client(timeout=30), token, text, effective_mode, os.environ.get("ADMIN_ID", ""), os.environ.get("CHANNEL_ID", ""))
     except LLMError as e:
         print(f"::error::{html.escape(str(e))}")
         return 1
+    save_cache(args.cache_dir, args.tag, digest, text, delivered=True)
     print(f"::notice::{done}")
     return 0
 

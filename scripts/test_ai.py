@@ -159,7 +159,7 @@ def test_llm() -> None:
 def test_announce() -> None:
     ok = {"ru": "Теперь бот скрывает <b>закрытые</b> места.", "en": "The bot now hides <b>closed</b> places."}
     assert announce.check(ok) == []
-    assert announce.check({"ru": "", "en": ""}) == []  # «нового для пользователей нет»
+    assert any("непустой" in e for e in announce.check({"ru": "", "en": ""}))  # решает админ, не модель
     bad = {
         "ru": "Привет <script>x</script>", "en": "Hi " + "x" * 950,
     }
@@ -168,7 +168,7 @@ def test_announce() -> None:
     assert any("неразрешённый" in e for e in announce.check({"ru": 'Смотри <a href="https://evil.example/x">тут</a>', "en": "ok"}))
     assert announce.check({"ru": 'Сайт <a href="https://t.me/NearbyNinjaBot">бот</a>', "en": 'Site <a href="https://u.github.io/r/en/">x</a>'}) == []
     assert any("секрет" in e for e in announce.check({"ru": "Ключ 123456789:ABCdefGhIJKlmNoPQRsTUVwxyz0123456789 тут", "en": "ok"}))
-    assert any("только один язык" in e for e in announce.check({"ru": "Привет", "en": ""}))
+    assert any("непустой" in e for e in announce.check({"ru": "Привет", "en": ""}))
     assert any("нет русского" in e for e in announce.check({"ru": "Hello", "en": "Hello"}))
     assert any("есть русский" in e for e in announce.check({"ru": "Привет", "en": "Привет"}))
     assert any("<" in e for e in announce.check({"ru": "a < b", "en": "ok"}))
@@ -208,17 +208,43 @@ def test_announce() -> None:
     assert announce._IGNORED_SUBJECTS.match("fix: typo") and announce._IGNORED_SUBJECTS.match("Merge branch x")
     assert not announce._IGNORED_SUBJECTS.match("Кнопка «Закрыто» скрывает места")
 
-    # main: сухой прогон, approval, квота, пустой релиз
+    # main: сухой прогон, approval, кэш (0 токенов при повторе), принудительный approval при изменении, квота
     import os
 
     os.environ.update(RELEASE_NOTES="Добавили кнопку «Закрыто»", TELEGRAM_BOT_TOKEN="123:tok", ADMIN_ID="42", CHANNEL_ID="@c")
     os.environ.pop("DRY_RUN", None)
+    os.environ.pop("RESEND", None)
     sent.clear()
     stub = StubLLM(ok)
     assert announce.main(["--tag", "v1", "--prev", "v0", "--dry-run"], http=http, client=stub) == 0 and sent == []
     assert announce.main(["--tag", "v1", "--prev", "v0", "--mode", "approval"], http=http, client=StubLLM(ok)) == 0
     assert len(sent) == 1 and sent[0]["chat_id"] == "42"
-    assert announce.main(["--tag", "v1", "--prev", "v0"], http=http, client=StubLLM({"ru": "", "en": ""})) == 0 and len(sent) == 1
+    # пустой ответ модели больше не принимается как «новостей нет»
+    assert announce.main(["--tag", "v1", "--prev", "v0"], http=http, client=StubLLM({"ru": "", "en": ""})) == 1
+
+    # кэш черновика: повторный запуск не тратит токены и не переотправляет; --resend шлёт без LLM;
+    # при изменении заметок — перегенерирует и принудительно шлёт на подтверждение (даже при --mode auto).
+    with tempfile.TemporaryDirectory() as tmp:
+        sent.clear()
+        s1 = StubLLM(ok)
+        assert announce.main(["--tag", "v2", "--prev", "v1", "--cache-dir", tmp], http=http, client=s1) == 0
+        assert s1.calls == 1 and len(sent) == 1
+
+        # Повтор с теми же заметками: модель НЕ вызывается, дубликат в Telegram НЕ уходит
+        s2 = StubLLM(ok)
+        assert announce.main(["--tag", "v2", "--prev", "v1", "--cache-dir", tmp], http=http, client=s2) == 0
+        assert s2.calls == 0 and len(sent) == 1
+
+        # --resend отправляет сохранённый черновик без вызова модели
+        assert announce.main(["--tag", "v2", "--prev", "v1", "--cache-dir", tmp, "--resend"], http=http, client=s2) == 0
+        assert s2.calls == 0 and len(sent) == 2
+
+        # Заметки изменились → модель вызывается, но доставка принудительно в approval (админу, не в канал!)
+        os.environ["RELEASE_NOTES"] = "Добавили кнопку «Закрыто» и поиск по блюдам"
+        sent.clear()
+        s3 = StubLLM(ok)
+        assert announce.main(["--tag", "v2", "--prev", "v1", "--mode", "auto", "--cache-dir", tmp], http=http, client=s3) == 0
+        assert s3.calls == 1 and len(sent) == 1 and sent[0]["chat_id"] == "42" and "reply_markup" in sent[0]
 
     class Exhausted:
         def json(self, *a, **k):
