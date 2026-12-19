@@ -782,7 +782,7 @@
             "chicken",
             "rice"
           ],
-          "verified": true,
+          "verified": false,
           "title_en": "Com Ga Phan Rang (local chicken rice)",
           "short_desc_en": "Fragrant rice cooked in chicken broth with garlic and ginger, served with tender poached or fried local free-range chicken and dipping sauces.",
           "how_to_eat_en": "Served with a separate bowl of warm chicken soup and ginger-garlic dipping sauces on the side.",
@@ -843,7 +843,7 @@
             "street_food",
             "seafood"
           ],
-          "verified": true,
+          "verified": false,
           "title_en": "Banh Can Phan Rang (mini clay-mold rice cakes)",
           "short_desc_en": "The dish's Champa-era birthplace: denser, crispier clay-mold rice cakes, often plain (bánh căn không) or with egg, shrimp or squid served inside or on the side.",
           "how_to_eat_en": "Mix fish sauce, peanut sauce, mắm nêm and braised fish broth (cá kho) in a bowl, crumble the hot cakes in, and eat with a spoon.",
@@ -909,7 +909,7 @@
             "street_food",
             "snack"
           ],
-          "verified": true,
+          "verified": false,
           "title_en": "Banh Trang Nuong Mam Ruoc (grilled rice paper)",
           "short_desc_en": "Crisp charcoal-grilled rice paper brushed with fermented Ninh Thuan shrimp paste, scallion oil, egg and chili sauce.",
           "how_to_eat_en": "Street grills typically open from mid-afternoon; eat the crisp snack hot with tangy chili sauce.",
@@ -1144,7 +1144,7 @@
             "curry",
             "northern_thai"
           ],
-          "verified": false,
+          "verified": true,
           "title_en": "Khao Soi (Northern Thai curry noodles)",
           "short_desc_en": "A fragrant coconut curry broth with soft egg noodles and braised chicken or beef, topped with a nest of crispy fried noodles.",
           "how_to_eat_en": "Squeeze lime into the bowl and add pickled mustard greens and shallots from the side plate.",
@@ -1183,7 +1183,7 @@
             "pork",
             "northern_thai"
           ],
-          "verified": false,
+          "verified": true,
           "title_en": "Sai Ua (Northern Thai herbal sausage)",
           "short_desc_en": "Coiled charcoal-grilled pork sausage seasoned with curry paste, lemongrass, kaffir lime leaves and galangal.",
           "how_to_eat_en": "Eat bite-sized pieces with warm sticky rice (khao niao) and fresh herbs, or with nam prik dips.",
@@ -1217,7 +1217,7 @@
             "regional",
             "dip"
           ],
-          "verified": false,
+          "verified": true,
           "title_en": "Nam Prik Ong (pork and tomato chili dip)",
           "short_desc_en": "A mildly spiced Northern Thai dip simmered from minced pork, ripe tomatoes, garlic and red chili paste.",
           "how_to_eat_en": "Scoop the dip with steamed or raw vegetables, sticky rice and crispy pork rinds (khaep mu).",
@@ -1252,7 +1252,7 @@
             "pork",
             "northern_thai"
           ],
-          "verified": false,
+          "verified": true,
           "title_en": "Gaeng Hang Lay (braised pork belly curry)",
           "short_desc_en": "Slow-braised pork belly in a rich, coconut-free curry flavored with ginger, garlic, turmeric and tangy tamarind — a Burmese-influenced Northern specialty.",
           "how_to_eat_en": "Pair the mildly sweet-and-sour curry with warm sticky rice or steamed rice.",
@@ -1285,7 +1285,7 @@
             "pork",
             "street_food"
           ],
-          "verified": false,
+          "verified": true,
           "venue_tokens": [
             "ข้าวขาหมู",
             "ขาหมู",
@@ -1321,7 +1321,7 @@
             "regional",
             "dip"
           ],
-          "verified": false,
+          "verified": true,
           "title_en": "Nam Prik Num (roasted green chili dip)",
           "short_desc_en": "A smoky Northern Thai dip pounded from charcoal-roasted green chilies, garlic and shallots.",
           "how_to_eat_en": "Enjoy with warm sticky rice, blanched vegetables and crunchy pork cracklings.",
@@ -1355,7 +1355,7 @@
             "noodle",
             "soup"
           ],
-          "verified": false,
+          "verified": true,
           "title_en": "Khanom Jeen Nam Ngiao (tomato noodle soup)",
           "short_desc_en": "Fresh rice vermicelli in a tangy tomato-and-pork broth with chili paste and dried cotton-tree flowers, topped with crispy pork and vegetables.",
           "how_to_eat_en": "Add the accompanying raw vegetables, pickled greens and crispy toppings to your bowl as you like.",
@@ -1404,7 +1404,7 @@
             "seafood",
             "chinese"
           ],
-          "verified": false,
+          "verified": true,
           "title_en": "Mee Hokkien (Phuket fried yellow noodles)",
           "short_desc_en": "Thick yellow egg noodles stir-fried in a savory gravy with pork, prawns, squid and greens, often topped with a soft-cooked egg.",
           "how_to_eat_en": "Break the soft yolk into the noodles to enrich the sauce; common in Phuket Town shophouses and markets.",
@@ -1438,7 +1438,7 @@
             "pork",
             "regional"
           ],
-          "verified": false,
+          "verified": true,
           "title_en": "Moo Hong (Phuket braised pork belly)",
           "short_desc_en": "Cubes of pork belly slow-braised until tender with black pepper, garlic, soy sauce and warm spices — a Peranakan specialty of Phuket.",
           "how_to_eat_en": "Enjoy the tender pork with plain steamed rice to soak up the savory sauce.",
@@ -1473,7 +1473,7 @@
             "curry",
             "breakfast"
           ],
-          "verified": false,
+          "verified": true,
           "title_en": "Kanom Jeen Phuket (rice noodles with curries)",
           "short_desc_en": "Traditional fermented rice vermicelli with a choice of Southern Thai curries — fish nam ya, crab or beef — with fresh vegetables and herbs on the table.",
           "how_to_eat_en": "Customize your plate with fresh herbs and vegetables from the table; a cheap everyday island breakfast.",
@@ -1510,7 +1510,7 @@
             "spicy",
             "soup"
           ],
-          "verified": false,
+          "verified": true,
           "title_en": "Gaeng Som Pla (sour-spicy fish curry)",
           "short_desc_en": "A bright yellow, coconut-free Southern curry made with turmeric, tamarind and chili paste, simmered with fish and vegetables or pineapple.",
           "how_to_eat_en": "Served hot with steamed rice; balance its bold sour heat with milder dishes shared at the table.",
@@ -1545,7 +1545,7 @@
             "dessert",
             "street_food"
           ],
-          "verified": false,
+          "verified": true,
           "title_en": "Oh Aew (Phuket jelly dessert)",
           "short_desc_en": "A cooling clear jelly made from banana starch (and traditionally fig seeds), served under shaved ice with sweet syrup and red beans.",
           "how_to_eat_en": "A refreshing street dessert for hot days; scoop the jelly, ice and beans together.",
@@ -1580,7 +1580,7 @@
             "street_food",
             "seafood"
           ],
-          "verified": false,
+          "verified": true,
           "title_en": "O-Tao (Phuket oyster and taro omelette)",
           "short_desc_en": "A savory pan-fried Phuket specialty of taro, starch batter, small oysters, egg and crispy pork cracklings.",
           "how_to_eat_en": "Served hot with a side of bean sprouts and sweet-spicy sauce at street stalls and food courts in Phuket Town.",
@@ -1629,7 +1629,7 @@
             "pork",
             "regional"
           ],
-          "verified": false,
+          "verified": true,
           "title_en": "Cao Lau (Hoi An chewy noodles with pork)",
           "short_desc_en": "Thick, chewy rice noodles with char siu-style spiced pork, a small ladle of rich broth, fresh herbs, and crispy fried noodle crackers.",
           "how_to_eat_en": "Toss the noodles with the broth at the bottom of the bowl; add herbs, bean sprouts, lime and chili to taste.",
@@ -1662,7 +1662,7 @@
             "rice",
             "regional"
           ],
-          "verified": false,
+          "verified": true,
           "title_en": "Hoi An Chicken Rice (turmeric rice with shredded chicken)",
           "short_desc_en": "Fragrant rice cooked in chicken broth and turmeric, topped with hand-shredded chicken, thin-sliced onion, fresh herbs, and green papaya.",
           "how_to_eat_en": "Dress the rice with the fish-sauce, lime and garlic dressing; chicken broth and chili sauce come on the side; add herbs to taste.",
@@ -1695,7 +1695,7 @@
             "seafood",
             "regional"
           ],
-          "verified": false,
+          "verified": true,
           "title_en": "White Rose Dumplings (steamed shrimp dumplings)",
           "short_desc_en": "Delicate translucent rice-flour dumplings shaped like white roses, filled with minced shrimp or pork and wood-ear mushrooms, topped with crispy fried shallots.",
           "how_to_eat_en": "Dip each steamed dumpling into the sweet-and-sour chili fish sauce served on the side.",
@@ -1729,7 +1729,7 @@
             "sandwich",
             "street_food"
           ],
-          "verified": false,
+          "verified": true,
           "title_en": "Hoi An Banh Mi (crispy filled baguette)",
           "short_desc_en": "A crisp local baguette filled with pate, assorted pork or grilled meats, pickled vegetables, fresh herbs, and house chili sauce.",
           "how_to_eat_en": "Eaten fresh as a snack; choose your filling when ordering and ask to hold the chili if you prefer.",
@@ -1763,7 +1763,7 @@
             "street_food",
             "regional"
           ],
-          "verified": false,
+          "verified": true,
           "title_en": "Banh Dap Hen Xao (cracked rice paper with baby clams)",
           "short_desc_en": "Grilled crisp rice paper layered with soft steamed rice sheet, paired with stir-fried baby clams, roasted peanuts, herbs, and chili.",
           "how_to_eat_en": "Press and crack the layered rice paper by hand, scoop up the sautéed clams, and dip into fermented anchovy sauce.",
@@ -1796,7 +1796,7 @@
             "street_food",
             "regional"
           ],
-          "verified": false,
+          "verified": true,
           "title_en": "Hoanh Thanh Chien (crispy fried wontons with salsa)",
           "short_desc_en": "Golden deep-fried wontons stuffed with shrimp, topped with a warm tangy sweet-and-sour tomato sauce with onion and shrimp bits.",
           "how_to_eat_en": "Eat right away while the fried wrappers stay crisp beneath the warm tomato topping.",
