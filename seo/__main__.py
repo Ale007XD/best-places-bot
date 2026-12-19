@@ -1,0 +1,43 @@
+"""Точка входа: python -m seo <команда> [аргументы]."""
+
+import sys
+
+from seo import audit, enhance, generate, keywords, rank, report
+
+_USAGE = """SEO-движок NearbyNinja
+
+Команды:
+  generate   AI-генерация гайдов → site/generated/
+  enhance    пост-обработка сборки сайта (JSON-LD, hreflang, zh, sitemap)
+  keywords   карта ключей по городам и языкам
+  audit      SEO-аудит сайта или локальной сборки
+  rank       позиции из Search Console / SerpAPI
+  report     сводный отчёт по всем модулям
+
+Подробности: python -m seo <команда> --help. Документация: seo/README.md.
+"""
+_COMMANDS = {
+    "generate": generate,
+    "enhance": enhance,
+    "keywords": keywords,
+    "audit": audit,
+    "rank": rank,
+    "report": report,
+}
+
+
+def main() -> int:
+    if len(sys.argv) < 2 or sys.argv[1] in ("-h", "--help"):
+        print(_USAGE)
+        return 0
+    cmd, rest = sys.argv[1], sys.argv[2:]
+    mod = _COMMANDS.get(cmd)
+    if mod is None:
+        print(f"неизвестная команда: {cmd}\n")
+        print(_USAGE)
+        return 2
+    return mod.main(rest)
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

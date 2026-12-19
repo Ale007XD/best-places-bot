@@ -1,0 +1,182 @@
+"""AI-генерация контента гайдов: site/generated/guides/<lang>/<city>.json.
+
+    python -m seo generate [--cities id ...] [--langs ru,en,zh] [--force] [--dry-run]
+
+Три режима, от лучших к аварийным (движок никогда не должен остаться без контента):
+  1. LLM (scripts/ai/llm.py: OpenRouter/Gemini) — интро, мета, FAQ по каждому городу; для zh ещё
+     и переводы карточек блюд. В промптах — только данные репозитория.
+  2. Шаблон (--no-llm или нет ключей) — детерминированные тексты из полей словаря: честно, скучно,
+     но валидно; ru/en используют готовые поля, zh без LLM не генерируется (тексты-кальки хуже
+     шаблона: молча пропускаем и объясняем в логе).
+  3. Ничего не делать, если кэш свеж и --force не задан (--dry-run печатает план).
+
+Результат коммитится (site/generated/), поэтому квота free-тарифа расходуется только на изменения.
+"""
+
+import argparse
+import logging
+from datetime import date
+from typing import Any
+
+from seo import generated, llm, prompts
+from seo.config import Config
+from seo.config import load as load_config
+
+logger = logging.getLogger(__name__)
+
+
+def _template_guide(cfg: Config, city_id: str, lang: str) -> dict[str, Any] | None:
+    """Шаблонный гайд без LLM: ru/en — из полей словаря; zh — пропускаем (нет полей)."""
+    city = next((c for c in cfg.cities if c.id == city_id), None)
+    if not city:
+        return None
+    if lang == "zh":
+        return None
+    c = cfg.content(lang)["guides"]
+    name = city.name_ru if lang == "ru" else city.name_en
+    intro = {
+        "ru": (
+            "{name} — {n} проверенных местных блюд и напитков в нашем словаре: от повседневных "
+            "завтраков до вечерних уличных лотков. Карточки ниже собраны по источникам и вычитаны "
+            "вручную; кнопка под списком найдёт каждое из них рядом с вами."
+        ),
+        "en": (
+            "{name}: {n} verified local dishes and drinks in our dictionary — from everyday "
+            "breakfasts to evening street stalls. Every card below is source-checked and reviewed; "
+            "the button under the list finds each one near you."
+        ),
+    }[lang].format(name=name, n=len(city.dishes))
+    return {
+        "city_id": city_id,
+        "lang": lang,
+        "generated_at": date.today().isoformat(),
+        "intro": intro,
+        "meta_title": f"{name} — {c['title']}"[:70],
+        "meta_description": f"{name}: {c['lead']}"[:170],
+        "faq": [],
+    }
+
+
+def _generate_llm(cl, cfg: Config, city_id: str, lang: str) -> dict[str, Any] | None:
+    """Один город × один язык через LLM; None — модель не справилась (упадёт наверх вызывающий)."""
+    city = next((c for c in cfg.cities if c.id == city_id), None)
+    if not city:
+        return None
+    country = city.country_code
+    system = prompts.GUIDE_SYSTEM[lang]
+    user = prompts.guide_user(
+        lang, city.name_ru if lang == "ru" else city.name_en, country, city.dishes
+    )
+    data = llm.complete_json(cl, system, user, lambda d: prompts.guide_check(d, lang))
+    out: dict[str, Any] = {
+        "city_id": city_id,
+        "lang": lang,
+        "generated_at": date.today().isoformat(),
+        "intro": str(data["intro"]).strip(),
+        "meta_title": str(data["meta_title"]).strip(),
+        "meta_description": str(data["meta_description"]).strip(),
+        "faq": [{"q": i["q"].strip(), "a": i["a"].strip()} for i in data["faq"]],
+    }
+    if lang == "zh":
+        dishes_zh = _generate_dishes_zh(cl, city.dishes)
+        if dishes_zh is None:
+            logger.warning("%s: zh-перевод блюд не получен, гайд без карточек zh", city_id)
+            return None  # без карточек zh-страница была бы калькой с en — лучше пропустить
+        out["dishes_zh"] = dishes_zh
+    return out
+
+
+def _generate_dishes_zh(cl, dishes: list[dict[str, Any]]) -> dict[str, dict[str, str]] | None:
+    """Перевод карточек блюд на zh одним запросом (экономим суточный лимит free-тарифа)."""
+    data = llm.complete_json(
+        cl, prompts.DISH_ZH_SYSTEM, prompts.dish_zh_user(dishes), prompts.dish_zh_check
+    )
+    out: dict[str, dict[str, str]] = {}
+    known = {d["id"] for d in dishes}
+    for item in data:
+        did = item.get("id")
+        if did not in known:
+            continue
+        out[did] = {
+            "title": item["title_zh"].strip(),
+            "desc": item["short_desc_zh"].strip(),
+            "tip": item["how_to_eat_zh"].strip(),
+        }
+    return out if len(out) == len(dishes) else None
+
+
+def run(
+    cfg: Config,
+    cities: list[str] | None,
+    langs: list[str] | None,
+    *,
+    force: bool = False,
+    dry_run: bool = False,
+    use_llm: bool = True,
+) -> int:
+    """Генерация; возвращает число обновлённых файлов. Ошибки городов/языков не фатальны."""
+    targets = [c.id for c in cfg.cities if not cities or c.id in cities]
+    langs = langs or list(cfg.langs)
+    unknown = [c for c in (cities or []) if c not in targets]
+    if unknown:
+        logger.warning("нет таких городов с verified-блюдами: %s", ", ".join(unknown))
+    cl = None
+    if use_llm and not dry_run:
+        cl = llm.client()
+        if cl is None:
+            logger.warning("LLM недоступен (нет GEMINI_API_KEY/OPENROUTER_API_KEY) — шаблонный режим")
+    made = 0
+    for city_id in targets:
+        for lang in langs:
+            existing = generated.load(lang, city_id)
+            if existing and not force:
+                logger.info("кэш есть: %s/%s (%s), пропускаю", lang, city_id, existing["generated_at"])
+                continue
+            if dry_run:
+                print(f"план: сгенерировать {lang}/{city_id} (кэш {'устарел' if force else 'отсутствует'})")
+                continue
+            data: dict[str, Any] | None = None
+            if cl is not None:
+                try:
+                    data = _generate_llm(cl, cfg, city_id, lang)
+                    logger.info("LLM: %s/%s готов", lang, city_id)
+                except llm.LLMError as e:
+                    logger.warning("LLM не справился (%s/%s): %s", lang, city_id, e)
+            if data is None and lang in ("ru", "en"):
+                data = _template_guide(cfg, city_id, lang)
+                if data:
+                    logger.info("шаблон: %s/%s", lang, city_id)
+            if data is None:
+                logger.warning("%s/%s: пропущен (нет ни LLM, ни шаблона)", lang, city_id)
+                continue
+            p = generated.save(lang, city_id, data)
+            made += 1
+            print(f"ok: {lang}/{city_id} → {p.relative_to(generated.GENERATED_DIR)}")
+    return made
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--cities", nargs="*", help="id городов (по умолчанию все с verified-блюдами)")
+    parser.add_argument("--langs", nargs="*", help="языки: ru en zh (по умолчанию из конфига)")
+    parser.add_argument("--force", action="store_true", help="перегенерировать даже при свежем кэше")
+    parser.add_argument("--dry-run", action="store_true", help="показать план, ничего не писать")
+    parser.add_argument("--no-llm", action="store_true", help="шаблонный режим без LLM")
+    parser.add_argument("--verbose", action="store_true")
+    args = parser.parse_args(argv)
+    logging.basicConfig(level=logging.DEBUG if args.verbose else logging.INFO, format="%(message)s")
+    made = run(
+        load_config(),
+        args.cities,
+        args.langs,
+        force=args.force,
+        dry_run=args.dry_run,
+        use_llm=not args.no_llm,
+    )
+    print(f"\nобновлено файлов: {made}" + ("" if made else " (всё было свежо)"))
+    print("изменения коммитятся вручную: git add site/generated && git commit -m \"seo: guides refresh\"")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

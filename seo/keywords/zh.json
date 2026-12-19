@@ -1,0 +1,2459 @@
+[
+ {
+  "phrase": "河内美食 món ngon hà nội",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 49,
+  "page": "zh/guide/hanoi.html",
+  "source": "suggest",
+  "city_id": "hanoi"
+ },
+ {
+  "phrase": "河内小吃 花坛越南美食 相片",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 47,
+  "page": "zh/guide/hanoi.html",
+  "source": "suggest",
+  "city_id": "hanoi"
+ },
+ {
+  "phrase": "大叻必吃",
+  "lang": "zh",
+  "intent": "{city}必吃",
+  "score": 46,
+  "page": "zh/guide/da_lat.html",
+  "source": "base",
+  "city_id": "da_lat"
+ },
+ {
+  "phrase": "大叻美食 評分最高",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 46,
+  "page": "zh/guide/da_lat.html",
+  "source": "suggest",
+  "city_id": "da_lat"
+ },
+ {
+  "phrase": "大叻美食 评分最高",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 46,
+  "page": "zh/guide/da_lat.html",
+  "source": "suggest",
+  "city_id": "da_lat"
+ },
+ {
+  "phrase": "岘港必吃",
+  "lang": "zh",
+  "intent": "{city}必吃",
+  "score": 46,
+  "page": "zh/guide/da_nang.html",
+  "source": "base",
+  "city_id": "da_nang"
+ },
+ {
+  "phrase": "岘港美食 2025",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 46,
+  "page": "zh/guide/da_nang.html",
+  "source": "suggest",
+  "city_id": "da_nang"
+ },
+ {
+  "phrase": "岘港美食 lihkg",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 46,
+  "page": "zh/guide/da_nang.html",
+  "source": "suggest",
+  "city_id": "da_nang"
+ },
+ {
+  "phrase": "曼谷小吃 美食",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 46,
+  "page": "zh/guide/bangkok.html",
+  "source": "suggest",
+  "city_id": "bangkok"
+ },
+ {
+  "phrase": "曼谷必吃",
+  "lang": "zh",
+  "intent": "{city}必吃",
+  "score": 46,
+  "page": "zh/guide/bangkok.html",
+  "source": "base",
+  "city_id": "bangkok"
+ },
+ {
+  "phrase": "河内小吃 寿丰",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 46,
+  "page": "zh/guide/hanoi.html",
+  "source": "suggest",
+  "city_id": "hanoi"
+ },
+ {
+  "phrase": "河内小吃 花坛",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 46,
+  "page": "zh/guide/hanoi.html",
+  "source": "suggest",
+  "city_id": "hanoi"
+ },
+ {
+  "phrase": "河内小吃 花坛越南美食",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 46,
+  "page": "zh/guide/hanoi.html",
+  "source": "suggest",
+  "city_id": "hanoi"
+ },
+ {
+  "phrase": "河内小吃 花坛越南美食的图片",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 46,
+  "page": "zh/guide/hanoi.html",
+  "source": "suggest",
+  "city_id": "hanoi"
+ },
+ {
+  "phrase": "河内小吃 花坛越南美食的菜单",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 46,
+  "page": "zh/guide/hanoi.html",
+  "source": "suggest",
+  "city_id": "hanoi"
+ },
+ {
+  "phrase": "河内小吃 花坛越南美食的评论",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 46,
+  "page": "zh/guide/hanoi.html",
+  "source": "suggest",
+  "city_id": "hanoi"
+ },
+ {
+  "phrase": "河内必吃",
+  "lang": "zh",
+  "intent": "{city}必吃",
+  "score": 46,
+  "page": "zh/guide/hanoi.html",
+  "source": "base",
+  "city_id": "hanoi"
+ },
+ {
+  "phrase": "河内必吃 ptt",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 46,
+  "page": "zh/guide/hanoi.html",
+  "source": "suggest",
+  "city_id": "hanoi"
+ },
+ {
+  "phrase": "河内必吃 餐厅",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 46,
+  "page": "zh/guide/hanoi.html",
+  "source": "suggest",
+  "city_id": "hanoi"
+ },
+ {
+  "phrase": "河内美食bun mi",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 46,
+  "page": "zh/guide/hanoi.html",
+  "source": "suggest",
+  "city_id": "hanoi"
+ },
+ {
+  "phrase": "潘朗必吃",
+  "lang": "zh",
+  "intent": "{city}必吃",
+  "score": 46,
+  "page": "zh/guide/phan_rang.html",
+  "source": "base",
+  "city_id": "phan_rang"
+ },
+ {
+  "phrase": "熊大上菜 曼谷小吃",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 46,
+  "page": "zh/guide/bangkok.html",
+  "source": "suggest",
+  "city_id": "bangkok"
+ },
+ {
+  "phrase": "胡志明市必吃",
+  "lang": "zh",
+  "intent": "{city}必吃",
+  "score": 46,
+  "page": "zh/guide/ho_chi_minh.html",
+  "source": "base",
+  "city_id": "ho_chi_minh"
+ },
+ {
+  "phrase": "胡志明市美食 法國菜",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 46,
+  "page": "zh/guide/ho_chi_minh.html",
+  "source": "suggest",
+  "city_id": "ho_chi_minh"
+ },
+ {
+  "phrase": "胡志明市美食 評分最高",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 46,
+  "page": "zh/guide/ho_chi_minh.html",
+  "source": "suggest",
+  "city_id": "ho_chi_minh"
+ },
+ {
+  "phrase": "胡志明市美食 评分最高",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 46,
+  "page": "zh/guide/ho_chi_minh.html",
+  "source": "suggest",
+  "city_id": "ho_chi_minh"
+ },
+ {
+  "phrase": "芽庄必吃",
+  "lang": "zh",
+  "intent": "{city}必吃",
+  "score": 46,
+  "page": "zh/guide/nha_trang.html",
+  "source": "base",
+  "city_id": "nha_trang"
+ },
+ {
+  "phrase": "大叻必吃美食",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 45,
+  "page": "zh/guide/da_lat.html",
+  "source": "suggest",
+  "city_id": "da_lat"
+ },
+ {
+  "phrase": "大叻必吃美食有哪些",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 45,
+  "page": "zh/guide/da_lat.html",
+  "source": "suggest",
+  "city_id": "da_lat"
+ },
+ {
+  "phrase": "大叻必吃餐厅",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 45,
+  "page": "zh/guide/da_lat.html",
+  "source": "suggest",
+  "city_id": "da_lat"
+ },
+ {
+  "phrase": "大叻必吃餐廳",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 45,
+  "page": "zh/guide/da_lat.html",
+  "source": "suggest",
+  "city_id": "da_lat"
+ },
+ {
+  "phrase": "大叻美食值得去吃吗",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 45,
+  "page": "zh/guide/da_lat.html",
+  "source": "suggest",
+  "city_id": "da_lat"
+ },
+ {
+  "phrase": "大叻美食推荐",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 45,
+  "page": "zh/guide/da_lat.html",
+  "source": "suggest",
+  "city_id": "da_lat"
+ },
+ {
+  "phrase": "大叻美食推薦",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 45,
+  "page": "zh/guide/da_lat.html",
+  "source": "suggest",
+  "city_id": "da_lat"
+ },
+ {
+  "phrase": "大叻美食餐厅推荐",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 45,
+  "page": "zh/guide/da_lat.html",
+  "source": "suggest",
+  "city_id": "da_lat"
+ },
+ {
+  "phrase": "岘港小吃",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 45,
+  "page": "zh/guide/da_nang.html",
+  "source": "suggest",
+  "city_id": "da_nang"
+ },
+ {
+  "phrase": "岘港小吃哪里最多",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 45,
+  "page": "zh/guide/da_nang.html",
+  "source": "suggest",
+  "city_id": "da_nang"
+ },
+ {
+  "phrase": "岘港必吃十大美食",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 45,
+  "page": "zh/guide/da_nang.html",
+  "source": "suggest",
+  "city_id": "da_nang"
+ },
+ {
+  "phrase": "岘港必吃小吃",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 45,
+  "page": "zh/guide/da_nang.html",
+  "source": "suggest",
+  "city_id": "da_nang"
+ },
+ {
+  "phrase": "岘港必吃必买",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 45,
+  "page": "zh/guide/da_nang.html",
+  "source": "suggest",
+  "city_id": "da_nang"
+ },
+ {
+  "phrase": "岘港必吃河粉",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 45,
+  "page": "zh/guide/da_nang.html",
+  "source": "suggest",
+  "city_id": "da_nang"
+ },
+ {
+  "phrase": "岘港必吃法国面包",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 45,
+  "page": "zh/guide/da_nang.html",
+  "source": "suggest",
+  "city_id": "da_nang"
+ },
+ {
+  "phrase": "岘港必吃海鲜",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 45,
+  "page": "zh/guide/da_nang.html",
+  "source": "suggest",
+  "city_id": "da_nang"
+ },
+ {
+  "phrase": "岘港必吃海鲜餐厅",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 45,
+  "page": "zh/guide/da_nang.html",
+  "source": "suggest",
+  "city_id": "da_nang"
+ },
+ {
+  "phrase": "岘港必吃甜点",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 45,
+  "page": "zh/guide/da_nang.html",
+  "source": "suggest",
+  "city_id": "da_nang"
+ },
+ {
+  "phrase": "岘港必吃的三个馆子",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 45,
+  "page": "zh/guide/da_nang.html",
+  "source": "suggest",
+  "city_id": "da_nang"
+ },
+ {
+  "phrase": "岘港必吃的餐厅推荐",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 45,
+  "page": "zh/guide/da_nang.html",
+  "source": "suggest",
+  "city_id": "da_nang"
+ },
+ {
+  "phrase": "岘港必吃美食推荐",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 45,
+  "page": "zh/guide/da_nang.html",
+  "source": "suggest",
+  "city_id": "da_nang"
+ },
+ {
+  "phrase": "岘港必吃美食有哪些",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 45,
+  "page": "zh/guide/da_nang.html",
+  "source": "suggest",
+  "city_id": "da_nang"
+ },
+ {
+  "phrase": "岘港美食2026",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 45,
+  "page": "zh/guide/da_nang.html",
+  "source": "suggest",
+  "city_id": "da_nang"
+ },
+ {
+  "phrase": "岘港美食dcard",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 45,
+  "page": "zh/guide/da_nang.html",
+  "source": "suggest",
+  "city_id": "da_nang"
+ },
+ {
+  "phrase": "岘港美食全攻略",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 45,
+  "page": "zh/guide/da_nang.html",
+  "source": "suggest",
+  "city_id": "da_nang"
+ },
+ {
+  "phrase": "岘港美食地图",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 45,
+  "page": "zh/guide/da_nang.html",
+  "source": "suggest",
+  "city_id": "da_nang"
+ },
+ {
+  "phrase": "岘港美食推介",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 45,
+  "page": "zh/guide/da_nang.html",
+  "source": "suggest",
+  "city_id": "da_nang"
+ },
+ {
+  "phrase": "岘港美食推荐",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 45,
+  "page": "zh/guide/da_nang.html",
+  "source": "suggest",
+  "city_id": "da_nang"
+ },
+ {
+  "phrase": "岘港美食推荐海鲜",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 45,
+  "page": "zh/guide/da_nang.html",
+  "source": "suggest",
+  "city_id": "da_nang"
+ },
+ {
+  "phrase": "岘港美食推薦",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 45,
+  "page": "zh/guide/da_nang.html",
+  "source": "suggest",
+  "city_id": "da_nang"
+ },
+ {
+  "phrase": "岘港美食攻略",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 45,
+  "page": "zh/guide/da_nang.html",
+  "source": "suggest",
+  "city_id": "da_nang"
+ },
+ {
+  "phrase": "岘港美食肉骨头推荐店",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 45,
+  "page": "zh/guide/da_nang.html",
+  "source": "suggest",
+  "city_id": "da_nang"
+ },
+ {
+  "phrase": "岘港美食评分最高",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 45,
+  "page": "zh/guide/da_nang.html",
+  "source": "suggest",
+  "city_id": "da_nang"
+ },
+ {
+  "phrase": "岘港美食餐厅",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 45,
+  "page": "zh/guide/da_nang.html",
+  "source": "suggest",
+  "city_id": "da_nang"
+ },
+ {
+  "phrase": "岘港美食餐厅推荐",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 45,
+  "page": "zh/guide/da_nang.html",
+  "source": "suggest",
+  "city_id": "da_nang"
+ },
+ {
+  "phrase": "曼谷小吃",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 45,
+  "page": "zh/guide/bangkok.html",
+  "source": "suggest",
+  "city_id": "bangkok"
+ },
+ {
+  "phrase": "曼谷小吃一条街在哪里",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 45,
+  "page": "zh/guide/bangkok.html",
+  "source": "suggest",
+  "city_id": "bangkok"
+ },
+ {
+  "phrase": "曼谷小吃店",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 45,
+  "page": "zh/guide/bangkok.html",
+  "source": "suggest",
+  "city_id": "bangkok"
+ },
+ {
+  "phrase": "曼谷小吃推荐",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 45,
+  "page": "zh/guide/bangkok.html",
+  "source": "suggest",
+  "city_id": "bangkok"
+ },
+ {
+  "phrase": "曼谷小吃推薦",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 45,
+  "page": "zh/guide/bangkok.html",
+  "source": "suggest",
+  "city_id": "bangkok"
+ },
+ {
+  "phrase": "曼谷小吃最多的地方",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 45,
+  "page": "zh/guide/bangkok.html",
+  "source": "suggest",
+  "city_id": "bangkok"
+ },
+ {
+  "phrase": "曼谷小吃最好吃的夜市",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 45,
+  "page": "zh/guide/bangkok.html",
+  "source": "suggest",
+  "city_id": "bangkok"
+ },
+ {
+  "phrase": "曼谷小吃游戏",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 45,
+  "page": "zh/guide/bangkok.html",
+  "source": "suggest",
+  "city_id": "bangkok"
+ },
+ {
+  "phrase": "曼谷小吃特色美食",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 45,
+  "page": "zh/guide/bangkok.html",
+  "source": "suggest",
+  "city_id": "bangkok"
+ },
+ {
+  "phrase": "曼谷小吃英语文章",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 45,
+  "page": "zh/guide/bangkok.html",
+  "source": "suggest",
+  "city_id": "bangkok"
+ },
+ {
+  "phrase": "曼谷小吃街",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 45,
+  "page": "zh/guide/bangkok.html",
+  "source": "suggest",
+  "city_id": "bangkok"
+ },
+ {
+  "phrase": "曼谷小吃街哪里最热闹",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 45,
+  "page": "zh/guide/bangkok.html",
+  "source": "suggest",
+  "city_id": "bangkok"
+ },
+ {
+  "phrase": "曼谷小吃街在哪里",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 45,
+  "page": "zh/guide/bangkok.html",
+  "source": "suggest",
+  "city_id": "bangkok"
+ },
+ {
+  "phrase": "曼谷必吃2026",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 45,
+  "page": "zh/guide/bangkok.html",
+  "source": "suggest",
+  "city_id": "bangkok"
+ },
+ {
+  "phrase": "曼谷必吃ptt",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 45,
+  "page": "zh/guide/bangkok.html",
+  "source": "suggest",
+  "city_id": "bangkok"
+ },
+ {
+  "phrase": "曼谷必吃十大食物排名",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 45,
+  "page": "zh/guide/bangkok.html",
+  "source": "suggest",
+  "city_id": "bangkok"
+ },
+ {
+  "phrase": "曼谷必吃十大餐馆",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 45,
+  "page": "zh/guide/bangkok.html",
+  "source": "suggest",
+  "city_id": "bangkok"
+ },
+ {
+  "phrase": "曼谷必吃十大馆子",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 45,
+  "page": "zh/guide/bangkok.html",
+  "source": "suggest",
+  "city_id": "bangkok"
+ },
+ {
+  "phrase": "曼谷必吃小吃",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 45,
+  "page": "zh/guide/bangkok.html",
+  "source": "suggest",
+  "city_id": "bangkok"
+ },
+ {
+  "phrase": "曼谷必吃小吃清单",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 45,
+  "page": "zh/guide/bangkok.html",
+  "source": "suggest",
+  "city_id": "bangkok"
+ },
+ {
+  "phrase": "曼谷必吃打抛猪",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 45,
+  "page": "zh/guide/bangkok.html",
+  "source": "suggest",
+  "city_id": "bangkok"
+ },
+ {
+  "phrase": "曼谷必吃打拋豬",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 45,
+  "page": "zh/guide/bangkok.html",
+  "source": "suggest",
+  "city_id": "bangkok"
+ },
+ {
+  "phrase": "曼谷必吃早餐",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 45,
+  "page": "zh/guide/bangkok.html",
+  "source": "suggest",
+  "city_id": "bangkok"
+ },
+ {
+  "phrase": "曼谷必吃炸鸡",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 45,
+  "page": "zh/guide/bangkok.html",
+  "source": "suggest",
+  "city_id": "bangkok"
+ },
+ {
+  "phrase": "曼谷必吃米其林",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 45,
+  "page": "zh/guide/bangkok.html",
+  "source": "suggest",
+  "city_id": "bangkok"
+ },
+ {
+  "phrase": "曼谷必吃美食",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 45,
+  "page": "zh/guide/bangkok.html",
+  "source": "suggest",
+  "city_id": "bangkok"
+ },
+ {
+  "phrase": "曼谷必吃美食推荐",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 45,
+  "page": "zh/guide/bangkok.html",
+  "source": "suggest",
+  "city_id": "bangkok"
+ },
+ {
+  "phrase": "曼谷必吃美食有哪些",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 45,
+  "page": "zh/guide/bangkok.html",
+  "source": "suggest",
+  "city_id": "bangkok"
+ },
+ {
+  "phrase": "曼谷必吃美食清单",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 45,
+  "page": "zh/guide/bangkok.html",
+  "source": "suggest",
+  "city_id": "bangkok"
+ },
+ {
+  "phrase": "曼谷必吃肉骨茶",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 45,
+  "page": "zh/guide/bangkok.html",
+  "source": "suggest",
+  "city_id": "bangkok"
+ },
+ {
+  "phrase": "曼谷必吃自助餐",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 45,
+  "page": "zh/guide/bangkok.html",
+  "source": "suggest",
+  "city_id": "bangkok"
+ },
+ {
+  "phrase": "曼谷必吃餐厅",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 45,
+  "page": "zh/guide/bangkok.html",
+  "source": "suggest",
+  "city_id": "bangkok"
+ },
+ {
+  "phrase": "曼谷必吃餐厅TOP10",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 45,
+  "page": "zh/guide/bangkok.html",
+  "source": "suggest",
+  "city_id": "bangkok"
+ },
+ {
+  "phrase": "曼谷必吃餐廳",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 45,
+  "page": "zh/guide/bangkok.html",
+  "source": "suggest",
+  "city_id": "bangkok"
+ },
+ {
+  "phrase": "曼谷美食2025",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 45,
+  "page": "zh/guide/bangkok.html",
+  "source": "suggest",
+  "city_id": "bangkok"
+ },
+ {
+  "phrase": "曼谷美食2026",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 45,
+  "page": "zh/guide/bangkok.html",
+  "source": "suggest",
+  "city_id": "bangkok"
+ },
+ {
+  "phrase": "曼谷美食dcard",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 45,
+  "page": "zh/guide/bangkok.html",
+  "source": "suggest",
+  "city_id": "bangkok"
+ },
+ {
+  "phrase": "曼谷美食一条街",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 45,
+  "page": "zh/guide/bangkok.html",
+  "source": "suggest",
+  "city_id": "bangkok"
+ },
+ {
+  "phrase": "曼谷美食图片",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 45,
+  "page": "zh/guide/bangkok.html",
+  "source": "suggest",
+  "city_id": "bangkok"
+ },
+ {
+  "phrase": "曼谷美食地圖",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 45,
+  "page": "zh/guide/bangkok.html",
+  "source": "suggest",
+  "city_id": "bangkok"
+ },
+ {
+  "phrase": "曼谷美食夜市",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 45,
+  "page": "zh/guide/bangkok.html",
+  "source": "suggest",
+  "city_id": "bangkok"
+ },
+ {
+  "phrase": "曼谷美食巴士",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 45,
+  "page": "zh/guide/bangkok.html",
+  "source": "suggest",
+  "city_id": "bangkok"
+ },
+ {
+  "phrase": "曼谷美食必吃",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 45,
+  "page": "zh/guide/bangkok.html",
+  "source": "suggest",
+  "city_id": "bangkok"
+ },
+ {
+  "phrase": "曼谷美食推介",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 45,
+  "page": "zh/guide/bangkok.html",
+  "source": "suggest",
+  "city_id": "bangkok"
+ },
+ {
+  "phrase": "曼谷美食推介2026",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 45,
+  "page": "zh/guide/bangkok.html",
+  "source": "suggest",
+  "city_id": "bangkok"
+ },
+ {
+  "phrase": "曼谷美食推薦",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 45,
+  "page": "zh/guide/bangkok.html",
+  "source": "suggest",
+  "city_id": "bangkok"
+ },
+ {
+  "phrase": "曼谷美食攻略",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 45,
+  "page": "zh/guide/bangkok.html",
+  "source": "suggest",
+  "city_id": "bangkok"
+ },
+ {
+  "phrase": "曼谷美食攻略必吃餐厅",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 45,
+  "page": "zh/guide/bangkok.html",
+  "source": "suggest",
+  "city_id": "bangkok"
+ },
+ {
+  "phrase": "曼谷美食有哪些",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 45,
+  "page": "zh/guide/bangkok.html",
+  "source": "suggest",
+  "city_id": "bangkok"
+ },
+ {
+  "phrase": "曼谷美食清迈美食",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 45,
+  "page": "zh/guide/bangkok.html",
+  "source": "suggest",
+  "city_id": "bangkok"
+ },
+ {
+  "phrase": "曼谷美食街",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 45,
+  "page": "zh/guide/bangkok.html",
+  "source": "suggest",
+  "city_id": "bangkok"
+ },
+ {
+  "phrase": "曼谷美食街在什么地方",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 45,
+  "page": "zh/guide/bangkok.html",
+  "source": "suggest",
+  "city_id": "bangkok"
+ },
+ {
+  "phrase": "曼谷美食觀光巴士",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 45,
+  "page": "zh/guide/bangkok.html",
+  "source": "suggest",
+  "city_id": "bangkok"
+ },
+ {
+  "phrase": "曼谷美食观光巴士",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 45,
+  "page": "zh/guide/bangkok.html",
+  "source": "suggest",
+  "city_id": "bangkok"
+ },
+ {
+  "phrase": "曼谷美食视频",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 45,
+  "page": "zh/guide/bangkok.html",
+  "source": "suggest",
+  "city_id": "bangkok"
+ },
+ {
+  "phrase": "曼谷美食餐厅",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 45,
+  "page": "zh/guide/bangkok.html",
+  "source": "suggest",
+  "city_id": "bangkok"
+ },
+ {
+  "phrase": "河内小吃",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 45,
+  "page": "zh/guide/hanoi.html",
+  "source": "suggest",
+  "city_id": "hanoi"
+ },
+ {
+  "phrase": "河内小吃推荐",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 45,
+  "page": "zh/guide/hanoi.html",
+  "source": "suggest",
+  "city_id": "hanoi"
+ },
+ {
+  "phrase": "河内小吃礼物",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 45,
+  "page": "zh/guide/hanoi.html",
+  "source": "suggest",
+  "city_id": "hanoi"
+ },
+ {
+  "phrase": "河内小吃街",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 45,
+  "page": "zh/guide/hanoi.html",
+  "source": "suggest",
+  "city_id": "hanoi"
+ },
+ {
+  "phrase": "河内小吃街最出名的三个地方",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 45,
+  "page": "zh/guide/hanoi.html",
+  "source": "suggest",
+  "city_id": "hanoi"
+ },
+ {
+  "phrase": "河内必吃十大小吃",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 45,
+  "page": "zh/guide/hanoi.html",
+  "source": "suggest",
+  "city_id": "hanoi"
+ },
+ {
+  "phrase": "河内必吃十大美食",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 45,
+  "page": "zh/guide/hanoi.html",
+  "source": "suggest",
+  "city_id": "hanoi"
+ },
+ {
+  "phrase": "河内必吃十大自助餐厅",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 45,
+  "page": "zh/guide/hanoi.html",
+  "source": "suggest",
+  "city_id": "hanoi"
+ },
+ {
+  "phrase": "河内必吃十大餐馆",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 45,
+  "page": "zh/guide/hanoi.html",
+  "source": "suggest",
+  "city_id": "hanoi"
+ },
+ {
+  "phrase": "河内必吃十大馆子",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 45,
+  "page": "zh/guide/hanoi.html",
+  "source": "suggest",
+  "city_id": "hanoi"
+ },
+ {
+  "phrase": "河内必吃小吃",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 45,
+  "page": "zh/guide/hanoi.html",
+  "source": "suggest",
+  "city_id": "hanoi"
+ },
+ {
+  "phrase": "河内必吃早餐",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 45,
+  "page": "zh/guide/hanoi.html",
+  "source": "suggest",
+  "city_id": "hanoi"
+ },
+ {
+  "phrase": "河内必吃榜第一名",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 45,
+  "page": "zh/guide/hanoi.html",
+  "source": "suggest",
+  "city_id": "hanoi"
+ },
+ {
+  "phrase": "河内必吃河粉",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 45,
+  "page": "zh/guide/hanoi.html",
+  "source": "suggest",
+  "city_id": "hanoi"
+ },
+ {
+  "phrase": "河内必吃法国面包",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 45,
+  "page": "zh/guide/hanoi.html",
+  "source": "suggest",
+  "city_id": "hanoi"
+ },
+ {
+  "phrase": "河内必吃海鲜",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 45,
+  "page": "zh/guide/hanoi.html",
+  "source": "suggest",
+  "city_id": "hanoi"
+ },
+ {
+  "phrase": "河内必吃的10种越南美食",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 45,
+  "page": "zh/guide/hanoi.html",
+  "source": "suggest",
+  "city_id": "hanoi"
+ },
+ {
+  "phrase": "河内必吃美食",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 45,
+  "page": "zh/guide/hanoi.html",
+  "source": "suggest",
+  "city_id": "hanoi"
+ },
+ {
+  "phrase": "河内必吃美食推荐",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 45,
+  "page": "zh/guide/hanoi.html",
+  "source": "suggest",
+  "city_id": "hanoi"
+ },
+ {
+  "phrase": "河内必吃美食有哪些",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 45,
+  "page": "zh/guide/hanoi.html",
+  "source": "suggest",
+  "city_id": "hanoi"
+ },
+ {
+  "phrase": "河内必吃餐厅前十名",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 45,
+  "page": "zh/guide/hanoi.html",
+  "source": "suggest",
+  "city_id": "hanoi"
+ },
+ {
+  "phrase": "河内美食dcard",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 45,
+  "page": "zh/guide/hanoi.html",
+  "source": "suggest",
+  "city_id": "hanoi"
+ },
+ {
+  "phrase": "河内美食图片",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 45,
+  "page": "zh/guide/hanoi.html",
+  "source": "suggest",
+  "city_id": "hanoi"
+ },
+ {
+  "phrase": "河内美食地图",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 45,
+  "page": "zh/guide/hanoi.html",
+  "source": "suggest",
+  "city_id": "hanoi"
+ },
+ {
+  "phrase": "河内美食成功店",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 45,
+  "page": "zh/guide/hanoi.html",
+  "source": "suggest",
+  "city_id": "hanoi"
+ },
+ {
+  "phrase": "河内美食排行榜前十名",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 45,
+  "page": "zh/guide/hanoi.html",
+  "source": "suggest",
+  "city_id": "hanoi"
+ },
+ {
+  "phrase": "河内美食推介",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 45,
+  "page": "zh/guide/hanoi.html",
+  "source": "suggest",
+  "city_id": "hanoi"
+ },
+ {
+  "phrase": "河内美食推荐",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 45,
+  "page": "zh/guide/hanoi.html",
+  "source": "suggest",
+  "city_id": "hanoi"
+ },
+ {
+  "phrase": "河内美食攻略",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 45,
+  "page": "zh/guide/hanoi.html",
+  "source": "suggest",
+  "city_id": "hanoi"
+ },
+ {
+  "phrase": "河内美食简短一句话",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 45,
+  "page": "zh/guide/hanoi.html",
+  "source": "suggest",
+  "city_id": "hanoi"
+ },
+ {
+  "phrase": "河内美食米其林",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 45,
+  "page": "zh/guide/hanoi.html",
+  "source": "suggest",
+  "city_id": "hanoi"
+ },
+ {
+  "phrase": "河内美食街",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 45,
+  "page": "zh/guide/hanoi.html",
+  "source": "suggest",
+  "city_id": "hanoi"
+ },
+ {
+  "phrase": "河内美食街在哪里",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 45,
+  "page": "zh/guide/hanoi.html",
+  "source": "suggest",
+  "city_id": "hanoi"
+ },
+ {
+  "phrase": "河内美食街在哪里最出名",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 45,
+  "page": "zh/guide/hanoi.html",
+  "source": "suggest",
+  "city_id": "hanoi"
+ },
+ {
+  "phrase": "河内美食餐厅",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 45,
+  "page": "zh/guide/hanoi.html",
+  "source": "suggest",
+  "city_id": "hanoi"
+ },
+ {
+  "phrase": "河内美食馆",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 45,
+  "page": "zh/guide/hanoi.html",
+  "source": "suggest",
+  "city_id": "hanoi"
+ },
+ {
+  "phrase": "胡志明市小吃",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 45,
+  "page": "zh/guide/ho_chi_minh.html",
+  "source": "suggest",
+  "city_id": "ho_chi_minh"
+ },
+ {
+  "phrase": "胡志明市小吃和特产",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 45,
+  "page": "zh/guide/ho_chi_minh.html",
+  "source": "suggest",
+  "city_id": "ho_chi_minh"
+ },
+ {
+  "phrase": "胡志明市小吃街",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 45,
+  "page": "zh/guide/ho_chi_minh.html",
+  "source": "suggest",
+  "city_id": "ho_chi_minh"
+ },
+ {
+  "phrase": "胡志明市必吃的10种美食",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 45,
+  "page": "zh/guide/ho_chi_minh.html",
+  "source": "suggest",
+  "city_id": "ho_chi_minh"
+ },
+ {
+  "phrase": "胡志明市必吃的10种越南美食",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 45,
+  "page": "zh/guide/ho_chi_minh.html",
+  "source": "suggest",
+  "city_id": "ho_chi_minh"
+ },
+ {
+  "phrase": "胡志明市必吃的10道美食",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 45,
+  "page": "zh/guide/ho_chi_minh.html",
+  "source": "suggest",
+  "city_id": "ho_chi_minh"
+ },
+ {
+  "phrase": "胡志明市必吃的10道越南菜",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 45,
+  "page": "zh/guide/ho_chi_minh.html",
+  "source": "suggest",
+  "city_id": "ho_chi_minh"
+ },
+ {
+  "phrase": "胡志明市必吃的越南美食",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 45,
+  "page": "zh/guide/ho_chi_minh.html",
+  "source": "suggest",
+  "city_id": "ho_chi_minh"
+ },
+ {
+  "phrase": "胡志明市必吃的越南美食有哪些",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 45,
+  "page": "zh/guide/ho_chi_minh.html",
+  "source": "suggest",
+  "city_id": "ho_chi_minh"
+ },
+ {
+  "phrase": "胡志明市必吃美食",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 45,
+  "page": "zh/guide/ho_chi_minh.html",
+  "source": "suggest",
+  "city_id": "ho_chi_minh"
+ },
+ {
+  "phrase": "胡志明市必吃美食有哪些",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 45,
+  "page": "zh/guide/ho_chi_minh.html",
+  "source": "suggest",
+  "city_id": "ho_chi_minh"
+ },
+ {
+  "phrase": "胡志明市必吃餐厅",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 45,
+  "page": "zh/guide/ho_chi_minh.html",
+  "source": "suggest",
+  "city_id": "ho_chi_minh"
+ },
+ {
+  "phrase": "胡志明市美食ngon",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 45,
+  "page": "zh/guide/ho_chi_minh.html",
+  "source": "suggest",
+  "city_id": "ho_chi_minh"
+ },
+ {
+  "phrase": "胡志明市美食价格区间及推荐搭配",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 45,
+  "page": "zh/guide/ho_chi_minh.html",
+  "source": "suggest",
+  "city_id": "ho_chi_minh"
+ },
+ {
+  "phrase": "胡志明市美食地图",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 45,
+  "page": "zh/guide/ho_chi_minh.html",
+  "source": "suggest",
+  "city_id": "ho_chi_minh"
+ },
+ {
+  "phrase": "胡志明市美食推荐",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 45,
+  "page": "zh/guide/ho_chi_minh.html",
+  "source": "suggest",
+  "city_id": "ho_chi_minh"
+ },
+ {
+  "phrase": "胡志明市美食推荐餐厅",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 45,
+  "page": "zh/guide/ho_chi_minh.html",
+  "source": "suggest",
+  "city_id": "ho_chi_minh"
+ },
+ {
+  "phrase": "胡志明市美食推薦",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 45,
+  "page": "zh/guide/ho_chi_minh.html",
+  "source": "suggest",
+  "city_id": "ho_chi_minh"
+ },
+ {
+  "phrase": "胡志明市美食攻略",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 45,
+  "page": "zh/guide/ho_chi_minh.html",
+  "source": "suggest",
+  "city_id": "ho_chi_minh"
+ },
+ {
+  "phrase": "胡志明市美食有哪些特色",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 45,
+  "page": "zh/guide/ho_chi_minh.html",
+  "source": "suggest",
+  "city_id": "ho_chi_minh"
+ },
+ {
+  "phrase": "胡志明市美食街在哪里最出名",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 45,
+  "page": "zh/guide/ho_chi_minh.html",
+  "source": "suggest",
+  "city_id": "ho_chi_minh"
+ },
+ {
+  "phrase": "胡志明市美食街推荐",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 45,
+  "page": "zh/guide/ho_chi_minh.html",
+  "source": "suggest",
+  "city_id": "ho_chi_minh"
+ },
+ {
+  "phrase": "胡志明市美食餐厅",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 45,
+  "page": "zh/guide/ho_chi_minh.html",
+  "source": "suggest",
+  "city_id": "ho_chi_minh"
+ },
+ {
+  "phrase": "芽庄小吃图片欣赏",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 45,
+  "page": "zh/guide/nha_trang.html",
+  "source": "suggest",
+  "city_id": "nha_trang"
+ },
+ {
+  "phrase": "芽庄必吃十大水果",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 45,
+  "page": "zh/guide/nha_trang.html",
+  "source": "suggest",
+  "city_id": "nha_trang"
+ },
+ {
+  "phrase": "芽庄必吃十大美食",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 45,
+  "page": "zh/guide/nha_trang.html",
+  "source": "suggest",
+  "city_id": "nha_trang"
+ },
+ {
+  "phrase": "芽庄必吃十大馆子",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 45,
+  "page": "zh/guide/nha_trang.html",
+  "source": "suggest",
+  "city_id": "nha_trang"
+ },
+ {
+  "phrase": "芽庄必吃的10种美食",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 45,
+  "page": "zh/guide/nha_trang.html",
+  "source": "suggest",
+  "city_id": "nha_trang"
+ },
+ {
+  "phrase": "芽庄必吃美食",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 45,
+  "page": "zh/guide/nha_trang.html",
+  "source": "suggest",
+  "city_id": "nha_trang"
+ },
+ {
+  "phrase": "芽庄必吃美食推荐",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 45,
+  "page": "zh/guide/nha_trang.html",
+  "source": "suggest",
+  "city_id": "nha_trang"
+ },
+ {
+  "phrase": "芽庄必吃美食有哪些",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 45,
+  "page": "zh/guide/nha_trang.html",
+  "source": "suggest",
+  "city_id": "nha_trang"
+ },
+ {
+  "phrase": "芽庄必吃美食清单",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 45,
+  "page": "zh/guide/nha_trang.html",
+  "source": "suggest",
+  "city_id": "nha_trang"
+ },
+ {
+  "phrase": "芽庄美食图片",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 45,
+  "page": "zh/guide/nha_trang.html",
+  "source": "suggest",
+  "city_id": "nha_trang"
+ },
+ {
+  "phrase": "芽庄美食图片大全",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 45,
+  "page": "zh/guide/nha_trang.html",
+  "source": "suggest",
+  "city_id": "nha_trang"
+ },
+ {
+  "phrase": "芽庄美食推荐",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 45,
+  "page": "zh/guide/nha_trang.html",
+  "source": "suggest",
+  "city_id": "nha_trang"
+ },
+ {
+  "phrase": "芽庄美食攻略",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 45,
+  "page": "zh/guide/nha_trang.html",
+  "source": "suggest",
+  "city_id": "nha_trang"
+ },
+ {
+  "phrase": "芽庄美食攻略及价格",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 45,
+  "page": "zh/guide/nha_trang.html",
+  "source": "suggest",
+  "city_id": "nha_trang"
+ },
+ {
+  "phrase": "芽庄美食攻略排名第一",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 45,
+  "page": "zh/guide/nha_trang.html",
+  "source": "suggest",
+  "city_id": "nha_trang"
+ },
+ {
+  "phrase": "芽庄美食文案",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 45,
+  "page": "zh/guide/nha_trang.html",
+  "source": "suggest",
+  "city_id": "nha_trang"
+ },
+ {
+  "phrase": "芽庄美食街",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 45,
+  "page": "zh/guide/nha_trang.html",
+  "source": "suggest",
+  "city_id": "nha_trang"
+ },
+ {
+  "phrase": "芽庄美食街在哪里最出名",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 45,
+  "page": "zh/guide/nha_trang.html",
+  "source": "suggest",
+  "city_id": "nha_trang"
+ },
+ {
+  "phrase": "芽庄美食评分最高",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 45,
+  "page": "zh/guide/nha_trang.html",
+  "source": "suggest",
+  "city_id": "nha_trang"
+ },
+ {
+  "phrase": "越南岘港必吃十大美食",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 45,
+  "page": "zh/guide/da_nang.html",
+  "source": "suggest",
+  "city_id": "da_nang"
+ },
+ {
+  "phrase": "越南岘港美食",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 45,
+  "page": "zh/guide/da_nang.html",
+  "source": "suggest",
+  "city_id": "da_nang"
+ },
+ {
+  "phrase": "越南芽庄美食",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 45,
+  "page": "zh/guide/nha_trang.html",
+  "source": "suggest",
+  "city_id": "nha_trang"
+ },
+ {
+  "phrase": "大叻美食",
+  "lang": "zh",
+  "intent": "{city}美食",
+  "score": 42,
+  "page": "zh/guide/da_lat.html",
+  "source": "base",
+  "city_id": "da_lat"
+ },
+ {
+  "phrase": "岘港美食",
+  "lang": "zh",
+  "intent": "{city}美食",
+  "score": 42,
+  "page": "zh/guide/da_nang.html",
+  "source": "base",
+  "city_id": "da_nang"
+ },
+ {
+  "phrase": "曼谷美食",
+  "lang": "zh",
+  "intent": "{city}美食",
+  "score": 42,
+  "page": "zh/guide/bangkok.html",
+  "source": "base",
+  "city_id": "bangkok"
+ },
+ {
+  "phrase": "河内美食",
+  "lang": "zh",
+  "intent": "{city}美食",
+  "score": 42,
+  "page": "zh/guide/hanoi.html",
+  "source": "base",
+  "city_id": "hanoi"
+ },
+ {
+  "phrase": "潘朗美食",
+  "lang": "zh",
+  "intent": "{city}美食",
+  "score": 42,
+  "page": "zh/guide/phan_rang.html",
+  "source": "base",
+  "city_id": "phan_rang"
+ },
+ {
+  "phrase": "胡志明市美食",
+  "lang": "zh",
+  "intent": "{city}美食",
+  "score": 42,
+  "page": "zh/guide/ho_chi_minh.html",
+  "source": "base",
+  "city_id": "ho_chi_minh"
+ },
+ {
+  "phrase": "芽庄美食",
+  "lang": "zh",
+  "intent": "{city}美食",
+  "score": 42,
+  "page": "zh/guide/nha_trang.html",
+  "source": "base",
+  "city_id": "nha_trang"
+ },
+ {
+  "phrase": "大叻最好吃的",
+  "lang": "zh",
+  "intent": "{city}最好吃的",
+  "score": 40,
+  "page": "zh/guide/da_lat.html",
+  "source": "base",
+  "city_id": "da_lat"
+ },
+ {
+  "phrase": "岘港最好吃的",
+  "lang": "zh",
+  "intent": "{city}最好吃的",
+  "score": 40,
+  "page": "zh/guide/da_nang.html",
+  "source": "base",
+  "city_id": "da_nang"
+ },
+ {
+  "phrase": "曼谷最好吃的",
+  "lang": "zh",
+  "intent": "{city}最好吃的",
+  "score": 40,
+  "page": "zh/guide/bangkok.html",
+  "source": "base",
+  "city_id": "bangkok"
+ },
+ {
+  "phrase": "河内最好吃的",
+  "lang": "zh",
+  "intent": "{city}最好吃的",
+  "score": 40,
+  "page": "zh/guide/hanoi.html",
+  "source": "base",
+  "city_id": "hanoi"
+ },
+ {
+  "phrase": "潘朗最好吃的",
+  "lang": "zh",
+  "intent": "{city}最好吃的",
+  "score": 40,
+  "page": "zh/guide/phan_rang.html",
+  "source": "base",
+  "city_id": "phan_rang"
+ },
+ {
+  "phrase": "胡志明市最好吃的",
+  "lang": "zh",
+  "intent": "{city}最好吃的",
+  "score": 40,
+  "page": "zh/guide/ho_chi_minh.html",
+  "source": "base",
+  "city_id": "ho_chi_minh"
+ },
+ {
+  "phrase": "芽庄最好吃的",
+  "lang": "zh",
+  "intent": "{city}最好吃的",
+  "score": 40,
+  "page": "zh/guide/nha_trang.html",
+  "source": "base",
+  "city_id": "nha_trang"
+ },
+ {
+  "phrase": "岘港 必吃餐厅",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 38,
+  "page": "zh/guide/da_nang.html",
+  "source": "suggest",
+  "city_id": "da_nang"
+ },
+ {
+  "phrase": "曼谷 必吃美食",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 38,
+  "page": "zh/guide/bangkok.html",
+  "source": "suggest",
+  "city_id": "bangkok"
+ },
+ {
+  "phrase": "胡志明市 美食推荐",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 38,
+  "page": "zh/guide/ho_chi_minh.html",
+  "source": "suggest",
+  "city_id": "ho_chi_minh"
+ },
+ {
+  "phrase": "芽庄 必吃",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 38,
+  "page": "zh/guide/nha_trang.html",
+  "source": "suggest",
+  "city_id": "nha_trang"
+ },
+ {
+  "phrase": "元朗必吃榜第一名",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 37,
+  "page": "zh/guide/phan_rang.html",
+  "source": "suggest",
+  "city_id": "phan_rang"
+ },
+ {
+  "phrase": "南朗必吃榜第一名",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 37,
+  "page": "zh/guide/phan_rang.html",
+  "source": "suggest",
+  "city_id": "phan_rang"
+ },
+ {
+  "phrase": "南朗美食",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 37,
+  "page": "zh/guide/phan_rang.html",
+  "source": "suggest",
+  "city_id": "phan_rang"
+ },
+ {
+  "phrase": "吃潘荔枝的好处",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 37,
+  "page": "zh/guide/phan_rang.html",
+  "source": "suggest",
+  "city_id": "phan_rang"
+ },
+ {
+  "phrase": "大叻哪里吃西餐",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 37,
+  "page": "zh/guide/da_lat.html",
+  "source": "suggest",
+  "city_id": "da_lat"
+ },
+ {
+  "phrase": "大叻夜市有什么好吃的",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 37,
+  "page": "zh/guide/da_lat.html",
+  "source": "suggest",
+  "city_id": "da_lat"
+ },
+ {
+  "phrase": "大叻夜市有什么必吃",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 37,
+  "page": "zh/guide/da_lat.html",
+  "source": "suggest",
+  "city_id": "da_lat"
+ },
+ {
+  "phrase": "大叻有什么好吃的",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 37,
+  "page": "zh/guide/da_lat.html",
+  "source": "suggest",
+  "city_id": "da_lat"
+ },
+ {
+  "phrase": "大叻越南风味餐厅",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 37,
+  "page": "zh/guide/da_lat.html",
+  "source": "suggest",
+  "city_id": "da_lat"
+ },
+ {
+  "phrase": "大朗十大必吃老字号",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 37,
+  "page": "zh/guide/phan_rang.html",
+  "source": "suggest",
+  "city_id": "phan_rang"
+ },
+ {
+  "phrase": "大朗美食",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 37,
+  "page": "zh/guide/phan_rang.html",
+  "source": "suggest",
+  "city_id": "phan_rang"
+ },
+ {
+  "phrase": "小吃小潘",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 37,
+  "page": "zh/guide/phan_rang.html",
+  "source": "suggest",
+  "city_id": "phan_rang"
+ },
+ {
+  "phrase": "小潘美食",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 37,
+  "page": "zh/guide/phan_rang.html",
+  "source": "suggest",
+  "city_id": "phan_rang"
+ },
+ {
+  "phrase": "岘港有什么必吃的",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 37,
+  "page": "zh/guide/da_nang.html",
+  "source": "suggest",
+  "city_id": "da_nang"
+ },
+ {
+  "phrase": "岘港有什么必吃美食",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 37,
+  "page": "zh/guide/da_nang.html",
+  "source": "suggest",
+  "city_id": "da_nang"
+ },
+ {
+  "phrase": "岘港特色美食",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 37,
+  "page": "zh/guide/da_nang.html",
+  "source": "suggest",
+  "city_id": "da_nang"
+ },
+ {
+  "phrase": "岢岚小吃一条街",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 37,
+  "page": "zh/guide/phan_rang.html",
+  "source": "suggest",
+  "city_id": "phan_rang"
+ },
+ {
+  "phrase": "朗县小吃",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 37,
+  "page": "zh/guide/phan_rang.html",
+  "source": "suggest",
+  "city_id": "phan_rang"
+ },
+ {
+  "phrase": "河内十大美食",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 37,
+  "page": "zh/guide/hanoi.html",
+  "source": "suggest",
+  "city_id": "hanoi"
+ },
+ {
+  "phrase": "河内十大美食餐厅",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 37,
+  "page": "zh/guide/hanoi.html",
+  "source": "suggest",
+  "city_id": "hanoi"
+ },
+ {
+  "phrase": "潘姥姥做美食公司食堂",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 37,
+  "page": "zh/guide/phan_rang.html",
+  "source": "suggest",
+  "city_id": "phan_rang"
+ },
+ {
+  "phrase": "潘姥姥美食",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 37,
+  "page": "zh/guide/phan_rang.html",
+  "source": "suggest",
+  "city_id": "phan_rang"
+ },
+ {
+  "phrase": "潘姥姥美食视频",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 37,
+  "page": "zh/guide/phan_rang.html",
+  "source": "suggest",
+  "city_id": "phan_rang"
+ },
+ {
+  "phrase": "潘帕斯蓝吃播",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 37,
+  "page": "zh/guide/phan_rang.html",
+  "source": "suggest",
+  "city_id": "phan_rang"
+ },
+ {
+  "phrase": "潘帕斯蓝吃播讲故事",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 37,
+  "page": "zh/guide/phan_rang.html",
+  "source": "suggest",
+  "city_id": "phan_rang"
+ },
+ {
+  "phrase": "潘然吃播",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 37,
+  "page": "zh/guide/phan_rang.html",
+  "source": "suggest",
+  "city_id": "phan_rang"
+ },
+ {
+  "phrase": "潘石榴吃了对身体有什么好处",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 37,
+  "page": "zh/guide/phan_rang.html",
+  "source": "suggest",
+  "city_id": "phan_rang"
+ },
+ {
+  "phrase": "潘石榴吃了有什么好处",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 37,
+  "page": "zh/guide/phan_rang.html",
+  "source": "suggest",
+  "city_id": "phan_rang"
+ },
+ {
+  "phrase": "潘龙菜尽量少吃的原因",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 37,
+  "page": "zh/guide/phan_rang.html",
+  "source": "suggest",
+  "city_id": "phan_rang"
+ },
+ {
+  "phrase": "胡志明市十大必吃美食",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 37,
+  "page": "zh/guide/ho_chi_minh.html",
+  "source": "suggest",
+  "city_id": "ho_chi_minh"
+ },
+ {
+  "phrase": "胡志明市十大美食",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 37,
+  "page": "zh/guide/ho_chi_minh.html",
+  "source": "suggest",
+  "city_id": "ho_chi_minh"
+ },
+ {
+  "phrase": "胡志明市夜市美食",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 37,
+  "page": "zh/guide/ho_chi_minh.html",
+  "source": "suggest",
+  "city_id": "ho_chi_minh"
+ },
+ {
+  "phrase": "胡志明市有什么必吃美食",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 37,
+  "page": "zh/guide/ho_chi_minh.html",
+  "source": "suggest",
+  "city_id": "ho_chi_minh"
+ },
+ {
+  "phrase": "胡志明市特色美食",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 37,
+  "page": "zh/guide/ho_chi_minh.html",
+  "source": "suggest",
+  "city_id": "ho_chi_minh"
+ },
+ {
+  "phrase": "芽庄10大自助餐厅",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 37,
+  "page": "zh/guide/nha_trang.html",
+  "source": "suggest",
+  "city_id": "nha_trang"
+ },
+ {
+  "phrase": "芽庄十大必吃美食",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 37,
+  "page": "zh/guide/nha_trang.html",
+  "source": "suggest",
+  "city_id": "nha_trang"
+ },
+ {
+  "phrase": "芽庄十大必吃餐馆",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 37,
+  "page": "zh/guide/nha_trang.html",
+  "source": "suggest",
+  "city_id": "nha_trang"
+ },
+ {
+  "phrase": "芽庄夜市必吃小吃",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 37,
+  "page": "zh/guide/nha_trang.html",
+  "source": "suggest",
+  "city_id": "nha_trang"
+ },
+ {
+  "phrase": "芽庄最好吃的十大美食",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 37,
+  "page": "zh/guide/nha_trang.html",
+  "source": "suggest",
+  "city_id": "nha_trang"
+ },
+ {
+  "phrase": "芽庄本地人必去十大餐厅",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 37,
+  "page": "zh/guide/nha_trang.html",
+  "source": "suggest",
+  "city_id": "nha_trang"
+ },
+ {
+  "phrase": "蓬朗老街必吃小吃",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 37,
+  "page": "zh/guide/phan_rang.html",
+  "source": "suggest",
+  "city_id": "phan_rang"
+ },
+ {
+  "phrase": "大叻街头小吃",
+  "lang": "zh",
+  "intent": "{city}街头小吃",
+  "score": 34,
+  "page": "zh/guide/da_lat.html",
+  "source": "base",
+  "city_id": "da_lat"
+ },
+ {
+  "phrase": "岘港街头小吃",
+  "lang": "zh",
+  "intent": "{city}街头小吃",
+  "score": 34,
+  "page": "zh/guide/da_nang.html",
+  "source": "base",
+  "city_id": "da_nang"
+ },
+ {
+  "phrase": "曼谷街头小吃",
+  "lang": "zh",
+  "intent": "{city}街头小吃",
+  "score": 34,
+  "page": "zh/guide/bangkok.html",
+  "source": "base",
+  "city_id": "bangkok"
+ },
+ {
+  "phrase": "河内街头小吃",
+  "lang": "zh",
+  "intent": "{city}街头小吃",
+  "score": 34,
+  "page": "zh/guide/hanoi.html",
+  "source": "base",
+  "city_id": "hanoi"
+ },
+ {
+  "phrase": "潘朗街头小吃",
+  "lang": "zh",
+  "intent": "{city}街头小吃",
+  "score": 34,
+  "page": "zh/guide/phan_rang.html",
+  "source": "base",
+  "city_id": "phan_rang"
+ },
+ {
+  "phrase": "胡志明市街头小吃",
+  "lang": "zh",
+  "intent": "{city}街头小吃",
+  "score": 34,
+  "page": "zh/guide/ho_chi_minh.html",
+  "source": "base",
+  "city_id": "ho_chi_minh"
+ },
+ {
+  "phrase": "芽庄街头小吃",
+  "lang": "zh",
+  "intent": "{city}街头小吃",
+  "score": 34,
+  "page": "zh/guide/nha_trang.html",
+  "source": "base",
+  "city_id": "nha_trang"
+ },
+ {
+  "phrase": "找附近美食的Telegram机器人",
+  "lang": "zh",
+  "intent": "bot",
+  "score": 33,
+  "page": "zh/index.html",
+  "source": "base",
+  "city_id": ""
+ },
+ {
+  "phrase": "大叻咖啡馆",
+  "lang": "zh",
+  "intent": "{city}咖啡馆",
+  "score": 30,
+  "page": "zh/guide/da_lat.html",
+  "source": "base",
+  "city_id": "da_lat"
+ },
+ {
+  "phrase": "岘港咖啡馆",
+  "lang": "zh",
+  "intent": "{city}咖啡馆",
+  "score": 30,
+  "page": "zh/guide/da_nang.html",
+  "source": "base",
+  "city_id": "da_nang"
+ },
+ {
+  "phrase": "曼谷咖啡馆",
+  "lang": "zh",
+  "intent": "{city}咖啡馆",
+  "score": 30,
+  "page": "zh/guide/bangkok.html",
+  "source": "base",
+  "city_id": "bangkok"
+ },
+ {
+  "phrase": "河内咖啡馆",
+  "lang": "zh",
+  "intent": "{city}咖啡馆",
+  "score": 30,
+  "page": "zh/guide/hanoi.html",
+  "source": "base",
+  "city_id": "hanoi"
+ },
+ {
+  "phrase": "潘朗咖啡馆",
+  "lang": "zh",
+  "intent": "{city}咖啡馆",
+  "score": 30,
+  "page": "zh/guide/phan_rang.html",
+  "source": "base",
+  "city_id": "phan_rang"
+ },
+ {
+  "phrase": "胡志明市咖啡馆",
+  "lang": "zh",
+  "intent": "{city}咖啡馆",
+  "score": 30,
+  "page": "zh/guide/ho_chi_minh.html",
+  "source": "base",
+  "city_id": "ho_chi_minh"
+ },
+ {
+  "phrase": "芽庄咖啡馆",
+  "lang": "zh",
+  "intent": "{city}咖啡馆",
+  "score": 30,
+  "page": "zh/guide/nha_trang.html",
+  "source": "base",
+  "city_id": "nha_trang"
+ }
+]

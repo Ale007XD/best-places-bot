@@ -1,0 +1,22 @@
+{
+ "city_id": "hanoi",
+ "lang": "en",
+ "generated_at": "2026-12-19",
+ "intro": "Hanoi's food scene centers around its iconic noodle dishes and unique coffee culture. Bun Cha and Pho Bo are essential street foods, while Ca Phe Trung offers a distinctive local beverage experience.",
+ "meta_title": "What to try in Hanoi",
+ "meta_description": "Discover Hanoi's must-try dishes: Bun Cha, Pho Bo, and Ca Phe Trung. Your food guide to authentic Vietnamese cuisine in the capital.",
+ "faq": [
+  {
+   "q": "What is Bun Cha and how should I eat it?",
+   "a": "Bun Cha is charcoal-grilled pork patties and belly in sweet-and-sour fish sauce broth with cold vermicelli. Dip the vermicelli and herbs into the broth with the pork."
+  },
+  {
+   "q": "What makes Hanoi's Pho Bo different?",
+   "a": "Hanoi's Pho Bo features clear, lightly spiced beef bone broth with flat rice noodles and sliced beef, often eaten with quẩy and lime."
+  },
+  {
+   "q": "What is Ca Phe Trung and how is it served?",
+   "a": "Ca Phe Trung is strong Vietnamese coffee topped with sweet egg yolk foam. It's served hot or iced in Old Quarter cafes."
+  }
+ ]
+}

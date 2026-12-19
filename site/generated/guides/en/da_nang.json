@@ -1,0 +1,22 @@
+{
+ "city_id": "da_nang",
+ "lang": "en",
+ "generated_at": "2026-12-19",
+ "intro": "Da Nang offers distinctive Central Vietnamese cuisine featuring turmeric-infused noodles, delicate rice paper rolls, and savory fish cakes. The local food scene is defined by its bold flavors, fresh herbs, and unique fermented sauces.",
+ "meta_title": "Da Nang Food Guide",
+ "meta_description": "Discover Da Nang's authentic dishes from Mi Quang noodles to Banh Trang Cuon Thit Heo rolls.",
+ "faq": [
+  {
+   "q": "What is Mi Quang and how should I eat it?",
+   "a": "Mi Quang is wide turmeric-tinted rice noodles with shrimp, pork or chicken in a small amount of broth. Mix in the herbs, peanuts and crumbled rice crackers before tossing with the broth."
+  },
+  {
+   "q": "How are Banh Trang Cuon Thit Heo rolls prepared?",
+   "a": "These are rice paper rolls with sliced boiled pork, fresh herbs, cucumber and green banana, assembled at the table and dipped in fermented anchovy sauce."
+  },
+  {
+   "q": "What makes Bun Cha Ca Da Nang special?",
+   "a": "It's a rice vermicelli soup in a tomato-and-pumpkin broth with fried and steamed fish cakes, pickled shallots and fresh herbs."
+  }
+ ]
+}

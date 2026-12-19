@@ -1,0 +1,947 @@
+[
+ {
+  "phrase": "где поесть в нячанге вкусно и недорого 2026",
+  "lang": "ru",
+  "intent": "suggest",
+  "score": 57,
+  "page": "ru/guide/nha_trang.html",
+  "source": "suggest",
+  "city_id": "nha_trang"
+ },
+ {
+  "phrase": "где вкусно и недорого поесть в бангкоке",
+  "lang": "ru",
+  "intent": "suggest",
+  "score": 56,
+  "page": "ru/guide/bangkok.html",
+  "source": "suggest",
+  "city_id": "bangkok"
+ },
+ {
+  "phrase": "где вкусно и недорого поесть в хошимине",
+  "lang": "ru",
+  "intent": "suggest",
+  "score": 56,
+  "page": "ru/guide/ho_chi_minh.html",
+  "source": "suggest",
+  "city_id": "ho_chi_minh"
+ },
+ {
+  "phrase": "где поесть в бангкоке вкусно и дешево",
+  "lang": "ru",
+  "intent": "suggest",
+  "score": 56,
+  "page": "ru/guide/bangkok.html",
+  "source": "suggest",
+  "city_id": "bangkok"
+ },
+ {
+  "phrase": "где поесть в нячанге вкусно и недорого",
+  "lang": "ru",
+  "intent": "suggest",
+  "score": 56,
+  "page": "ru/guide/nha_trang.html",
+  "source": "suggest",
+  "city_id": "nha_trang"
+ },
+ {
+  "phrase": "где поесть вкусный том ям в бангкоке",
+  "lang": "ru",
+  "intent": "suggest",
+  "score": 56,
+  "page": "ru/guide/bangkok.html",
+  "source": "suggest",
+  "city_id": "bangkok"
+ },
+ {
+  "phrase": "где поесть в нячанге вкусно отзывы",
+  "lang": "ru",
+  "intent": "suggest",
+  "score": 55,
+  "page": "ru/guide/nha_trang.html",
+  "source": "suggest",
+  "city_id": "nha_trang"
+ },
+ {
+  "phrase": "где поесть морепродукты в нячанге недорого",
+  "lang": "ru",
+  "intent": "suggest",
+  "score": 55,
+  "page": "ru/guide/nha_trang.html",
+  "source": "suggest",
+  "city_id": "nha_trang"
+ },
+ {
+  "phrase": "что попробовать в дананге из еды",
+  "lang": "ru",
+  "intent": "suggest",
+  "score": 55,
+  "page": "ru/guide/da_nang.html",
+  "source": "suggest",
+  "city_id": "da_nang"
+ },
+ {
+  "phrase": "что попробовать в нячанге из еды",
+  "lang": "ru",
+  "intent": "suggest",
+  "score": 55,
+  "page": "ru/guide/nha_trang.html",
+  "source": "suggest",
+  "city_id": "nha_trang"
+ },
+ {
+  "phrase": "что попробовать из еды в нячанге",
+  "lang": "ru",
+  "intent": "suggest",
+  "score": 55,
+  "page": "ru/guide/nha_trang.html",
+  "source": "suggest",
+  "city_id": "nha_trang"
+ },
+ {
+  "phrase": "где поесть в нячанге морепродукты",
+  "lang": "ru",
+  "intent": "suggest",
+  "score": 54,
+  "page": "ru/guide/nha_trang.html",
+  "source": "suggest",
+  "city_id": "nha_trang"
+ },
+ {
+  "phrase": "где поесть морепродукты в бангкоке",
+  "lang": "ru",
+  "intent": "suggest",
+  "score": 54,
+  "page": "ru/guide/bangkok.html",
+  "source": "suggest",
+  "city_id": "bangkok"
+ },
+ {
+  "phrase": "где поесть морепродукты в дананге",
+  "lang": "ru",
+  "intent": "suggest",
+  "score": 54,
+  "page": "ru/guide/da_nang.html",
+  "source": "suggest",
+  "city_id": "da_nang"
+ },
+ {
+  "phrase": "что вкусного попробовать в нячанге",
+  "lang": "ru",
+  "intent": "suggest",
+  "score": 54,
+  "page": "ru/guide/nha_trang.html",
+  "source": "suggest",
+  "city_id": "nha_trang"
+ },
+ {
+  "phrase": "где поесть в нячанге на карте",
+  "lang": "ru",
+  "intent": "suggest",
+  "score": 53,
+  "page": "ru/guide/nha_trang.html",
+  "source": "suggest",
+  "city_id": "nha_trang"
+ },
+ {
+  "phrase": "где поесть в нячанге с детьми",
+  "lang": "ru",
+  "intent": "suggest",
+  "score": 53,
+  "page": "ru/guide/nha_trang.html",
+  "source": "suggest",
+  "city_id": "nha_trang"
+ },
+ {
+  "phrase": "где поесть том ям в бангкоке",
+  "lang": "ru",
+  "intent": "suggest",
+  "score": 53,
+  "page": "ru/guide/bangkok.html",
+  "source": "suggest",
+  "city_id": "bangkok"
+ },
+ {
+  "phrase": "где поесть фо бо в ханое",
+  "lang": "ru",
+  "intent": "suggest",
+  "score": 53,
+  "page": "ru/guide/hanoi.html",
+  "source": "suggest",
+  "city_id": "hanoi"
+ },
+ {
+  "phrase": "где поесть фо бо в хошимине",
+  "lang": "ru",
+  "intent": "suggest",
+  "score": 53,
+  "page": "ru/guide/ho_chi_minh.html",
+  "source": "suggest",
+  "city_id": "ho_chi_minh"
+ },
+ {
+  "phrase": "где вкусно поесть в бангкоке",
+  "lang": "ru",
+  "intent": "suggest",
+  "score": 52,
+  "page": "ru/guide/bangkok.html",
+  "source": "suggest",
+  "city_id": "bangkok"
+ },
+ {
+  "phrase": "где вкусно поесть в далате",
+  "lang": "ru",
+  "intent": "suggest",
+  "score": 52,
+  "page": "ru/guide/da_lat.html",
+  "source": "suggest",
+  "city_id": "da_lat"
+ },
+ {
+  "phrase": "где вкусно поесть в дананге",
+  "lang": "ru",
+  "intent": "suggest",
+  "score": 52,
+  "page": "ru/guide/da_nang.html",
+  "source": "suggest",
+  "city_id": "da_nang"
+ },
+ {
+  "phrase": "где вкусно поесть в ханое",
+  "lang": "ru",
+  "intent": "suggest",
+  "score": 52,
+  "page": "ru/guide/hanoi.html",
+  "source": "suggest",
+  "city_id": "hanoi"
+ },
+ {
+  "phrase": "где вкусно поесть в хошимине",
+  "lang": "ru",
+  "intent": "suggest",
+  "score": 52,
+  "page": "ru/guide/ho_chi_minh.html",
+  "source": "suggest",
+  "city_id": "ho_chi_minh"
+ },
+ {
+  "phrase": "где вкусно покушать в дананге",
+  "lang": "ru",
+  "intent": "suggest",
+  "score": 52,
+  "page": "ru/guide/da_nang.html",
+  "source": "suggest",
+  "city_id": "da_nang"
+ },
+ {
+  "phrase": "где недорого поесть в бангкоке",
+  "lang": "ru",
+  "intent": "suggest",
+  "score": 52,
+  "page": "ru/guide/bangkok.html",
+  "source": "suggest",
+  "city_id": "bangkok"
+ },
+ {
+  "phrase": "где недорого поесть в дананге",
+  "lang": "ru",
+  "intent": "suggest",
+  "score": 52,
+  "page": "ru/guide/da_nang.html",
+  "source": "suggest",
+  "city_id": "da_nang"
+ },
+ {
+  "phrase": "где недорого поесть в хошимине",
+  "lang": "ru",
+  "intent": "suggest",
+  "score": 52,
+  "page": "ru/guide/ho_chi_minh.html",
+  "source": "suggest",
+  "city_id": "ho_chi_minh"
+ },
+ {
+  "phrase": "где поесть в бангкоке ночью",
+  "lang": "ru",
+  "intent": "suggest",
+  "score": 52,
+  "page": "ru/guide/bangkok.html",
+  "source": "suggest",
+  "city_id": "bangkok"
+ },
+ {
+  "phrase": "где поесть в нячанге 2026",
+  "lang": "ru",
+  "intent": "suggest",
+  "score": 52,
+  "page": "ru/guide/nha_trang.html",
+  "source": "suggest",
+  "city_id": "nha_trang"
+ },
+ {
+  "phrase": "где поесть в нячанге вкусно",
+  "lang": "ru",
+  "intent": "suggest",
+  "score": 52,
+  "page": "ru/guide/nha_trang.html",
+  "source": "suggest",
+  "city_id": "nha_trang"
+ },
+ {
+  "phrase": "где поесть в нячанге недорого",
+  "lang": "ru",
+  "intent": "suggest",
+  "score": 52,
+  "page": "ru/guide/nha_trang.html",
+  "source": "suggest",
+  "city_id": "nha_trang"
+ },
+ {
+  "phrase": "где поесть в нячанге ночью",
+  "lang": "ru",
+  "intent": "suggest",
+  "score": 52,
+  "page": "ru/guide/nha_trang.html",
+  "source": "suggest",
+  "city_id": "nha_trang"
+ },
+ {
+  "phrase": "где поесть крокодила в дананге",
+  "lang": "ru",
+  "intent": "suggest",
+  "score": 52,
+  "page": "ru/guide/da_nang.html",
+  "source": "suggest",
+  "city_id": "da_nang"
+ },
+ {
+  "phrase": "где поесть крокодила в нячанге",
+  "lang": "ru",
+  "intent": "suggest",
+  "score": 52,
+  "page": "ru/guide/nha_trang.html",
+  "source": "suggest",
+  "city_id": "nha_trang"
+ },
+ {
+  "phrase": "где поесть лобстера в бангкоке",
+  "lang": "ru",
+  "intent": "suggest",
+  "score": 52,
+  "page": "ru/guide/bangkok.html",
+  "source": "suggest",
+  "city_id": "bangkok"
+ },
+ {
+  "phrase": "где поесть лобстера в дананге",
+  "lang": "ru",
+  "intent": "suggest",
+  "score": 52,
+  "page": "ru/guide/da_nang.html",
+  "source": "suggest",
+  "city_id": "da_nang"
+ },
+ {
+  "phrase": "где поесть лобстера в нячанге",
+  "lang": "ru",
+  "intent": "suggest",
+  "score": 52,
+  "page": "ru/guide/nha_trang.html",
+  "source": "suggest",
+  "city_id": "nha_trang"
+ },
+ {
+  "phrase": "где поесть роллы в дананге",
+  "lang": "ru",
+  "intent": "suggest",
+  "score": 52,
+  "page": "ru/guide/da_nang.html",
+  "source": "suggest",
+  "city_id": "da_nang"
+ },
+ {
+  "phrase": "где поесть роллы в нячанге",
+  "lang": "ru",
+  "intent": "suggest",
+  "score": 52,
+  "page": "ru/guide/nha_trang.html",
+  "source": "suggest",
+  "city_id": "nha_trang"
+ },
+ {
+  "phrase": "где поесть стейки в дананге",
+  "lang": "ru",
+  "intent": "suggest",
+  "score": 52,
+  "page": "ru/guide/da_nang.html",
+  "source": "suggest",
+  "city_id": "da_nang"
+ },
+ {
+  "phrase": "где поесть суши в бангкоке",
+  "lang": "ru",
+  "intent": "suggest",
+  "score": 52,
+  "page": "ru/guide/bangkok.html",
+  "source": "suggest",
+  "city_id": "bangkok"
+ },
+ {
+  "phrase": "где поесть суши в дананге",
+  "lang": "ru",
+  "intent": "suggest",
+  "score": 52,
+  "page": "ru/guide/da_nang.html",
+  "source": "suggest",
+  "city_id": "da_nang"
+ },
+ {
+  "phrase": "где поесть шашлык в дананге",
+  "lang": "ru",
+  "intent": "suggest",
+  "score": 52,
+  "page": "ru/guide/da_nang.html",
+  "source": "suggest",
+  "city_id": "da_nang"
+ },
+ {
+  "phrase": "еда в нячанге что попробовать",
+  "lang": "ru",
+  "intent": "suggest",
+  "score": 52,
+  "page": "ru/guide/nha_trang.html",
+  "source": "suggest",
+  "city_id": "nha_trang"
+ },
+ {
+  "phrase": "что вкусного поесть в нячанге",
+  "lang": "ru",
+  "intent": "suggest",
+  "score": 52,
+  "page": "ru/guide/nha_trang.html",
+  "source": "suggest",
+  "city_id": "nha_trang"
+ },
+ {
+  "phrase": "что можно поесть в нячанге",
+  "lang": "ru",
+  "intent": "suggest",
+  "score": 52,
+  "page": "ru/guide/nha_trang.html",
+  "source": "suggest",
+  "city_id": "nha_trang"
+ },
+ {
+  "phrase": "что попробовать в Бангкоке",
+  "lang": "ru",
+  "intent": "что попробовать в {city}",
+  "score": 52,
+  "page": "ru/guide/bangkok.html",
+  "source": "base",
+  "city_id": "bangkok"
+ },
+ {
+  "phrase": "что попробовать в Далате",
+  "lang": "ru",
+  "intent": "что попробовать в {city}",
+  "score": 52,
+  "page": "ru/guide/da_lat.html",
+  "source": "base",
+  "city_id": "da_lat"
+ },
+ {
+  "phrase": "что попробовать в Дананге",
+  "lang": "ru",
+  "intent": "что попробовать в {city}",
+  "score": 52,
+  "page": "ru/guide/da_nang.html",
+  "source": "base",
+  "city_id": "da_nang"
+ },
+ {
+  "phrase": "что попробовать в Нячанге",
+  "lang": "ru",
+  "intent": "что попробовать в {city}",
+  "score": 52,
+  "page": "ru/guide/nha_trang.html",
+  "source": "base",
+  "city_id": "nha_trang"
+ },
+ {
+  "phrase": "что попробовать в Фанранге",
+  "lang": "ru",
+  "intent": "что попробовать в {city}",
+  "score": 52,
+  "page": "ru/guide/phan_rang.html",
+  "source": "base",
+  "city_id": "phan_rang"
+ },
+ {
+  "phrase": "что попробовать в Ханое",
+  "lang": "ru",
+  "intent": "что попробовать в {city}",
+  "score": 52,
+  "page": "ru/guide/hanoi.html",
+  "source": "base",
+  "city_id": "hanoi"
+ },
+ {
+  "phrase": "что попробовать в Хошимине",
+  "lang": "ru",
+  "intent": "что попробовать в {city}",
+  "score": 52,
+  "page": "ru/guide/ho_chi_minh.html",
+  "source": "base",
+  "city_id": "ho_chi_minh"
+ },
+ {
+  "phrase": "что поесть в бангкоке",
+  "lang": "ru",
+  "intent": "suggest",
+  "score": 51,
+  "page": "ru/guide/bangkok.html",
+  "source": "suggest",
+  "city_id": "bangkok"
+ },
+ {
+  "phrase": "что поесть в дананге",
+  "lang": "ru",
+  "intent": "suggest",
+  "score": 51,
+  "page": "ru/guide/da_nang.html",
+  "source": "suggest",
+  "city_id": "da_nang"
+ },
+ {
+  "phrase": "что поесть в нячанге",
+  "lang": "ru",
+  "intent": "suggest",
+  "score": 51,
+  "page": "ru/guide/nha_trang.html",
+  "source": "suggest",
+  "city_id": "nha_trang"
+ },
+ {
+  "phrase": "что поесть в ханое",
+  "lang": "ru",
+  "intent": "suggest",
+  "score": 51,
+  "page": "ru/guide/hanoi.html",
+  "source": "suggest",
+  "city_id": "hanoi"
+ },
+ {
+  "phrase": "где поесть в Бангкоке",
+  "lang": "ru",
+  "intent": "где поесть в {city}",
+  "score": 48,
+  "page": "ru/guide/bangkok.html",
+  "source": "base",
+  "city_id": "bangkok"
+ },
+ {
+  "phrase": "где поесть в Далате",
+  "lang": "ru",
+  "intent": "где поесть в {city}",
+  "score": 48,
+  "page": "ru/guide/da_lat.html",
+  "source": "base",
+  "city_id": "da_lat"
+ },
+ {
+  "phrase": "где поесть в Дананге",
+  "lang": "ru",
+  "intent": "где поесть в {city}",
+  "score": 48,
+  "page": "ru/guide/da_nang.html",
+  "source": "base",
+  "city_id": "da_nang"
+ },
+ {
+  "phrase": "где поесть в Нячанге",
+  "lang": "ru",
+  "intent": "где поесть в {city}",
+  "score": 48,
+  "page": "ru/guide/nha_trang.html",
+  "source": "base",
+  "city_id": "nha_trang"
+ },
+ {
+  "phrase": "где поесть в Фанранге",
+  "lang": "ru",
+  "intent": "где поесть в {city}",
+  "score": 48,
+  "page": "ru/guide/phan_rang.html",
+  "source": "base",
+  "city_id": "phan_rang"
+ },
+ {
+  "phrase": "где поесть в Ханое",
+  "lang": "ru",
+  "intent": "где поесть в {city}",
+  "score": 48,
+  "page": "ru/guide/hanoi.html",
+  "source": "base",
+  "city_id": "hanoi"
+ },
+ {
+  "phrase": "где поесть в Хошимине",
+  "lang": "ru",
+  "intent": "где поесть в {city}",
+  "score": 48,
+  "page": "ru/guide/ho_chi_minh.html",
+  "source": "base",
+  "city_id": "ho_chi_minh"
+ },
+ {
+  "phrase": "лучшая еда в Бангкоке",
+  "lang": "ru",
+  "intent": "лучшая еда в {city}",
+  "score": 46,
+  "page": "ru/guide/bangkok.html",
+  "source": "base",
+  "city_id": "bangkok"
+ },
+ {
+  "phrase": "лучшая еда в Далате",
+  "lang": "ru",
+  "intent": "лучшая еда в {city}",
+  "score": 46,
+  "page": "ru/guide/da_lat.html",
+  "source": "base",
+  "city_id": "da_lat"
+ },
+ {
+  "phrase": "лучшая еда в Дананге",
+  "lang": "ru",
+  "intent": "лучшая еда в {city}",
+  "score": 46,
+  "page": "ru/guide/da_nang.html",
+  "source": "base",
+  "city_id": "da_nang"
+ },
+ {
+  "phrase": "лучшая еда в Нячанге",
+  "lang": "ru",
+  "intent": "лучшая еда в {city}",
+  "score": 46,
+  "page": "ru/guide/nha_trang.html",
+  "source": "base",
+  "city_id": "nha_trang"
+ },
+ {
+  "phrase": "лучшая еда в Фанранге",
+  "lang": "ru",
+  "intent": "лучшая еда в {city}",
+  "score": 46,
+  "page": "ru/guide/phan_rang.html",
+  "source": "base",
+  "city_id": "phan_rang"
+ },
+ {
+  "phrase": "лучшая еда в Ханое",
+  "lang": "ru",
+  "intent": "лучшая еда в {city}",
+  "score": 46,
+  "page": "ru/guide/hanoi.html",
+  "source": "base",
+  "city_id": "hanoi"
+ },
+ {
+  "phrase": "лучшая еда в Хошимине",
+  "lang": "ru",
+  "intent": "лучшая еда в {city}",
+  "score": 46,
+  "page": "ru/guide/ho_chi_minh.html",
+  "source": "base",
+  "city_id": "ho_chi_minh"
+ },
+ {
+  "phrase": "100 мест где поесть бангкок",
+  "lang": "ru",
+  "intent": "suggest",
+  "score": 44,
+  "page": "ru/guide/bangkok.html",
+  "source": "suggest",
+  "city_id": "bangkok"
+ },
+ {
+  "phrase": "сто мест где поесть бангкок",
+  "lang": "ru",
+  "intent": "suggest",
+  "score": 44,
+  "page": "ru/guide/bangkok.html",
+  "source": "suggest",
+  "city_id": "bangkok"
+ },
+ {
+  "phrase": "уличная еда в Бангкоке",
+  "lang": "ru",
+  "intent": "уличная еда в {city}",
+  "score": 40,
+  "page": "ru/guide/bangkok.html",
+  "source": "base",
+  "city_id": "bangkok"
+ },
+ {
+  "phrase": "уличная еда в Далате",
+  "lang": "ru",
+  "intent": "уличная еда в {city}",
+  "score": 40,
+  "page": "ru/guide/da_lat.html",
+  "source": "base",
+  "city_id": "da_lat"
+ },
+ {
+  "phrase": "уличная еда в Дананге",
+  "lang": "ru",
+  "intent": "уличная еда в {city}",
+  "score": 40,
+  "page": "ru/guide/da_nang.html",
+  "source": "base",
+  "city_id": "da_nang"
+ },
+ {
+  "phrase": "уличная еда в Нячанге",
+  "lang": "ru",
+  "intent": "уличная еда в {city}",
+  "score": 40,
+  "page": "ru/guide/nha_trang.html",
+  "source": "base",
+  "city_id": "nha_trang"
+ },
+ {
+  "phrase": "уличная еда в Фанранге",
+  "lang": "ru",
+  "intent": "уличная еда в {city}",
+  "score": 40,
+  "page": "ru/guide/phan_rang.html",
+  "source": "base",
+  "city_id": "phan_rang"
+ },
+ {
+  "phrase": "уличная еда в Ханое",
+  "lang": "ru",
+  "intent": "уличная еда в {city}",
+  "score": 40,
+  "page": "ru/guide/hanoi.html",
+  "source": "base",
+  "city_id": "hanoi"
+ },
+ {
+  "phrase": "уличная еда в Хошимине",
+  "lang": "ru",
+  "intent": "уличная еда в {city}",
+  "score": 40,
+  "page": "ru/guide/ho_chi_minh.html",
+  "source": "base",
+  "city_id": "ho_chi_minh"
+ },
+ {
+  "phrase": "бот где поесть рядом",
+  "lang": "ru",
+  "intent": "bot",
+  "score": 36,
+  "page": "ru/index.html",
+  "source": "base",
+  "city_id": ""
+ },
+ {
+  "phrase": "кафе в Бангкоке",
+  "lang": "ru",
+  "intent": "кафе в {city}",
+  "score": 35,
+  "page": "ru/guide/bangkok.html",
+  "source": "base",
+  "city_id": "bangkok"
+ },
+ {
+  "phrase": "кафе в Далате",
+  "lang": "ru",
+  "intent": "кафе в {city}",
+  "score": 35,
+  "page": "ru/guide/da_lat.html",
+  "source": "base",
+  "city_id": "da_lat"
+ },
+ {
+  "phrase": "кафе в Дананге",
+  "lang": "ru",
+  "intent": "кафе в {city}",
+  "score": 35,
+  "page": "ru/guide/da_nang.html",
+  "source": "base",
+  "city_id": "da_nang"
+ },
+ {
+  "phrase": "кафе в Нячанге",
+  "lang": "ru",
+  "intent": "кафе в {city}",
+  "score": 35,
+  "page": "ru/guide/nha_trang.html",
+  "source": "base",
+  "city_id": "nha_trang"
+ },
+ {
+  "phrase": "кафе в Фанранге",
+  "lang": "ru",
+  "intent": "кафе в {city}",
+  "score": 35,
+  "page": "ru/guide/phan_rang.html",
+  "source": "base",
+  "city_id": "phan_rang"
+ },
+ {
+  "phrase": "кафе в Хошимине",
+  "lang": "ru",
+  "intent": "кафе в {city}",
+  "score": 35,
+  "page": "ru/guide/ho_chi_minh.html",
+  "source": "base",
+  "city_id": "ho_chi_minh"
+ },
+ {
+  "phrase": "рестораны в Бангкоке",
+  "lang": "ru",
+  "intent": "рестораны в {city}",
+  "score": 33,
+  "page": "ru/guide/bangkok.html",
+  "source": "base",
+  "city_id": "bangkok"
+ },
+ {
+  "phrase": "рестораны в Далате",
+  "lang": "ru",
+  "intent": "рестораны в {city}",
+  "score": 33,
+  "page": "ru/guide/da_lat.html",
+  "source": "base",
+  "city_id": "da_lat"
+ },
+ {
+  "phrase": "рестораны в Дананге",
+  "lang": "ru",
+  "intent": "рестораны в {city}",
+  "score": 33,
+  "page": "ru/guide/da_nang.html",
+  "source": "base",
+  "city_id": "da_nang"
+ },
+ {
+  "phrase": "рестораны в Нячанге",
+  "lang": "ru",
+  "intent": "рестораны в {city}",
+  "score": 33,
+  "page": "ru/guide/nha_trang.html",
+  "source": "base",
+  "city_id": "nha_trang"
+ },
+ {
+  "phrase": "рестораны в Фанранге",
+  "lang": "ru",
+  "intent": "рестораны в {city}",
+  "score": 33,
+  "page": "ru/guide/phan_rang.html",
+  "source": "base",
+  "city_id": "phan_rang"
+ },
+ {
+  "phrase": "рестораны в Ханое",
+  "lang": "ru",
+  "intent": "рестораны в {city}",
+  "score": 33,
+  "page": "ru/guide/hanoi.html",
+  "source": "base",
+  "city_id": "hanoi"
+ },
+ {
+  "phrase": "рестораны в Хошимине",
+  "lang": "ru",
+  "intent": "рестораны в {city}",
+  "score": 33,
+  "page": "ru/guide/ho_chi_minh.html",
+  "source": "base",
+  "city_id": "ho_chi_minh"
+ },
+ {
+  "phrase": "кафе в Ханое",
+  "lang": "ru",
+  "intent": "кафе в {city}",
+  "score": 32,
+  "page": "ru/guide/hanoi.html",
+  "source": "base",
+  "city_id": "hanoi"
+ },
+ {
+  "phrase": "найти кафе рядом с мной",
+  "lang": "ru",
+  "intent": "bot",
+  "score": 30,
+  "page": "ru/index.html",
+  "source": "base",
+  "city_id": ""
+ },
+ {
+  "phrase": "национальная кухня в Бангкоке",
+  "lang": "ru",
+  "intent": "национальная кухня в {city}",
+  "score": 30,
+  "page": "ru/guide/bangkok.html",
+  "source": "base",
+  "city_id": "bangkok"
+ },
+ {
+  "phrase": "национальная кухня в Далате",
+  "lang": "ru",
+  "intent": "национальная кухня в {city}",
+  "score": 30,
+  "page": "ru/guide/da_lat.html",
+  "source": "base",
+  "city_id": "da_lat"
+ },
+ {
+  "phrase": "национальная кухня в Дананге",
+  "lang": "ru",
+  "intent": "национальная кухня в {city}",
+  "score": 30,
+  "page": "ru/guide/da_nang.html",
+  "source": "base",
+  "city_id": "da_nang"
+ },
+ {
+  "phrase": "национальная кухня в Нячанге",
+  "lang": "ru",
+  "intent": "национальная кухня в {city}",
+  "score": 30,
+  "page": "ru/guide/nha_trang.html",
+  "source": "base",
+  "city_id": "nha_trang"
+ },
+ {
+  "phrase": "национальная кухня в Фанранге",
+  "lang": "ru",
+  "intent": "национальная кухня в {city}",
+  "score": 30,
+  "page": "ru/guide/phan_rang.html",
+  "source": "base",
+  "city_id": "phan_rang"
+ },
+ {
+  "phrase": "национальная кухня в Ханое",
+  "lang": "ru",
+  "intent": "национальная кухня в {city}",
+  "score": 30,
+  "page": "ru/guide/hanoi.html",
+  "source": "base",
+  "city_id": "hanoi"
+ },
+ {
+  "phrase": "национальная кухня в Хошимине",
+  "lang": "ru",
+  "intent": "национальная кухня в {city}",
+  "score": 30,
+  "page": "ru/guide/ho_chi_minh.html",
+  "source": "base",
+  "city_id": "ho_chi_minh"
+ }
+]

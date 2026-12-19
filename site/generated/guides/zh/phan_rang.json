@@ -1,0 +1,39 @@
+{
+ "city_id": "phan_rang",
+ "lang": "zh",
+ "generated_at": "2026-12-19",
+ "intro": "Phan Rang - Thap Cham以其独特的当地美食闻名，特别是Com Ga Phan Rang香滑的鸡肉饭和Banh Can Phan Rang脆嫩的陶模米糕。这里的Banh Trang Nuong Mam Ruoc炭烤米纸是街头小吃的代表，融合了宁顺虾酱的独特风味。",
+ "meta_title": "在Phan Rang - Thap Cham吃什么",
+ "meta_description": "探索Phan Rang - Thap Cham当地美食，推荐Com Ga Phan Rang鸡肉饭、Banh Can陶模米糕和炭烤米纸等特色菜肴。",
+ "faq": [
+  {
+   "q": "Com Ga Phan Rang是什么菜？",
+   "a": "这是用鸡汤煮的香米饭，配以嫩滑的白切或炸本地鸡肉和蘸料。"
+  },
+  {
+   "q": "Banh Can Phan Rang怎么吃？",
+   "a": "将鱼露、花生酱、鱼露酱和炖鱼汤混合，将热米糕捏碎后用勺子食用。"
+  },
+  {
+   "q": "Banh Trang Nuong Mam Ruoc在哪里可以吃到？",
+   "a": "街头炭烤摊通常从下午开始营业，趁热搭配酸辣酱享用。"
+  }
+ ],
+ "dishes_zh": {
+  "com_ga_phan_rang": {
+   "title": "藩芽鸡肉饭",
+   "desc": "用鸡汤和姜蒜煮成的香米饭，配以嫩滑的本地散养鸡肉和蘸料。",
+   "tip": "搭配一碗温热的鸡汤和姜蒜蘸料一起享用。"
+  },
+  "banh_can_phan_rang": {
+   "title": "藩芽炭烤小蛋糕",
+   "desc": "源自占婆时代的传统美食，质地更紧实酥脆的小米糕，可单独食用或加入鸡蛋、虾或鱿鱼。",
+   "tip": "将鱼露、花生酱、鱼露酱和炖鱼汤混合，放入热腾腾的小米糕碎，用勺子食用。"
+  },
+  "banh_trang_nuong_mam_ruoc_phan_rang": {
+   "title": "藩芽烤米纸虾酱",
+   "desc": "炭火烤制的香脆米纸，涂有宁顺发酵虾酱、葱油、鸡蛋和辣椒酱。",
+   "tip": "街头烤摊通常从下午开始营业，趁热配酸辣酱享用这道香脆小吃。"
+  }
+ }
+}

@@ -1,0 +1,583 @@
+﻿lang,phrase,score,page,intent,source,city_id
+en,all you can eat lobster ho chi minh city,58,en/guide/ho_chi_minh.html,suggest,suggest,ho_chi_minh
+en,best food in ho chi minh city district 1,58,en/guide/ho_chi_minh.html,suggest,suggest,ho_chi_minh
+en,best places to eat in ho chi minh city,58,en/guide/ho_chi_minh.html,suggest,suggest,ho_chi_minh
+en,where to eat in da nang near dragon bridge,58,en/guide/da_nang.html,suggest,suggest,da_nang
+en,best food in ho chi minh city airport,57,en/guide/ho_chi_minh.html,suggest,suggest,ho_chi_minh
+en,best food in ho chi minh city reddit,57,en/guide/ho_chi_minh.html,suggest,suggest,ho_chi_minh
+en,best places to eat in nha trang reddit,57,en/guide/nha_trang.html,suggest,suggest,nha_trang
+en,best restaurants in da nang with a view,57,en/guide/da_nang.html,suggest,suggest,da_nang
+en,best restaurants in ho chi minh city vietnam,57,en/guide/ho_chi_minh.html,suggest,suggest,ho_chi_minh
+en,best restaurants in nha trang khánh hòa vietnam,57,en/guide/nha_trang.html,suggest,suggest,nha_trang
+en,best street food in ho chi minh city,57,en/guide/ho_chi_minh.html,suggest,suggest,ho_chi_minh
+en,places to eat in ho chi minh city,57,en/guide/ho_chi_minh.html,suggest,suggest,ho_chi_minh
+en,where to eat in da nang international airport,57,en/guide/da_nang.html,suggest,suggest,da_nang
+en,where to eat in the latin quarter galway,57,en/guide/da_lat.html,suggest,suggest,da_lat
+en,where to eat in the latin quarter paris,57,en/guide/da_lat.html,suggest,suggest,da_lat
+ru,где поесть в нячанге вкусно и недорого 2026,57,ru/guide/nha_trang.html,suggest,suggest,nha_trang
+en,best breakfast in ho chi minh city,56,en/guide/ho_chi_minh.html,suggest,suggest,ho_chi_minh
+en,best food in hanoi old quarter reddit,56,en/guide/hanoi.html,suggest,suggest,hanoi
+en,best food in the latin quarter paris,56,en/guide/da_lat.html,suggest,suggest,da_lat
+en,best places to eat in nha trang,56,en/guide/nha_trang.html,suggest,suggest,nha_trang
+en,best restaurant in ho chi minh city,56,en/guide/ho_chi_minh.html,suggest,suggest,ho_chi_minh
+en,best restaurants in da nang near me,56,en/guide/da_nang.html,suggest,suggest,da_nang
+en,best restaurants in ho chi minh city,56,en/guide/ho_chi_minh.html,suggest,suggest,ho_chi_minh
+en,best street food in hanoi old quarter,56,en/guide/hanoi.html,suggest,suggest,hanoi
+en,famous food in ho chi minh city,56,en/guide/ho_chi_minh.html,suggest,suggest,ho_chi_minh
+en,local food you must try in bangkok,56,en/guide/bangkok.html,suggest,suggest,bangkok
+en,top restaurants in ho chi minh city,56,en/guide/ho_chi_minh.html,suggest,suggest,ho_chi_minh
+en,what to eat in nha trang vietnam,56,en/guide/nha_trang.html,suggest,suggest,nha_trang
+en,what to try in Phan Rang - Thap Cham,56,en/guide/phan_rang.html,what to try in {city},base,phan_rang
+en,where to eat in bangkok at night,56,en/guide/bangkok.html,suggest,suggest,bangkok
+en,where to eat in bangkok street food,56,en/guide/bangkok.html,suggest,suggest,bangkok
+en,where to eat in bangkok with kids,56,en/guide/bangkok.html,suggest,suggest,bangkok
+en,where to eat in da nang vietnam,56,en/guide/da_nang.html,suggest,suggest,da_nang
+en,where to eat in hanoi french quarter,56,en/guide/hanoi.html,suggest,suggest,hanoi
+en,where to eat in hanoi old quarter,56,en/guide/hanoi.html,suggest,suggest,hanoi
+en,where to eat in hanoi train street,56,en/guide/hanoi.html,suggest,suggest,hanoi
+en,where to eat in the latin quarter,56,en/guide/da_lat.html,suggest,suggest,da_lat
+en,where to eat seafood in da nang,56,en/guide/da_nang.html,suggest,suggest,da_nang
+ru,где вкусно и недорого поесть в бангкоке,56,ru/guide/bangkok.html,suggest,suggest,bangkok
+ru,где вкусно и недорого поесть в хошимине,56,ru/guide/ho_chi_minh.html,suggest,suggest,ho_chi_minh
+ru,где поесть в бангкоке вкусно и дешево,56,ru/guide/bangkok.html,suggest,suggest,bangkok
+ru,где поесть в нячанге вкусно и недорого,56,ru/guide/nha_trang.html,suggest,suggest,nha_trang
+ru,где поесть вкусный том ям в бангкоке,56,ru/guide/bangkok.html,suggest,suggest,bangkok
+en,best food in hanoi french quarter,55,en/guide/hanoi.html,suggest,suggest,hanoi
+en,best restaurants in da lat vietnam,55,en/guide/da_lat.html,suggest,suggest,da_lat
+en,best restaurants in da nang vietnam,55,en/guide/da_nang.html,suggest,suggest,da_nang
+en,best restaurants in nha trang vietnam,55,en/guide/nha_trang.html,suggest,suggest,nha_trang
+en,best seafood restaurant in nha trang,55,en/guide/nha_trang.html,suggest,suggest,nha_trang
+en,best street food market in bangkok,55,en/guide/bangkok.html,suggest,suggest,bangkok
+en,what to try in Ho Chi Minh City,55,en/guide/ho_chi_minh.html,what to try in {city},base,ho_chi_minh
+en,where to eat in bangkok airport,55,en/guide/bangkok.html,suggest,suggest,bangkok
+en,where to eat in bangkok chinatown,55,en/guide/bangkok.html,suggest,suggest,bangkok
+en,where to eat in bangkok thailand,55,en/guide/bangkok.html,suggest,suggest,bangkok
+en,where to eat in bangkok vegetarian,55,en/guide/bangkok.html,suggest,suggest,bangkok
+en,where to eat in sukhumvit bangkok,55,en/guide/bangkok.html,suggest,suggest,bangkok
+ru,где поесть в нячанге вкусно отзывы,55,ru/guide/nha_trang.html,suggest,suggest,nha_trang
+ru,где поесть морепродукты в нячанге недорого,55,ru/guide/nha_trang.html,suggest,suggest,nha_trang
+ru,что попробовать в дананге из еды,55,ru/guide/da_nang.html,suggest,suggest,da_nang
+ru,что попробовать в нячанге из еды,55,ru/guide/nha_trang.html,suggest,suggest,nha_trang
+ru,что попробовать из еды в нячанге,55,ru/guide/nha_trang.html,suggest,suggest,nha_trang
+en,best places to eat in da lat,54,en/guide/da_lat.html,suggest,suggest,da_lat
+en,best places to eat in da nang,54,en/guide/da_nang.html,suggest,suggest,da_nang
+en,best restaurants in hanoi vietnam,54,en/guide/hanoi.html,suggest,suggest,hanoi
+en,best vietnamese restaurant in hanoi,54,en/guide/hanoi.html,suggest,suggest,hanoi
+en,local food you must try in da lat,54,en/guide/da_lat.html,suggest,suggest,da_lat
+en,restaurants near theater latte da,54,en/guide/da_lat.html,suggest,suggest,da_lat
+en,restaurants near theatre latte da,54,en/guide/da_lat.html,suggest,suggest,da_lat
+en,what to eat in da lat vietnam,54,en/guide/da_lat.html,suggest,suggest,da_lat
+en,what to eat in da nang vietnam,54,en/guide/da_nang.html,suggest,suggest,da_nang
+en,what to eat in ho chi minh city,54,en/guide/ho_chi_minh.html,suggest,suggest,ho_chi_minh
+en,where to eat at night in da nang,54,en/guide/da_nang.html,suggest,suggest,da_nang
+en,where to eat in da lat vietnam,54,en/guide/da_lat.html,suggest,suggest,da_lat
+en,where to eat in da nang near me,54,en/guide/da_nang.html,suggest,suggest,da_nang
+en,where to eat in da nang reddit,54,en/guide/da_nang.html,suggest,suggest,da_nang
+ru,где поесть в нячанге морепродукты,54,ru/guide/nha_trang.html,suggest,suggest,nha_trang
+ru,где поесть морепродукты в бангкоке,54,ru/guide/bangkok.html,suggest,suggest,bangkok
+ru,где поесть морепродукты в дананге,54,ru/guide/da_nang.html,suggest,suggest,da_nang
+ru,что вкусного попробовать в нячанге,54,ru/guide/nha_trang.html,suggest,suggest,nha_trang
+en,best food in bangkok near me,53,en/guide/bangkok.html,suggest,suggest,bangkok
+en,best food in da lat reddit,53,en/guide/da_lat.html,suggest,suggest,da_lat
+en,best food in da lat vietnam,53,en/guide/da_lat.html,suggest,suggest,da_lat
+en,best food in da nang airport,53,en/guide/da_nang.html,suggest,suggest,da_nang
+en,best food in da nang vietnam,53,en/guide/da_nang.html,suggest,suggest,da_nang
+en,best food in hanoi old quarter,53,en/guide/hanoi.html,suggest,suggest,hanoi
+en,best food in hanoi within 400m,53,en/guide/hanoi.html,suggest,suggest,hanoi
+en,best food in nha trang reddit,53,en/guide/nha_trang.html,suggest,suggest,nha_trang
+en,best food in nha trang vietnam,53,en/guide/nha_trang.html,suggest,suggest,nha_trang
+en,best food in the latin quarter,53,en/guide/da_lat.html,suggest,suggest,da_lat
+en,best mexican food in da nang,53,en/guide/da_nang.html,suggest,suggest,da_nang
+en,best places to eat in bangkok,53,en/guide/bangkok.html,suggest,suggest,bangkok
+en,places to eat in da nang,53,en/guide/da_nang.html,suggest,suggest,da_nang
+en,what food is nha trang known for,53,en/guide/nha_trang.html,suggest,suggest,nha_trang
+en,what to try in Bangkok,53,en/guide/bangkok.html,what to try in {city},base,bangkok
+en,what to try in bangkok food,53,en/guide/bangkok.html,suggest,suggest,bangkok
+en,where to eat dinner in bangkok,53,en/guide/bangkok.html,suggest,suggest,bangkok
+en,where to eat in bangkok halal,53,en/guide/bangkok.html,suggest,suggest,bangkok
+en,where to eat in bangkok malls,53,en/guide/bangkok.html,suggest,suggest,bangkok
+en,where to eat in bangkok reddit,53,en/guide/bangkok.html,suggest,suggest,bangkok
+en,where to eat in hanoi airport,53,en/guide/hanoi.html,suggest,suggest,hanoi
+en,where to eat in hanoi michelin,53,en/guide/hanoi.html,suggest,suggest,hanoi
+en,where to eat in hanoi reddit,53,en/guide/hanoi.html,suggest,suggest,hanoi
+en,where to eat in hanoi vietnam,53,en/guide/hanoi.html,suggest,suggest,hanoi
+ru,где поесть в нячанге на карте,53,ru/guide/nha_trang.html,suggest,suggest,nha_trang
+ru,где поесть в нячанге с детьми,53,ru/guide/nha_trang.html,suggest,suggest,nha_trang
+ru,где поесть том ям в бангкоке,53,ru/guide/bangkok.html,suggest,suggest,bangkok
+ru,где поесть фо бо в ханое,53,ru/guide/hanoi.html,suggest,suggest,hanoi
+ru,где поесть фо бо в хошимине,53,ru/guide/ho_chi_minh.html,suggest,suggest,ho_chi_minh
+en,best cheap food in bangkok,52,en/guide/bangkok.html,suggest,suggest,bangkok
+en,best dinner in da lat,52,en/guide/da_lat.html,suggest,suggest,da_lat
+en,best food in bangkok 2025,52,en/guide/bangkok.html,suggest,suggest,bangkok
+en,best food in bangkok airport,52,en/guide/bangkok.html,suggest,suggest,bangkok
+en,best food in bangkok chinatown,52,en/guide/bangkok.html,suggest,suggest,bangkok
+en,best food in bangkok halal,52,en/guide/bangkok.html,suggest,suggest,bangkok
+en,best food in bangkok michelin,52,en/guide/bangkok.html,suggest,suggest,bangkok
+en,best food in bangkok reddit,52,en/guide/bangkok.html,suggest,suggest,bangkok
+en,best food in bangkok sukhumvit,52,en/guide/bangkok.html,suggest,suggest,bangkok
+en,best food in bangkok thailand,52,en/guide/bangkok.html,suggest,suggest,bangkok
+en,best food in hanoi airport,52,en/guide/hanoi.html,suggest,suggest,hanoi
+en,best food in hanoi michelin,52,en/guide/hanoi.html,suggest,suggest,hanoi
+en,best food in hanoi vietnam,52,en/guide/hanoi.html,suggest,suggest,hanoi
+en,best food markets in bangkok,52,en/guide/bangkok.html,suggest,suggest,bangkok
+en,best indian food in bangkok,52,en/guide/bangkok.html,suggest,suggest,bangkok
+en,best restaurants in da lat,52,en/guide/da_lat.html,suggest,suggest,da_lat
+en,best restaurants in da nang,52,en/guide/da_nang.html,suggest,suggest,da_nang
+en,best restaurants in nha trang,52,en/guide/nha_trang.html,suggest,suggest,nha_trang
+en,best street food in bangkok,52,en/guide/bangkok.html,suggest,suggest,bangkok
+en,best street food in hanoi,52,en/guide/hanoi.html,suggest,suggest,hanoi
+en,best thai food in bangkok,52,en/guide/bangkok.html,suggest,suggest,bangkok
+en,da nang must try restaurant,52,en/guide/da_nang.html,suggest,suggest,da_nang
+en,famous food in da lat,52,en/guide/da_lat.html,suggest,suggest,da_lat
+en,famous food in da nang,52,en/guide/da_nang.html,suggest,suggest,da_nang
+en,famous food in nha trang,52,en/guide/nha_trang.html,suggest,suggest,nha_trang
+en,what to eat in bangkok,52,en/guide/bangkok.html,suggest,suggest,bangkok
+en,what to eat with latuda,52,en/guide/da_lat.html,suggest,suggest,da_lat
+en,where to eat in Phan Rang - Thap Cham,52,en/guide/phan_rang.html,where to eat in {city},base,phan_rang
+ru,где вкусно поесть в бангкоке,52,ru/guide/bangkok.html,suggest,suggest,bangkok
+ru,где вкусно поесть в далате,52,ru/guide/da_lat.html,suggest,suggest,da_lat
+ru,где вкусно поесть в дананге,52,ru/guide/da_nang.html,suggest,suggest,da_nang
+ru,где вкусно поесть в ханое,52,ru/guide/hanoi.html,suggest,suggest,hanoi
+ru,где вкусно поесть в хошимине,52,ru/guide/ho_chi_minh.html,suggest,suggest,ho_chi_minh
+ru,где вкусно покушать в дананге,52,ru/guide/da_nang.html,suggest,suggest,da_nang
+ru,где недорого поесть в бангкоке,52,ru/guide/bangkok.html,suggest,suggest,bangkok
+ru,где недорого поесть в дананге,52,ru/guide/da_nang.html,suggest,suggest,da_nang
+ru,где недорого поесть в хошимине,52,ru/guide/ho_chi_minh.html,suggest,suggest,ho_chi_minh
+ru,где поесть в бангкоке ночью,52,ru/guide/bangkok.html,suggest,suggest,bangkok
+ru,где поесть в нячанге 2026,52,ru/guide/nha_trang.html,suggest,suggest,nha_trang
+ru,где поесть в нячанге вкусно,52,ru/guide/nha_trang.html,suggest,suggest,nha_trang
+ru,где поесть в нячанге недорого,52,ru/guide/nha_trang.html,suggest,suggest,nha_trang
+ru,где поесть в нячанге ночью,52,ru/guide/nha_trang.html,suggest,suggest,nha_trang
+ru,где поесть крокодила в дананге,52,ru/guide/da_nang.html,suggest,suggest,da_nang
+ru,где поесть крокодила в нячанге,52,ru/guide/nha_trang.html,suggest,suggest,nha_trang
+ru,где поесть лобстера в бангкоке,52,ru/guide/bangkok.html,suggest,suggest,bangkok
+ru,где поесть лобстера в дананге,52,ru/guide/da_nang.html,suggest,suggest,da_nang
+ru,где поесть лобстера в нячанге,52,ru/guide/nha_trang.html,suggest,suggest,nha_trang
+ru,где поесть роллы в дананге,52,ru/guide/da_nang.html,suggest,suggest,da_nang
+ru,где поесть роллы в нячанге,52,ru/guide/nha_trang.html,suggest,suggest,nha_trang
+ru,где поесть стейки в дананге,52,ru/guide/da_nang.html,suggest,suggest,da_nang
+ru,где поесть суши в бангкоке,52,ru/guide/bangkok.html,suggest,suggest,bangkok
+ru,где поесть суши в дананге,52,ru/guide/da_nang.html,suggest,suggest,da_nang
+ru,где поесть шашлык в дананге,52,ru/guide/da_nang.html,suggest,suggest,da_nang
+ru,еда в нячанге что попробовать,52,ru/guide/nha_trang.html,suggest,suggest,nha_trang
+ru,что вкусного поесть в нячанге,52,ru/guide/nha_trang.html,suggest,suggest,nha_trang
+ru,что можно поесть в нячанге,52,ru/guide/nha_trang.html,suggest,suggest,nha_trang
+ru,что попробовать в Бангкоке,52,ru/guide/bangkok.html,что попробовать в {city},base,bangkok
+ru,что попробовать в Далате,52,ru/guide/da_lat.html,что попробовать в {city},base,da_lat
+ru,что попробовать в Дананге,52,ru/guide/da_nang.html,что попробовать в {city},base,da_nang
+ru,что попробовать в Нячанге,52,ru/guide/nha_trang.html,что попробовать в {city},base,nha_trang
+ru,что попробовать в Фанранге,52,ru/guide/phan_rang.html,что попробовать в {city},base,phan_rang
+ru,что попробовать в Ханое,52,ru/guide/hanoi.html,что попробовать в {city},base,hanoi
+ru,что попробовать в Хошимине,52,ru/guide/ho_chi_minh.html,что попробовать в {city},base,ho_chi_minh
+en,bangkok food must try,51,en/guide/bangkok.html,suggest,suggest,bangkok
+en,best pho in ho chi minh city,51,en/guide/ho_chi_minh.html,suggest,suggest,ho_chi_minh
+en,best seafood da nang,51,en/guide/da_nang.html,suggest,suggest,da_nang
+en,da lat new restaurant,51,en/guide/da_lat.html,suggest,suggest,da_lat
+en,latuda eat with food,51,en/guide/da_lat.html,suggest,suggest,da_lat
+en,nha trang restaurant menu,51,en/guide/nha_trang.html,suggest,suggest,nha_trang
+en,nha trang vietnam food,51,en/guide/nha_trang.html,suggest,suggest,nha_trang
+en,what to try in Da Lat,51,en/guide/da_lat.html,what to try in {city},base,da_lat
+en,what to try in Da Nang,51,en/guide/da_nang.html,what to try in {city},base,da_nang
+en,what to try in Nha Trang,51,en/guide/nha_trang.html,what to try in {city},base,nha_trang
+en,where to eat in Ho Chi Minh City,51,en/guide/ho_chi_minh.html,where to eat in {city},base,ho_chi_minh
+en,where to eat in da nang beach,51,en/guide/da_nang.html,suggest,suggest,da_nang
+en,where to eat in hanoi near me,51,en/guide/hanoi.html,suggest,suggest,hanoi
+en,where to eat in hanoi old town,51,en/guide/hanoi.html,suggest,suggest,hanoi
+ru,что поесть в бангкоке,51,ru/guide/bangkok.html,suggest,suggest,bangkok
+ru,что поесть в дананге,51,ru/guide/da_nang.html,suggest,suggest,da_nang
+ru,что поесть в нячанге,51,ru/guide/nha_trang.html,suggest,suggest,nha_trang
+ru,что поесть в ханое,51,ru/guide/hanoi.html,suggest,suggest,hanoi
+en,best food in da nang city,50,en/guide/da_nang.html,suggest,suggest,da_nang
+en,best food in hanoi near me,50,en/guide/hanoi.html,suggest,suggest,hanoi
+en,best food in hanoi old town,50,en/guide/hanoi.html,suggest,suggest,hanoi
+en,eat in bangkok,50,en/guide/bangkok.html,suggest,suggest,bangkok
+en,foods to try in da nang,50,en/guide/da_nang.html,suggest,suggest,da_nang
+en,what to eat in da lat,50,en/guide/da_lat.html,suggest,suggest,da_lat
+en,what to eat in da nang,50,en/guide/da_nang.html,suggest,suggest,da_nang
+en,what to eat in nha trang,50,en/guide/nha_trang.html,suggest,suggest,nha_trang
+en,what to try in Hanoi,50,en/guide/hanoi.html,what to try in {city},base,hanoi
+en,best cheap eats da nang,49,en/guide/da_nang.html,suggest,suggest,da_nang
+en,best food in Phan Rang - Thap Cham,49,en/guide/phan_rang.html,best food in {city},base,phan_rang
+en,best food tour in hanoi,49,en/guide/hanoi.html,suggest,suggest,hanoi
+en,best lunch in da nang,49,en/guide/da_nang.html,suggest,suggest,da_nang
+en,food to try in hanoi,49,en/guide/hanoi.html,suggest,suggest,hanoi
+en,good food in nha trang,49,en/guide/nha_trang.html,suggest,suggest,nha_trang
+en,ho chi minh city food,49,en/guide/ho_chi_minh.html,suggest,suggest,ho_chi_minh
+en,must eat in nha trang,49,en/guide/nha_trang.html,suggest,suggest,nha_trang
+en,what to eat in hanoi,49,en/guide/hanoi.html,suggest,suggest,hanoi
+en,where to eat in Bangkok,49,en/guide/bangkok.html,where to eat in {city},base,bangkok
+zh,河内美食 món ngon hà nội,49,zh/guide/hanoi.html,suggest,suggest,hanoi
+en,best food in dalat,48,en/guide/da_lat.html,suggest,suggest,da_lat
+en,best food nha trang,48,en/guide/nha_trang.html,suggest,suggest,nha_trang
+en,da nang must eat,48,en/guide/da_nang.html,suggest,suggest,da_nang
+en,where to eat in da nang airport,48,en/guide/da_lat.html,suggest,suggest,da_lat
+ru,где поесть в Бангкоке,48,ru/guide/bangkok.html,где поесть в {city},base,bangkok
+ru,где поесть в Далате,48,ru/guide/da_lat.html,где поесть в {city},base,da_lat
+ru,где поесть в Дананге,48,ru/guide/da_nang.html,где поесть в {city},base,da_nang
+ru,где поесть в Нячанге,48,ru/guide/nha_trang.html,где поесть в {city},base,nha_trang
+ru,где поесть в Фанранге,48,ru/guide/phan_rang.html,где поесть в {city},base,phan_rang
+ru,где поесть в Ханое,48,ru/guide/hanoi.html,где поесть в {city},base,hanoi
+ru,где поесть в Хошимине,48,ru/guide/ho_chi_minh.html,где поесть в {city},base,ho_chi_minh
+en,best restaurants in ho chi minh,47,en/guide/ho_chi_minh.html,suggest,suggest,ho_chi_minh
+en,where to eat in Da Lat,47,en/guide/da_lat.html,where to eat in {city},base,da_lat
+en,where to eat in Da Nang,47,en/guide/da_nang.html,where to eat in {city},base,da_nang
+en,where to eat in Nha Trang,47,en/guide/nha_trang.html,where to eat in {city},base,nha_trang
+zh,河内小吃 花坛越南美食 相片,47,zh/guide/hanoi.html,suggest,suggest,hanoi
+en,best food in Bangkok,46,en/guide/bangkok.html,best food in {city},base,bangkok
+en,best food in Ho Chi Minh City,46,en/guide/ho_chi_minh.html,best food in {city},base,ho_chi_minh
+en,best places to eat ho chi minh,46,en/guide/ho_chi_minh.html,suggest,suggest,ho_chi_minh
+en,street food in Phan Rang - Thap Cham,46,en/guide/phan_rang.html,street food in {city},base,phan_rang
+en,where to eat in Hanoi,46,en/guide/hanoi.html,where to eat in {city},base,hanoi
+ru,лучшая еда в Бангкоке,46,ru/guide/bangkok.html,лучшая еда в {city},base,bangkok
+ru,лучшая еда в Далате,46,ru/guide/da_lat.html,лучшая еда в {city},base,da_lat
+ru,лучшая еда в Дананге,46,ru/guide/da_nang.html,лучшая еда в {city},base,da_nang
+ru,лучшая еда в Нячанге,46,ru/guide/nha_trang.html,лучшая еда в {city},base,nha_trang
+ru,лучшая еда в Фанранге,46,ru/guide/phan_rang.html,лучшая еда в {city},base,phan_rang
+ru,лучшая еда в Ханое,46,ru/guide/hanoi.html,лучшая еда в {city},base,hanoi
+ru,лучшая еда в Хошимине,46,ru/guide/ho_chi_minh.html,лучшая еда в {city},base,ho_chi_minh
+zh,大叻必吃,46,zh/guide/da_lat.html,{city}必吃,base,da_lat
+zh,大叻美食 評分最高,46,zh/guide/da_lat.html,suggest,suggest,da_lat
+zh,大叻美食 评分最高,46,zh/guide/da_lat.html,suggest,suggest,da_lat
+zh,岘港必吃,46,zh/guide/da_nang.html,{city}必吃,base,da_nang
+zh,岘港美食 2025,46,zh/guide/da_nang.html,suggest,suggest,da_nang
+zh,岘港美食 lihkg,46,zh/guide/da_nang.html,suggest,suggest,da_nang
+zh,曼谷小吃 美食,46,zh/guide/bangkok.html,suggest,suggest,bangkok
+zh,曼谷必吃,46,zh/guide/bangkok.html,{city}必吃,base,bangkok
+zh,河内小吃 寿丰,46,zh/guide/hanoi.html,suggest,suggest,hanoi
+zh,河内小吃 花坛,46,zh/guide/hanoi.html,suggest,suggest,hanoi
+zh,河内小吃 花坛越南美食,46,zh/guide/hanoi.html,suggest,suggest,hanoi
+zh,河内小吃 花坛越南美食的图片,46,zh/guide/hanoi.html,suggest,suggest,hanoi
+zh,河内小吃 花坛越南美食的菜单,46,zh/guide/hanoi.html,suggest,suggest,hanoi
+zh,河内小吃 花坛越南美食的评论,46,zh/guide/hanoi.html,suggest,suggest,hanoi
+zh,河内必吃,46,zh/guide/hanoi.html,{city}必吃,base,hanoi
+zh,河内必吃 ptt,46,zh/guide/hanoi.html,suggest,suggest,hanoi
+zh,河内必吃 餐厅,46,zh/guide/hanoi.html,suggest,suggest,hanoi
+zh,河内美食bun mi,46,zh/guide/hanoi.html,suggest,suggest,hanoi
+zh,潘朗必吃,46,zh/guide/phan_rang.html,{city}必吃,base,phan_rang
+zh,熊大上菜 曼谷小吃,46,zh/guide/bangkok.html,suggest,suggest,bangkok
+zh,胡志明市必吃,46,zh/guide/ho_chi_minh.html,{city}必吃,base,ho_chi_minh
+zh,胡志明市美食 法國菜,46,zh/guide/ho_chi_minh.html,suggest,suggest,ho_chi_minh
+zh,胡志明市美食 評分最高,46,zh/guide/ho_chi_minh.html,suggest,suggest,ho_chi_minh
+zh,胡志明市美食 评分最高,46,zh/guide/ho_chi_minh.html,suggest,suggest,ho_chi_minh
+zh,芽庄必吃,46,zh/guide/nha_trang.html,{city}必吃,base,nha_trang
+en,best restaurant in ho chi minh,45,en/guide/ho_chi_minh.html,suggest,suggest,ho_chi_minh
+en,street food in Ho Chi Minh City,45,en/guide/ho_chi_minh.html,street food in {city},base,ho_chi_minh
+en,top restaurants in ho chi minh,45,en/guide/ho_chi_minh.html,suggest,suggest,ho_chi_minh
+en,where to eat in dalton ga,45,en/guide/da_lat.html,suggest,suggest,da_lat
+en,where to eat in dalton ma,45,en/guide/da_lat.html,suggest,suggest,da_lat
+en,where to eat in hanover nh,45,en/guide/hanoi.html,suggest,suggest,hanoi
+en,where to eat in hanover pa,45,en/guide/hanoi.html,suggest,suggest,hanoi
+zh,大叻必吃美食,45,zh/guide/da_lat.html,suggest,suggest,da_lat
+zh,大叻必吃美食有哪些,45,zh/guide/da_lat.html,suggest,suggest,da_lat
+zh,大叻必吃餐厅,45,zh/guide/da_lat.html,suggest,suggest,da_lat
+zh,大叻必吃餐廳,45,zh/guide/da_lat.html,suggest,suggest,da_lat
+zh,大叻美食值得去吃吗,45,zh/guide/da_lat.html,suggest,suggest,da_lat
+zh,大叻美食推荐,45,zh/guide/da_lat.html,suggest,suggest,da_lat
+zh,大叻美食推薦,45,zh/guide/da_lat.html,suggest,suggest,da_lat
+zh,大叻美食餐厅推荐,45,zh/guide/da_lat.html,suggest,suggest,da_lat
+zh,岘港小吃,45,zh/guide/da_nang.html,suggest,suggest,da_nang
+zh,岘港小吃哪里最多,45,zh/guide/da_nang.html,suggest,suggest,da_nang
+zh,岘港必吃十大美食,45,zh/guide/da_nang.html,suggest,suggest,da_nang
+zh,岘港必吃小吃,45,zh/guide/da_nang.html,suggest,suggest,da_nang
+zh,岘港必吃必买,45,zh/guide/da_nang.html,suggest,suggest,da_nang
+zh,岘港必吃河粉,45,zh/guide/da_nang.html,suggest,suggest,da_nang
+zh,岘港必吃法国面包,45,zh/guide/da_nang.html,suggest,suggest,da_nang
+zh,岘港必吃海鲜,45,zh/guide/da_nang.html,suggest,suggest,da_nang
+zh,岘港必吃海鲜餐厅,45,zh/guide/da_nang.html,suggest,suggest,da_nang
+zh,岘港必吃甜点,45,zh/guide/da_nang.html,suggest,suggest,da_nang
+zh,岘港必吃的三个馆子,45,zh/guide/da_nang.html,suggest,suggest,da_nang
+zh,岘港必吃的餐厅推荐,45,zh/guide/da_nang.html,suggest,suggest,da_nang
+zh,岘港必吃美食推荐,45,zh/guide/da_nang.html,suggest,suggest,da_nang
+zh,岘港必吃美食有哪些,45,zh/guide/da_nang.html,suggest,suggest,da_nang
+zh,岘港美食2026,45,zh/guide/da_nang.html,suggest,suggest,da_nang
+zh,岘港美食dcard,45,zh/guide/da_nang.html,suggest,suggest,da_nang
+zh,岘港美食全攻略,45,zh/guide/da_nang.html,suggest,suggest,da_nang
+zh,岘港美食地图,45,zh/guide/da_nang.html,suggest,suggest,da_nang
+zh,岘港美食推介,45,zh/guide/da_nang.html,suggest,suggest,da_nang
+zh,岘港美食推荐,45,zh/guide/da_nang.html,suggest,suggest,da_nang
+zh,岘港美食推荐海鲜,45,zh/guide/da_nang.html,suggest,suggest,da_nang
+zh,岘港美食推薦,45,zh/guide/da_nang.html,suggest,suggest,da_nang
+zh,岘港美食攻略,45,zh/guide/da_nang.html,suggest,suggest,da_nang
+zh,岘港美食肉骨头推荐店,45,zh/guide/da_nang.html,suggest,suggest,da_nang
+zh,岘港美食评分最高,45,zh/guide/da_nang.html,suggest,suggest,da_nang
+zh,岘港美食餐厅,45,zh/guide/da_nang.html,suggest,suggest,da_nang
+zh,岘港美食餐厅推荐,45,zh/guide/da_nang.html,suggest,suggest,da_nang
+zh,曼谷小吃,45,zh/guide/bangkok.html,suggest,suggest,bangkok
+zh,曼谷小吃一条街在哪里,45,zh/guide/bangkok.html,suggest,suggest,bangkok
+zh,曼谷小吃店,45,zh/guide/bangkok.html,suggest,suggest,bangkok
+zh,曼谷小吃推荐,45,zh/guide/bangkok.html,suggest,suggest,bangkok
+zh,曼谷小吃推薦,45,zh/guide/bangkok.html,suggest,suggest,bangkok
+zh,曼谷小吃最多的地方,45,zh/guide/bangkok.html,suggest,suggest,bangkok
+zh,曼谷小吃最好吃的夜市,45,zh/guide/bangkok.html,suggest,suggest,bangkok
+zh,曼谷小吃游戏,45,zh/guide/bangkok.html,suggest,suggest,bangkok
+zh,曼谷小吃特色美食,45,zh/guide/bangkok.html,suggest,suggest,bangkok
+zh,曼谷小吃英语文章,45,zh/guide/bangkok.html,suggest,suggest,bangkok
+zh,曼谷小吃街,45,zh/guide/bangkok.html,suggest,suggest,bangkok
+zh,曼谷小吃街哪里最热闹,45,zh/guide/bangkok.html,suggest,suggest,bangkok
+zh,曼谷小吃街在哪里,45,zh/guide/bangkok.html,suggest,suggest,bangkok
+zh,曼谷必吃2026,45,zh/guide/bangkok.html,suggest,suggest,bangkok
+zh,曼谷必吃ptt,45,zh/guide/bangkok.html,suggest,suggest,bangkok
+zh,曼谷必吃十大食物排名,45,zh/guide/bangkok.html,suggest,suggest,bangkok
+zh,曼谷必吃十大餐馆,45,zh/guide/bangkok.html,suggest,suggest,bangkok
+zh,曼谷必吃十大馆子,45,zh/guide/bangkok.html,suggest,suggest,bangkok
+zh,曼谷必吃小吃,45,zh/guide/bangkok.html,suggest,suggest,bangkok
+zh,曼谷必吃小吃清单,45,zh/guide/bangkok.html,suggest,suggest,bangkok
+zh,曼谷必吃打抛猪,45,zh/guide/bangkok.html,suggest,suggest,bangkok
+zh,曼谷必吃打拋豬,45,zh/guide/bangkok.html,suggest,suggest,bangkok
+zh,曼谷必吃早餐,45,zh/guide/bangkok.html,suggest,suggest,bangkok
+zh,曼谷必吃炸鸡,45,zh/guide/bangkok.html,suggest,suggest,bangkok
+zh,曼谷必吃米其林,45,zh/guide/bangkok.html,suggest,suggest,bangkok
+zh,曼谷必吃美食,45,zh/guide/bangkok.html,suggest,suggest,bangkok
+zh,曼谷必吃美食推荐,45,zh/guide/bangkok.html,suggest,suggest,bangkok
+zh,曼谷必吃美食有哪些,45,zh/guide/bangkok.html,suggest,suggest,bangkok
+zh,曼谷必吃美食清单,45,zh/guide/bangkok.html,suggest,suggest,bangkok
+zh,曼谷必吃肉骨茶,45,zh/guide/bangkok.html,suggest,suggest,bangkok
+zh,曼谷必吃自助餐,45,zh/guide/bangkok.html,suggest,suggest,bangkok
+zh,曼谷必吃餐厅,45,zh/guide/bangkok.html,suggest,suggest,bangkok
+zh,曼谷必吃餐厅TOP10,45,zh/guide/bangkok.html,suggest,suggest,bangkok
+zh,曼谷必吃餐廳,45,zh/guide/bangkok.html,suggest,suggest,bangkok
+zh,曼谷美食2025,45,zh/guide/bangkok.html,suggest,suggest,bangkok
+zh,曼谷美食2026,45,zh/guide/bangkok.html,suggest,suggest,bangkok
+zh,曼谷美食dcard,45,zh/guide/bangkok.html,suggest,suggest,bangkok
+zh,曼谷美食一条街,45,zh/guide/bangkok.html,suggest,suggest,bangkok
+zh,曼谷美食图片,45,zh/guide/bangkok.html,suggest,suggest,bangkok
+zh,曼谷美食地圖,45,zh/guide/bangkok.html,suggest,suggest,bangkok
+zh,曼谷美食夜市,45,zh/guide/bangkok.html,suggest,suggest,bangkok
+zh,曼谷美食巴士,45,zh/guide/bangkok.html,suggest,suggest,bangkok
+zh,曼谷美食必吃,45,zh/guide/bangkok.html,suggest,suggest,bangkok
+zh,曼谷美食推介,45,zh/guide/bangkok.html,suggest,suggest,bangkok
+zh,曼谷美食推介2026,45,zh/guide/bangkok.html,suggest,suggest,bangkok
+zh,曼谷美食推薦,45,zh/guide/bangkok.html,suggest,suggest,bangkok
+zh,曼谷美食攻略,45,zh/guide/bangkok.html,suggest,suggest,bangkok
+zh,曼谷美食攻略必吃餐厅,45,zh/guide/bangkok.html,suggest,suggest,bangkok
+zh,曼谷美食有哪些,45,zh/guide/bangkok.html,suggest,suggest,bangkok
+zh,曼谷美食清迈美食,45,zh/guide/bangkok.html,suggest,suggest,bangkok
+zh,曼谷美食街,45,zh/guide/bangkok.html,suggest,suggest,bangkok
+zh,曼谷美食街在什么地方,45,zh/guide/bangkok.html,suggest,suggest,bangkok
+zh,曼谷美食觀光巴士,45,zh/guide/bangkok.html,suggest,suggest,bangkok
+zh,曼谷美食观光巴士,45,zh/guide/bangkok.html,suggest,suggest,bangkok
+zh,曼谷美食视频,45,zh/guide/bangkok.html,suggest,suggest,bangkok
+zh,曼谷美食餐厅,45,zh/guide/bangkok.html,suggest,suggest,bangkok
+zh,河内小吃,45,zh/guide/hanoi.html,suggest,suggest,hanoi
+zh,河内小吃推荐,45,zh/guide/hanoi.html,suggest,suggest,hanoi
+zh,河内小吃礼物,45,zh/guide/hanoi.html,suggest,suggest,hanoi
+zh,河内小吃街,45,zh/guide/hanoi.html,suggest,suggest,hanoi
+zh,河内小吃街最出名的三个地方,45,zh/guide/hanoi.html,suggest,suggest,hanoi
+zh,河内必吃十大小吃,45,zh/guide/hanoi.html,suggest,suggest,hanoi
+zh,河内必吃十大美食,45,zh/guide/hanoi.html,suggest,suggest,hanoi
+zh,河内必吃十大自助餐厅,45,zh/guide/hanoi.html,suggest,suggest,hanoi
+zh,河内必吃十大餐馆,45,zh/guide/hanoi.html,suggest,suggest,hanoi
+zh,河内必吃十大馆子,45,zh/guide/hanoi.html,suggest,suggest,hanoi
+zh,河内必吃小吃,45,zh/guide/hanoi.html,suggest,suggest,hanoi
+zh,河内必吃早餐,45,zh/guide/hanoi.html,suggest,suggest,hanoi
+zh,河内必吃榜第一名,45,zh/guide/hanoi.html,suggest,suggest,hanoi
+zh,河内必吃河粉,45,zh/guide/hanoi.html,suggest,suggest,hanoi
+zh,河内必吃法国面包,45,zh/guide/hanoi.html,suggest,suggest,hanoi
+zh,河内必吃海鲜,45,zh/guide/hanoi.html,suggest,suggest,hanoi
+zh,河内必吃的10种越南美食,45,zh/guide/hanoi.html,suggest,suggest,hanoi
+zh,河内必吃美食,45,zh/guide/hanoi.html,suggest,suggest,hanoi
+zh,河内必吃美食推荐,45,zh/guide/hanoi.html,suggest,suggest,hanoi
+zh,河内必吃美食有哪些,45,zh/guide/hanoi.html,suggest,suggest,hanoi
+zh,河内必吃餐厅前十名,45,zh/guide/hanoi.html,suggest,suggest,hanoi
+zh,河内美食dcard,45,zh/guide/hanoi.html,suggest,suggest,hanoi
+zh,河内美食图片,45,zh/guide/hanoi.html,suggest,suggest,hanoi
+zh,河内美食地图,45,zh/guide/hanoi.html,suggest,suggest,hanoi
+zh,河内美食成功店,45,zh/guide/hanoi.html,suggest,suggest,hanoi
+zh,河内美食排行榜前十名,45,zh/guide/hanoi.html,suggest,suggest,hanoi
+zh,河内美食推介,45,zh/guide/hanoi.html,suggest,suggest,hanoi
+zh,河内美食推荐,45,zh/guide/hanoi.html,suggest,suggest,hanoi
+zh,河内美食攻略,45,zh/guide/hanoi.html,suggest,suggest,hanoi
+zh,河内美食简短一句话,45,zh/guide/hanoi.html,suggest,suggest,hanoi
+zh,河内美食米其林,45,zh/guide/hanoi.html,suggest,suggest,hanoi
+zh,河内美食街,45,zh/guide/hanoi.html,suggest,suggest,hanoi
+zh,河内美食街在哪里,45,zh/guide/hanoi.html,suggest,suggest,hanoi
+zh,河内美食街在哪里最出名,45,zh/guide/hanoi.html,suggest,suggest,hanoi
+zh,河内美食餐厅,45,zh/guide/hanoi.html,suggest,suggest,hanoi
+zh,河内美食馆,45,zh/guide/hanoi.html,suggest,suggest,hanoi
+zh,胡志明市小吃,45,zh/guide/ho_chi_minh.html,suggest,suggest,ho_chi_minh
+zh,胡志明市小吃和特产,45,zh/guide/ho_chi_minh.html,suggest,suggest,ho_chi_minh
+zh,胡志明市小吃街,45,zh/guide/ho_chi_minh.html,suggest,suggest,ho_chi_minh
+zh,胡志明市必吃的10种美食,45,zh/guide/ho_chi_minh.html,suggest,suggest,ho_chi_minh
+zh,胡志明市必吃的10种越南美食,45,zh/guide/ho_chi_minh.html,suggest,suggest,ho_chi_minh
+zh,胡志明市必吃的10道美食,45,zh/guide/ho_chi_minh.html,suggest,suggest,ho_chi_minh
+zh,胡志明市必吃的10道越南菜,45,zh/guide/ho_chi_minh.html,suggest,suggest,ho_chi_minh
+zh,胡志明市必吃的越南美食,45,zh/guide/ho_chi_minh.html,suggest,suggest,ho_chi_minh
+zh,胡志明市必吃的越南美食有哪些,45,zh/guide/ho_chi_minh.html,suggest,suggest,ho_chi_minh
+zh,胡志明市必吃美食,45,zh/guide/ho_chi_minh.html,suggest,suggest,ho_chi_minh
+zh,胡志明市必吃美食有哪些,45,zh/guide/ho_chi_minh.html,suggest,suggest,ho_chi_minh
+zh,胡志明市必吃餐厅,45,zh/guide/ho_chi_minh.html,suggest,suggest,ho_chi_minh
+zh,胡志明市美食ngon,45,zh/guide/ho_chi_minh.html,suggest,suggest,ho_chi_minh
+zh,胡志明市美食价格区间及推荐搭配,45,zh/guide/ho_chi_minh.html,suggest,suggest,ho_chi_minh
+zh,胡志明市美食地图,45,zh/guide/ho_chi_minh.html,suggest,suggest,ho_chi_minh
+zh,胡志明市美食推荐,45,zh/guide/ho_chi_minh.html,suggest,suggest,ho_chi_minh
+zh,胡志明市美食推荐餐厅,45,zh/guide/ho_chi_minh.html,suggest,suggest,ho_chi_minh
+zh,胡志明市美食推薦,45,zh/guide/ho_chi_minh.html,suggest,suggest,ho_chi_minh
+zh,胡志明市美食攻略,45,zh/guide/ho_chi_minh.html,suggest,suggest,ho_chi_minh
+zh,胡志明市美食有哪些特色,45,zh/guide/ho_chi_minh.html,suggest,suggest,ho_chi_minh
+zh,胡志明市美食街在哪里最出名,45,zh/guide/ho_chi_minh.html,suggest,suggest,ho_chi_minh
+zh,胡志明市美食街推荐,45,zh/guide/ho_chi_minh.html,suggest,suggest,ho_chi_minh
+zh,胡志明市美食餐厅,45,zh/guide/ho_chi_minh.html,suggest,suggest,ho_chi_minh
+zh,芽庄小吃图片欣赏,45,zh/guide/nha_trang.html,suggest,suggest,nha_trang
+zh,芽庄必吃十大水果,45,zh/guide/nha_trang.html,suggest,suggest,nha_trang
+zh,芽庄必吃十大美食,45,zh/guide/nha_trang.html,suggest,suggest,nha_trang
+zh,芽庄必吃十大馆子,45,zh/guide/nha_trang.html,suggest,suggest,nha_trang
+zh,芽庄必吃的10种美食,45,zh/guide/nha_trang.html,suggest,suggest,nha_trang
+zh,芽庄必吃美食,45,zh/guide/nha_trang.html,suggest,suggest,nha_trang
+zh,芽庄必吃美食推荐,45,zh/guide/nha_trang.html,suggest,suggest,nha_trang
+zh,芽庄必吃美食有哪些,45,zh/guide/nha_trang.html,suggest,suggest,nha_trang
+zh,芽庄必吃美食清单,45,zh/guide/nha_trang.html,suggest,suggest,nha_trang
+zh,芽庄美食图片,45,zh/guide/nha_trang.html,suggest,suggest,nha_trang
+zh,芽庄美食图片大全,45,zh/guide/nha_trang.html,suggest,suggest,nha_trang
+zh,芽庄美食推荐,45,zh/guide/nha_trang.html,suggest,suggest,nha_trang
+zh,芽庄美食攻略,45,zh/guide/nha_trang.html,suggest,suggest,nha_trang
+zh,芽庄美食攻略及价格,45,zh/guide/nha_trang.html,suggest,suggest,nha_trang
+zh,芽庄美食攻略排名第一,45,zh/guide/nha_trang.html,suggest,suggest,nha_trang
+zh,芽庄美食文案,45,zh/guide/nha_trang.html,suggest,suggest,nha_trang
+zh,芽庄美食街,45,zh/guide/nha_trang.html,suggest,suggest,nha_trang
+zh,芽庄美食街在哪里最出名,45,zh/guide/nha_trang.html,suggest,suggest,nha_trang
+zh,芽庄美食评分最高,45,zh/guide/nha_trang.html,suggest,suggest,nha_trang
+zh,越南岘港必吃十大美食,45,zh/guide/da_nang.html,suggest,suggest,da_nang
+zh,越南岘港美食,45,zh/guide/da_nang.html,suggest,suggest,da_nang
+zh,越南芽庄美食,45,zh/guide/nha_trang.html,suggest,suggest,nha_trang
+en,best food in Da Lat,44,en/guide/da_lat.html,best food in {city},base,da_lat
+en,best food in Da Nang,44,en/guide/da_nang.html,best food in {city},base,da_nang
+en,best food in Nha Trang,44,en/guide/nha_trang.html,best food in {city},base,nha_trang
+en,best food in hanover pa,44,en/guide/hanoi.html,suggest,suggest,hanoi
+en,where to eat in topsham,44,en/guide/phan_rang.html,suggest,suggest,phan_rang
+ru,100 мест где поесть бангкок,44,ru/guide/bangkok.html,suggest,suggest,bangkok
+ru,сто мест где поесть бангкок,44,ru/guide/bangkok.html,suggest,suggest,bangkok
+en,best food in Hanoi,43,en/guide/hanoi.html,best food in {city},base,hanoi
+en,best food in hanover,43,en/guide/hanoi.html,suggest,suggest,hanoi
+en,telegram bot food order,43,en/index.html,suggest,suggest,
+en,telegram food bot reddit,43,en/index.html,suggest,suggest,
+en,telegram food delivery bot,43,en/index.html,suggest,suggest,
+en,telegram food bot,42,en/index.html,suggest,suggest,
+zh,大叻美食,42,zh/guide/da_lat.html,{city}美食,base,da_lat
+zh,岘港美食,42,zh/guide/da_nang.html,{city}美食,base,da_nang
+zh,曼谷美食,42,zh/guide/bangkok.html,{city}美食,base,bangkok
+zh,河内美食,42,zh/guide/hanoi.html,{city}美食,base,hanoi
+zh,潘朗美食,42,zh/guide/phan_rang.html,{city}美食,base,phan_rang
+zh,胡志明市美食,42,zh/guide/ho_chi_minh.html,{city}美食,base,ho_chi_minh
+zh,芽庄美食,42,zh/guide/nha_trang.html,{city}美食,base,nha_trang
+en,street food in Da Lat,41,en/guide/da_lat.html,street food in {city},base,da_lat
+en,street food in Da Nang,41,en/guide/da_nang.html,street food in {city},base,da_nang
+en,street food in Nha Trang,41,en/guide/nha_trang.html,street food in {city},base,nha_trang
+en,best food in dtla,40,en/guide/da_lat.html,suggest,suggest,da_lat
+en,ho chi minh food,40,en/guide/ho_chi_minh.html,suggest,suggest,ho_chi_minh
+en,street food in Bangkok,40,en/guide/bangkok.html,street food in {city},base,bangkok
+en,street food in Hanoi,40,en/guide/hanoi.html,street food in {city},base,hanoi
+ru,уличная еда в Бангкоке,40,ru/guide/bangkok.html,уличная еда в {city},base,bangkok
+ru,уличная еда в Далате,40,ru/guide/da_lat.html,уличная еда в {city},base,da_lat
+ru,уличная еда в Дананге,40,ru/guide/da_nang.html,уличная еда в {city},base,da_nang
+ru,уличная еда в Нячанге,40,ru/guide/nha_trang.html,уличная еда в {city},base,nha_trang
+ru,уличная еда в Фанранге,40,ru/guide/phan_rang.html,уличная еда в {city},base,phan_rang
+ru,уличная еда в Ханое,40,ru/guide/hanoi.html,уличная еда в {city},base,hanoi
+ru,уличная еда в Хошимине,40,ru/guide/ho_chi_minh.html,уличная еда в {city},base,ho_chi_minh
+zh,大叻最好吃的,40,zh/guide/da_lat.html,{city}最好吃的,base,da_lat
+zh,岘港最好吃的,40,zh/guide/da_nang.html,{city}最好吃的,base,da_nang
+zh,曼谷最好吃的,40,zh/guide/bangkok.html,{city}最好吃的,base,bangkok
+zh,河内最好吃的,40,zh/guide/hanoi.html,{city}最好吃的,base,hanoi
+zh,潘朗最好吃的,40,zh/guide/phan_rang.html,{city}最好吃的,base,phan_rang
+zh,胡志明市最好吃的,40,zh/guide/ho_chi_minh.html,{city}最好吃的,base,ho_chi_minh
+zh,芽庄最好吃的,40,zh/guide/nha_trang.html,{city}最好吃的,base,nha_trang
+en,restaurants in Phan Rang - Thap Cham,39,en/guide/phan_rang.html,restaurants in {city},base,phan_rang
+en,restaurants in Ho Chi Minh City,38,en/guide/ho_chi_minh.html,restaurants in {city},base,ho_chi_minh
+en,telegram bot find food near me,38,en/index.html,bot,base,
+zh,岘港 必吃餐厅,38,zh/guide/da_nang.html,suggest,suggest,da_nang
+zh,曼谷 必吃美食,38,zh/guide/bangkok.html,suggest,suggest,bangkok
+zh,胡志明市 美食推荐,38,zh/guide/ho_chi_minh.html,suggest,suggest,ho_chi_minh
+zh,芽庄 必吃,38,zh/guide/nha_trang.html,suggest,suggest,nha_trang
+zh,元朗必吃榜第一名,37,zh/guide/phan_rang.html,suggest,suggest,phan_rang
+zh,南朗必吃榜第一名,37,zh/guide/phan_rang.html,suggest,suggest,phan_rang
+zh,南朗美食,37,zh/guide/phan_rang.html,suggest,suggest,phan_rang
+zh,吃潘荔枝的好处,37,zh/guide/phan_rang.html,suggest,suggest,phan_rang
+zh,大叻哪里吃西餐,37,zh/guide/da_lat.html,suggest,suggest,da_lat
+zh,大叻夜市有什么好吃的,37,zh/guide/da_lat.html,suggest,suggest,da_lat
+zh,大叻夜市有什么必吃,37,zh/guide/da_lat.html,suggest,suggest,da_lat
+zh,大叻有什么好吃的,37,zh/guide/da_lat.html,suggest,suggest,da_lat
+zh,大叻越南风味餐厅,37,zh/guide/da_lat.html,suggest,suggest,da_lat
+zh,大朗十大必吃老字号,37,zh/guide/phan_rang.html,suggest,suggest,phan_rang
+zh,大朗美食,37,zh/guide/phan_rang.html,suggest,suggest,phan_rang
+zh,小吃小潘,37,zh/guide/phan_rang.html,suggest,suggest,phan_rang
+zh,小潘美食,37,zh/guide/phan_rang.html,suggest,suggest,phan_rang
+zh,岘港有什么必吃的,37,zh/guide/da_nang.html,suggest,suggest,da_nang
+zh,岘港有什么必吃美食,37,zh/guide/da_nang.html,suggest,suggest,da_nang
+zh,岘港特色美食,37,zh/guide/da_nang.html,suggest,suggest,da_nang
+zh,岢岚小吃一条街,37,zh/guide/phan_rang.html,suggest,suggest,phan_rang
+zh,朗县小吃,37,zh/guide/phan_rang.html,suggest,suggest,phan_rang
+zh,河内十大美食,37,zh/guide/hanoi.html,suggest,suggest,hanoi
+zh,河内十大美食餐厅,37,zh/guide/hanoi.html,suggest,suggest,hanoi
+zh,潘姥姥做美食公司食堂,37,zh/guide/phan_rang.html,suggest,suggest,phan_rang
+zh,潘姥姥美食,37,zh/guide/phan_rang.html,suggest,suggest,phan_rang
+zh,潘姥姥美食视频,37,zh/guide/phan_rang.html,suggest,suggest,phan_rang
+zh,潘帕斯蓝吃播,37,zh/guide/phan_rang.html,suggest,suggest,phan_rang
+zh,潘帕斯蓝吃播讲故事,37,zh/guide/phan_rang.html,suggest,suggest,phan_rang
+zh,潘然吃播,37,zh/guide/phan_rang.html,suggest,suggest,phan_rang
+zh,潘石榴吃了对身体有什么好处,37,zh/guide/phan_rang.html,suggest,suggest,phan_rang
+zh,潘石榴吃了有什么好处,37,zh/guide/phan_rang.html,suggest,suggest,phan_rang
+zh,潘龙菜尽量少吃的原因,37,zh/guide/phan_rang.html,suggest,suggest,phan_rang
+zh,胡志明市十大必吃美食,37,zh/guide/ho_chi_minh.html,suggest,suggest,ho_chi_minh
+zh,胡志明市十大美食,37,zh/guide/ho_chi_minh.html,suggest,suggest,ho_chi_minh
+zh,胡志明市夜市美食,37,zh/guide/ho_chi_minh.html,suggest,suggest,ho_chi_minh
+zh,胡志明市有什么必吃美食,37,zh/guide/ho_chi_minh.html,suggest,suggest,ho_chi_minh
+zh,胡志明市特色美食,37,zh/guide/ho_chi_minh.html,suggest,suggest,ho_chi_minh
+zh,芽庄10大自助餐厅,37,zh/guide/nha_trang.html,suggest,suggest,nha_trang
+zh,芽庄十大必吃美食,37,zh/guide/nha_trang.html,suggest,suggest,nha_trang
+zh,芽庄十大必吃餐馆,37,zh/guide/nha_trang.html,suggest,suggest,nha_trang
+zh,芽庄夜市必吃小吃,37,zh/guide/nha_trang.html,suggest,suggest,nha_trang
+zh,芽庄最好吃的十大美食,37,zh/guide/nha_trang.html,suggest,suggest,nha_trang
+zh,芽庄本地人必去十大餐厅,37,zh/guide/nha_trang.html,suggest,suggest,nha_trang
+zh,蓬朗老街必吃小吃,37,zh/guide/phan_rang.html,suggest,suggest,phan_rang
+en,cafes in Phan Rang - Thap Cham,36,en/guide/phan_rang.html,cafes in {city},base,phan_rang
+ru,бот где поесть рядом,36,ru/index.html,bot,base,
+en,cafes in Bangkok,35,en/guide/bangkok.html,cafes in {city},base,bangkok
+en,cafes in Ho Chi Minh City,35,en/guide/ho_chi_minh.html,cafes in {city},base,ho_chi_minh
+ru,кафе в Бангкоке,35,ru/guide/bangkok.html,кафе в {city},base,bangkok
+ru,кафе в Далате,35,ru/guide/da_lat.html,кафе в {city},base,da_lat
+ru,кафе в Дананге,35,ru/guide/da_nang.html,кафе в {city},base,da_nang
+ru,кафе в Нячанге,35,ru/guide/nha_trang.html,кафе в {city},base,nha_trang
+ru,кафе в Фанранге,35,ru/guide/phan_rang.html,кафе в {city},base,phan_rang
+ru,кафе в Хошимине,35,ru/guide/ho_chi_minh.html,кафе в {city},base,ho_chi_minh
+en,restaurants in Da Lat,34,en/guide/da_lat.html,restaurants in {city},base,da_lat
+en,restaurants in Da Nang,34,en/guide/da_nang.html,restaurants in {city},base,da_nang
+en,restaurants in Nha Trang,34,en/guide/nha_trang.html,restaurants in {city},base,nha_trang
+zh,大叻街头小吃,34,zh/guide/da_lat.html,{city}街头小吃,base,da_lat
+zh,岘港街头小吃,34,zh/guide/da_nang.html,{city}街头小吃,base,da_nang
+zh,曼谷街头小吃,34,zh/guide/bangkok.html,{city}街头小吃,base,bangkok
+zh,河内街头小吃,34,zh/guide/hanoi.html,{city}街头小吃,base,hanoi
+zh,潘朗街头小吃,34,zh/guide/phan_rang.html,{city}街头小吃,base,phan_rang
+zh,胡志明市街头小吃,34,zh/guide/ho_chi_minh.html,{city}街头小吃,base,ho_chi_minh
+zh,芽庄街头小吃,34,zh/guide/nha_trang.html,{city}街头小吃,base,nha_trang
+en,cafes in Da Lat,33,en/guide/da_lat.html,cafes in {city},base,da_lat
+en,cafes in Da Nang,33,en/guide/da_nang.html,cafes in {city},base,da_nang
+en,cafes in Nha Trang,33,en/guide/nha_trang.html,cafes in {city},base,nha_trang
+en,local food in Phan Rang - Thap Cham,33,en/guide/phan_rang.html,local food in {city},base,phan_rang
+en,restaurants in Bangkok,33,en/guide/bangkok.html,restaurants in {city},base,bangkok
+en,restaurants in Hanoi,33,en/guide/hanoi.html,restaurants in {city},base,hanoi
+ru,рестораны в Бангкоке,33,ru/guide/bangkok.html,рестораны в {city},base,bangkok
+ru,рестораны в Далате,33,ru/guide/da_lat.html,рестораны в {city},base,da_lat
+ru,рестораны в Дананге,33,ru/guide/da_nang.html,рестораны в {city},base,da_nang
+ru,рестораны в Нячанге,33,ru/guide/nha_trang.html,рестораны в {city},base,nha_trang
+ru,рестораны в Фанранге,33,ru/guide/phan_rang.html,рестораны в {city},base,phan_rang
+ru,рестораны в Ханое,33,ru/guide/hanoi.html,рестораны в {city},base,hanoi
+ru,рестораны в Хошимине,33,ru/guide/ho_chi_minh.html,рестораны в {city},base,ho_chi_minh
+zh,找附近美食的Telegram机器人,33,zh/index.html,bot,base,
+en,cafes in Hanoi,32,en/guide/hanoi.html,cafes in {city},base,hanoi
+en,local food in Ho Chi Minh City,32,en/guide/ho_chi_minh.html,local food in {city},base,ho_chi_minh
+ru,кафе в Ханое,32,ru/guide/hanoi.html,кафе в {city},base,hanoi
+en,local food in Bangkok,30,en/guide/bangkok.html,local food in {city},base,bangkok
+ru,найти кафе рядом с мной,30,ru/index.html,bot,base,
+ru,национальная кухня в Бангкоке,30,ru/guide/bangkok.html,национальная кухня в {city},base,bangkok
+ru,национальная кухня в Далате,30,ru/guide/da_lat.html,национальная кухня в {city},base,da_lat
+ru,национальная кухня в Дананге,30,ru/guide/da_nang.html,национальная кухня в {city},base,da_nang
+ru,национальная кухня в Нячанге,30,ru/guide/nha_trang.html,национальная кухня в {city},base,nha_trang
+ru,национальная кухня в Фанранге,30,ru/guide/phan_rang.html,национальная кухня в {city},base,phan_rang
+ru,национальная кухня в Ханое,30,ru/guide/hanoi.html,национальная кухня в {city},base,hanoi
+ru,национальная кухня в Хошимине,30,ru/guide/ho_chi_minh.html,национальная кухня в {city},base,ho_chi_minh
+zh,大叻咖啡馆,30,zh/guide/da_lat.html,{city}咖啡馆,base,da_lat
+zh,岘港咖啡馆,30,zh/guide/da_nang.html,{city}咖啡馆,base,da_nang
+zh,曼谷咖啡馆,30,zh/guide/bangkok.html,{city}咖啡馆,base,bangkok
+zh,河内咖啡馆,30,zh/guide/hanoi.html,{city}咖啡馆,base,hanoi
+zh,潘朗咖啡馆,30,zh/guide/phan_rang.html,{city}咖啡馆,base,phan_rang
+zh,胡志明市咖啡馆,30,zh/guide/ho_chi_minh.html,{city}咖啡馆,base,ho_chi_minh
+zh,芽庄咖啡馆,30,zh/guide/nha_trang.html,{city}咖啡馆,base,nha_trang

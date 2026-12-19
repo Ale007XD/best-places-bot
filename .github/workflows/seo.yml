@@ -1,0 +1,96 @@
+name: seo
+
+# SEO-движок: две работы — без секретов и зависимостей, $0 COGS.
+#  • audit: на каждый push в main при изменениях сайта/контента — сборка + enhance + аудит
+#    локальной сборки (критичные находки роняют job) + артефакт с отчётом.
+#  • weekly: по расписанию (вс 06:00 UTC) — аудит живого сайта, обновление карты ключей
+#    (живые автоподсказки) и сводный отчёт артефактом. Ключей и LLM не требует.
+#
+# Генерация гайдов (LLM) — отдельно и руками: python -m seo generate локально или
+# workflow_dispatch с секретами GEMINI_API_KEY/OPENROUTER_API_KEY (job «generate», выключена
+# по умолчанию: требуется ввод --force, чтобы не жечь бесплатную квоту).
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "site/**"
+      - "seo/**"
+      - "bot/data/specialties.json"
+      - "scripts/build_site.py"
+      - ".github/workflows/seo.yml"
+  schedule:
+    - cron: "0 6 * * 0"
+  workflow_dispatch:
+    inputs:
+      refresh-suggest:
+        description: "Обновить карту ключей живыми автоподсказками"
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: seo-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-audit:
+    name: сборка + enhance + аудит
+    runs-on: ubuntu-latest
+    if: github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.refresh-suggest == false)
+    env:
+      BOT_TOKEN: "123456:CI-FAKE"
+      FSQ_API_KEY: fake
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: requirements.txt
+      - run: pip install -r requirements.txt
+      - name: build
+        run: python -m scripts.build_site --out _site --check
+      - name: enhance
+        run: python -m seo enhance --site _site --today
+        env:
+          # Поисковики вне Google (seo/engines.py): пустые секреты = просто без этих тегов.
+          YANDEX_VERIFICATION: ${{ secrets.YANDEX_VERIFICATION }}
+          YANDEX_METRICA_ID: ${{ secrets.YANDEX_METRICA_ID }}
+          BAIDU_VERIFICATION: ${{ secrets.BAIDU_VERIFICATION }}
+          BAIDU_PUSH_TOKEN: ${{ secrets.BAIDU_PUSH_TOKEN }}
+      - name: audit
+        run: python -m seo audit --dir _site --report seo/reports/audit-build.md
+      - uses: actions/upload-artifact@v5
+        if: always()
+        with:
+          name: seo-audit-build
+          path: seo/reports/
+
+  weekly:
+    name: живой сайт + ключи + сводный отчёт
+    runs-on: ubuntu-latest
+    if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.refresh-suggest)
+    env:
+      BOT_TOKEN: "123456:CI-FAKE"
+      FSQ_API_KEY: fake
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: requirements.txt
+      - run: pip install -r requirements.txt
+      - name: keywords (живые автоподсказки)
+        run: python -m seo keywords --refresh --out seo/keywords
+      - name: сводный отчёт (аудит живого сайта + карта ключей)
+        run: python -m seo report --out seo/reports/seo-report.md
+      - uses: actions/upload-artifact@v5
+        with:
+          name: seo-weekly
+          path: |
+            seo/reports/
+            seo/keywords/

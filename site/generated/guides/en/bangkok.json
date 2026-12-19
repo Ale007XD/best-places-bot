@@ -1,0 +1,22 @@
+{
+ "city_id": "bangkok",
+ "lang": "en",
+ "generated_at": "2026-12-19",
+ "intro": "Bangkok's food scene centers around its iconic street food culture. You'll find locals enjoying boat noodles from floating vendors and savoring spicy basil stir-fries at tiny neighborhood eateries.",
+ "meta_title": "Bangkok Food Guide",
+ "meta_description": "Discover Bangkok's must-try dishes from boat noodles to mango sticky rice. Authentic street food experiences await.",
+ "faq": [
+  {
+   "q": "What are boat noodles and where can I find them?",
+   "a": "Boat noodles are small bowls of rice noodles in dark broth with pork or beef, meatballs and crispy pork rinds. The boat noodle alleys around Victory Monument are the classic spot."
+  },
+  {
+   "q": "How should I eat Pad Kra Pao?",
+   "a": "Pad Kra Pao is usually served over rice with minced pork or chicken flash-fried with holy basil and chilies. A crispy fried egg on top is a popular optional extra."
+  },
+  {
+   "q": "What is the proper way to enjoy mango sticky rice?",
+   "a": "Mango sticky rice is sweet glutinous rice with coconut milk and mango slices. Drizzle the salted coconut cream over the rice before eating to keep the grains rich and glossy."
+  }
+ ]
+}

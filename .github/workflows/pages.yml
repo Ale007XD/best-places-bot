@@ -1,13 +1,19 @@
 name: pages
 
 # Сайт собирается из репозитория (site/, словарь блюд, локали) и выкладывается на GitHub Pages.
+# Сборка двухступенчатая: базовая (scripts/build_site.py) + SEO-пост-обработка (python -m seo
+# enhance): JSON-LD, полный hreflang с x-default, zh-страницы, sitemap с lastmod, og-карточка.
 # Однократная настройка: Settings → Pages → Build and deployment → Source: «GitHub Actions».
+#
+# ИСПРАВЛЕНО против прежней версии: триггер был `branches: ain]` (несуществующая ветка) —
+# деплой происходил только вручную (workflow_dispatch) и сайт мог отставать от репозитория.
 on:
   push:
     branches: [main]
     paths:
       - "site/**"
       - "scripts/build_site.py"
+      - "seo/**"
       - "bot/data/specialties.json"
       - "bot/locales/*.json"
       - "bot/services/specialties.py"
@@ -35,11 +41,21 @@ jobs:
         with:
           python-version: "3.11"
           cache: pip
+          cache-dependency-path: requirements.txt
       - run: pip install -r requirements.txt
       - name: tests
         run: python -m scripts.test_site
       - name: build
         run: python -m scripts.build_site --out _site --check
+      - name: seo enhance
+        run: python -m seo enhance --site _site --today
+        env:
+          # Яндекс/метрика/Baidu (seo/engines.py): не заданы — сборка просто без этих тегов.
+          # Верификация нужна ДО первого деплоя в Вебмастер — задайте секрет и пушьте.
+          YANDEX_VERIFICATION: ${{ secrets.YANDEX_VERIFICATION }}
+          YANDEX_METRICA_ID: ${{ secrets.YANDEX_METRICA_ID }}
+          BAIDU_VERIFICATION: ${{ secrets.BAIDU_VERIFICATION }}
+          BAIDU_PUSH_TOKEN: ${{ secrets.BAIDU_PUSH_TOKEN }}
       - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v5
         with:

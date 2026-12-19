@@ -1,0 +1,22 @@
+{
+ "city_id": "nha_trang",
+ "lang": "en",
+ "generated_at": "2026-12-19",
+ "intro": "Nha Trang offers distinctive coastal cuisine featuring fresh seafood preparations. Local specialties include fish noodle soups with jellyfish, grilled pork skewers, and mini clay-mold rice cakes.",
+ "meta_title": "Nha Trang Food Guide",
+ "meta_description": "Discover authentic Nha Trang dishes: fish cakes, grilled skewers, and rice cakes with seafood.",
+ "faq": [
+  {
+   "q": "What is the signature noodle soup in Nha Trang?",
+   "a": "Bun Ca Nha Trang is a rice vermicelli soup in light seafood broth with fish cakes. The Bun Ca Sua version includes jellyfish."
+  },
+  {
+   "q": "How are Nem Nuong Ninh Hoa typically served?",
+   "a": "Grilled pork skewers are served with rice paper, fresh greens, and a savory orange dipping sauce for rolling."
+  },
+  {
+   "q": "What makes Banh Can Nha Trang unique?",
+   "a": "These are small, oil-free rice cakes baked in clay molds, featuring fresh shrimp or baby squid, eaten with dipping sauces."
+  }
+ ]
+}

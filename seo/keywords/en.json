@@ -1,0 +1,1838 @@
+[
+ {
+  "phrase": "all you can eat lobster ho chi minh city",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 58,
+  "page": "en/guide/ho_chi_minh.html",
+  "source": "suggest",
+  "city_id": "ho_chi_minh"
+ },
+ {
+  "phrase": "best food in ho chi minh city district 1",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 58,
+  "page": "en/guide/ho_chi_minh.html",
+  "source": "suggest",
+  "city_id": "ho_chi_minh"
+ },
+ {
+  "phrase": "best places to eat in ho chi minh city",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 58,
+  "page": "en/guide/ho_chi_minh.html",
+  "source": "suggest",
+  "city_id": "ho_chi_minh"
+ },
+ {
+  "phrase": "where to eat in da nang near dragon bridge",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 58,
+  "page": "en/guide/da_nang.html",
+  "source": "suggest",
+  "city_id": "da_nang"
+ },
+ {
+  "phrase": "best food in ho chi minh city airport",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 57,
+  "page": "en/guide/ho_chi_minh.html",
+  "source": "suggest",
+  "city_id": "ho_chi_minh"
+ },
+ {
+  "phrase": "best food in ho chi minh city reddit",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 57,
+  "page": "en/guide/ho_chi_minh.html",
+  "source": "suggest",
+  "city_id": "ho_chi_minh"
+ },
+ {
+  "phrase": "best places to eat in nha trang reddit",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 57,
+  "page": "en/guide/nha_trang.html",
+  "source": "suggest",
+  "city_id": "nha_trang"
+ },
+ {
+  "phrase": "best restaurants in da nang with a view",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 57,
+  "page": "en/guide/da_nang.html",
+  "source": "suggest",
+  "city_id": "da_nang"
+ },
+ {
+  "phrase": "best restaurants in ho chi minh city vietnam",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 57,
+  "page": "en/guide/ho_chi_minh.html",
+  "source": "suggest",
+  "city_id": "ho_chi_minh"
+ },
+ {
+  "phrase": "best restaurants in nha trang khánh hòa vietnam",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 57,
+  "page": "en/guide/nha_trang.html",
+  "source": "suggest",
+  "city_id": "nha_trang"
+ },
+ {
+  "phrase": "best street food in ho chi minh city",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 57,
+  "page": "en/guide/ho_chi_minh.html",
+  "source": "suggest",
+  "city_id": "ho_chi_minh"
+ },
+ {
+  "phrase": "places to eat in ho chi minh city",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 57,
+  "page": "en/guide/ho_chi_minh.html",
+  "source": "suggest",
+  "city_id": "ho_chi_minh"
+ },
+ {
+  "phrase": "where to eat in da nang international airport",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 57,
+  "page": "en/guide/da_nang.html",
+  "source": "suggest",
+  "city_id": "da_nang"
+ },
+ {
+  "phrase": "where to eat in the latin quarter galway",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 57,
+  "page": "en/guide/da_lat.html",
+  "source": "suggest",
+  "city_id": "da_lat"
+ },
+ {
+  "phrase": "where to eat in the latin quarter paris",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 57,
+  "page": "en/guide/da_lat.html",
+  "source": "suggest",
+  "city_id": "da_lat"
+ },
+ {
+  "phrase": "best breakfast in ho chi minh city",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 56,
+  "page": "en/guide/ho_chi_minh.html",
+  "source": "suggest",
+  "city_id": "ho_chi_minh"
+ },
+ {
+  "phrase": "best food in hanoi old quarter reddit",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 56,
+  "page": "en/guide/hanoi.html",
+  "source": "suggest",
+  "city_id": "hanoi"
+ },
+ {
+  "phrase": "best food in the latin quarter paris",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 56,
+  "page": "en/guide/da_lat.html",
+  "source": "suggest",
+  "city_id": "da_lat"
+ },
+ {
+  "phrase": "best places to eat in nha trang",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 56,
+  "page": "en/guide/nha_trang.html",
+  "source": "suggest",
+  "city_id": "nha_trang"
+ },
+ {
+  "phrase": "best restaurant in ho chi minh city",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 56,
+  "page": "en/guide/ho_chi_minh.html",
+  "source": "suggest",
+  "city_id": "ho_chi_minh"
+ },
+ {
+  "phrase": "best restaurants in da nang near me",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 56,
+  "page": "en/guide/da_nang.html",
+  "source": "suggest",
+  "city_id": "da_nang"
+ },
+ {
+  "phrase": "best restaurants in ho chi minh city",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 56,
+  "page": "en/guide/ho_chi_minh.html",
+  "source": "suggest",
+  "city_id": "ho_chi_minh"
+ },
+ {
+  "phrase": "best street food in hanoi old quarter",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 56,
+  "page": "en/guide/hanoi.html",
+  "source": "suggest",
+  "city_id": "hanoi"
+ },
+ {
+  "phrase": "famous food in ho chi minh city",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 56,
+  "page": "en/guide/ho_chi_minh.html",
+  "source": "suggest",
+  "city_id": "ho_chi_minh"
+ },
+ {
+  "phrase": "local food you must try in bangkok",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 56,
+  "page": "en/guide/bangkok.html",
+  "source": "suggest",
+  "city_id": "bangkok"
+ },
+ {
+  "phrase": "top restaurants in ho chi minh city",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 56,
+  "page": "en/guide/ho_chi_minh.html",
+  "source": "suggest",
+  "city_id": "ho_chi_minh"
+ },
+ {
+  "phrase": "what to eat in nha trang vietnam",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 56,
+  "page": "en/guide/nha_trang.html",
+  "source": "suggest",
+  "city_id": "nha_trang"
+ },
+ {
+  "phrase": "what to try in Phan Rang - Thap Cham",
+  "lang": "en",
+  "intent": "what to try in {city}",
+  "score": 56,
+  "page": "en/guide/phan_rang.html",
+  "source": "base",
+  "city_id": "phan_rang"
+ },
+ {
+  "phrase": "where to eat in bangkok at night",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 56,
+  "page": "en/guide/bangkok.html",
+  "source": "suggest",
+  "city_id": "bangkok"
+ },
+ {
+  "phrase": "where to eat in bangkok street food",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 56,
+  "page": "en/guide/bangkok.html",
+  "source": "suggest",
+  "city_id": "bangkok"
+ },
+ {
+  "phrase": "where to eat in bangkok with kids",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 56,
+  "page": "en/guide/bangkok.html",
+  "source": "suggest",
+  "city_id": "bangkok"
+ },
+ {
+  "phrase": "where to eat in da nang vietnam",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 56,
+  "page": "en/guide/da_nang.html",
+  "source": "suggest",
+  "city_id": "da_nang"
+ },
+ {
+  "phrase": "where to eat in hanoi french quarter",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 56,
+  "page": "en/guide/hanoi.html",
+  "source": "suggest",
+  "city_id": "hanoi"
+ },
+ {
+  "phrase": "where to eat in hanoi old quarter",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 56,
+  "page": "en/guide/hanoi.html",
+  "source": "suggest",
+  "city_id": "hanoi"
+ },
+ {
+  "phrase": "where to eat in hanoi train street",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 56,
+  "page": "en/guide/hanoi.html",
+  "source": "suggest",
+  "city_id": "hanoi"
+ },
+ {
+  "phrase": "where to eat in the latin quarter",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 56,
+  "page": "en/guide/da_lat.html",
+  "source": "suggest",
+  "city_id": "da_lat"
+ },
+ {
+  "phrase": "where to eat seafood in da nang",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 56,
+  "page": "en/guide/da_nang.html",
+  "source": "suggest",
+  "city_id": "da_nang"
+ },
+ {
+  "phrase": "best food in hanoi french quarter",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 55,
+  "page": "en/guide/hanoi.html",
+  "source": "suggest",
+  "city_id": "hanoi"
+ },
+ {
+  "phrase": "best restaurants in da lat vietnam",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 55,
+  "page": "en/guide/da_lat.html",
+  "source": "suggest",
+  "city_id": "da_lat"
+ },
+ {
+  "phrase": "best restaurants in da nang vietnam",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 55,
+  "page": "en/guide/da_nang.html",
+  "source": "suggest",
+  "city_id": "da_nang"
+ },
+ {
+  "phrase": "best restaurants in nha trang vietnam",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 55,
+  "page": "en/guide/nha_trang.html",
+  "source": "suggest",
+  "city_id": "nha_trang"
+ },
+ {
+  "phrase": "best seafood restaurant in nha trang",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 55,
+  "page": "en/guide/nha_trang.html",
+  "source": "suggest",
+  "city_id": "nha_trang"
+ },
+ {
+  "phrase": "best street food market in bangkok",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 55,
+  "page": "en/guide/bangkok.html",
+  "source": "suggest",
+  "city_id": "bangkok"
+ },
+ {
+  "phrase": "what to try in Ho Chi Minh City",
+  "lang": "en",
+  "intent": "what to try in {city}",
+  "score": 55,
+  "page": "en/guide/ho_chi_minh.html",
+  "source": "base",
+  "city_id": "ho_chi_minh"
+ },
+ {
+  "phrase": "where to eat in bangkok airport",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 55,
+  "page": "en/guide/bangkok.html",
+  "source": "suggest",
+  "city_id": "bangkok"
+ },
+ {
+  "phrase": "where to eat in bangkok chinatown",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 55,
+  "page": "en/guide/bangkok.html",
+  "source": "suggest",
+  "city_id": "bangkok"
+ },
+ {
+  "phrase": "where to eat in bangkok thailand",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 55,
+  "page": "en/guide/bangkok.html",
+  "source": "suggest",
+  "city_id": "bangkok"
+ },
+ {
+  "phrase": "where to eat in bangkok vegetarian",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 55,
+  "page": "en/guide/bangkok.html",
+  "source": "suggest",
+  "city_id": "bangkok"
+ },
+ {
+  "phrase": "where to eat in sukhumvit bangkok",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 55,
+  "page": "en/guide/bangkok.html",
+  "source": "suggest",
+  "city_id": "bangkok"
+ },
+ {
+  "phrase": "best places to eat in da lat",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 54,
+  "page": "en/guide/da_lat.html",
+  "source": "suggest",
+  "city_id": "da_lat"
+ },
+ {
+  "phrase": "best places to eat in da nang",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 54,
+  "page": "en/guide/da_nang.html",
+  "source": "suggest",
+  "city_id": "da_nang"
+ },
+ {
+  "phrase": "best restaurants in hanoi vietnam",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 54,
+  "page": "en/guide/hanoi.html",
+  "source": "suggest",
+  "city_id": "hanoi"
+ },
+ {
+  "phrase": "best vietnamese restaurant in hanoi",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 54,
+  "page": "en/guide/hanoi.html",
+  "source": "suggest",
+  "city_id": "hanoi"
+ },
+ {
+  "phrase": "local food you must try in da lat",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 54,
+  "page": "en/guide/da_lat.html",
+  "source": "suggest",
+  "city_id": "da_lat"
+ },
+ {
+  "phrase": "restaurants near theater latte da",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 54,
+  "page": "en/guide/da_lat.html",
+  "source": "suggest",
+  "city_id": "da_lat"
+ },
+ {
+  "phrase": "restaurants near theatre latte da",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 54,
+  "page": "en/guide/da_lat.html",
+  "source": "suggest",
+  "city_id": "da_lat"
+ },
+ {
+  "phrase": "what to eat in da lat vietnam",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 54,
+  "page": "en/guide/da_lat.html",
+  "source": "suggest",
+  "city_id": "da_lat"
+ },
+ {
+  "phrase": "what to eat in da nang vietnam",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 54,
+  "page": "en/guide/da_nang.html",
+  "source": "suggest",
+  "city_id": "da_nang"
+ },
+ {
+  "phrase": "what to eat in ho chi minh city",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 54,
+  "page": "en/guide/ho_chi_minh.html",
+  "source": "suggest",
+  "city_id": "ho_chi_minh"
+ },
+ {
+  "phrase": "where to eat at night in da nang",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 54,
+  "page": "en/guide/da_nang.html",
+  "source": "suggest",
+  "city_id": "da_nang"
+ },
+ {
+  "phrase": "where to eat in da lat vietnam",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 54,
+  "page": "en/guide/da_lat.html",
+  "source": "suggest",
+  "city_id": "da_lat"
+ },
+ {
+  "phrase": "where to eat in da nang near me",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 54,
+  "page": "en/guide/da_nang.html",
+  "source": "suggest",
+  "city_id": "da_nang"
+ },
+ {
+  "phrase": "where to eat in da nang reddit",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 54,
+  "page": "en/guide/da_nang.html",
+  "source": "suggest",
+  "city_id": "da_nang"
+ },
+ {
+  "phrase": "best food in bangkok near me",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 53,
+  "page": "en/guide/bangkok.html",
+  "source": "suggest",
+  "city_id": "bangkok"
+ },
+ {
+  "phrase": "best food in da lat reddit",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 53,
+  "page": "en/guide/da_lat.html",
+  "source": "suggest",
+  "city_id": "da_lat"
+ },
+ {
+  "phrase": "best food in da lat vietnam",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 53,
+  "page": "en/guide/da_lat.html",
+  "source": "suggest",
+  "city_id": "da_lat"
+ },
+ {
+  "phrase": "best food in da nang airport",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 53,
+  "page": "en/guide/da_nang.html",
+  "source": "suggest",
+  "city_id": "da_nang"
+ },
+ {
+  "phrase": "best food in da nang vietnam",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 53,
+  "page": "en/guide/da_nang.html",
+  "source": "suggest",
+  "city_id": "da_nang"
+ },
+ {
+  "phrase": "best food in hanoi old quarter",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 53,
+  "page": "en/guide/hanoi.html",
+  "source": "suggest",
+  "city_id": "hanoi"
+ },
+ {
+  "phrase": "best food in hanoi within 400m",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 53,
+  "page": "en/guide/hanoi.html",
+  "source": "suggest",
+  "city_id": "hanoi"
+ },
+ {
+  "phrase": "best food in nha trang reddit",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 53,
+  "page": "en/guide/nha_trang.html",
+  "source": "suggest",
+  "city_id": "nha_trang"
+ },
+ {
+  "phrase": "best food in nha trang vietnam",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 53,
+  "page": "en/guide/nha_trang.html",
+  "source": "suggest",
+  "city_id": "nha_trang"
+ },
+ {
+  "phrase": "best food in the latin quarter",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 53,
+  "page": "en/guide/da_lat.html",
+  "source": "suggest",
+  "city_id": "da_lat"
+ },
+ {
+  "phrase": "best mexican food in da nang",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 53,
+  "page": "en/guide/da_nang.html",
+  "source": "suggest",
+  "city_id": "da_nang"
+ },
+ {
+  "phrase": "best places to eat in bangkok",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 53,
+  "page": "en/guide/bangkok.html",
+  "source": "suggest",
+  "city_id": "bangkok"
+ },
+ {
+  "phrase": "places to eat in da nang",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 53,
+  "page": "en/guide/da_nang.html",
+  "source": "suggest",
+  "city_id": "da_nang"
+ },
+ {
+  "phrase": "what food is nha trang known for",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 53,
+  "page": "en/guide/nha_trang.html",
+  "source": "suggest",
+  "city_id": "nha_trang"
+ },
+ {
+  "phrase": "what to try in Bangkok",
+  "lang": "en",
+  "intent": "what to try in {city}",
+  "score": 53,
+  "page": "en/guide/bangkok.html",
+  "source": "base",
+  "city_id": "bangkok"
+ },
+ {
+  "phrase": "what to try in bangkok food",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 53,
+  "page": "en/guide/bangkok.html",
+  "source": "suggest",
+  "city_id": "bangkok"
+ },
+ {
+  "phrase": "where to eat dinner in bangkok",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 53,
+  "page": "en/guide/bangkok.html",
+  "source": "suggest",
+  "city_id": "bangkok"
+ },
+ {
+  "phrase": "where to eat in bangkok halal",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 53,
+  "page": "en/guide/bangkok.html",
+  "source": "suggest",
+  "city_id": "bangkok"
+ },
+ {
+  "phrase": "where to eat in bangkok malls",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 53,
+  "page": "en/guide/bangkok.html",
+  "source": "suggest",
+  "city_id": "bangkok"
+ },
+ {
+  "phrase": "where to eat in bangkok reddit",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 53,
+  "page": "en/guide/bangkok.html",
+  "source": "suggest",
+  "city_id": "bangkok"
+ },
+ {
+  "phrase": "where to eat in hanoi airport",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 53,
+  "page": "en/guide/hanoi.html",
+  "source": "suggest",
+  "city_id": "hanoi"
+ },
+ {
+  "phrase": "where to eat in hanoi michelin",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 53,
+  "page": "en/guide/hanoi.html",
+  "source": "suggest",
+  "city_id": "hanoi"
+ },
+ {
+  "phrase": "where to eat in hanoi reddit",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 53,
+  "page": "en/guide/hanoi.html",
+  "source": "suggest",
+  "city_id": "hanoi"
+ },
+ {
+  "phrase": "where to eat in hanoi vietnam",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 53,
+  "page": "en/guide/hanoi.html",
+  "source": "suggest",
+  "city_id": "hanoi"
+ },
+ {
+  "phrase": "best cheap food in bangkok",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 52,
+  "page": "en/guide/bangkok.html",
+  "source": "suggest",
+  "city_id": "bangkok"
+ },
+ {
+  "phrase": "best dinner in da lat",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 52,
+  "page": "en/guide/da_lat.html",
+  "source": "suggest",
+  "city_id": "da_lat"
+ },
+ {
+  "phrase": "best food in bangkok 2025",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 52,
+  "page": "en/guide/bangkok.html",
+  "source": "suggest",
+  "city_id": "bangkok"
+ },
+ {
+  "phrase": "best food in bangkok airport",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 52,
+  "page": "en/guide/bangkok.html",
+  "source": "suggest",
+  "city_id": "bangkok"
+ },
+ {
+  "phrase": "best food in bangkok chinatown",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 52,
+  "page": "en/guide/bangkok.html",
+  "source": "suggest",
+  "city_id": "bangkok"
+ },
+ {
+  "phrase": "best food in bangkok halal",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 52,
+  "page": "en/guide/bangkok.html",
+  "source": "suggest",
+  "city_id": "bangkok"
+ },
+ {
+  "phrase": "best food in bangkok michelin",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 52,
+  "page": "en/guide/bangkok.html",
+  "source": "suggest",
+  "city_id": "bangkok"
+ },
+ {
+  "phrase": "best food in bangkok reddit",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 52,
+  "page": "en/guide/bangkok.html",
+  "source": "suggest",
+  "city_id": "bangkok"
+ },
+ {
+  "phrase": "best food in bangkok sukhumvit",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 52,
+  "page": "en/guide/bangkok.html",
+  "source": "suggest",
+  "city_id": "bangkok"
+ },
+ {
+  "phrase": "best food in bangkok thailand",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 52,
+  "page": "en/guide/bangkok.html",
+  "source": "suggest",
+  "city_id": "bangkok"
+ },
+ {
+  "phrase": "best food in hanoi airport",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 52,
+  "page": "en/guide/hanoi.html",
+  "source": "suggest",
+  "city_id": "hanoi"
+ },
+ {
+  "phrase": "best food in hanoi michelin",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 52,
+  "page": "en/guide/hanoi.html",
+  "source": "suggest",
+  "city_id": "hanoi"
+ },
+ {
+  "phrase": "best food in hanoi vietnam",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 52,
+  "page": "en/guide/hanoi.html",
+  "source": "suggest",
+  "city_id": "hanoi"
+ },
+ {
+  "phrase": "best food markets in bangkok",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 52,
+  "page": "en/guide/bangkok.html",
+  "source": "suggest",
+  "city_id": "bangkok"
+ },
+ {
+  "phrase": "best indian food in bangkok",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 52,
+  "page": "en/guide/bangkok.html",
+  "source": "suggest",
+  "city_id": "bangkok"
+ },
+ {
+  "phrase": "best restaurants in da lat",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 52,
+  "page": "en/guide/da_lat.html",
+  "source": "suggest",
+  "city_id": "da_lat"
+ },
+ {
+  "phrase": "best restaurants in da nang",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 52,
+  "page": "en/guide/da_nang.html",
+  "source": "suggest",
+  "city_id": "da_nang"
+ },
+ {
+  "phrase": "best restaurants in nha trang",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 52,
+  "page": "en/guide/nha_trang.html",
+  "source": "suggest",
+  "city_id": "nha_trang"
+ },
+ {
+  "phrase": "best street food in bangkok",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 52,
+  "page": "en/guide/bangkok.html",
+  "source": "suggest",
+  "city_id": "bangkok"
+ },
+ {
+  "phrase": "best street food in hanoi",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 52,
+  "page": "en/guide/hanoi.html",
+  "source": "suggest",
+  "city_id": "hanoi"
+ },
+ {
+  "phrase": "best thai food in bangkok",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 52,
+  "page": "en/guide/bangkok.html",
+  "source": "suggest",
+  "city_id": "bangkok"
+ },
+ {
+  "phrase": "da nang must try restaurant",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 52,
+  "page": "en/guide/da_nang.html",
+  "source": "suggest",
+  "city_id": "da_nang"
+ },
+ {
+  "phrase": "famous food in da lat",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 52,
+  "page": "en/guide/da_lat.html",
+  "source": "suggest",
+  "city_id": "da_lat"
+ },
+ {
+  "phrase": "famous food in da nang",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 52,
+  "page": "en/guide/da_nang.html",
+  "source": "suggest",
+  "city_id": "da_nang"
+ },
+ {
+  "phrase": "famous food in nha trang",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 52,
+  "page": "en/guide/nha_trang.html",
+  "source": "suggest",
+  "city_id": "nha_trang"
+ },
+ {
+  "phrase": "what to eat in bangkok",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 52,
+  "page": "en/guide/bangkok.html",
+  "source": "suggest",
+  "city_id": "bangkok"
+ },
+ {
+  "phrase": "what to eat with latuda",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 52,
+  "page": "en/guide/da_lat.html",
+  "source": "suggest",
+  "city_id": "da_lat"
+ },
+ {
+  "phrase": "where to eat in Phan Rang - Thap Cham",
+  "lang": "en",
+  "intent": "where to eat in {city}",
+  "score": 52,
+  "page": "en/guide/phan_rang.html",
+  "source": "base",
+  "city_id": "phan_rang"
+ },
+ {
+  "phrase": "bangkok food must try",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 51,
+  "page": "en/guide/bangkok.html",
+  "source": "suggest",
+  "city_id": "bangkok"
+ },
+ {
+  "phrase": "best pho in ho chi minh city",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 51,
+  "page": "en/guide/ho_chi_minh.html",
+  "source": "suggest",
+  "city_id": "ho_chi_minh"
+ },
+ {
+  "phrase": "best seafood da nang",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 51,
+  "page": "en/guide/da_nang.html",
+  "source": "suggest",
+  "city_id": "da_nang"
+ },
+ {
+  "phrase": "da lat new restaurant",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 51,
+  "page": "en/guide/da_lat.html",
+  "source": "suggest",
+  "city_id": "da_lat"
+ },
+ {
+  "phrase": "latuda eat with food",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 51,
+  "page": "en/guide/da_lat.html",
+  "source": "suggest",
+  "city_id": "da_lat"
+ },
+ {
+  "phrase": "nha trang restaurant menu",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 51,
+  "page": "en/guide/nha_trang.html",
+  "source": "suggest",
+  "city_id": "nha_trang"
+ },
+ {
+  "phrase": "nha trang vietnam food",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 51,
+  "page": "en/guide/nha_trang.html",
+  "source": "suggest",
+  "city_id": "nha_trang"
+ },
+ {
+  "phrase": "what to try in Da Lat",
+  "lang": "en",
+  "intent": "what to try in {city}",
+  "score": 51,
+  "page": "en/guide/da_lat.html",
+  "source": "base",
+  "city_id": "da_lat"
+ },
+ {
+  "phrase": "what to try in Da Nang",
+  "lang": "en",
+  "intent": "what to try in {city}",
+  "score": 51,
+  "page": "en/guide/da_nang.html",
+  "source": "base",
+  "city_id": "da_nang"
+ },
+ {
+  "phrase": "what to try in Nha Trang",
+  "lang": "en",
+  "intent": "what to try in {city}",
+  "score": 51,
+  "page": "en/guide/nha_trang.html",
+  "source": "base",
+  "city_id": "nha_trang"
+ },
+ {
+  "phrase": "where to eat in Ho Chi Minh City",
+  "lang": "en",
+  "intent": "where to eat in {city}",
+  "score": 51,
+  "page": "en/guide/ho_chi_minh.html",
+  "source": "base",
+  "city_id": "ho_chi_minh"
+ },
+ {
+  "phrase": "where to eat in da nang beach",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 51,
+  "page": "en/guide/da_nang.html",
+  "source": "suggest",
+  "city_id": "da_nang"
+ },
+ {
+  "phrase": "where to eat in hanoi near me",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 51,
+  "page": "en/guide/hanoi.html",
+  "source": "suggest",
+  "city_id": "hanoi"
+ },
+ {
+  "phrase": "where to eat in hanoi old town",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 51,
+  "page": "en/guide/hanoi.html",
+  "source": "suggest",
+  "city_id": "hanoi"
+ },
+ {
+  "phrase": "best food in da nang city",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 50,
+  "page": "en/guide/da_nang.html",
+  "source": "suggest",
+  "city_id": "da_nang"
+ },
+ {
+  "phrase": "best food in hanoi near me",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 50,
+  "page": "en/guide/hanoi.html",
+  "source": "suggest",
+  "city_id": "hanoi"
+ },
+ {
+  "phrase": "best food in hanoi old town",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 50,
+  "page": "en/guide/hanoi.html",
+  "source": "suggest",
+  "city_id": "hanoi"
+ },
+ {
+  "phrase": "eat in bangkok",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 50,
+  "page": "en/guide/bangkok.html",
+  "source": "suggest",
+  "city_id": "bangkok"
+ },
+ {
+  "phrase": "foods to try in da nang",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 50,
+  "page": "en/guide/da_nang.html",
+  "source": "suggest",
+  "city_id": "da_nang"
+ },
+ {
+  "phrase": "what to eat in da lat",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 50,
+  "page": "en/guide/da_lat.html",
+  "source": "suggest",
+  "city_id": "da_lat"
+ },
+ {
+  "phrase": "what to eat in da nang",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 50,
+  "page": "en/guide/da_nang.html",
+  "source": "suggest",
+  "city_id": "da_nang"
+ },
+ {
+  "phrase": "what to eat in nha trang",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 50,
+  "page": "en/guide/nha_trang.html",
+  "source": "suggest",
+  "city_id": "nha_trang"
+ },
+ {
+  "phrase": "what to try in Hanoi",
+  "lang": "en",
+  "intent": "what to try in {city}",
+  "score": 50,
+  "page": "en/guide/hanoi.html",
+  "source": "base",
+  "city_id": "hanoi"
+ },
+ {
+  "phrase": "best cheap eats da nang",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 49,
+  "page": "en/guide/da_nang.html",
+  "source": "suggest",
+  "city_id": "da_nang"
+ },
+ {
+  "phrase": "best food in Phan Rang - Thap Cham",
+  "lang": "en",
+  "intent": "best food in {city}",
+  "score": 49,
+  "page": "en/guide/phan_rang.html",
+  "source": "base",
+  "city_id": "phan_rang"
+ },
+ {
+  "phrase": "best food tour in hanoi",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 49,
+  "page": "en/guide/hanoi.html",
+  "source": "suggest",
+  "city_id": "hanoi"
+ },
+ {
+  "phrase": "best lunch in da nang",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 49,
+  "page": "en/guide/da_nang.html",
+  "source": "suggest",
+  "city_id": "da_nang"
+ },
+ {
+  "phrase": "food to try in hanoi",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 49,
+  "page": "en/guide/hanoi.html",
+  "source": "suggest",
+  "city_id": "hanoi"
+ },
+ {
+  "phrase": "good food in nha trang",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 49,
+  "page": "en/guide/nha_trang.html",
+  "source": "suggest",
+  "city_id": "nha_trang"
+ },
+ {
+  "phrase": "ho chi minh city food",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 49,
+  "page": "en/guide/ho_chi_minh.html",
+  "source": "suggest",
+  "city_id": "ho_chi_minh"
+ },
+ {
+  "phrase": "must eat in nha trang",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 49,
+  "page": "en/guide/nha_trang.html",
+  "source": "suggest",
+  "city_id": "nha_trang"
+ },
+ {
+  "phrase": "what to eat in hanoi",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 49,
+  "page": "en/guide/hanoi.html",
+  "source": "suggest",
+  "city_id": "hanoi"
+ },
+ {
+  "phrase": "where to eat in Bangkok",
+  "lang": "en",
+  "intent": "where to eat in {city}",
+  "score": 49,
+  "page": "en/guide/bangkok.html",
+  "source": "base",
+  "city_id": "bangkok"
+ },
+ {
+  "phrase": "best food in dalat",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 48,
+  "page": "en/guide/da_lat.html",
+  "source": "suggest",
+  "city_id": "da_lat"
+ },
+ {
+  "phrase": "best food nha trang",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 48,
+  "page": "en/guide/nha_trang.html",
+  "source": "suggest",
+  "city_id": "nha_trang"
+ },
+ {
+  "phrase": "da nang must eat",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 48,
+  "page": "en/guide/da_nang.html",
+  "source": "suggest",
+  "city_id": "da_nang"
+ },
+ {
+  "phrase": "where to eat in da nang airport",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 48,
+  "page": "en/guide/da_lat.html",
+  "source": "suggest",
+  "city_id": "da_lat"
+ },
+ {
+  "phrase": "best restaurants in ho chi minh",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 47,
+  "page": "en/guide/ho_chi_minh.html",
+  "source": "suggest",
+  "city_id": "ho_chi_minh"
+ },
+ {
+  "phrase": "where to eat in Da Lat",
+  "lang": "en",
+  "intent": "where to eat in {city}",
+  "score": 47,
+  "page": "en/guide/da_lat.html",
+  "source": "base",
+  "city_id": "da_lat"
+ },
+ {
+  "phrase": "where to eat in Da Nang",
+  "lang": "en",
+  "intent": "where to eat in {city}",
+  "score": 47,
+  "page": "en/guide/da_nang.html",
+  "source": "base",
+  "city_id": "da_nang"
+ },
+ {
+  "phrase": "where to eat in Nha Trang",
+  "lang": "en",
+  "intent": "where to eat in {city}",
+  "score": 47,
+  "page": "en/guide/nha_trang.html",
+  "source": "base",
+  "city_id": "nha_trang"
+ },
+ {
+  "phrase": "best food in Bangkok",
+  "lang": "en",
+  "intent": "best food in {city}",
+  "score": 46,
+  "page": "en/guide/bangkok.html",
+  "source": "base",
+  "city_id": "bangkok"
+ },
+ {
+  "phrase": "best food in Ho Chi Minh City",
+  "lang": "en",
+  "intent": "best food in {city}",
+  "score": 46,
+  "page": "en/guide/ho_chi_minh.html",
+  "source": "base",
+  "city_id": "ho_chi_minh"
+ },
+ {
+  "phrase": "best places to eat ho chi minh",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 46,
+  "page": "en/guide/ho_chi_minh.html",
+  "source": "suggest",
+  "city_id": "ho_chi_minh"
+ },
+ {
+  "phrase": "street food in Phan Rang - Thap Cham",
+  "lang": "en",
+  "intent": "street food in {city}",
+  "score": 46,
+  "page": "en/guide/phan_rang.html",
+  "source": "base",
+  "city_id": "phan_rang"
+ },
+ {
+  "phrase": "where to eat in Hanoi",
+  "lang": "en",
+  "intent": "where to eat in {city}",
+  "score": 46,
+  "page": "en/guide/hanoi.html",
+  "source": "base",
+  "city_id": "hanoi"
+ },
+ {
+  "phrase": "best restaurant in ho chi minh",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 45,
+  "page": "en/guide/ho_chi_minh.html",
+  "source": "suggest",
+  "city_id": "ho_chi_minh"
+ },
+ {
+  "phrase": "street food in Ho Chi Minh City",
+  "lang": "en",
+  "intent": "street food in {city}",
+  "score": 45,
+  "page": "en/guide/ho_chi_minh.html",
+  "source": "base",
+  "city_id": "ho_chi_minh"
+ },
+ {
+  "phrase": "top restaurants in ho chi minh",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 45,
+  "page": "en/guide/ho_chi_minh.html",
+  "source": "suggest",
+  "city_id": "ho_chi_minh"
+ },
+ {
+  "phrase": "where to eat in dalton ga",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 45,
+  "page": "en/guide/da_lat.html",
+  "source": "suggest",
+  "city_id": "da_lat"
+ },
+ {
+  "phrase": "where to eat in dalton ma",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 45,
+  "page": "en/guide/da_lat.html",
+  "source": "suggest",
+  "city_id": "da_lat"
+ },
+ {
+  "phrase": "where to eat in hanover nh",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 45,
+  "page": "en/guide/hanoi.html",
+  "source": "suggest",
+  "city_id": "hanoi"
+ },
+ {
+  "phrase": "where to eat in hanover pa",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 45,
+  "page": "en/guide/hanoi.html",
+  "source": "suggest",
+  "city_id": "hanoi"
+ },
+ {
+  "phrase": "best food in Da Lat",
+  "lang": "en",
+  "intent": "best food in {city}",
+  "score": 44,
+  "page": "en/guide/da_lat.html",
+  "source": "base",
+  "city_id": "da_lat"
+ },
+ {
+  "phrase": "best food in Da Nang",
+  "lang": "en",
+  "intent": "best food in {city}",
+  "score": 44,
+  "page": "en/guide/da_nang.html",
+  "source": "base",
+  "city_id": "da_nang"
+ },
+ {
+  "phrase": "best food in Nha Trang",
+  "lang": "en",
+  "intent": "best food in {city}",
+  "score": 44,
+  "page": "en/guide/nha_trang.html",
+  "source": "base",
+  "city_id": "nha_trang"
+ },
+ {
+  "phrase": "best food in hanover pa",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 44,
+  "page": "en/guide/hanoi.html",
+  "source": "suggest",
+  "city_id": "hanoi"
+ },
+ {
+  "phrase": "where to eat in topsham",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 44,
+  "page": "en/guide/phan_rang.html",
+  "source": "suggest",
+  "city_id": "phan_rang"
+ },
+ {
+  "phrase": "best food in Hanoi",
+  "lang": "en",
+  "intent": "best food in {city}",
+  "score": 43,
+  "page": "en/guide/hanoi.html",
+  "source": "base",
+  "city_id": "hanoi"
+ },
+ {
+  "phrase": "best food in hanover",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 43,
+  "page": "en/guide/hanoi.html",
+  "source": "suggest",
+  "city_id": "hanoi"
+ },
+ {
+  "phrase": "telegram bot food order",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 43,
+  "page": "en/index.html",
+  "source": "suggest",
+  "city_id": ""
+ },
+ {
+  "phrase": "telegram food bot reddit",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 43,
+  "page": "en/index.html",
+  "source": "suggest",
+  "city_id": ""
+ },
+ {
+  "phrase": "telegram food delivery bot",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 43,
+  "page": "en/index.html",
+  "source": "suggest",
+  "city_id": ""
+ },
+ {
+  "phrase": "telegram food bot",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 42,
+  "page": "en/index.html",
+  "source": "suggest",
+  "city_id": ""
+ },
+ {
+  "phrase": "street food in Da Lat",
+  "lang": "en",
+  "intent": "street food in {city}",
+  "score": 41,
+  "page": "en/guide/da_lat.html",
+  "source": "base",
+  "city_id": "da_lat"
+ },
+ {
+  "phrase": "street food in Da Nang",
+  "lang": "en",
+  "intent": "street food in {city}",
+  "score": 41,
+  "page": "en/guide/da_nang.html",
+  "source": "base",
+  "city_id": "da_nang"
+ },
+ {
+  "phrase": "street food in Nha Trang",
+  "lang": "en",
+  "intent": "street food in {city}",
+  "score": 41,
+  "page": "en/guide/nha_trang.html",
+  "source": "base",
+  "city_id": "nha_trang"
+ },
+ {
+  "phrase": "best food in dtla",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 40,
+  "page": "en/guide/da_lat.html",
+  "source": "suggest",
+  "city_id": "da_lat"
+ },
+ {
+  "phrase": "ho chi minh food",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 40,
+  "page": "en/guide/ho_chi_minh.html",
+  "source": "suggest",
+  "city_id": "ho_chi_minh"
+ },
+ {
+  "phrase": "street food in Bangkok",
+  "lang": "en",
+  "intent": "street food in {city}",
+  "score": 40,
+  "page": "en/guide/bangkok.html",
+  "source": "base",
+  "city_id": "bangkok"
+ },
+ {
+  "phrase": "street food in Hanoi",
+  "lang": "en",
+  "intent": "street food in {city}",
+  "score": 40,
+  "page": "en/guide/hanoi.html",
+  "source": "base",
+  "city_id": "hanoi"
+ },
+ {
+  "phrase": "restaurants in Phan Rang - Thap Cham",
+  "lang": "en",
+  "intent": "restaurants in {city}",
+  "score": 39,
+  "page": "en/guide/phan_rang.html",
+  "source": "base",
+  "city_id": "phan_rang"
+ },
+ {
+  "phrase": "restaurants in Ho Chi Minh City",
+  "lang": "en",
+  "intent": "restaurants in {city}",
+  "score": 38,
+  "page": "en/guide/ho_chi_minh.html",
+  "source": "base",
+  "city_id": "ho_chi_minh"
+ },
+ {
+  "phrase": "telegram bot find food near me",
+  "lang": "en",
+  "intent": "bot",
+  "score": 38,
+  "page": "en/index.html",
+  "source": "base",
+  "city_id": ""
+ },
+ {
+  "phrase": "cafes in Phan Rang - Thap Cham",
+  "lang": "en",
+  "intent": "cafes in {city}",
+  "score": 36,
+  "page": "en/guide/phan_rang.html",
+  "source": "base",
+  "city_id": "phan_rang"
+ },
+ {
+  "phrase": "cafes in Bangkok",
+  "lang": "en",
+  "intent": "cafes in {city}",
+  "score": 35,
+  "page": "en/guide/bangkok.html",
+  "source": "base",
+  "city_id": "bangkok"
+ },
+ {
+  "phrase": "cafes in Ho Chi Minh City",
+  "lang": "en",
+  "intent": "cafes in {city}",
+  "score": 35,
+  "page": "en/guide/ho_chi_minh.html",
+  "source": "base",
+  "city_id": "ho_chi_minh"
+ },
+ {
+  "phrase": "restaurants in Da Lat",
+  "lang": "en",
+  "intent": "restaurants in {city}",
+  "score": 34,
+  "page": "en/guide/da_lat.html",
+  "source": "base",
+  "city_id": "da_lat"
+ },
+ {
+  "phrase": "restaurants in Da Nang",
+  "lang": "en",
+  "intent": "restaurants in {city}",
+  "score": 34,
+  "page": "en/guide/da_nang.html",
+  "source": "base",
+  "city_id": "da_nang"
+ },
+ {
+  "phrase": "restaurants in Nha Trang",
+  "lang": "en",
+  "intent": "restaurants in {city}",
+  "score": 34,
+  "page": "en/guide/nha_trang.html",
+  "source": "base",
+  "city_id": "nha_trang"
+ },
+ {
+  "phrase": "cafes in Da Lat",
+  "lang": "en",
+  "intent": "cafes in {city}",
+  "score": 33,
+  "page": "en/guide/da_lat.html",
+  "source": "base",
+  "city_id": "da_lat"
+ },
+ {
+  "phrase": "cafes in Da Nang",
+  "lang": "en",
+  "intent": "cafes in {city}",
+  "score": 33,
+  "page": "en/guide/da_nang.html",
+  "source": "base",
+  "city_id": "da_nang"
+ },
+ {
+  "phrase": "cafes in Nha Trang",
+  "lang": "en",
+  "intent": "cafes in {city}",
+  "score": 33,
+  "page": "en/guide/nha_trang.html",
+  "source": "base",
+  "city_id": "nha_trang"
+ },
+ {
+  "phrase": "local food in Phan Rang - Thap Cham",
+  "lang": "en",
+  "intent": "local food in {city}",
+  "score": 33,
+  "page": "en/guide/phan_rang.html",
+  "source": "base",
+  "city_id": "phan_rang"
+ },
+ {
+  "phrase": "restaurants in Bangkok",
+  "lang": "en",
+  "intent": "restaurants in {city}",
+  "score": 33,
+  "page": "en/guide/bangkok.html",
+  "source": "base",
+  "city_id": "bangkok"
+ },
+ {
+  "phrase": "restaurants in Hanoi",
+  "lang": "en",
+  "intent": "restaurants in {city}",
+  "score": 33,
+  "page": "en/guide/hanoi.html",
+  "source": "base",
+  "city_id": "hanoi"
+ },
+ {
+  "phrase": "cafes in Hanoi",
+  "lang": "en",
+  "intent": "cafes in {city}",
+  "score": 32,
+  "page": "en/guide/hanoi.html",
+  "source": "base",
+  "city_id": "hanoi"
+ },
+ {
+  "phrase": "local food in Ho Chi Minh City",
+  "lang": "en",
+  "intent": "local food in {city}",
+  "score": 32,
+  "page": "en/guide/ho_chi_minh.html",
+  "source": "base",
+  "city_id": "ho_chi_minh"
+ },
+ {
+  "phrase": "local food in Bangkok",
+  "lang": "en",
+  "intent": "local food in {city}",
+  "score": 30,
+  "page": "en/guide/bangkok.html",
+  "source": "base",
+  "city_id": "bangkok"
+ }
+]
