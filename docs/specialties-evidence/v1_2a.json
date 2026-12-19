@@ -5402,6 +5402,14 @@
      }
     }
    ]
+  },
+  "chiang_mai/khao_kha_moo_chang_phueak_chiang_mai": {
+   "status": "confirmed",
+   "note": "Вычитано человеком при ревью городов (коммит «city true», 2026-12-19): кхао кха му знаменитой точки «Cowboy Hat Lady» на ночном рынке Чанг Пхуак (Chang Phueak); 3 независимых источника уже в словаре (eatingthaifood, traveller.com.au, explorepartsunknown). Видео-доказательства к записи не прикладывались — дополнить при следующей вычитке.",
+   "locality_type": "local_favorite",
+   "verification": {
+    "decision": "confirmed"
+   }
   }
  }
 }

@@ -1,4 +1,4 @@
-"""Пост-обработка собранного сайта: python -m seo enhance [--site _site] [--today].
+"""Пост-обработка собранного сайта: python -m seo enhance [--site _site] [--today [ISO-дата]].
 
 Запускается ПОСЛЕ scripts.build_site (та же директория _site) и добавляет всё, что базовая
 сборка не делает — без изменения её кода:
@@ -166,8 +166,11 @@ def _dish_texts(d: dict[str, Any], lang: str, gen: dict[str, Any] | None) -> tup
     return d.get("title_en") or d["title_ru"], d.get("short_desc_en") or d["short_desc"], d.get("how_to_eat_en") or d["how_to_eat"]
 
 
-def guide_page(cfg: Config, lang: str, city: Any, gen: dict[str, Any]) -> str:
-    """Полная страница гайда города: h1 с ключом, интро, блюда h2, FAQ, перелинковка, CTA."""
+def guide_page(cfg: Config, lang: str, city: Any, gen: dict[str, Any], page_langs: tuple[str, ...] | None = None) -> str:
+    """Полная страница гайда города: h1 с ключом, интро, блюда h2, FAQ, перелинковка, CTA.
+
+    page_langs — в каких языках существует ЭТОТ город (для hreflang/переключателя в chrome).
+    """
     c = cfg.content(lang)
     g = c["guides"]
     name = city.name_ru if lang == "ru" else city.name_en if lang == "en" else city.name_zh
@@ -196,6 +199,8 @@ def guide_page(cfg: Config, lang: str, city: Any, gen: dict[str, Any]) -> str:
             f'<ul class="sources">{srcs}</ul></div>'
         )
     others = [c2 for c2 in cfg.cities if c2.id != city.id]
+    if lang == "zh":  # не у всех городов есть zh-страница: перелинковка только на существующие
+        others = [c2 for c2 in others if (g2 := generated.load("zh", c2.id)) and g2.get("dishes_zh")]
     if others:
         links = " · ".join(
             f'<a href="{render.esc(render.rel(path, f"{lang}/guide/{c2.id}.html"))}">{render.esc(c2.name(lang))}</a>'
@@ -229,7 +234,10 @@ def guide_page(cfg: Config, lang: str, city: Any, gen: dict[str, Any]) -> str:
                 ],
             }
         )
-    return render.chrome(cfg, lang, path, meta_title, meta_description, body, head_extra=render.jsonld(*schemas))
+    return render.chrome(
+        cfg, lang, path, meta_title, meta_description, body,
+        head_extra=render.jsonld(*schemas), page_langs=page_langs,
+    )
 
 
 def _build_zh_landing(cfg: Config, site: Path) -> bool:
@@ -372,9 +380,18 @@ def _guide_index(cfg: Config, site: Path, lang: str) -> None:
     # хаб-текст: иероглифам счётчик городов/блюд не помеха, а странице — объём и контекст
     n_dishes = sum(len(c.dishes) for c in cfg.cities)
     hub = {
-        "ru": f"{len(titles)} городов, {n_dishes} проверенных блюд: что попробовать, как едят местные и где искать рядом с собой.",
-        "en": f"{len(titles)} cities, {n_dishes} verified dishes: what to try, how locals eat it and where to find it nearby.",
-        "zh": f"{len(titles)}个城市、{n_dishes}道核实过的美食：吃什么、当地人怎么吃、以及如何在附近找到供应的店。",
+        "ru": (
+            f"{len(titles)} городов, {n_dishes} проверенных блюд: что попробовать, как едят местные и где искать рядом с собой. "
+            "Каждая карточка — описание, подсказка по подаче и проверенные источники; кнопка под списком найдёт блюдо рядом с вами."
+        ),
+        "en": (
+            f"{len(titles)} cities, {n_dishes} verified dishes: what to try, how locals eat it and where to find it nearby. "
+            "Every card pairs a description with a serving tip and checked sources; the button under the list finds the dish near you."
+        ),
+        "zh": (
+            f"{len(titles)}个城市、{n_dishes}道核实过的美食：吃什么、当地人怎么吃、以及如何在附近找到供应的店。"
+            "每张卡片都带描述、吃法提示和核实过的来源。"
+        ),
     }[lang]
     body = (
         f'<main class="wrap"><article><h1>{render.esc(g["title"])}</h1>'
@@ -480,13 +497,17 @@ def run(cfg: Config, site: Path, *, today: str | None = None) -> dict[str, int]:
     stats["zh_landing"] = 1 if _build_zh_landing(cfg, site) else 0
     stats["zh_legal"] = _build_zh_legal(cfg, site)
     guides_made = 0
+    # в каких языках существует страница города: ru/en строит базовая сборка у всех городов,
+    # zh — только при кэше переводов блюд; hreflang/переключатель ссылаются лишь на существующее
+    zh_ready = {c.id for c in cfg.cities if (g := generated.load("zh", c.id)) and g.get("dishes_zh")}
     # гайды ru/en с AI-кэшем → полная замена; zh-гайды только из кэша с dishes_zh
     for lang in cfg.langs:
         for city in cfg.cities:
             gen = generated.load(lang, city.id)
             if not gen or (lang == "zh" and not gen.get("dishes_zh")):
                 continue
-            page = guide_page(cfg, lang, city, gen)
+            page_langs = tuple(lg for lg in cfg.langs if lg != "zh" or city.id in zh_ready)
+            page = guide_page(cfg, lang, city, gen, page_langs)
             (site / f"{lang}/guide/{city.id}.html").parent.mkdir(parents=True, exist_ok=True)
             (site / f"{lang}/guide/{city.id}.html").write_text(page, encoding="utf-8")
             guides_made += 1
@@ -508,14 +529,15 @@ def run(cfg: Config, site: Path, *, today: str | None = None) -> dict[str, int]:
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--site", default="_site", help="директория сборки (как в build_site)")
-    parser.add_argument("--today", default=None, help="дата для lastmod (ISO), по умолчанию сегодня")
+    # без значения (--today в CI) — «сегодня»: и флаг, и дата работают, а не только дата
+    parser.add_argument("--today", nargs="?", const=True, default=None, help="дата для lastmod (ISO); без значения — сегодня")
     parser.add_argument("--verbose", action="store_true")
     args = parser.parse_args(argv)
     logging.basicConfig(level=logging.DEBUG if args.verbose else logging.INFO, format="%(message)s")
     site = Path(args.site)
     if not site.is_dir():
         return 1
-    stats = run(load_config(), site, today=args.today)
+    stats = run(load_config(), site, today=args.today if isinstance(args.today, str) else None)
     for key, val in sorted(stats.items()):
         print(f"{key}: {val}")
     print(f"enhance: готово → {site}/")

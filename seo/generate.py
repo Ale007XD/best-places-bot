@@ -46,13 +46,17 @@ def _template_guide(cfg: Config, city_id: str, lang: str) -> dict[str, Any] | No
             "the button under the list finds each one near you."
         ),
     }[lang].format(name=name, n=len(city.dishes))
+    meta_description = {
+        "ru": f"{name}: {c['lead']} Карточки с описанием, подсказкой «как едят местные» и источниками.",
+        "en": f"{name}: {c['lead']} Every card has a description, a local serving tip and sources.",
+    }[lang][:170]
     return {
         "city_id": city_id,
         "lang": lang,
         "generated_at": date.today().isoformat(),
         "intro": intro,
         "meta_title": f"{name} — {c['title']}"[:70],
-        "meta_description": f"{name}: {c['lead']}"[:170],
+        "meta_description": meta_description,
         "faq": [],
     }
 

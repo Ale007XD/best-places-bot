@@ -10,7 +10,7 @@ LLM через ту же основу `scripts/ai/llm.py` (OpenRouter / Gemini f
 
 ```
 python -m seo generate [--cities id …] [--langs ru,en,zh] [--force] [--dry-run]
-python -m seo enhance  [--site _site] [--today ISO-дата]
+python -m seo enhance  [--site _site] [--today [ISO-дата]]   # без значения — сегодня
 python -m seo keywords [--refresh] [--out seo/keywords] [--min-score 30]
 python -m seo audit    (--site URL | --dir _site) [--report файл.md]
 python -m seo rank     --gsc экспорт.csv [--prev прошлый.csv] [--keywords seo/keywords]
@@ -26,8 +26,8 @@ python -m seo report   [--site URL | --dir _site] [--gsc экспорт.csv] [--
 | `prompts.py`   | промпты гайдов (ru/en/zh) и перевода карточек блюд; в промптах только контент репозитория |
 | `generated.py` | кэш AI-контента `site/generated/guides/<lang>/<city>.json` + строгая схема |
 | `generate.py`  | генерация гайдов: LLM → шаблон → кэш; результат коммитится, деплой LLM не зовёт |
-| `render.py`    | каркас страниц, совместимый с build_site (те же CSS-классы) + hreflang/OG/JSON-LD |
-| `enhance.py`   | пост-обработка `_site`: JSON-LD, полный hreflang с x-default, zh-страницы, sitemap с lastmod, og-карточка, теги Яндекс/Baidu |
+| `render.py`    | каркас страниц, совместимый с build_site (те же CSS-классы) + hreflang/OG/JSON-LD; hreflang/переключатель — только на реально существующие языковые версии страницы |
+| `enhance.py`   | пост-обработка `_site`: JSON-LD, полный hreflang с x-default, zh-страницы, sitemap с lastmod, og-карточка, теги Яндекс/Baidu; город без zh-кэша живёт на ru/en |
 | `engines.py`   | поисковики вне Google: верификация Яндекс.Вебмастера/Baidu, счётчик Метрики, meta keywords (zh), подсказки Яндекса/Baidu, push-URL в Baidu |
 | `keywords.py`  | карта ключей: город × интент × язык + живые автоподсказки (Google/DDG/Яндекс/Baidu) + оценка приоритета 0–100 |
 | `audit.py`     | 35+ проверок в 9 категориях; exit 1 при критике — для CI |

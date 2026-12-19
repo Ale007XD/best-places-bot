@@ -40,7 +40,12 @@ def main() -> None:
     assert sp.validate(base) == [] and base["schema_version"] == "1.0"
 
     # 1. слияние: additions для существующего города = обновление по id, лишние поля не попадают
-    hoi = base["cities"]["hoi_an"]["specialties"][0]
+    # verified ставит и снимает только человек: в живом словаре блюдо к моменту теста могли
+    # вычитать, поэтому сценарий гоняем на глубокой копии с verified=False (обратное
+    # направление — сразу после), а не на боевых данных, которые меняет человек
+    work = copy.deepcopy(base)
+    hoi = work["cities"]["hoi_an"]["specialties"][0]
+    hoi["verified"] = False
     review = {
         "additions": {
             "hoi_an": {
@@ -61,7 +66,7 @@ def main() -> None:
         },
         "updates": [],
     }
-    merged, report = merge(base, review)
+    merged, report = merge(work, review)
     assert sp.validate(merged) == [], sp.validate(merged)
     got = next(d for d in merged["cities"]["hoi_an"]["specialties"] if d["id"] == hoi["id"])
     assert got["how_to_eat"].startswith("Новая") and got["sources"] == ["https://new.org/a"]
@@ -73,11 +78,16 @@ def main() -> None:
     assert new["verified"] is False and "verification" not in new and "youtube_evidence" not in new
     assert merged["cities"]["new_city"]["specialties"][0]["verified"] is False
     assert not any("verification" in d or "youtube_evidence" in d for c in merged["cities"].values() for d in c["specialties"])
-    assert "new_city" not in base["cities"] and base["cities"]["hoi_an"]["specialties"][0]["how_to_eat"] == hoi["how_to_eat"]
-    ev = evidence(base, review, "r.json")
+    assert "new_city" not in work["cities"] and work["cities"]["hoi_an"]["specialties"][0]["how_to_eat"] == hoi["how_to_eat"]
+    ev = evidence(work, review, "r.json")
     assert ev["dishes"][f"hoi_an/{hoi['id']}"]["verification"] == {"decision": "confirmed"}
     assert ev["dishes"][f"hoi_an/{hoi['id']}"]["sources_removed"] == sorted(hoi["sources"])  # убранные ссылки не теряются
     assert ev["dishes"]["hoi_an/banh_new_hoi_an"]["youtube_evidence"] == []
+    done = copy.deepcopy(base)
+    done_dish = done["cities"]["hoi_an"]["specialties"][0]
+    done_dish["verified"] = True
+    kept, _ = merge(done, {"additions": {"hoi_an": {"specialties": [{**done_dish, "verified": False}]}}, "updates": []})
+    assert next(d for d in kept["cities"]["hoi_an"]["specialties"] if d["id"] == done_dish["id"])["verified"] is True
 
     # 2. locality_type: валидатор и порядок карточки
     for bad in ("local", "", None, 3):

@@ -33,18 +33,24 @@ def bot_url(cfg: Config, tag: str) -> str:
 
 
 def hreflang_links(cfg: Config, path: str, existing_langs: dict[str, str]) -> str:
-    """Полный набор alternate: все языки сайта + x-default (en — как корневой редирект сайта)."""
-    rows = []
-    for code in cfg.langs:
-        p = existing_langs.get(code) or path.replace(path.split("/")[0], code, 1)
-        rows.append(f'<link rel="alternate" hreflang="{code}" href="{cfg.url(p)}">')
-    default = existing_langs.get("en") or path.replace(path.split("/")[0], "en", 1)
-    rows.append(f'<link rel="alternate" hreflang="x-default" href="{cfg.url(default)}">')
+    """Полный набор alternate: только языки, где страница реально существует, + x-default (en).
+
+    Ссылаться hreflang на несуществующую страницу нельзя (404 в Search Console):
+    город без zh-кэша получает набор ru/en, а не ru/en/zh. Порядок — cfg.langs,
+    набор — ключи existing_langs."""
+    rows = [
+        f'<link rel="alternate" hreflang="{code}" href="{cfg.url(existing_langs[code])}">'
+        for code in cfg.langs
+        if code in existing_langs
+    ]
+    if "en" in existing_langs:
+        rows.append(f'<link rel="alternate" hreflang="x-default" href="{cfg.url(existing_langs["en"])}">')
     return "".join(rows)
 
 
-def og_block(cfg: Config, path: str, title: str, description: str) -> str:
-    """OG + Twitter Card; og:locale плюс чередование на остальные языки сайта."""
+def og_block(cfg: Config, path: str, title: str, description: str, *, langs: tuple[str, ...] | None = None) -> str:
+    """OG + Twitter Card; og:locale плюс чередование на те языки, где страница существует."""
+    langs = langs if langs is not None else cfg.langs
     canonical = cfg.url(path)
     parts = [
         '<meta property="og:type" content="website">',
@@ -55,7 +61,7 @@ def og_block(cfg: Config, path: str, title: str, description: str) -> str:
         '<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">',
         f'<meta property="og:locale" content="{OG_LOCALES.get(path[:2], "en_US")}">',
     ]
-    for code in cfg.langs:
+    for code in langs:
         if code != path[:2]:
             parts.append(f'<meta property="og:locale:alternate" content="{OG_LOCALES.get(code, "en_US")}">')
     parts.append('<meta name="twitter:card" content="summary_large_image">')
@@ -194,10 +200,16 @@ def chrome(
     *,
     head_extra: str = "",
     canonical: str | None = None,
+    page_langs: tuple[str, ...] | None = None,
 ) -> str:
-    """Каркас страницы — как scripts/build_site.py::Site.page, но с полным SEO-набором в head."""
+    """Каркас страницы — как scripts/build_site.py::Site.page, но с полным SEO-набором в head.
+
+    page_langs — языки, в которых ЭТА страница реально существует: hreflang, переключатель
+    языков и og:locale:alternate не должны ссылаться на отсутствующие версии (город без
+    zh-кэша живёт только на ru/en). По умолчанию — все языки сайта."""
     canonical = canonical or cfg.url(path)
-    alts = {code: path.replace(path.split("/")[0], code, 1) for code in cfg.langs}
+    langs = tuple(page_langs) if page_langs else cfg.langs
+    alts = {code: path.replace(path.split("/")[0], code, 1) for code in langs}
     c = cfg.content(lang)
     nav = "".join(
         f'<a href="{esc(rel(path, f"{lang}/index.html"))}#{anchor}">{esc(c["nav"][key])}</a>'
@@ -207,7 +219,7 @@ def chrome(
         nav += f'<a href="{esc(rel(path, f"{lang}/index.html"))}#community">{esc(c["nav"]["community"])}</a>'
     switch = " · ".join(
         f'<a href="{esc(rel(path, alts[code]))}" hreflang="{code}" lang="{code}">{esc(LANG_NAMES[code])}</a>'
-        for code in cfg.langs
+        for code in langs
         if code != lang
     )
     css = rel(path, "static/style.css")
@@ -221,7 +233,7 @@ def chrome(
 <title>{esc(title)}</title>
 <meta name="description" content="{esc(description)}">
 <link rel="canonical" href="{canonical}">{hreflang_links(cfg, path, alts)}
-{og_block(cfg, path, title, description)}
+{og_block(cfg, path, title, description, langs=langs)}
 <link rel="icon" href="{icon}" type="image/svg+xml">
 <link rel="stylesheet" href="{css}">
 {head_extra}
