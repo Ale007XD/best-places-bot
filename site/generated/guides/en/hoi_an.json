@@ -5,5 +5,18 @@
  "intro": "Hoi An: 6 verified local dishes and drinks in our dictionary — from everyday breakfasts to evening street stalls. Every card below is source-checked and reviewed; the button under the list finds each one near you.",
  "meta_title": "Hoi An — What to try: city guides",
  "meta_description": "Hoi An: Hand-reviewed lists of local dishes and drinks. Every card has a description, a local serving tip and sources.",
- "faq": []
+ "faq": [
+  {
+   "q": "What to try first in Hoi An?",
+   "a": "Start with Cao Lau, Hoi An Chicken Rice and White Rose Dumplings — the city's signature dishes from our verified dictionary. The full list with descriptions and serving tips is below on this page."
+  },
+  {
+   "q": "How do I find these dishes nearby?",
+   "a": "Open the NearbyNinja bot and share your location: it will pick three nearest spots — a cafe, restaurant or bar — serving dishes from the dictionary, free of charge."
+  },
+  {
+   "q": "Which languages does the bot support?",
+   "a": "The bot replies in Russian, English and Chinese — switch anytime with the /language command."
+  }
+ ]
 }

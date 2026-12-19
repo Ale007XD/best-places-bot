@@ -57,8 +57,71 @@ def _template_guide(cfg: Config, city_id: str, lang: str) -> dict[str, Any] | No
         "intro": intro,
         "meta_title": f"{name} — {c['title']}"[:70],
         "meta_description": meta_description,
-        "faq": [],
+        "faq": _template_faq(cfg, city, lang),
     }
+
+
+def _template_faq(cfg: Config, city: Any, lang: str) -> list[dict[str, str]]:
+    """Честный FAQ без LLM: только факты репозитория (блюда словаря, режим бота, языки).
+
+    Никаких выдуманных деталей — то, что проверяемо: бот бесплатный, даёт три ближайшие точки,
+    языки ru/en/zh, команда /language существует (bot/handlers/user_handlers.py).
+    """
+    from seo.config import ru_prepositional
+
+    def short(title: str) -> str:
+        # «Као Лау (толстая лапша со свининой по-хойански)» → «Као Лау»: в ответе перечисляем
+        # короткие имена, описания уже в карточках ниже.
+        import re
+
+        return re.sub(r"\s*\([^)]*\)\s*$", "", title).strip()
+
+    top = [short(d["title_ru"] if lang == "ru" else d.get("title_en") or d["title_ru"]) for d in city.dishes[:3]]
+    top_str = ", ".join(top[:-1]) + f' и {top[-1]}' if len(top) > 1 else (top[0] if top else "")
+    if lang == "ru":
+        name_in = ru_prepositional(city.name_ru)
+        return [
+            {
+                "q": f"Что попробовать в {name_in} в первую очередь?",
+                "a": (
+                    f"Начните с {top_str} — фирменных блюд города из нашего вычитанного словаря. "
+                    "Полный список с описаниями и подсказками — ниже на этой странице."
+                ),
+            },
+            {
+                "q": "Как найти эти блюда рядом со мной?",
+                "a": (
+                    "Откройте бота NearbyNinja и отправьте свою геолокацию: он бесплатно подберёт "
+                    "три ближайшие точки — кафе, ресторан или бар, — где готовят блюда из словаря."
+                ),
+            },
+            {
+                "q": "На каких языках работает бот?",
+                "a": "Бот отвечает на русском, английском и китайском — переключить можно командой /language.",
+            },
+        ]
+    if top_str:
+        top_str = ", ".join(top[:-1]) + f" and {top[-1]}" if len(top) > 1 else top[0]
+    return [
+        {
+            "q": f"What to try first in {city.name_en}?",
+            "a": (
+                f"Start with {top_str} — the city's signature dishes from our verified dictionary. "
+                "The full list with descriptions and serving tips is below on this page."
+            ),
+        },
+        {
+            "q": "How do I find these dishes nearby?",
+            "a": (
+                "Open the NearbyNinja bot and share your location: it will pick three nearest spots "
+                "— a cafe, restaurant or bar — serving dishes from the dictionary, free of charge."
+            ),
+        },
+        {
+            "q": "Which languages does the bot support?",
+            "a": "The bot replies in Russian, English and Chinese — switch anytime with the /language command.",
+        },
+    ]
 
 
 def _generate_llm(cl, cfg: Config, city_id: str, lang: str) -> dict[str, Any] | None:

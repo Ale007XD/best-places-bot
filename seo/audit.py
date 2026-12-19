@@ -373,7 +373,14 @@ def _check_links_live(r: Report, pages: list[Page], http: httpx.Client, base: st
                 if resp.status_code >= 400:
                     r.add("broken-links", WARN, f"{href} → HTTP {resp.status_code}", p.rel)
             except httpx.HTTPError as e:
-                r.add("broken-links", INFO, f"{href}: {type(e).__name__}", p.rel)
+                # Сетевая ошибка ≠ битая ссылка: часть хостов (ich.unesco.org и др.) режет
+                # HEAD/датацентерные IP, но страница жива в браузере. INFO с подсказкой.
+                r.add(
+                    "broken-links",
+                    INFO,
+                    f"{href}: {type(e).__name__} — хост не ответил из CI (возможно, анти-бот); открыть в браузере и убедиться",
+                    p.rel,
+                )
             time.sleep(0.1)
 
 

@@ -443,15 +443,17 @@ def _root_and_404(cfg: Config, site: Path) -> None:
         for code in cfg.langs
         for name in [({"ru": "Русский", "en": "English", "zh": "中文"}.get(code, code))]
     )
-    detect = " || ".join(
-        f'l.indexOf("{code}")===0?"{code}"' for code in cfg.langs if code != default
-    )
+    # Вложенный тернарник с двоеточиями: indexOf(ru)?"ru":indexOf(zh)?"zh":"en".
+    # Склеивать условия через || нельзя — итоговый JS не парсится (SyntaxError) и редирект умирает.
+    chain = f'"{default}"'
+    for code in reversed([c for c in cfg.langs if c != default]):
+        chain = f'l.indexOf("{code}")===0?"{code}":({chain})'
     redirect = f"""<!doctype html>
 <html lang="{default}"><head><meta charset="utf-8"><title>{render.esc(cfg.brand)}</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="canonical" href="{cfg.url(f'{default}/index.html')}">
 {render.hreflang_links(cfg, f"{default}/index.html", {c: f"{c}/index.html" for c in cfg.langs})}
-<script>var l=((navigator.languages&&navigator.languages[0])||navigator.language||"{default}").toLowerCase();location.replace(({detect}||"{default}")+"/index.html");</script>
+<script>var l=((navigator.languages&&navigator.languages[0])||navigator.language||"{default}").toLowerCase();location.replace(({chain})+"/index.html");</script>
 <noscript><meta http-equiv="refresh" content="0; url={default}/index.html"></noscript></head>
 <body><p>{langs_links}</p></body></html>
 """
