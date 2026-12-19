@@ -1131,8 +1131,8 @@
           "title_ru": "Кхао Сой (северный суп-карри с лапшой)",
           "title_local": "ข้าวซอย",
           "title_ascii": "khao soi",
-          "short_desc": "Пряный кокосовый бульон-карри с яичной лапшой и тушеной куриной ножкой, украшенный гнездом из жареной лапши.",
-          "how_to_eat": "Подают днем; выжмите в миску лайм и добавьте маринованную горчицу и красный лук.",
+          "short_desc": "Пряный кокосовый бульон-карри с яичной лапшой и тушёной курицей (классика — ножка) или говядиной, украшенный гнездом из жареной лапши.",
+          "how_to_eat": "Традиционно дневное блюдо; выжмите в миску лайм и добавьте маринованную горчицу и лук-шалот с гарнирной тарелки.",
           "search_tokens": [
             "khao soi",
             "khao soy",
@@ -1150,7 +1150,9 @@
           "how_to_eat_en": "Squeeze lime into the bowl and add pickled mustard greens and shallots from the side plate.",
           "sources": [
             "https://www.eatingthaifood.com/restaurants/best-khao-soi-in-chiang-mai",
-            "https://www.asiaundiscovered.com/chiang-mai-food-guide/"
+            "https://www.asiaundiscovered.com/chiang-mai-food-guide/",
+            "https://en.wikipedia.org/wiki/Khao_soi",
+            "https://guide.michelin.com/en/best-of/the-best-places-for-khao-soi-in-thailand"
           ],
           "venue_tokens": [
             "ข้าวซอย",
@@ -1159,15 +1161,15 @@
             "khaosoi",
             "kao soi"
           ],
-          "locality_type": "regional"
+          "locality_type": "city_specialty"
         },
         {
           "id": "sai_ua_chiang_mai",
           "title_ru": "Сай Уа (северные пряные колбаски)",
           "title_local": "ไส้อั่ว",
           "title_ascii": "sai ua",
-          "short_desc": "Спиральные свиные колбаски на гриле с пастой красного карри, лемонграссом, каффир-лаймом и галангалом.",
-          "how_to_eat": "Отрывайте кусочки руками и ешьте вприкуску с шариками теплого клейкого риса (khao niao).",
+          "short_desc": "Спиральные свиные колбаски на гриле с пастой красного карри, лемонграссом, листьями каффир-лайма и галангалом.",
+          "how_to_eat": "Отрывайте кусочки руками и ешьте с тёплым клейким рисом (khao niao), свежей зеленью или дипами нам прик.",
           "search_tokens": [
             "sai ua",
             "ไส้อั่ว",
@@ -1187,8 +1189,9 @@
           "how_to_eat_en": "Eat bite-sized pieces with warm sticky rice (khao niao) and fresh herbs, or with nam prik dips.",
           "sources": [
             "https://www.asiaundiscovered.com/chiang-mai-food-guide/",
-            "https://www.cmlocaltour.com/northern-thailands-local-food-and-markets/",
-            "https://www.chiangmai-trip.com/guides/northern-thai-food-dishes-to-try"
+            "https://www.chiangmai-trip.com/guides/northern-thai-food-dishes-to-try",
+            "https://en.wikipedia.org/wiki/Sai_oua",
+            "https://www.eatingthaifood.com/restaurants/best-sai-oua-sausage-chiang-mai"
           ],
           "venue_tokens": [
             "ไส้อั่ว",
@@ -1203,7 +1206,7 @@
           "title_local": "น้ำพริกอ่อง",
           "title_ascii": "nam prik ong",
           "short_desc": "Северный тайский дип на основе томатов и свинины с пряной пастой; подают как часть набора закусок.",
-          "how_to_eat": "Макайте в него свежие или отварные овощи и хрустящие свиные шкварки (khaep mu).",
+          "how_to_eat": "Макайте в него свежие или отварные овощи, клейкий рис и хрустящие свиные шкварки (khaep mu).",
           "search_tokens": [
             "nam prik ong",
             "น้ำพริกอ่อง"
@@ -1220,7 +1223,8 @@
           "how_to_eat_en": "Scoop the dip with steamed or raw vegetables, sticky rice and crispy pork rinds (khaep mu).",
           "sources": [
             "https://www.chiangmai-trip.com/guides/northern-thai-food-dishes-to-try",
-            "https://www.asiaundiscovered.com/chiang-mai-food-guide/"
+            "https://www.asiaundiscovered.com/chiang-mai-food-guide/",
+            "https://maehia.com/ru/chiang-mai/food/nam-prik-ong/"
           ],
           "venue_tokens": [
             "น้ำพริกอ่อง",
@@ -1233,7 +1237,7 @@
           "title_ru": "Гэнг Ханг Лэй (северное карри со свининой)",
           "title_local": "แกงฮังเล",
           "title_ascii": "gaeng hang lay",
-          "short_desc": "Томленая свиная грудинка в густом пряном соусе без кокосового молока со свежим имбирем, чесноком и тамариндом.",
+          "short_desc": "Томлёная свиная грудинка в густом пряном соусе без кокосового молока, со свежим имбирём, чесноком, куркумой и тамариндом.",
           "how_to_eat": "Богатое, чуть кисло-сладкое карри с бирманскими корнями — берите к нему клейкий рис.",
           "search_tokens": [
             "gaeng hang lay",
@@ -1254,7 +1258,9 @@
           "how_to_eat_en": "Pair the mildly sweet-and-sour curry with warm sticky rice or steamed rice.",
           "sources": [
             "https://www.chiangmai-trip.com/guides/northern-thai-food-dishes-to-try",
-            "https://www.asiaundiscovered.com/chiang-mai-food-guide/"
+            "https://www.asiaundiscovered.com/chiang-mai-food-guide/",
+            "https://thailandexplorer.org/learn/food/gaeng-hang-le",
+            "https://maehia.com/ru/chiang-mai/food/kaeng-hang-le/"
           ],
           "venue_tokens": [
             "แกงฮังเล",
@@ -1268,7 +1274,7 @@
           "title_local": "ข้าวขาหมู",
           "title_ascii": "khao kha moo",
           "short_desc": "Долго томлёная свиная рулька на рисе с яйцом и маринованной горчичной зеленью.",
-          "how_to_eat": "Самый известный лоток — у северных ворот старого города, он работает по вечерам; на столе есть чеснок и чили для самообслуживания.",
+          "how_to_eat": "Самый известный лоток — у северных ворот старого города; работает примерно с 17:00 до 2:00 ночи; на столе — чеснок и чили.",
           "search_tokens": [
             "khao kha moo",
             "kha moo",
@@ -1292,16 +1298,18 @@
           "how_to_eat_en": "The best-known stall is by the old city's north gate and opens in the evening; garlic and chilies are on the table for self-service.",
           "sources": [
             "https://www.eatingthaifood.com/khao-kham-moo-chang-phueak",
-            "https://www.traveller.com.au/traveller/inspiration/nearly-a-decade-later-hungry-tourists-are-still-flocking-to-cowboy-hat-lady-20230824-p5dz6h.html"
-          ]
+            "https://www.traveller.com.au/traveller/inspiration/nearly-a-decade-later-hungry-tourists-are-still-flocking-to-cowboy-hat-lady-20230824-p5dz6h.html",
+            "https://www.explorepartsunknown.com/thailand/chiang-mai"
+          ],
+          "locality_type": "local_favorite"
         },
         {
           "id": "nam_prik_num_chiang_mai",
           "title_ru": "Нам Прик Нум (дип из зелёного чили)",
           "title_local": "น้ำพริกหนุ่ม",
           "title_ascii": "nam prik num",
-          "short_desc": "Северный тайский дип из обжаренного зелёного чили, обычно растёртого с чесноком и приправами.",
-          "how_to_eat": "Подают с овощами и свиными шкварками khaep mu; острота зависит от рецепта.",
+          "short_desc": "Северный тайский дип из обжаренного на углях зелёного чили, растёртого с чесноком и шалотом.",
+          "how_to_eat": "Подают с клейким рисом, свежими или бланшированными овощами и свиными шкварками (khaep mu); острота зависит от рецепта.",
           "search_tokens": [
             "nam prik num",
             "น้ำพริกหนุ่ม",
@@ -1319,7 +1327,9 @@
           "how_to_eat_en": "Enjoy with warm sticky rice, blanched vegetables and crunchy pork cracklings.",
           "sources": [
             "https://www.asiaundiscovered.com/chiang-mai-food-guide/",
-            "https://www.chiangmai-trip.com/guides/northern-thai-food-dishes-to-try"
+            "https://www.chiangmai-trip.com/guides/northern-thai-food-dishes-to-try",
+            "https://thailandexplorer.org/learn/food/nam-prik-num",
+            "https://stefangourmet.com/2025/04/27/nam-phrik-num"
           ],
           "venue_tokens": [
             "น้ำพริกหนุ่ม",
@@ -1332,7 +1342,7 @@
           "title_ru": "Кханом Джин Нам Нгиао (северный суп с рисовой вермишелью)",
           "title_local": "ขนมจีนน้ำเงี้ยว",
           "title_ascii": "khanom jeen nam ngiao",
-          "short_desc": "Северный тайский суп с ферментированной рисовой вермишелью и пряным бульоном на основе томатов; состав часто включает свинину и характерные северные ингредиенты.",
+          "short_desc": "Северный суп с ферментированной рисовой вермишелью в пряном томатно-свином бульоне; в составе — кубики свиной крови и сушёные цветы дерева нгиао.",
           "how_to_eat": "Подают с гарнирами и свежими овощами; перемешайте их с вермишелью и бульоном по вкусу.",
           "search_tokens": [
             "khanom jeen nam ngiao",
@@ -1380,7 +1390,7 @@
           "title_ru": "Ми Хоккиен (пхукетская жареная лапша)",
           "title_local": "หมี่ฮกเกี้ยน",
           "title_ascii": "mee hokkien",
-          "short_desc": "Толстая желтая яичная лапша, обжаренная в густом соусе с креветками, кальмарами, свининой и яйцом всмятку.",
+          "short_desc": "Толстая жёлтая яичная лапша, жаренная в воке на углях в густом соусе с креветками, кальмарами, свининой и яйцом всмятку сверху.",
           "how_to_eat": "Ищите в Старом городе Пхукета; проткните желток сверху, чтобы он стал соусом для лапши.",
           "search_tokens": [
             "mee hokkien",
@@ -1400,8 +1410,8 @@
           "how_to_eat_en": "Break the soft yolk into the noodles to enrich the sauce; common in Phuket Town shophouses and markets.",
           "sources": [
             "https://www.evephuket.com/blog/best-street-food-phuket/",
-            "https://phuketsouth.com/7-culinary-delights-you-must-try-in-phuket/",
-            "https://www.phuket101.net/best-local-thai-restaurants-in-phuket-town/"
+            "https://www.phuket101.net/best-local-thai-restaurants-in-phuket-town/",
+            "https://guide.michelin.com/tw/en/article/travel/2-days-in-phuket-for-street-food-lovers"
           ],
           "venue_tokens": [
             "หมี่ฮกเกี้ยน",
@@ -1417,7 +1427,7 @@
           "title_ru": "Му Хонг (томленая свинина по-пхукетски)",
           "title_local": "หมูฮ้อง",
           "title_ascii": "moo hong",
-          "short_desc": "Крупные куски свиной грудинки, медленно тушенные с черным перцем, чесноком, корицей и темным соевым соусом.",
+          "short_desc": "Крупные куски свиной грудинки, медленно тушённые с чёрным перцем, чесноком, тёмным соевым соусом, нередко с корицей и бадьяном.",
           "how_to_eat": "Фирменное блюдо перанаканской кухни Пхукета — мясо буквально тает во рту, едят с белым рисом.",
           "search_tokens": [
             "moo hong",
@@ -1435,7 +1445,7 @@
           "sources": [
             "https://www.evephuket.com/blog/best-street-food-phuket/",
             "https://www.phuket101.net/best-local-thai-restaurants-in-phuket-town/",
-            "https://phuketsouth.com/7-culinary-delights-you-must-try-in-phuket/"
+            "https://hot-thai-kitchen.com/moo-hong"
           ],
           "venue_tokens": [
             "หมูฮ้อง",
@@ -1449,7 +1459,7 @@
           "title_local": "ขนมจีนภูเก็ต",
           "title_ascii": "kanom jeen phuket",
           "short_desc": "Ферментированная рисовая вермишель с карри; на Пхукете встречаются варианты с рыбным карри, в том числе nam ya. Набор карри и гарниров зависит от заведения.",
-          "how_to_eat": "Подают с выбором соусов карри, набором свежей зелени и маринованных овощей на столе; по желанию добавляют варёное яйцо.",
+          "how_to_eat": "Подают с выбором карри и свежей зеленью и овощами со стола; привычный недорогой завтрак на Пхукете.",
           "search_tokens": [
             "kanom jeen phuket",
             "khanom chin",
@@ -1465,11 +1475,12 @@
           ],
           "verified": false,
           "title_en": "Kanom Jeen Phuket (rice noodles with curries)",
-          "short_desc_en": "Fresh rice vermicelli paired with your choice of Southern Thai fish or crab curries and a table of fresh vegetables and pickles.",
-          "how_to_eat_en": "Customize your plate with fresh herbs and pickled vegetables from the table, plus a boiled egg if desired.",
+          "short_desc_en": "Traditional fermented rice vermicelli with a choice of Southern Thai curries — fish nam ya, crab or beef — with fresh vegetables and herbs on the table.",
+          "how_to_eat_en": "Customize your plate with fresh herbs and vegetables from the table; a cheap everyday island breakfast.",
           "sources": [
             "https://www.phuket101.net/best-local-thai-restaurants-in-phuket-town/",
-            "https://phuketsouth.com/7-culinary-delights-you-must-try-in-phuket/"
+            "https://www.phuketemagazine.com/eat-kanom-jeen-phuket-style/?lang=en",
+            "https://www.evephuket.com/blog/best-street-food-phuket/"
           ],
           "venue_tokens": [
             "ขนมจีน",
@@ -1484,7 +1495,7 @@
           "title_ru": "Гэнг Сом Пла (южное остро-кислое рыбное карри)",
           "title_local": "แกงส้มปลา",
           "title_ascii": "gaeng som pla",
-          "short_desc": "Остро-кислое южнотайское карри с рыбой и пастой специй; рецепты и овощные добавки различаются по регионам и заведениям.",
+          "short_desc": "Остро-кислое южнотайское карри без кокосового молока: паста из сушёной рыбы, чили, чеснока, галангала и куркумы, с рыбой и овощами.",
           "how_to_eat": "Острый и кислый суп-карри подают горячим с порцией белого риса; обычно сочетают с неострыми блюдами на общий стол.",
           "search_tokens": [
             "gaeng som pla",
@@ -1505,7 +1516,8 @@
           "how_to_eat_en": "Served hot with steamed rice; balance its bold sour heat with milder dishes shared at the table.",
           "sources": [
             "https://www.phuket101.net/best-local-thai-restaurants-in-phuket-town/",
-            "https://phuketsouth.com/7-culinary-delights-you-must-try-in-phuket/"
+            "https://thethaiger.com/guides/best-of/the-best-southern-thai-food-you-have-to-try",
+            "https://en.wikipedia.org/wiki/Kaeng_som"
           ],
           "venue_tokens": [
             "แกงส้ม",
@@ -1539,7 +1551,8 @@
           "how_to_eat_en": "A refreshing street dessert for hot days; scoop the jelly, ice and beans together.",
           "sources": [
             "https://www.phuket101.net/best-local-thai-restaurants-in-phuket-town/",
-            "https://phuketsouth.com/7-culinary-delights-you-must-try-in-phuket/"
+            "https://rootsandplants.food/dishes/oh-aew",
+            "https://www.evephuket.com/blog/best-street-food-phuket/"
           ],
           "venue_tokens": [
             "โอ้เอ๋ว",
@@ -1553,12 +1566,13 @@
           "title_ru": "О-Тао (пхукетская лепёшка с морепродуктами)",
           "title_local": "โอวต้าว",
           "title_ascii": "o tao",
-          "short_desc": "Местное пхукетское блюдо на основе теста или крахмальной смеси с яйцом, таро и морепродуктами, часто с хрустящими добавками; состав зависит от продавца.",
-          "how_to_eat": "Подают горячим с ростками фасоли и соусом чили на уличных лотках и в фуд-кортах Старого города Пхукета.",
+          "short_desc": "Лепёшка из пшенично-крахмального теста с мелкими устрицами, кусочками таро и яйцом, обжаренная на углях; сверху — свиные шкварки и жареный лук.",
+          "how_to_eat": "Подают горячим; рядом кладут ростки фасоли и сладко-острый соус. Ищите на уличных лотках и в фуд-кортах Пхукет-тауна.",
           "search_tokens": [
             "o tao",
             "oh tao",
-            "โอวต้าว"
+            "โอวต้าว",
+            "โอต้าว"
           ],
           "cuisine_tags": [
             "thai",
@@ -1569,10 +1583,12 @@
           "verified": false,
           "title_en": "O-Tao (Phuket oyster and taro omelette)",
           "short_desc_en": "A savory pan-fried Phuket specialty of taro, starch batter, small oysters, egg and crispy pork cracklings.",
-          "how_to_eat_en": "Served hot with bean sprouts and chili sauce at street stalls and local food courts in Phuket Town.",
+          "how_to_eat_en": "Served hot with a side of bean sprouts and sweet-spicy sauce at street stalls and food courts in Phuket Town.",
           "sources": [
             "https://www.evephuket.com/blog/best-street-food-phuket/",
-            "https://phuketsouth.com/7-culinary-delights-you-must-try-in-phuket/"
+            "https://guide.michelin.com/tw/en/article/travel/2-days-in-phuket-for-street-food-lovers",
+            "https://en.wikipedia.org/wiki/O-tao",
+            "https://th.wikipedia.org/wiki/%E0%B9%82%E0%B8%AD%E0%B8%95%E0%B9%89%E0%B8%B2%E0%B8%A7"
           ],
           "venue_tokens": [
             "โอวต้าว",
@@ -1599,8 +1615,8 @@
           "title_ru": "Као Лау (толстая лапша со свининой по-хойански)",
           "title_local": "Cao lầu",
           "title_ascii": "cao lau",
-          "short_desc": "Упругая толстая рисовая лапша с ломтиками пряной запечённой свинины, небольшим количеством насыщенного соуса, зеленью и хрустящими сухариками.",
-          "how_to_eat": "Перемешайте лапшу с соусом на дне миски; зелень, ростки фасоли, лайм и чили добавьте по вкусу.",
+          "short_desc": "Упругая толстая рисовая лапша с ломтиками пряной свинины в стиле чар-сиу, небольшим количеством насыщенного бульона, зеленью и хрустящими чипсами из жареного теста.",
+          "how_to_eat": "Перемешайте лапшу с бульоном на дне миски; зелень, ростки фасоли, лайм и чили добавьте по вкусу.",
           "search_tokens": [
             "cao lau",
             "cao lầu",
@@ -1615,12 +1631,12 @@
           ],
           "verified": false,
           "title_en": "Cao Lau (Hoi An chewy noodles with pork)",
-          "short_desc_en": "Thick, chewy rice noodles served with sliced spiced pork, a small ladle of savory broth, fresh herbs, and crispy rice crackers.",
-          "how_to_eat_en": "Toss the noodles with the sauce at the bottom of the bowl; add herbs, bean sprouts, lime and chili to taste.",
+          "short_desc_en": "Thick, chewy rice noodles with char siu-style spiced pork, a small ladle of rich broth, fresh herbs, and crispy fried noodle crackers.",
+          "how_to_eat_en": "Toss the noodles with the broth at the bottom of the bowl; add herbs, bean sprouts, lime and chili to taste.",
           "sources": [
-            "https://vietnamspot.ru/en/blog/hoi-an-food",
-            "https://vuivivudanang.vn/blogs/tin-tuc-hoi-an/an-gi-o-hoi-an-15-mon-dac-san-hoi-an-nhat-dinh-phai-thu-khi-du-lich",
-            "https://vietnamtourism.gov.vn/en/post/7813"
+            "https://en.wikipedia.org/wiki/Cao_l%E1%BA%A7u",
+            "https://tuoitre.vn/cao-lau-hoi-an-huong-vi-thuong-cang-co-xua-100261029074126226.htm",
+            "https://vnexpress.net/cao-lau-hoanh-thanh-tru-danh-pho-hoi-2956195.html"
           ],
           "venue_tokens": [
             "cao lau"
@@ -1632,8 +1648,8 @@
           "title_ru": "Ком Га Хойан (жёлтый рис с рваной курицей)",
           "title_local": "Cơm gà Hội An",
           "title_ascii": "com ga hoi an",
-          "short_desc": "Ароматный рис, сваренный на курином бульоне с куркумой, который подают с рваной отварной курицей, маринованным луком и травами.",
-          "how_to_eat": "Подают с пиалой куриного бульона и соусом чили; зелень и маринованный лук обычно добавляют в рис по вкусу.",
+          "short_desc": "Ароматный рис, сваренный на курином бульоне с куркумой, который подают с рваной курицей, тонко нарезанным луком, травами и зелёной папайей.",
+          "how_to_eat": "Заправьте рис смесью рыбного соуса с лаймом и чесноком; отдельно подают пиалу бульона и соус чили, зелень добавьте по вкусу.",
           "search_tokens": [
             "com ga hoi an",
             "cơm gà hội an",
@@ -1648,11 +1664,12 @@
           ],
           "verified": false,
           "title_en": "Hoi An Chicken Rice (turmeric rice with shredded chicken)",
-          "short_desc_en": "Fragrant rice cooked in chicken broth and turmeric, topped with hand-shredded local chicken, pickled onions, and fresh herbs.",
-          "how_to_eat_en": "Served with a side of chicken broth and chili sauce; mix the herbs and pickled onion into the rice to taste.",
+          "short_desc_en": "Fragrant rice cooked in chicken broth and turmeric, topped with hand-shredded chicken, thin-sliced onion, fresh herbs, and green papaya.",
+          "how_to_eat_en": "Dress the rice with the fish-sauce, lime and garlic dressing; chicken broth and chili sauce come on the side; add herbs to taste.",
           "sources": [
-            "https://vietnamspot.ru/en/blog/hoi-an-food",
-            "https://vuivivudanang.vn/blogs/tin-tuc-hoi-an/an-gi-o-hoi-an-15-mon-dac-san-hoi-an-nhat-dinh-phai-thu-khi-du-lich"
+            "https://vnexpress.net/hanh-trinh-bien-hoa-cua-com-ga-hoi-an-5128942.html",
+            "https://tuoitre.vn/com-ga-hoi-an-509916.htm",
+            "https://thanhnien.vn/an-com-ga-trong-hem-nho-o-hoi-an-185380307.htm"
           ],
           "venue_tokens": [
             "com ga"
@@ -1664,7 +1681,7 @@
           "title_ru": "Бань Бао Бань Вак (пельмени «Белая роза»)",
           "title_local": "Bánh bao bánh vạc",
           "title_ascii": "banh bao banh vac",
-          "short_desc": "Полупрозрачные паровые пельмени из тонкого рисового теста в форме цветков с начинкой из креветок или свинины, посыпанные хрустящим луком.",
+          "short_desc": "Полупрозрачные паровые пельмени из тонкого рисового теста в форме белых роз с начинкой из креветок или свинины с грибами, посыпанные жареным луком-шалотом.",
           "how_to_eat": "Ешьте тёплыми, обмакивая каждый пельмень в кисло-сладкий рыбный соус с чили.",
           "search_tokens": [
             "banh bao banh vac",
@@ -1680,11 +1697,12 @@
           ],
           "verified": false,
           "title_en": "White Rose Dumplings (steamed shrimp dumplings)",
-          "short_desc_en": "Delicate translucent rice-flour dumplings shaped like petals, filled with seasoned minced shrimp and topped with crispy fried shallots or garlic.",
+          "short_desc_en": "Delicate translucent rice-flour dumplings shaped like white roses, filled with minced shrimp or pork and wood-ear mushrooms, topped with crispy fried shallots.",
           "how_to_eat_en": "Dip each steamed dumpling into the sweet-and-sour chili fish sauce served on the side.",
           "sources": [
-            "https://vietnamspot.ru/en/blog/hoi-an-food",
-            "https://vuivivudanang.vn/blogs/tin-tuc-hoi-an/an-gi-o-hoi-an-15-mon-dac-san-hoi-an-nhat-dinh-phai-thu-khi-du-lich"
+            "https://en.wikipedia.org/wiki/B%C3%A1nh_bao_b%C3%A1nh_v%E1%BA%A1c",
+            "https://danangfantasticity.com/en/eat-drink/white-rose-dumplings-banh-bao-banh-vac-hoi-an",
+            "https://tuoitre.vn/den-hoi-an-ngoi-via-he-an-hoanh-thanh-banh-bao-banh-vac-586775.htm"
           ],
           "venue_tokens": [
             "banh bao",
@@ -1698,8 +1716,8 @@
           "title_ru": "Бань Ми Хойан (хрустящий багет с начинкой)",
           "title_local": "Bánh mì Hội An",
           "title_ascii": "banh mi hoi an",
-          "short_desc": "Тонкий хрустящий багет с паштетом, мясной нарезкой или жареной свининой, свежими травами, маринованными овощами и домашним соусом.",
-          "how_to_eat": "Едят свежесобранным как перекус; при заказе можно выбрать начинку и попросить без перца чили.",
+          "short_desc": "Тонкий хрустящий багет с паштетом, мясной нарезкой или жареной свининой, свежими травами, маринованными овощами и острым домашним соусом.",
+          "how_to_eat": "Ешьте сразу после сборки как перекус; при заказе можно выбрать начинку и попросить без перца чили.",
           "search_tokens": [
             "banh mi hoi an",
             "bánh mì hội an",
@@ -1716,8 +1734,9 @@
           "short_desc_en": "A crisp local baguette filled with pate, assorted pork or grilled meats, pickled vegetables, fresh herbs, and house chili sauce.",
           "how_to_eat_en": "Eaten fresh as a snack; choose your filling when ordering and ask to hold the chili if you prefer.",
           "sources": [
-            "https://vietnamspot.ru/en/blog/hoi-an-food",
-            "https://vuivivudanang.vn/blogs/tin-tuc-hoi-an/an-gi-o-hoi-an-15-mon-dac-san-hoi-an-nhat-dinh-phai-thu-khi-du-lich"
+            "https://tuoitre.vn/anthony-bourdain-dua-banh-mi-hoi-an-ra-the-gioi-ra-sao-2023073111072231.htm",
+            "https://vietnamnet.vn/chu-quan-banh-mi-ngon-nhat-the-gioi-tai-hoi-an-tiet-lo-bi-quyet-hut-khach-2142850.html",
+            "https://vi.wikipedia.org/wiki/B%C3%A1nh_m%C3%AC_Ph%C6%B0%E1%BB%A3ng"
           ],
           "venue_tokens": [
             "banh mi"
@@ -1729,7 +1748,7 @@
           "title_ru": "Бань Дап Хен Сао (рисовые лепёшки с моллюсками)",
           "title_local": "Bánh đập hến xào",
           "title_ascii": "banh dap hen xao",
-          "short_desc": "Слоёная лепёшка из хрустящей и мягкой рисовой бумаги, которую подают с обжаренными мелкими речными моллюсками, арахисом и зеленью.",
+          "short_desc": "Слоёная лепёшка из хрустящей и мягкой рисовой бумаги, которую подают с обжаренными мелкими речными моллюсками, арахисом, зеленью и чили.",
           "how_to_eat": "Разломите лепёшку руками на небольшие кусочки, подцепляйте ими тёплых моллюсков и макайте в соус мам нем.",
           "search_tokens": [
             "banh dap hen xao",
@@ -1749,20 +1768,21 @@
           "short_desc_en": "Grilled crisp rice paper layered with soft steamed rice sheet, paired with stir-fried baby clams, roasted peanuts, herbs, and chili.",
           "how_to_eat_en": "Press and crack the layered rice paper by hand, scoop up the sautéed clams, and dip into fermented anchovy sauce.",
           "sources": [
-            "https://vietnamspot.ru/en/blog/hoi-an-food",
-            "https://vuivivudanang.vn/blogs/tin-tuc-hoi-an/an-gi-o-hoi-an-15-mon-dac-san-hoi-an-nhat-dinh-phai-thu-khi-du-lich"
+            "https://vnexpress.net/mon-banh-dap-hen-xao-la-mieng-o-hoi-an-3245220.html",
+            "https://www.vietnamcoracle.com/hoi-an-food-guide",
+            "https://hoiancreativecity.com/vi/hen-cam-nam"
           ],
           "venue_tokens": [
             "banh dap"
           ],
-          "locality_type": "city_specialty"
+          "locality_type": "regional"
         },
         {
           "id": "hoanh_thanh_chien_hoi_an",
           "title_ru": "Хоань Тхань Чьен (жареные вонтоны с соусом)",
           "title_local": "Hoành thánh chiên",
           "title_ascii": "hoanh thanh chien",
-          "short_desc": "Хрустящие обжаренные во фритюре вонтоны с креветочной начинкой, покрытые тёплой кисло-сладкой сальсой из томатов, лука и ананаса.",
+          "short_desc": "Хрустящие вонтоны, обжаренные во фритюре с креветочной начинкой, покрытые тёплой кисло-сладкой томатной сальсой с луком и кусочками креветок.",
           "how_to_eat": "Ешьте сразу после подачи, пока тесто остаётся хрустящим под томатным соусом.",
           "search_tokens": [
             "hoanh thanh chien",
@@ -1778,11 +1798,12 @@
           ],
           "verified": false,
           "title_en": "Hoanh Thanh Chien (crispy fried wontons with salsa)",
-          "short_desc_en": "Golden deep-fried wontons stuffed with shrimp and topped with a tangy sweet-and-sour tomato salsa and herbs.",
+          "short_desc_en": "Golden deep-fried wontons stuffed with shrimp, topped with a warm tangy sweet-and-sour tomato sauce with onion and shrimp bits.",
           "how_to_eat_en": "Eat right away while the fried wrappers stay crisp beneath the warm tomato topping.",
           "sources": [
-            "https://vietnamspot.ru/en/blog/hoi-an-food",
-            "https://vuivivudanang.vn/blogs/tin-tuc-hoi-an/an-gi-o-hoi-an-15-mon-dac-san-hoi-an-nhat-dinh-phai-thu-khi-du-lich"
+            "https://thanhnien.vn/huong-dan-cach-lam-hoanh-thanh-chien-kieu-hoi-an-ngon-kho-cuong-185468859.htm",
+            "https://vnexpress.net/cao-lau-hoanh-thanh-tru-danh-pho-hoi-2956195.html",
+            "https://tuoitre.vn/den-hoi-an-ngoi-via-he-an-hoanh-thanh-banh-bao-banh-vac-586775.htm"
           ],
           "venue_tokens": [
             "hoanh thanh"
