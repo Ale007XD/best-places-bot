@@ -1,22 +1,22 @@
 {
  "city_id": "chiang_mai",
  "lang": "en",
- "generated_at": "2026-12-19",
- "intro": "Chiang Mai: 7 verified local dishes and drinks in our dictionary — from everyday breakfasts to evening street stalls. Every card below is source-checked and reviewed; the button under the list finds each one near you.",
- "meta_title": "Chiang Mai — What to try: city guides",
- "meta_description": "Chiang Mai: Hand-reviewed lists of local dishes and drinks. Every card has a description, a local serving tip and sources.",
+ "generated_at": "2026-12-20",
+ "intro": "Chiang Mai (TH) has Northern Thai dishes such as khao soi, sai ua, and gaeng hang lay. Meals often include sticky rice and condiments like pickled mustard greens or crispy fried noodles.",
+ "meta_title": "What to eat in Chiang Mai (TH)",
+ "meta_description": "Try khao soi, sai ua, and nam prik ong in Chiang Mai (TH). Learn how to eat curries, sausages, and dips with sticky rice.",
  "faq": [
   {
-   "q": "What to try first in Chiang Mai?",
-   "a": "Start with Khao Soi, Sai Ua and Nam Prik Ong — the city's signature dishes from our verified dictionary. The full list with descriptions and serving tips is below on this page."
+   "q": "What is khao soi and how do I eat it?",
+   "a": "Khao soi is a coconut curry broth with soft egg noodles and braised chicken or beef, topped with crispy fried noodles. Squeeze lime into the bowl and add pickled mustard greens and shallots from the side plate."
   },
   {
-   "q": "How do I find these dishes nearby?",
-   "a": "Open the NearbyNinja bot and share your location: it will pick three nearest spots — a cafe, restaurant or bar — serving dishes from the dictionary, free of charge."
+   "q": "What is sai ua usually eaten with?",
+   "a": "Sai ua is a charcoal-grilled pork sausage seasoned with curry paste, lemongrass, kaffir lime leaves and galangal. Eat bite-sized pieces with warm sticky rice and fresh herbs, or with nam prik dips."
   },
   {
-   "q": "Which languages does the bot support?",
-   "a": "The bot replies in Russian, English and Chinese — switch anytime with the /language command."
+   "q": "Where is the braised pork leg on rice stall?",
+   "a": "A stall by the old city's north gate serves braised pork leg on rice with an egg and pickled mustard greens. It opens in the evening, and garlic and chilies are on the table for self-service."
   }
  ]
 }
