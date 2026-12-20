@@ -1,0 +1,44 @@
+name: guide-post
+
+# Пост про гайд города в Telegram-канал, с подтверждением админа: черновик приходит в личку бота
+# с кнопками «Опубликовать в канал» / «Отклонить» (тот же механизм, что у announce).
+# Город — по неделе (ротация по всем городам с гайдами ru+en) или вручную через вход city.
+# LLM не нужен: текст собирается из site/generated/guides и словаря блюд.
+# Требуется: секреты BOT_TOKEN и ADMIN_ID; бот должен быть запущен и быть админом канала,
+# а в его окружении заданы ADMIN_ID и CHANNEL_ID (публикует сам бот при нажатии кнопки).
+on:
+  schedule:
+    - cron: "0 5 * * 2"   # вторник 05:00 UTC (12:00 по Хошимину)
+  workflow_dispatch:
+    inputs:
+      city:
+        description: "id города (пусто — по неделе), например hanoi"
+        required: false
+        default: ""
+      dry_run:
+        description: "Только показать текст, не отправлять"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    env:
+      BOT_TOKEN: "123456:CI-FAKE"   # для импортов проекта; настоящий токен — TELEGRAM_BOT_TOKEN ниже
+      FSQ_API_KEY: fake
+      TELEGRAM_BOT_TOKEN: ${{ secrets.BOT_TOKEN }}
+      ADMIN_ID: ${{ secrets.ADMIN_ID || vars.ADMIN_ID }}
+      CITY: ${{ inputs.city }}
+      DRY_RUN: ${{ inputs.dry_run }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: requirements.txt
+      - run: pip install -r requirements.txt
+      - run: python -m scripts.guide_post
