@@ -9,7 +9,16 @@
   "money_enabled": false,
   "languages": [
     "ru",
-    "en"
+    "en",
+    "zh"
   ],
-  "policy_date": "2026-11-23"
+  "policy_date": "2026-11-23",
+  "seo": {
+    "head_metas": [
+      {
+        "name": "google-site-verification",
+        "content": "MhqyzLL4RCAR6PbQflaLAIajI0-tHdkUwjRoaYGbDSU"
+      }
+    ]
+  }
 }

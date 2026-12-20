@@ -1,0 +1,79 @@
+name: seo-generate
+
+# Ручная генерация АИ-гайдов на GitHub: Actions → seo-generate → Run workflow.
+# Результат (site/generated/) коммитится в main, затем запускается деплой pages.
+# Нужен секрет GEMINI_API_KEY и/или OPENROUTER_API_KEY. Без ключа job падает: иначе
+# seo generate молча уйдёт в шаблонный режим, а с --force затёр бы готовые АИ-тексты шаблонами.
+
+on:
+  workflow_dispatch:
+    inputs:
+      cities:
+        description: "id городов через пробел"
+        default: "hoi_an chiang_mai phuket"
+      langs:
+        description: "языки через пробел"
+        default: "ru en zh"
+      force:
+        description: "перегенерировать, даже если кэш есть"
+        type: boolean
+        default: true
+
+permissions:
+  contents: write   # коммит site/generated в main
+  actions: write    # запуск pages.yml (пуш от GITHUB_TOKEN сам деплой не запускает)
+
+concurrency:
+  group: seo-generate
+  cancel-in-progress: false
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    env:
+      BOT_TOKEN: "123456:CI-FAKE"
+      FSQ_API_KEY: fake
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+      CITIES: ${{ inputs.cities }}
+      LANGS: ${{ inputs.langs }}
+      FORCE_FLAG: ${{ inputs.force && '--force' || '' }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: requirements.txt
+      - run: pip install -r requirements.txt
+
+      - name: проверка ключа
+        run: |
+          if [ -z "$GEMINI_API_KEY$OPENROUTER_API_KEY" ]; then
+            echo "::error::Нет GEMINI_API_KEY/OPENROUTER_API_KEY в Secrets — генерация без LLM затрёт тексты шаблонами"
+            exit 1
+          fi
+
+      - name: генерация
+        run: python -m seo generate --cities $CITIES --langs $LANGS $FORCE_FLAG
+
+      - name: проверка сборки с новыми текстами
+        run: |
+          python -m scripts.build_site --out _site --check
+          python -m seo enhance --site _site --today
+          python -m seo audit --dir _site
+
+      - name: коммит и деплой
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add site/generated
+          if git diff --cached --quiet; then
+            echo "Изменений нет — всё уже было свежо"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "seo: guides refresh ($CITIES / $LANGS)"
+          git push
+          gh workflow run pages.yml --ref main
