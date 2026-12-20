@@ -52,7 +52,7 @@ def part(cfg: Config, city_id: str, lang: str) -> str:
     guide_url = cfg.url(f"{lang}/guide/{city_id}.html")
     bot_url = f"https://t.me/{cfg.bot_username}?start={quote('site_ch_' + city_id)}"
     lines = [
-        f"{lb['flag']} <b>{html.escape(str(guide.get("meta_title") or city.name(lang)), quote=False)}</b>",
+        f"{lb['flag']} <b>{html.escape(str(guide.get('meta_title') or city.name(lang)), quote=False)}</b>",
         html.escape(str(guide.get("intro", "")).strip(), quote=False),
         "",
         f"🍜 {lb['try']}",
