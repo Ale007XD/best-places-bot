@@ -2,7 +2,7 @@
 
 import sys
 
-from seo import audit, enhance, generate, keywords, rank, report
+from seo import audit, enhance, generate, indexnow, keywords, rank, report
 
 _USAGE = """SEO-движок NearbyNinja
 
@@ -13,6 +13,7 @@ _USAGE = """SEO-движок NearbyNinja
   audit      SEO-аудит сайта или локальной сборки
   rank       позиции из Search Console / SerpAPI
   report     сводный отчёт по всем модулям
+  indexnow   уведомить Яндекс и Bing об адресах сайта (IndexNow)
 
 Подробности: python -m seo <команда> --help. Документация: seo/README.md.
 """
@@ -23,6 +24,7 @@ _COMMANDS = {
     "audit": audit,
     "rank": rank,
     "report": report,
+    "indexnow": indexnow,
 }
 
 
