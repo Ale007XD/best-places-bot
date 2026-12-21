@@ -183,6 +183,31 @@ def test_llm() -> None:
     assert gem_seen[0][2]["tools"] == [{"google_search": {}}]
     assert "responseMimeType" not in gem_seen[0][2]["generationConfig"]
 
+    # Автовыбор актуальных Gemini-моделей из GET /v1beta/models без хардкода
+    cat_models = llm.gemini_models({
+        "models": [
+            {"name": "models/gemini-2.5-flash", "supportedGenerationMethods": ["generateContent"]},
+            {"name": "models/gemini-3-flash-preview", "supportedGenerationMethods": ["generateContent"]},
+            {"name": "models/gemini-3.0-flash", "supportedGenerationMethods": ["generateContent"]},
+            {"name": "models/gemini-3.0-flash-lite", "supportedGenerationMethods": ["generateContent"]},
+            {"name": "models/gemini-3.0-flash-image", "supportedGenerationMethods": ["generateContent"]},
+            {"name": "models/text-embedding-004", "supportedGenerationMethods": ["embedContent"]},
+        ]
+    })
+    assert cat_models == [
+        "gemini-3.0-flash",
+        "gemini-3-flash-preview",
+        "gemini-3.0-flash-lite",
+        "gemini-2.5-flash",
+    ], cat_models
+    gc_auto = llm.GeminiClient(
+        "GEM-SECRET",
+        None,
+        http=mock(lambda r: httpx.Response(200, json={"models": [{"name": "models/gemini-3.0-flash", "supportedGenerationMethods": ["generateContent"]}]})),
+        sleep=lambda _s: None,
+    )
+    assert gc_auto.models == ["gemini-3.0-flash"]
+
     # GeminiClient: 403 не раскрывает ключ; daily 429 → QuotaExhausted
     gc_auth = llm.GeminiClient("GEM-SECRET", ["m1"], http=mock(lambda r: httpx.Response(403, text="denied")), sleep=lambda _s: None)
     try:

@@ -22,9 +22,9 @@ import httpx
 
 BASE_URL = "https://openrouter.ai/api/v1"
 GEMINI_BASE_URL = "https://generativelanguage.googleapis.com/v1beta"
-DEFAULT_GEMINI_MODELS = ("gemini-2.5-flash", "gemini-2.5-flash-lite")
 MIN_CONTEXT = 16_000
 MAX_MODELS = 4
+_GEMINI_SKIP = ("image", "tts", "audio", "live", "computer-use", "embedding", "aqa", "vision", "customtools")
 
 
 class LLMError(Exception):
@@ -50,6 +50,29 @@ def free_models(catalog: dict[str, Any], limit: int = MAX_MODELS) -> list[str]:
         ):
             found.append((int(m["context_length"]), mid))
     return [mid for _ctx, mid in sorted(found, reverse=True)[:limit]]
+
+
+def gemini_models(catalog: dict[str, Any], limit: int = MAX_MODELS) -> list[str]:
+    """Текстовые Gemini Flash-модели из GET /v1beta/models (свежие версии первыми, без хардкода)."""
+    scored: list[tuple[tuple[int, ...], int, int, int, str]] = []
+    for m in catalog.get("models", []):
+        methods = m.get("supportedGenerationMethods") or []
+        if "generateContent" not in methods:
+            continue
+        mid = str(m.get("name", "")).removeprefix("models/").strip()
+        low = mid.lower()
+        if not low.startswith("gemini-") or "flash" not in low:
+            continue
+        if any(bad in low for bad in _GEMINI_SKIP):
+            continue
+        ver_match = re.match(r"gemini-(\d+)(?:\.(\d+))?", low)
+        ver = (int(ver_match.group(1)), int(ver_match.group(2) or 0)) if ver_match else (0, 0)
+        is_non_lite = 0 if "lite" in low else 1
+        is_stable = 0 if ("preview" in low or "exp" in low) else 1
+        is_alias = 1 if ("latest" in low or not re.search(r"-\d{2}-\d{4}$|-\d{3}$", low)) else 0
+        scored.append((ver, is_non_lite, is_stable, is_alias, mid))
+    scored.sort(reverse=True)
+    return [mid for *_, mid in scored[:limit]]
 
 
 def extract_json(text: str) -> Any:
@@ -268,9 +291,20 @@ class GeminiClient(_BaseClient):
         self._sleep = sleep
         self._base_url = base_url.rstrip("/")
         self._headers = {"x-goog-api-key": api_key, "Content-Type": "application/json"}
-        self.models = models or list(DEFAULT_GEMINI_MODELS)
+        self.models = models or self._discover()
         self.requests = 0
         self.last_grounding_urls: list[str] = []
+
+    def _discover(self) -> list[str]:
+        try:
+            r = self._http.get(f"{self._base_url}/models", headers={"x-goog-api-key": self._headers["x-goog-api-key"]})
+            r.raise_for_status()
+            models = gemini_models(r.json())
+        except (httpx.HTTPError, ValueError) as e:
+            raise LLMError(f"Gemini /models недоступен ({type(e).__name__}); задайте GEMINI_MODELS") from e
+        if not models:
+            raise LLMError("в каталоге Gemini нет подходящих Flash-моделей; задайте GEMINI_MODELS")
+        return models
 
     def complete(
         self,
