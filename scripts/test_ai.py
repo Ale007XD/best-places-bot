@@ -467,6 +467,36 @@ def test_dictionary() -> None:
         raise AssertionError
     except LLMError as e:
         assert "ОТБРОШЕНО" in getattr(e, "report", "") and "HTTP 404" in getattr(e, "report", "")
+
+    # grounding URLs от Gemini спасают блюдо, даже если в JSON модель дала 404-ссылки;
+    # редирект на стоп-лист отсекается, а реальные живые домены записываются каноническим URL
+    stub_grounded = StubLLM({"specialties": [dish("pad_g", "ผัดไทย", "Pad Thai", ["https://c.example/404"])]})
+    stub_grounded.last_grounding_urls = [
+        "https://a.example/pad",
+        "https://b.example/pad",
+        "https://f.example/pad",
+        "https://bazantravel.com/pad-thai/",
+    ]
+    merged_g, rep_g = dictionary.run_city(base, city, stub_grounded, http)
+    assert [d["id"] for d in merged_g["cities"]["pattaya"]["specialties"]] == ["pad_g"]
+    assert merged_g["cities"]["pattaya"]["specialties"][0]["sources"] == [
+        "https://a.example/pad",
+        "https://b.example/pad",
+        "https://f.example/pad",
+    ]
+    assert "grounding URLs: 4" in rep_g
+    # извлечение groundingChunks из ответа Gemini
+    assert llm._extract_gemini_grounding_urls({
+        "candidates": [{
+            "groundingMetadata": {
+                "groundingChunks": [
+                    {"web": {"uri": "https://a.example/1"}},
+                    {"web": {"uri": "https://a.example/1"}},
+                    {"web": {"uri": "https://b.example/2"}},
+                ]
+            }
+        }]
+    }) == ["https://a.example/1", "https://b.example/2"]
     # невалидный ответ модели (нет обязательных полей) не проходит проверку
     assert dictionary.check_payload(city)({"specialties": [{"id": "x"}]})
     assert dictionary.next_city(base, {"cities": [city]})["id"] == "pattaya"

@@ -128,38 +128,82 @@ def check_payload(city: dict[str, Any]):
     return check
 
 
+def _fetch_page(
+    http: httpx.Client,
+    url: str,
+    fold,
+    blocked: frozenset[str],
+    cache: dict[str, tuple[str, str | None, str]],
+) -> tuple[str, str | None, str]:
+    """Возвращает (final_url, folded_text | None, error_reason). Кэширует загрузку по исходному URL."""
+    if url in cache:
+        return cache[url]
+    if is_blocked_domain(url, blocked):
+        res = (url, None, "домен в стоп-листе (туроператор/агрегатор)")
+        cache[url] = res
+        return res
+    try:
+        r = http.get(
+            url,
+            headers={"User-Agent": UA, "Accept-Language": "en-US,en;q=0.9"},
+            follow_redirects=True,
+            timeout=15,
+        )
+    except httpx.HTTPError as e:
+        res = (url, None, f"не открылась ({type(e).__name__})")
+        cache[url] = res
+        return res
+    final_url = str(r.url) if getattr(r, "url", None) else url
+    if is_blocked_domain(final_url, blocked):
+        res = (final_url, None, "домен в стоп-листе (туроператор/агрегатор)")
+    elif r.status_code >= 400:
+        res = (final_url, None, f"HTTP {r.status_code}")
+    elif "html" not in r.headers.get("content-type", "html").lower():
+        res = (final_url, None, "не HTML")
+    else:
+        res = (final_url, fold(r.text[:400_000]), "")
+    cache[url] = res
+    return res
+
+
 def verify_sources(
-    http: httpx.Client, dish: dict[str, Any], *, blocked: frozenset[str] | None = None
+    http: httpx.Client,
+    dish: dict[str, Any],
+    *,
+    blocked: frozenset[str] | None = None,
+    extra_urls: list[str] | None = None,
+    page_cache: dict[str, tuple[str, str | None, str]] | None = None,
 ) -> tuple[list[str], list[str]]:
     """(рабочие ссылки, строки отчёта). Рабочая: не в стоп-листе, открылась (< 400), HTML и содержит название блюда."""
     specialties, fold = _specialties()
     if blocked is None:
         _, blocked = load_source_rules()
+    cache = page_cache if page_cache is not None else {}
     needles = [n for n in (*specialties.dish_needles(dish), fold(dish.get("title_en", ""))) if len(n) >= 3]
     kept, report = [], []
+    seen_final: set[str] = set()
+
+    def _check(url: str, *, silent_miss: bool = False) -> None:
+        final_url, text, err = _fetch_page(http, url, fold, blocked, cache)
+        if final_url in seen_final:
+            return
+        if err:
+            if not silent_miss:
+                report.append(f"✗ {final_url} — {err}")
+            return
+        assert text is not None
+        if not any(n in text for n in needles):
+            if not silent_miss:
+                report.append(f"✗ {final_url} — название блюда на странице не найдено")
+            return
+        seen_final.add(final_url)
+        kept.append(final_url)
+        report.append(f"✓ {final_url}")
+
     for url in dish.get("sources", []):
-        if is_blocked_domain(url, blocked):
-            report.append(f"✗ {url} — домен в стоп-листе (туроператор/агрегатор)")
-            continue
-        try:
-            r = http.get(
-                url,
-                headers={"User-Agent": UA, "Accept-Language": "en-US,en;q=0.9"},
-                follow_redirects=True,
-                timeout=15,
-            )
-        except httpx.HTTPError as e:
-            report.append(f"✗ {url} — не открылась ({type(e).__name__})")
-            continue
-        if r.status_code >= 400:
-            report.append(f"✗ {url} — HTTP {r.status_code}")
-        elif "html" not in r.headers.get("content-type", "html").lower():
-            report.append(f"✗ {url} — не HTML")
-        elif not any(n in fold(r.text[:400_000]) for n in needles):
-            report.append(f"✗ {url} — название блюда на странице не найдено")
-        else:
-            kept.append(url)
-            report.append(f"✓ {url}")
+        _check(url, silent_miss=False)
+    for url in extra_urls or ():
+        _check(url, silent_miss=True)
     return kept, report
 
 
@@ -178,10 +222,17 @@ def run_city(dictionary: dict[str, Any], city: dict[str, Any], llm: Client, http
     specialties, _fold = _specialties()
     min_src, blocked = load_source_rules()
     payload = llm.json(city_messages(city), check_payload(city), web_search=True)
+    grounding_urls = list(getattr(llm, "last_grounding_urls", []) or [])
     notes = payload.get("notes") if isinstance(payload.get("notes"), dict) else {}
-    kept_dishes, lines = [], [f"## {city['name_ru']} ({city['id']}) — предложено блюд: {len(payload['specialties'])}", ""]
+    header = f"## {city['name_ru']} ({city['id']}) — предложено блюд: {len(payload['specialties'])}"
+    if grounding_urls:
+        header += f" (grounding URLs: {len(grounding_urls)})"
+    kept_dishes, lines = [], [header, ""]
+    page_cache: dict[str, tuple[str, str | None, str]] = {}
     for dish in payload["specialties"]:
-        good, report = verify_sources(http, dish, blocked=blocked)
+        good, report = verify_sources(
+            http, dish, blocked=blocked, extra_urls=grounding_urls, page_cache=page_cache
+        )
         ok = enough_sources(good, min_sources=min_src, blocked=blocked)
         status = "принято (verified=false)" if ok else f"ОТБРОШЕНО: нужно ≥ {min_src} независимых источников"
         lines += [f"### {dish.get('title_local')} — {status}", f"Тип/обоснование модели: {notes.get(dish.get('id'), '—')}", *[f"- {r}" for r in report], ""]

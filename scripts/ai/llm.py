@@ -181,8 +181,25 @@ def _extract_gemini_content(payload: Any) -> tuple[str, str]:
     return "", f"пустой ответ ({reason})" if reason else "пустой ответ"
 
 
+def _extract_gemini_grounding_urls(payload: Any) -> list[str]:
+    """Извлекает реальные URL из groundingMetadata.groundingChunks (Google Search grounding)."""
+    try:
+        chunks = (payload["candidates"][0].get("groundingMetadata") or {}).get("groundingChunks") or []
+    except (KeyError, IndexError, TypeError, AttributeError):
+        return []
+    urls: list[str] = []
+    seen: set[str] = set()
+    for ch in chunks:
+        uri = str(((ch or {}).get("web") or {}).get("uri") or "").strip()
+        if uri.startswith(("http://", "https://")) and uri not in seen:
+            seen.add(uri)
+            urls.append(uri)
+    return urls
+
+
 class _BaseClient:
     requests: int = 0
+    last_grounding_urls: list[str] = []
 
     def complete(
         self,
@@ -251,6 +268,7 @@ class GeminiClient(_BaseClient):
         self._headers = {"x-goog-api-key": api_key, "Content-Type": "application/json"}
         self.models = models or list(DEFAULT_GEMINI_MODELS)
         self.requests = 0
+        self.last_grounding_urls: list[str] = []
 
     def complete(
         self,
@@ -262,6 +280,7 @@ class GeminiClient(_BaseClient):
         web_search: bool = False,
     ) -> str:
         errors: list[str] = []
+        self.last_grounding_urls = []
         body = _gemini_payload(
             messages, max_tokens=max_tokens, temperature=temperature, json_mode=json_mode, web_search=web_search
         )
@@ -292,6 +311,7 @@ class GeminiClient(_BaseClient):
                 continue
             text, reason = _extract_gemini_content(data)
             if text.strip():
+                self.last_grounding_urls = _extract_gemini_grounding_urls(data)
                 return text
             errors.append(f"gemini/{model}: {reason}")
         raise LLMError(f"Gemini: ни одна модель не ответила ({'; '.join(errors) or 'нет моделей'})")
@@ -303,6 +323,7 @@ class FallbackClient(_BaseClient):
     def __init__(self, primary: _BaseClient, fallback: _BaseClient):
         self.primary = primary
         self.fallback = fallback
+        self.last_grounding_urls: list[str] = []
 
     @property
     def requests(self) -> int:
@@ -317,19 +338,24 @@ class FallbackClient(_BaseClient):
         json_mode: bool = False,
         web_search: bool = False,
     ) -> str:
+        self.last_grounding_urls = []
         try:
-            return self.primary.complete(
+            out = self.primary.complete(
                 messages, max_tokens=max_tokens, temperature=temperature, json_mode=json_mode, web_search=web_search
             )
+            self.last_grounding_urls = list(self.primary.last_grounding_urls)
+            return out
         except LLMError as primary_err:
             try:
-                return self.fallback.complete(
+                out = self.fallback.complete(
                     messages,
                     max_tokens=max_tokens,
                     temperature=temperature,
                     json_mode=json_mode,
                     web_search=web_search,
                 )
+                self.last_grounding_urls = list(self.fallback.last_grounding_urls)
+                return out
             except QuotaExhausted:
                 if isinstance(primary_err, QuotaExhausted):
                     raise
