@@ -770,8 +770,8 @@
           "title_ru": "Ком Га Фанранг (рис с курицей по-ниньтхуански)",
           "title_local": "Cơm gà Phan Rang",
           "title_ascii": "com ga phan rang",
-          "short_desc": "Ароматный рис, сваренный на курином бульоне с чесноком и имбирем, с нежной отварной фермерской курицей.",
-          "how_to_eat": "Обычно подают с отдельной пиалой бульона и соусами; их состав и количество зависят от конкретной точки.",
+          "short_desc": "Рис, сваренный на курином бульоне с куркумой, с отварной или жареной деревенской курицей (gà ta) — старое блюдо фанрангских кафе у рынка.",
+          "how_to_eat": "Подают с травой rau răm, маринадами и соусом — имбирный nước mắm или соль с чили; набор зависит от quán.",
           "search_tokens": [
             "com ga phan rang",
             "com ga",
@@ -784,24 +784,26 @@
           ],
           "verified": false,
           "title_en": "Com Ga Phan Rang (local chicken rice)",
-          "short_desc_en": "Fragrant rice cooked in chicken broth with garlic and ginger, served with tender poached or fried local free-range chicken and dipping sauces.",
-          "how_to_eat_en": "Served with a separate bowl of warm chicken soup and ginger-garlic dipping sauces on the side.",
+          "short_desc_en": "Rice simmered in chicken broth with turmeric, served with poached or crispy free-range local chicken — an old market-quarter favourite of Phan Rang.",
+          "how_to_eat_en": "Served with rau răm herbs, pickles and a dip — ginger fish sauce or salt-and-chili; the set varies by eatery.",
           "sources": [
-            "https://www.vietnambooking.com/tin-combo/top-15-mon-dac-san-ninh-thuan-noi-danh-voi-du-khach.html",
-            "https://ninhthuanreview.com/quan-an-nha-hang-ninh-thuan-ninh-chu-ngon-nhat/"
+            "https://dantri.com.vn/du-lich/kham-pha-mien-dat-nang-gio-ninh-thuan-1430341837.htm",
+            "https://www.elle.vn/du-lich/ninh-thuan-mien-di-san-nang-gio",
+            "https://tuoitre.vn/ky-uc-ve-dia-com-ga-cua-cau-be-lan-dau-duoc-di-xa-20260316145340849.htm",
+            "https://mia.vn/cam-nang-du-lich/com-ga-chu-ngo-15426"
           ],
           "venue_tokens": [
             "com ga"
           ],
-          "locality_type": "city_specialty"
+          "locality_type": "local_favorite"
         },
         {
           "id": "banh_canh_cha_ca_phan_rang",
           "title_ru": "Бань Кань Ча Ка (густой суп с рыбным пирогом)",
           "title_local": "Bánh canh chả cá Phan Rang",
           "title_ascii": "banh canh cha ca phan rang",
-          "short_desc": "Толстая упругая рисово-тапиоковая лапша в сладковатом рыбном бульоне с ломтиками жареного рыбного пирога.",
-          "how_to_eat": "Идеально на завтрак; местные макают кусочки свежего багета прямо в горячий бульон.",
+          "short_desc": "Рисовая лапша из цельномолотой муки в сладковатом бульоне на рыбных и свиных костях, с chả cá (паровой и жареный рыбный паштет), маринованной рыбой и чёрным перцем.",
+          "how_to_eat": "Любимый завтрак; в пиалу добавляют острый nước mắm с чили и лаймом; знаменитые quán — на улице Ngô Gia Tự.",
           "search_tokens": [
             "banh canh cha ca",
             "banh canh cha ca phan rang",
@@ -814,24 +816,25 @@
           ],
           "verified": false,
           "title_en": "Banh Canh Cha Ca Phan Rang (fish cake noodle soup)",
-          "short_desc_en": "Thick rice-flour noodles in a clear, naturally sweet fish broth topped with chewy slices of local fish cake.",
-          "how_to_eat_en": "Popular for breakfast and through the day; many eateries serve crispy baguette on the side for dipping into the broth.",
+          "short_desc_en": "Noodles ground from whole rice in a sweet fish-and-pork-bone broth, topped with steamed and fried fish-cake loaf (chả cá), marinated fish, scallions and black pepper.",
+          "how_to_eat_en": "A local breakfast; season it with chili fish sauce and lime; the best-known eateries line Ngo Gia Tu street.",
           "sources": [
-            "https://mia.vn/cam-nang-du-lich/top-6-quan-banh-canh-cha-ca-phan-rang-ngon-bo-re-tai-ninh-thuan-7527",
-            "https://ninhthuanreview.com/quan-an-nha-hang-ninh-thuan-ninh-chu-ngon-nhat/",
-            "https://www.vietnambooking.com/tin-combo/top-15-mon-dac-san-ninh-thuan-noi-danh-voi-du-khach.html"
+            "https://vnexpress.net/banh-canh-cha-ca-dac-san-nen-thu-khi-den-dat-phan-rang-3952420.html",
+            "https://dantri.com.vn/du-lich/ve-phan-rang-thuong-thuc-mon-an-duong-pho-ngon-tru-danh-20151024111411964.htm",
+            "https://www.elle.vn/du-lich/ninh-thuan-mien-di-san-nang-gio",
+            "https://mia.vn/cam-nang-du-lich/top-6-quan-banh-canh-cha-ca-phan-rang-ngon-bo-re-tai-ninh-thuan-7527"
           ],
           "venue_tokens": [
             "banh canh"
           ],
-          "locality_type": "city_specialty"
+          "locality_type": "regional"
         },
         {
           "id": "banh_can_phan_rang",
           "title_ru": "Бань Кан по-фанрангски",
           "title_local": "Bánh căn Phan Rang",
           "title_ascii": "banh can phan rang",
-          "short_desc": "Историческая родина блюда (наследие Чампы): более плотные и хрустящие рисовые лепёшки из глиняных форм — «пустые» (bánh căn không), с яйцом или с морепродуктами, которые часто подают отдельно.",
+          "short_desc": "Историческая родина блюда (наследие тямов): плотные хрустящие рисовые лепёшки из глиняных форм — без топпинга или с яйцом, мясом, креветкой или кальмаром; продают парами.",
           "how_to_eat": "Главная фишка — смешать в миске рыбный, арахисовый, mắm nêm и бульон тушёной рыбы (cá kho), раскрошить туда лепёшки и есть ложкой.",
           "search_tokens": [
             "banh can phan rang",
@@ -845,7 +848,7 @@
           ],
           "verified": false,
           "title_en": "Banh Can Phan Rang (mini clay-mold rice cakes)",
-          "short_desc_en": "The dish's Champa-era birthplace: denser, crispier clay-mold rice cakes, often plain (bánh căn không) or with egg, shrimp or squid served inside or on the side.",
+          "short_desc_en": "The dish's Champa-heritage birthplace: denser, crispier clay-mold rice cakes, plain or filled with egg, meat, shrimp or squid; typically sold in pairs.",
           "how_to_eat_en": "Mix fish sauce, peanut sauce, mắm nêm and braised fish broth (cá kho) in a bowl, crumble the hot cakes in, and eat with a spoon.",
           "sources": [
             "https://vnexpress.net/banh-can-mon-an-phai-thu-o-ninh-thuan-3502840.html",
@@ -860,9 +863,9 @@
         {
           "id": "thit_cuu_phan_rang",
           "title_ru": "Тхит Кыу (блюда из овцы и ягнёнка Ниньтхуана)",
-          "title_local": "Thịt cừu Phan Rang",
+          "title_local": "Thịt cừu Ninh Thuận",
           "title_ascii": "thit cuu phan rang",
-          "short_desc": "Блюда из мяса овцы или ягнёнка, характерные для гастрономического предложения провинции Ниньтхуан; мясо могут жарить или тушить.",
+          "short_desc": "Баранина главной овцеводческой провинции Вьетнама (GI №00059 «Ninh Thuận»): угольные шашлычки, томлёное с виноградом (cừu nấu nho) и лау; ресторанная столица — Фанранг.",
           "how_to_eat": "В местных кафе баранину чаще всего готовят на гриле или тушат, часто с местным виноградом; подают со свежими травами и соусом.",
           "search_tokens": [
             "thit cuu",
@@ -880,16 +883,16 @@
           "short_desc_en": "Lamb and mutton from Ninh Thuan province — Vietnam's main sheep-grazing region — charcoal-grilled on skewers or slow-braised, often with local grapes.",
           "how_to_eat_en": "Local restaurants serve it grilled or braised with fresh herbs and dipping sauce; grape-braised lamb is a regional preparation.",
           "sources": [
-            "https://mia.vn/cam-nang-du-lich/dac-san-thit-cuu-ninh-thuan-18883",
-            "https://ninhthuanreview.com/quan-an-nha-hang-ninh-thuan-ninh-chu-ngon-nhat/",
-            "https://www.vietnambooking.com/tin-combo/top-15-mon-dac-san-ninh-thuan-noi-danh-voi-du-khach.html"
+            "https://tuoitre.vn/video/thit-cuu-ninh-thuan-duoc-cap-chung-nhan-chi-dan-dia-ly-45954.htm",
+            "https://thanhnien.vn/thit-cuu-ninh-thuan-duoc-gan-chi-dan-ia-ly-1851215987.htm",
+            "https://vnexpress.net/thoi-su/nuoi-165-000-con-cuu-lay-thit-o-ninh-thuan-3651313.html",
+            "https://mia.vn/cam-nang-du-lich/dac-san-thit-cuu-ninh-thuan-18883"
           ],
           "venue_tokens": [
             "thit cuu",
-            "cuu nuong",
-            "lau cuu"
+            "cuu nuong"
           ],
-          "locality_type": "city_specialty"
+          "locality_type": "regional"
         },
         {
           "id": "banh_trang_nuong_mam_ruoc_phan_rang",
@@ -897,7 +900,7 @@
           "title_local": "Bánh tráng nướng mắm ruốc",
           "title_ascii": "banh trang nuong mam ruoc",
           "short_desc": "Хрустящая рисовая лепешка на углях с ароматной ферментированной креветочной пастой, яйцом и зеленым луком.",
-          "how_to_eat": "Уличные жаровни обычно открываются во второй половине дня (примерно с 15:00–16:00); хрустящую лепёшку едят горячей с кисло-острым соусом.",
+          "how_to_eat": "Уличные жаровни открываются со второй половины дня (около 15:00–16:00); лепёшку едят горячей, часто макая в кисло-острый соус.",
           "search_tokens": [
             "banh trang nuong mam ruoc",
             "banh trang mam ruoc",
@@ -911,17 +914,18 @@
           ],
           "verified": false,
           "title_en": "Banh Trang Nuong Mam Ruoc (grilled rice paper)",
-          "short_desc_en": "Crisp charcoal-grilled rice paper brushed with fermented Ninh Thuan shrimp paste, scallion oil, egg and chili sauce.",
-          "how_to_eat_en": "Street grills typically open from mid-afternoon; eat the crisp snack hot with tangy chili sauce.",
+          "short_desc_en": "Crisp charcoal-grilled rice paper brushed with fermented Ninh Thuan shrimp paste, scallion oil, egg and toppings like sausage or pork loaf.",
+          "how_to_eat_en": "Street grills open from mid-afternoon (around 3-4 pm); eat the snack hot, often with a tangy chili dip.",
           "sources": [
             "https://tuoitre.vn/nld/an/banh-trang-nuong-ninh-thuan-an-ngon-nhat-khi-nao-20150306220040177.htm",
+            "https://dantri.com.vn/du-lich/ve-phan-rang-thuong-thuc-mon-an-duong-pho-ngon-tru-danh-20151024111411964.htm",
             "https://vietnamnet.vn/ninh-thuan-vung-dat-dau-chi-co-nang-va-gio-673429.html",
             "https://mia.vn/cam-nang-du-lich/banh-trang-mam-ruoc-ninh-thuan-dac-san-duong-pho-dam-chat-mien-trung-7528"
           ],
           "venue_tokens": [
             "banh trang nuong"
           ],
-          "locality_type": "city_specialty"
+          "locality_type": "regional"
         }
       ]
     },
