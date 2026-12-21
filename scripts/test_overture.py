@@ -159,8 +159,52 @@ async def main() -> None:
     # 12. атрибуция
     assert "Overture Maps Foundation" in attribution("overture")
 
+    # 13. умный выбор радиуса: Overpass набрал 3 места только в 500 м, Overture — в 100 м → берём Overture
+    far_op_places = [
+        {
+            "place_id": f"osm:node/{i}",
+            "name": f"OSM Far {i}",
+            "unnamed": False,
+            "rating": None,
+            "user_ratings_total": 0,
+            "primary_type": "Café",
+            "lat": LAT + (350 + i * 20) / 111_320.0,
+            "lon": LON,
+            "vicinity": f"{i} Street",
+            "locality": None,
+            "photo_url": None,
+            "opening_hours": None,
+            "source": "overpass",
+            "raw_categories": [],
+        }
+        for i in range(3)
+    ]
+
+    async def fake_op_far(lat, lon, radius, url, limit=300, kind="all"):
+        return list(far_op_places)
+
+    ps.find_places_overpass = fake_op_far
+    settings.BASE_PROVIDERS = "overpass,overture"
+    await redis.flushdb()
+    r4 = await ps.search_places(LAT, LON, 100, 0, "en", redis, with_ratings=False)
+    assert r4.provider == "overture" and r4.radius_used == 100 and not r4.used_osm, r4
+
+    # 14. умный выбор радиуса: Overpass сам набрал 3 места в 100 м → оставляем Overpass (свежее + часы)
+    near_op_places = [
+        {**p, "place_id": f"osm:node/near{i}", "lat": LAT + (30 + i * 15) / 111_320.0}
+        for i, p in enumerate(far_op_places)
+    ]
+
+    async def fake_op_near(lat, lon, radius, url, limit=300, kind="all"):
+        return list(near_op_places)
+
+    ps.find_places_overpass = fake_op_near
+    await redis.flushdb()
+    r5 = await ps.search_places(LAT, LON, 100, 0, "en", redis, with_ratings=False)
+    assert r5.provider == "overpass" and r5.radius_used == 100 and r5.used_osm, r5
+
     settings.BASE_PROVIDERS = "overture,geoapify,fsq"
-    print("OK: провайдер Overture — радиус, категории, формат, кэш, изоляция, атрибуция")
+    print("OK: провайдер Overture — радиус, категории, формат, кэш, изоляция, атрибуция, умный радиус")
 
 
 if __name__ == "__main__":

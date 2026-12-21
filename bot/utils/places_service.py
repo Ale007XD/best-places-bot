@@ -702,6 +702,7 @@ async def _load_raw(
     kind: str = "all",
     deep: bool = False,
     skip: frozenset[str] = frozenset(),
+    allow_emergency: bool = True,
 ) -> LoadInfo:
     """Выбирает ОДНОГО провайдера (см. docstring модуля) и возвращает его места как есть."""
     # Если Premium-поля сейчас недоступны (нет кредитов) — это обычный базовый запрос.
@@ -743,7 +744,7 @@ async def _load_raw(
             return done._replace(fsq_ok=bool(first_ok))
 
     # Совсем пусто — аварийные провайдеры с ключами, если заданы.
-    if best is None or not best.raw:
+    if allow_emergency and (best is None or not best.raw):
         extra: list[dict[str, Any]] = []
         provider = ""
         if settings.MAPBOX_TOKEN:
@@ -800,10 +801,10 @@ async def search_places(
     # (100→200→300→500→1000) не упиралось в 500 м в небольших городах.
     fetch_r = max(radius, 1000) if dish_tokens else radius
 
-    async def _run_once(skip: frozenset[str] = frozenset()):
+    async def _run_once(skip: frozenset[str] = frozenset(), *, allow_emergency: bool = True):
         info = await _load_raw(
             lat, lon, fetch_r, lang_code, redis_conn, with_ratings, kind,
-            deep=bool(dish_tokens), skip=skip,
+            deep=bool(dish_tokens), skip=skip, allow_emergency=allow_emergency,
         )
         # Отметки пользователей меняются постоянно — к кэшу провайдера не относятся.
         try:
@@ -826,6 +827,39 @@ async def search_places(
         return info, places, selected, used, start
 
     info, places, selected, used, start = await _run_once()
+    # Умный выбор радиуса: если базовый провайдер (обычно Overpass) не набрал TOP_N в исходном
+    # радиусе и вынужден расширяться, проверяем локальный Overture (~5 мс, $0) и берём его,
+    # только если он даёт результат ближе или полнее (1 запрос = 1 провайдер, без смешивания).
+    if (
+        not dish_tokens
+        and not info.rated
+        and info.provider != "overture"
+        and (_named(selected.places) < TOP_N or used > start)
+        and "overture" in _base_providers(skip=frozenset({info.provider}))
+    ):
+        alt_skip = frozenset(p for p in _base_providers() if p != "overture") | frozenset({"fsq"})
+        try:
+            alt_info, alt_places, alt_sel, alt_used, alt_start = await _run_once(
+                skip=alt_skip, allow_emergency=False
+            )
+        except SearchUnavailable:
+            alt_info = None
+        if alt_info is not None and alt_info.provider == "overture":
+            cur_n, alt_n = _named(selected.places), _named(alt_sel.places)
+            better_count = cur_n < TOP_N and alt_n > cur_n
+            better_radius = alt_n >= TOP_N and (cur_n < TOP_N or alt_used < used)
+            if better_count or better_radius:
+                logger.info(
+                    "Smart radius switch: %s (%s/%sm) -> overture (%s/%sm)",
+                    info.provider,
+                    cur_n,
+                    used,
+                    alt_n,
+                    alt_used,
+                )
+                info, places, selected, used, start = (
+                    alt_info, alt_places, alt_sel, alt_used, alt_start
+                )
     if dish_tokens and not selected.places:
         # У первого провайдера (обычно Geoapify/OSM) в небольшом городе может не быть заведений
         # с названием блюда — пробуем остальных базовых провайдеров (например, FSQ без Premium),
