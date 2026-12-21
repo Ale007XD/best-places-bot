@@ -2031,6 +2031,131 @@
           "locality_type": "local_favorite"
         }
       ]
+    },
+    "pattaya": {
+      "name_ru": "Паттайя",
+      "name_en": "Pattaya",
+      "country_code": "TH",
+      "center": {
+        "lat": 12.9236,
+        "lon": 100.8825
+      },
+      "radius_km": 12.0,
+      "tz_offset": 7,
+      "specialties": [
+        {
+          "id": "khao_lam_nong_mon_pattaya",
+          "title_ru": "Кхао лам Нонг Мон (рис в бамбуке)",
+          "title_local": "ข้าวหลามหนองมน",
+          "title_ascii": "khao lam nong mon",
+          "short_desc": "Клейкий рис с кокосовым молоком, сахаром и чёрной фасолью, запечённый в бамбуковой трубке над углями. Фирменный сувенир рынка Нонг Мон под Чонбури; продаётся в Паттайе и по трассе из неё.",
+          "how_to_eat": "Расколите или срежьте верх бамбука и ешьте рис тёплым или остывшим, руками или ложкой. Хранится 1–2 дня.",
+          "search_tokens": [
+            "khao lam",
+            "khao lam nong mon",
+            "bamboo sticky rice",
+            "ข้าวหลาม",
+            "ข้าวหลามหนองมน"
+          ],
+          "cuisine_tags": [
+            "thai",
+            "dessert",
+            "street_food",
+            "regional"
+          ],
+          "verified": false,
+          "title_en": "Khao Lam Nong Mon (bamboo sticky rice)",
+          "short_desc_en": "Glutinous rice with coconut milk, sugar and black beans, roasted in bamboo tubes over charcoal. A signature souvenir of Nong Mon Market in Chonburi, sold in Pattaya and along the road from it.",
+          "how_to_eat_en": "Split or peel open the bamboo and eat the rice warm or at room temperature, by hand or spoon. Keeps 1–2 days.",
+          "sources": [
+            "https://th.wikipedia.org/wiki/ตลาดหนองมน",
+            "https://thailandtourismdirectory.go.th/attraction/2499",
+            "https://thestandard.co/nongmon-market",
+            "https://parade.kyoto/en/sweetlore/khao-lam"
+          ],
+          "venue_tokens": [
+            "ข้าวหลาม",
+            "ข้าวหลามหนองมน"
+          ],
+          "locality_type": "regional"
+        },
+        {
+          "id": "hoi_jor_pu_pattaya",
+          "title_ru": "Хой чо пу (жареные крабовые рулетики)",
+          "title_local": "หอยจ๊อปู",
+          "title_ascii": "hoi jor pu",
+          "short_desc": "Теочжуские рулетики из крабового мяса со свининой в соевой плёнке: сначала на пару, затем во фритюре до хруста. Классика побережья Чонбури (Нонг Мон, Анг Сила), в Паттайе — в лавках и на рынках.",
+          "how_to_eat": "Ешьте горячими, макая в сладкий сливовый соус (нам буй) или соус для морепродуктов.",
+          "search_tokens": [
+            "hoi jor",
+            "hoi cho",
+            "hoi jor pu",
+            "crab rolls",
+            "หอยจ๊อ",
+            "ฮ่อยจ๊อ",
+            "หอยจ๊อปู"
+          ],
+          "cuisine_tags": [
+            "thai",
+            "seafood",
+            "street_food",
+            "regional"
+          ],
+          "verified": false,
+          "title_en": "Hoi Jor Pu (crispy crab rolls)",
+          "short_desc_en": "Teochew-style crab rolls: crab meat and pork wrapped in tofu skin, steamed then deep-fried crisp. A Chonburi coast classic (Nong Mon, Ang Sila), sold at Pattaya markets and street stalls.",
+          "how_to_eat_en": "Eat hot, dipped in sweet plum sauce (nam buai) or Thai seafood sauce.",
+          "sources": [
+            "https://thailandtourismdirectory.go.th/attraction/2499",
+            "https://travel.kapook.com/view/244726",
+            "https://thaitabloid.com/archives/180949",
+            "https://mamreview.com/มิชลิน-พัทยา-2026",
+            "https://www.pattayamail.com/features/pattaya-in-a-new-light-30372"
+          ],
+          "venue_tokens": [
+            "หอยจ๊อ",
+            "ฮ่อยจ๊อ",
+            "จ๊อปู"
+          ],
+          "locality_type": "regional"
+        },
+        {
+          "id": "kaeng_som_pla_pattaya",
+          "title_ru": "Кэнг сом пла (кислый рыбный суп-карри)",
+          "title_local": "แกงส้มปลา",
+          "title_ascii": "kaeng som pla",
+          "short_desc": "Кислый острый суп-карри с рыбой и овощами без кокосового молока. Общенациональное блюдо; в Чонбури для кислинки берут и каффир-лайм, а в морских ресторанах Паттайи популярен вариант с рыбьей икрой.",
+          "how_to_eat": "Ешьте с рисом: вылавливайте рыбу и овощи ложкой и поливайте бульоном, чтобы смягчить кислый и острый вкус.",
+          "search_tokens": [
+            "kaeng som",
+            "gaeng som",
+            "kaeng som pla",
+            "แกงส้ม",
+            "แกงส้มปลา",
+            "แกงส้มไข่ปลา"
+          ],
+          "cuisine_tags": [
+            "thai",
+            "seafood",
+            "soup",
+            "regional"
+          ],
+          "verified": false,
+          "title_en": "Kaeng Som Pla (sour fish curry soup)",
+          "short_desc_en": "Hot and sour fish curry soup without coconut milk. A nationwide Thai dish; Chonburi versions also use kaffir lime, and Pattaya seafood restaurants favor the fish-roe variant (kaeng som khai pla).",
+          "how_to_eat_en": "Eat with steamed rice: spoon fish, vegetables and sharp sour-spicy broth over rice to balance the heat.",
+          "sources": [
+            "https://en.wikipedia.org/wiki/Kaeng_som",
+            "https://today.line.me/th/v3/article/0MJGZwG",
+            "https://chillpainai.com/scoop/15254/",
+            "https://dasta.or.th/th/article/330"
+          ],
+          "venue_tokens": [
+            "แกงส้ม"
+          ],
+          "locality_type": "regional"
+        }
+      ]
     }
   }
 }

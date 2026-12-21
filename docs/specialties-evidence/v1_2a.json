@@ -5410,6 +5410,30 @@
    "verification": {
     "decision": "confirmed"
    }
+  },
+  "pattaya/khao_lam_nong_mon_pattaya": {
+   "status": "audited",
+   "note": "Сводный независимый аудит (2026-12-21..22): региональный специалитет рынка Нонг Мон (Чонбури), продаётся в Паттайе и по трассе из неё. 4 проверенных независимых источника (th.wikipedia, thailandtourismdirectory, thestandard.co, parade.kyoto). Географически не уникально для самой Паттайи — честный locality_type=regional.",
+   "locality_type": "regional",
+   "verification": {
+    "decision": "confirmed"
+   }
+  },
+  "pattaya/hoi_jor_pu_pattaya": {
+   "status": "audited",
+   "note": "Сводный независимый аудит (2026-12-21..22): единогласный консенсус 3 аудитов — regional (побережье Чонбури: Нонг Мон, Анг Сила + точки в самой Паттайе, включая рынок Чакнгеав и стрит-фуд из гида Michelin). 5 проверенных независимых источников (thailandtourismdirectory, kapook, thaitabloid, mamreview, pattayamail).",
+   "locality_type": "regional",
+   "verification": {
+    "decision": "confirmed"
+   }
+  },
+  "pattaya/kaeng_som_pla_pattaya": {
+   "status": "audited_conditional",
+   "note": "Условное включение по сводному аудиту (2026-12-21..22): базовый kaeng som — общенациональное блюдо (2 из 3 аудитов отметили generic), оставлено как regional с явным уточнением в описании про чонбурийский вариант (каффир-лайм) и популярную в морских ресторанах Паттайи подачу с рыбьей икрой (แกงส้มไข่ปลา). 4 проверенных источника (en.wikipedia, LINE Today/tripgether, chillpainai, DASTA).",
+   "locality_type": "regional",
+   "verification": {
+    "decision": "conditional"
+   }
   }
  }
 }

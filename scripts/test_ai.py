@@ -416,7 +416,7 @@ def test_dictionary() -> None:
     from bot.services import specialties
 
     base = json.loads(specialties.DATA_PATH.read_text(encoding="utf-8"))
-    city = {"id": "pattaya", "name_ru": "Паттайя", "name_en": "Pattaya", "country_code": "TH",
+    city = {"id": "test_city_th", "name_ru": "Паттайя", "name_en": "Pattaya", "country_code": "TH",
             "center": {"lat": 12.9236, "lon": 100.8825}, "radius_km": 12.0, "hint": "h"}
 
     def dish(i: str, local: str, ascii_: str, sources: list[str], **extra) -> dict:
@@ -480,11 +480,11 @@ def test_dictionary() -> None:
     payload = {"specialties": [pad, blocked_tour, same_domain, dead, unrelated], "notes": {"pad_thai": "тип в: везде есть"}}
     payload["specialties"][0]["лишнее"] = "x"
     merged, report_md = dictionary.run_city(base, city, StubLLM(payload), http)
-    added = merged["cities"]["pattaya"]["specialties"]
+    added = merged["cities"]["test_city_th"]["specialties"]
     assert [d["id"] for d in added] == ["pad_thai"] and added[0]["verified"] is False
     assert "лишнее" not in added[0] and added[0]["sources"] == pad["sources"]
     assert "ОТБРОШЕНО" in report_md and "тип в: везде есть" in report_md
-    assert "pattaya" not in base["cities"]  # исходный словарь не изменился
+    assert "test_city_th" not in base["cities"]  # исходный словарь не изменился
     assert specialties.validate(merged) == []
     # ни одно блюдо не прошло — ошибка с подробным отчётом, словарь не меняется
     try:
@@ -503,8 +503,8 @@ def test_dictionary() -> None:
         "https://bazantravel.com/pad-thai/",
     ]
     merged_g, rep_g = dictionary.run_city(base, city, stub_grounded, http)
-    assert [d["id"] for d in merged_g["cities"]["pattaya"]["specialties"]] == ["pad_g"]
-    assert merged_g["cities"]["pattaya"]["specialties"][0]["sources"] == [
+    assert [d["id"] for d in merged_g["cities"]["test_city_th"]["specialties"]] == ["pad_g"]
+    assert merged_g["cities"]["test_city_th"]["specialties"][0]["sources"] == [
         "https://a.example/pad",
         "https://b.example/pad",
         "https://f.example/pad",
@@ -559,9 +559,9 @@ def test_dictionary() -> None:
     stub_disc = StubLLM({"specialties": [dish("pad_d", "ผัดไทย", "Pad Thai", ["https://dead.example/404"], locality_type="regional")]})
     stub_disc.last_model = "openrouter/google/gemini-2.5-flash-lite"
     merged_d, rep_d = dictionary.run_city(base, city, stub_disc, mock(discovery_site))
-    assert [d["id"] for d in merged_d["cities"]["pattaya"]["specialties"]] == ["pad_d"]
-    assert merged_d["cities"]["pattaya"]["specialties"][0]["locality_type"] == "regional"
-    assert merged_d["cities"]["pattaya"]["specialties"][0]["sources"] == [
+    assert [d["id"] for d in merged_d["cities"]["test_city_th"]["specialties"]] == ["pad_d"]
+    assert merged_d["cities"]["test_city_th"]["specialties"][0]["locality_type"] == "regional"
+    assert merged_d["cities"]["test_city_th"]["specialties"][0]["sources"] == [
         "https://en.wikipedia.org/wiki/Pad_thai",
         "https://news.example/thai-pad",
         "https://ref.example/pad-thai",
@@ -569,7 +569,7 @@ def test_dictionary() -> None:
     assert "model: openrouter/google/gemini-2.5-flash-lite" in rep_d
     # невалидный ответ модели (нет обязательных полей) не проходит проверку
     assert dictionary.check_payload(city)({"specialties": [{"id": "x"}]})
-    assert dictionary.next_city(base, {"cities": [city]})["id"] == "pattaya"
+    assert dictionary.next_city(base, {"cities": [city]})["id"] == "test_city_th"
     assert dictionary.next_city(merged, {"cities": [city]}) is None
 
     # venue_tokens: общие слова отбрасываются проверкой, остальное записывается
@@ -598,9 +598,9 @@ def test_dictionary() -> None:
         try:
             report_file = Path(tmp) / "r.md"
             assert dictionary.main(["city", "next", "--report", str(report_file)], client=StubLLM(copy.deepcopy(payload)), http=http) == 0
-            assert "pattaya" not in json.loads(path.read_text(encoding="utf-8"))["cities"] and report_file.exists()  # без --write не пишем
+            assert "test_city_th" not in json.loads(path.read_text(encoding="utf-8"))["cities"] and report_file.exists()  # без --write не пишем
             assert dictionary.main(["city", "next", "--write"], client=StubLLM(copy.deepcopy(payload)), http=http) == 0
-            assert "pattaya" in json.loads(path.read_text(encoding="utf-8"))["cities"]
+            assert "test_city_th" in json.loads(path.read_text(encoding="utf-8"))["cities"]
             assert dictionary.main(["city", "next"], client=StubLLM(), http=http) == 0  # бэклог пуст — нечего делать
         finally:
             specialties.DATA_PATH, dictionary.BACKLOG = real_path, real_backlog
