@@ -175,6 +175,14 @@ def test_llm() -> None:
     assert gem_seen[0][2]["systemInstruction"] == {"parts": [{"text": "SYS"}]}
     assert gem_seen[0][2]["generationConfig"]["responseMimeType"] == "application/json"
 
+    # GeminiClient с web_search=True: добавляет Google Search grounding и не ставит responseMimeType
+    gem_seen.clear()
+    gc_ws = llm.GeminiClient("GEM-SECRET", ["gemini-2.5-flash-lite"], http=mock(gem_handler), sleep=lambda _s: None)
+    res_ws = gc_ws.json([{"role": "user", "content": "USR"}], lambda d: [], web_search=True)
+    assert res_ws == {"ok": True}
+    assert gem_seen[0][2]["tools"] == [{"google_search": {}}]
+    assert "responseMimeType" not in gem_seen[0][2]["generationConfig"]
+
     # GeminiClient: 403 не раскрывает ключ; daily 429 → QuotaExhausted
     gc_auth = llm.GeminiClient("GEM-SECRET", ["m1"], http=mock(lambda r: httpx.Response(403, text="denied")), sleep=lambda _s: None)
     try:
@@ -453,12 +461,12 @@ def test_dictionary() -> None:
     assert "ОТБРОШЕНО" in report_md and "тип в: везде есть" in report_md
     assert "pattaya" not in base["cities"]  # исходный словарь не изменился
     assert specialties.validate(merged) == []
-    # ни одно блюдо не прошло — ошибка, словарь не меняется
+    # ни одно блюдо не прошло — ошибка с подробным отчётом, словарь не меняется
     try:
         dictionary.run_city(base, city, StubLLM({"specialties": [dead, unrelated]}), http)
         raise AssertionError
-    except LLMError:
-        pass
+    except LLMError as e:
+        assert "ОТБРОШЕНО" in getattr(e, "report", "") and "HTTP 404" in getattr(e, "report", "")
     # невалидный ответ модели (нет обязательных полей) не проходит проверку
     assert dictionary.check_payload(city)({"specialties": [{"id": "x"}]})
     assert dictionary.next_city(base, {"cities": [city]})["id"] == "pattaya"

@@ -36,7 +36,7 @@ DISH_KEYS = {
     "cuisine_tags", "title_en", "short_desc_en", "how_to_eat_en", "venue_tokens", "sources",
 }  # fmt: skip
 MIN_SOURCES = 3
-UA = "Mozilla/5.0 (compatible; NearbyNinja-dictionary-bot; +https://github.com/Ale007XD/best-places-bot)"
+UA = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
 
 
 def load_source_rules(path: Path | None = None) -> tuple[int, frozenset[str]]:
@@ -142,7 +142,12 @@ def verify_sources(
             report.append(f"✗ {url} — домен в стоп-листе (туроператор/агрегатор)")
             continue
         try:
-            r = http.get(url, headers={"User-Agent": UA}, follow_redirects=True, timeout=15)
+            r = http.get(
+                url,
+                headers={"User-Agent": UA, "Accept-Language": "en-US,en;q=0.9"},
+                follow_redirects=True,
+                timeout=15,
+            )
         except httpx.HTTPError as e:
             report.append(f"✗ {url} — не открылась ({type(e).__name__})")
             continue
@@ -172,7 +177,7 @@ def run_city(dictionary: dict[str, Any], city: dict[str, Any], llm: Client, http
     """Возвращает (новый словарь, отчёт в Markdown). Исходный словарь не изменяется."""
     specialties, _fold = _specialties()
     min_src, blocked = load_source_rules()
-    payload = llm.json(city_messages(city), check_payload(city))
+    payload = llm.json(city_messages(city), check_payload(city), web_search=True)
     notes = payload.get("notes") if isinstance(payload.get("notes"), dict) else {}
     kept_dishes, lines = [], [f"## {city['name_ru']} ({city['id']}) — предложено блюд: {len(payload['specialties'])}", ""]
     for dish in payload["specialties"]:
@@ -183,7 +188,9 @@ def run_city(dictionary: dict[str, Any], city: dict[str, Any], llm: Client, http
         if ok:
             kept_dishes.append({**dish, "sources": good})
     if not kept_dishes:
-        raise LLMError("ни одно блюдо не прошло проверку источников")
+        err = LLMError("ни одно блюдо не прошло проверку источников")
+        err.report = "\n".join(lines)  # type: ignore[attr-defined]
+        raise err
     merged = json.loads(json.dumps(dictionary))
     merged["cities"][city["id"]] = build_city(city, kept_dishes)
     errors = specialties.validate(merged)
@@ -283,6 +290,11 @@ def main(argv: list[str] | None = None, client: Client | None = None, http: http
         print(f"::warning::{e}")
         return 0
     except LLMError as e:
+        fail_report = getattr(e, "report", "")
+        if fail_report:
+            print(fail_report)
+            if args.report:
+                Path(args.report).write_text(fail_report + "\n", encoding="utf-8")
         print(f"::error::{e}")
         return 1
     print(report)

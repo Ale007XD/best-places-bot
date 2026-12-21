@@ -782,7 +782,7 @@
             "chicken",
             "rice"
           ],
-          "verified": false,
+          "verified": true,
           "title_en": "Com Ga Phan Rang (local chicken rice)",
           "short_desc_en": "Rice simmered in chicken broth with turmeric, served with poached or crispy free-range local chicken — an old market-quarter favourite of Phan Rang.",
           "how_to_eat_en": "Served with rau răm herbs, pickles and a dip — ginger fish sauce or salt-and-chili; the set varies by eatery.",
@@ -814,7 +814,7 @@
             "noodle",
             "seafood"
           ],
-          "verified": false,
+          "verified": true,
           "title_en": "Banh Canh Cha Ca Phan Rang (fish cake noodle soup)",
           "short_desc_en": "Noodles ground from whole rice in a sweet fish-and-pork-bone broth, topped with steamed and fried fish-cake loaf (chả cá), marinated fish, scallions and black pepper.",
           "how_to_eat_en": "A local breakfast; season it with chili fish sauce and lime; the best-known eateries line Ngo Gia Tu street.",
@@ -846,7 +846,7 @@
             "street_food",
             "seafood"
           ],
-          "verified": false,
+          "verified": true,
           "title_en": "Banh Can Phan Rang (mini clay-mold rice cakes)",
           "short_desc_en": "The dish's Champa-heritage birthplace: denser, crispier clay-mold rice cakes, plain or filled with egg, meat, shrimp or squid; typically sold in pairs.",
           "how_to_eat_en": "Mix fish sauce, peanut sauce, mắm nêm and braised fish broth (cá kho) in a bowl, crumble the hot cakes in, and eat with a spoon.",
@@ -878,7 +878,7 @@
             "grill",
             "regional"
           ],
-          "verified": false,
+          "verified": true,
           "title_en": "Thit Cuu (Ninh Thuan lamb)",
           "short_desc_en": "Lamb and mutton from Ninh Thuan province — Vietnam's main sheep-grazing region — charcoal-grilled on skewers or slow-braised, often with local grapes.",
           "how_to_eat_en": "Local restaurants serve it grilled or braised with fresh herbs and dipping sauce; grape-braised lamb is a regional preparation.",
@@ -912,7 +912,7 @@
             "street_food",
             "snack"
           ],
-          "verified": false,
+          "verified": true,
           "title_en": "Banh Trang Nuong Mam Ruoc (grilled rice paper)",
           "short_desc_en": "Crisp charcoal-grilled rice paper brushed with fermented Ninh Thuan shrimp paste, scallion oil, egg and toppings like sausage or pork loaf.",
           "how_to_eat_en": "Street grills open from mid-afternoon (around 3-4 pm); eat the snack hot, often with a tangy chili dip.",

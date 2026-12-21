@@ -135,7 +135,12 @@ def _error_detail(r: httpx.Response) -> str:
 
 
 def _gemini_payload(
-    messages: list[dict[str, str]], *, max_tokens: int, temperature: float, json_mode: bool
+    messages: list[dict[str, str]],
+    *,
+    max_tokens: int,
+    temperature: float,
+    json_mode: bool,
+    web_search: bool = False,
 ) -> dict[str, Any]:
     """Конвертирует OpenAI-формат messages в тело запроса Gemini generateContent."""
     sys_parts = [m["content"].strip() for m in messages if m.get("role") == "system" and m.get("content")]
@@ -149,11 +154,15 @@ def _gemini_payload(
     if not contents:
         contents = [{"role": "user", "parts": [{"text": ""}]}]
     gen_cfg: dict[str, Any] = {"maxOutputTokens": max_tokens, "temperature": temperature}
-    if json_mode:
+    # Gemini API на части моделей не допускает одновременное responseMimeType=application/json
+    # и tools=[google_search]; при web_search разбираем JSON через extract_json.
+    if json_mode and not web_search:
         gen_cfg["responseMimeType"] = "application/json"
     body: dict[str, Any] = {"contents": contents, "generationConfig": gen_cfg}
     if sys_parts:
         body["systemInstruction"] = {"parts": [{"text": "\n\n".join(sys_parts)}]}
+    if web_search:
+        body["tools"] = [{"google_search": {}}]
     return body
 
 
@@ -182,6 +191,7 @@ class _BaseClient:
         max_tokens: int = 4096,
         temperature: float = 0.2,
         json_mode: bool = False,
+        web_search: bool = False,
     ) -> str:
         raise NotImplementedError
 
@@ -192,13 +202,14 @@ class _BaseClient:
         *,
         max_tokens: int = 4096,
         retries: int = 1,
+        web_search: bool = False,
     ) -> Any:
         """JSON-ответ, прошедший check (возвращает список ошибок). При ошибках просит исправить —
         не чаще `retries` раз (каждая попытка тратит суточный лимит)."""
         msgs = list(messages)
         problems: list[str] = []
         for _ in range(retries + 1):
-            text = self.complete(msgs, max_tokens=max_tokens, json_mode=True)
+            text = self.complete(msgs, max_tokens=max_tokens, json_mode=True, web_search=web_search)
             try:
                 data = extract_json(text)
             except ValueError as e:
@@ -248,9 +259,12 @@ class GeminiClient(_BaseClient):
         max_tokens: int = 4096,
         temperature: float = 0.2,
         json_mode: bool = False,
+        web_search: bool = False,
     ) -> str:
         errors: list[str] = []
-        body = _gemini_payload(messages, max_tokens=max_tokens, temperature=temperature, json_mode=json_mode)
+        body = _gemini_payload(
+            messages, max_tokens=max_tokens, temperature=temperature, json_mode=json_mode, web_search=web_search
+        )
         for model in self.models:
             self.requests += 1
             url = f"{self._base_url}/models/{model}:generateContent"
@@ -301,13 +315,20 @@ class FallbackClient(_BaseClient):
         max_tokens: int = 4096,
         temperature: float = 0.2,
         json_mode: bool = False,
+        web_search: bool = False,
     ) -> str:
         try:
-            return self.primary.complete(messages, max_tokens=max_tokens, temperature=temperature, json_mode=json_mode)
+            return self.primary.complete(
+                messages, max_tokens=max_tokens, temperature=temperature, json_mode=json_mode, web_search=web_search
+            )
         except LLMError as primary_err:
             try:
                 return self.fallback.complete(
-                    messages, max_tokens=max_tokens, temperature=temperature, json_mode=json_mode
+                    messages,
+                    max_tokens=max_tokens,
+                    temperature=temperature,
+                    json_mode=json_mode,
+                    web_search=web_search,
                 )
             except QuotaExhausted:
                 if isinstance(primary_err, QuotaExhausted):
@@ -379,9 +400,10 @@ class Client(_BaseClient):
         max_tokens: int = 4096,
         temperature: float = 0.2,
         json_mode: bool = False,
+        web_search: bool = False,
     ) -> str:
         """Текст ответа первой модели цепочки, которая ответила; остальные — запасные."""
-        del json_mode  # OpenRouter free-модели не все поддерживают response_format — разбираем extract_json
+        del json_mode, web_search  # OpenRouter free-модели не поддерживают response_format/grounding — разбираем extract_json
         errors: list[str] = []
         for model in self.models:
             self.requests += 1
