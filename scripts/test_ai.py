@@ -535,7 +535,10 @@ def test_dictionary() -> None:
         u = str(request.url)
         if "en.wikipedia.org/w/api.php" in u and "list=search" in u:
             assert "NearbyNinjaBot" in request.headers.get("user-agent", "")
-            return httpx.Response(200, json={"query": {"search": [{"title": "Pad thai", "snippet": "Pad thai is a Thai dish"}]}})
+            return httpx.Response(200, json={"query": {"search": [
+                {"title": "Pad-Thai-Movie", "snippet": "Pad Thai is a 2005 martial arts film directed by X"},
+                {"title": "Pad thai", "snippet": "Pad thai is a Thai dish"},
+            ]}})
         if "en.wikipedia.org/w/api.php" in u and "prop=extlinks" in u:
             return httpx.Response(200, json={"query": {"pages": {"1": {"extlinks": [{"*": "https://ref.example/pad-thai#sec"}]}}}})
         if "bing.com/news/search" in u:
@@ -553,10 +556,11 @@ def test_dictionary() -> None:
             return httpx.Response(200, text="<html>History of Pad Thai in Thailand</html>", headers={"content-type": "text/html"})
         return httpx.Response(404, text="nope")
 
-    stub_disc = StubLLM({"specialties": [dish("pad_d", "ผัดไทย", "Pad Thai", ["https://dead.example/404"])]})
+    stub_disc = StubLLM({"specialties": [dish("pad_d", "ผัดไทย", "Pad Thai", ["https://dead.example/404"], locality_type="regional")]})
     stub_disc.last_model = "openrouter/google/gemini-2.5-flash-lite"
     merged_d, rep_d = dictionary.run_city(base, city, stub_disc, mock(discovery_site))
     assert [d["id"] for d in merged_d["cities"]["pattaya"]["specialties"]] == ["pad_d"]
+    assert merged_d["cities"]["pattaya"]["specialties"][0]["locality_type"] == "regional"
     assert merged_d["cities"]["pattaya"]["specialties"][0]["sources"] == [
         "https://en.wikipedia.org/wiki/Pad_thai",
         "https://news.example/thai-pad",

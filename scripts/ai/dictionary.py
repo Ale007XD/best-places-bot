@@ -35,6 +35,7 @@ GENERIC = frozenset({
 DISH_KEYS = {
     "id", "title_ru", "title_local", "title_ascii", "short_desc", "how_to_eat", "search_tokens",
     "cuisine_tags", "title_en", "short_desc_en", "how_to_eat_en", "venue_tokens", "sources",
+    "locality_type",
 }  # fmt: skip
 MIN_SOURCES = 3
 MAX_DISCOVERY_PROBES = 12
@@ -117,7 +118,8 @@ def city_messages(city: dict[str, Any]) -> list[dict[str, str]]:
 меню, местным письмом), title_ascii, short_desc и how_to_eat (по 1–2 предложения на русском, 10–220 / 10–160 знаков;
 how_to_eat только подтверждённое), title_en, short_desc_en, how_to_eat_en, search_tokens (1–8 написаний
 блюда), cuisine_tags (до 6), venue_tokens (1–6 отличительных слов из НАЗВАНИЙ заведений этого блюда;
-латиница без диакритики + местное письмо; без общих слов вроде cafe, quán, ร้าน), sources.
+латиница без диакритики + местное письмо; без общих слов вроде cafe, quán, ร้าน), locality_type (одно из:
+city_origin, city_specialty, regional, local_favorite, generic — не завышай!), sources.
 Верни ТОЛЬКО JSON: {{"specialties": [ ... ], "notes": {{"<id блюда>": "тип и обоснование"}}}}"""
     return [{"role": "system", "content": system}, {"role": "user", "content": user}]
 
@@ -228,11 +230,14 @@ def _search_wikipedia(
         return [], []
 
     articles, ext_https, ext_http = [], [], []
-    for h in hits[:2]:
+    non_food_wiki = ("film", "movie", "martial arts", "starring", "directed by", "album", "video game", "television series")
+    for h in hits[:3]:
         title = str(h.get("title") or "").strip()
         if not title or title.lower().startswith("list of "):
             continue
         snippet = fold(title + " " + str(h.get("snippet") or ""))
+        if any(nf in snippet for nf in non_food_wiki):
+            continue
         if not any(n in snippet for n in needles):
             continue
         articles.append(f"https://{lang}.wikipedia.org/wiki/{quote(title.replace(' ', '_'))}")

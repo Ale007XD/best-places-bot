@@ -46,7 +46,9 @@
     "jstor.org",
     "msn.com",
     "yahoo.com",
-    "realtor.com"
+    "realtor.com",
+    "constantcontact.com",
+    "thaitastetherapy.com"
   ],
   "country_search": {
     "TH": {"wiki_lang": "th", "country_en": "Thailand", "context": ["thailand", "thai", "ไทย"]},
