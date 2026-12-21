@@ -2031,6 +2031,145 @@
           "locality_type": "local_favorite"
         }
       ]
+    },
+    "pattaya": {
+      "name_ru": "Паттайя",
+      "name_en": "Pattaya",
+      "country_code": "TH",
+      "center": {
+        "lat": 12.9236,
+        "lon": 100.8825
+      },
+      "radius_km": 12.0,
+      "specialties": [
+        {
+          "id": "som_tum_thai",
+          "title_ru": "Сом Там (острый салат из папайи)",
+          "title_local": "ส้มตำไทย",
+          "title_ascii": "Som Tum Thai",
+          "short_desc": "Освежающий салат из тертой зеленой папайи с арахисом, лаймом, чили и рыбным соусом.",
+          "how_to_eat": "Едят как самостоятельное блюдо или с липким рисом, чтобы сбалансировать остроту.",
+          "title_en": "Som Tum Thai (Papaya Salad)",
+          "short_desc_en": "A refreshing salad made of shredded green papaya with peanuts, lime, chili, and fish sauce.",
+          "how_to_eat_en": "Eat it as a main dish or pair with sticky rice to balance the spiciness.",
+          "search_tokens": [
+            "Som Tum",
+            "Papaya Salad",
+            "Som Tam",
+            "Сом Там",
+            "Салат из папайи"
+          ],
+          "cuisine_tags": [
+            "Isan",
+            "Street Food",
+            "Salad"
+          ],
+          "venue_tokens": [
+            "Som Tum",
+            "ส้มตำ"
+          ],
+          "sources": [
+            "https://en.wikipedia.org/wiki/Green_papaya_salad",
+            "https://globalnews.ca/news/11347552/recipe-som-tum-thai-green-papaya-salad/",
+            "https://gobackpacking.com/national-dishes-from-southeast-asia/"
+          ],
+          "verified": false
+        },
+        {
+          "id": "pad_thai",
+          "title_ru": "Пад Тай (жареная лапша)",
+          "title_local": "ผัดไทย",
+          "title_ascii": "Pad Thai",
+          "short_desc": "Рисовая лапша, обжаренная с яйцом, тофу, креветками, арахисом и ростками фасоли.",
+          "how_to_eat": "Перед едой добавьте свежий сок лайма и немного сахара или чили по вкусу.",
+          "title_en": "Pad Thai (Stir-fried Noodles)",
+          "short_desc_en": "Rice noodles stir-fried with egg, tofu, shrimp, peanuts, and bean sprouts.",
+          "how_to_eat_en": "Squeeze fresh lime juice over it and add sugar or chili flakes to your preference.",
+          "search_tokens": [
+            "Pad Thai",
+            "Пад Тай",
+            "Жареная лапша"
+          ],
+          "cuisine_tags": [
+            "Thai",
+            "Street Food",
+            "Noodles"
+          ],
+          "venue_tokens": [
+            "Pad Thai",
+            "ผัดไทย"
+          ],
+          "sources": [
+            "https://en.wikipedia.org/wiki/Pad_thai",
+            "https://www.elle.com/videos/pepper-thai-made-it-all-tutorial/",
+            "https://www.theepochtimes.com/bright/pad-thai-recipe-direct-from-a-street-vendor-in-thailand-photos-360251"
+          ],
+          "verified": false
+        },
+        {
+          "id": "tom_yum_goong",
+          "title_ru": "Том Ям (острый суп с креветками)",
+          "title_local": "ต้มยำกุ้ง",
+          "title_ascii": "Tom Yum Goong",
+          "short_desc": "Ароматный кисло-острый суп на основе лемонграсса, галангала, листьев лайма и креветок.",
+          "how_to_eat": "Подается в горячем виде, часто с порцией риса на гарнир для смягчения остроты.",
+          "title_en": "Tom Yum Goong (Spicy Shrimp Soup)",
+          "short_desc_en": "A fragrant hot and sour soup made with lemongrass, galangal, kaffir lime leaves, and shrimp.",
+          "how_to_eat_en": "Served hot, often accompanied by a side of steamed rice to balance the heat.",
+          "search_tokens": [
+            "Tom Yum",
+            "Tom Yum Goong",
+            "Том Ям",
+            "Тайский суп"
+          ],
+          "cuisine_tags": [
+            "Thai",
+            "Soup",
+            "Seafood"
+          ],
+          "venue_tokens": [
+            "Tom Yum",
+            "ต้มยำ"
+          ],
+          "sources": [
+            "https://en.wikipedia.org/wiki/Tom-Yum-Goong",
+            "https://e.vnexpress.net/news/travel/food-recipes/vietnam-s-beef-pho-thailand-s-tom-yum-goong-among-world-s-20-best-soups-cnn-4818779.html",
+            "https://asiasociety.org/blog/asia/thai-hot-sour-prawn-soup-tom-yum-goong"
+          ],
+          "verified": false
+        },
+        {
+          "id": "khao_pad_sapparot",
+          "title_ru": "Кхао Пад Саппарот (рис в ананасе)",
+          "title_local": "ข้าวผัดสับปะรด",
+          "title_ascii": "Khao Pad Sapparot",
+          "short_desc": "Жареный рис с карри, кусочками ананаса, изюмом, орехами кешью и морепродуктами.",
+          "how_to_eat": "Обычно подается прямо в половинке ананаса, перемешайте содержимое перед едой.",
+          "title_en": "Khao Pad Sapparot (Pineapple Fried Rice)",
+          "short_desc_en": "Fried rice with curry powder, pineapple chunks, raisins, cashews, and seafood.",
+          "how_to_eat_en": "Usually served inside a hollowed-out pineapple; mix the ingredients well before eating.",
+          "search_tokens": [
+            "Pineapple Fried Rice",
+            "Khao Pad Sapparot",
+            "Рис в ананасе"
+          ],
+          "cuisine_tags": [
+            "Thai",
+            "Rice",
+            "Seafood"
+          ],
+          "venue_tokens": [
+            "Khao Pad",
+            "ข้าวผัด"
+          ],
+          "sources": [
+            "https://en.wikipedia.org/wiki/Thai_fried_rice",
+            "http://archive.constantcontact.com/fs038/1101793297505/archive/1107223378195.html",
+            "https://www.thaitastetherapy.com/healthy-food/pineapple-fried-rice/"
+          ],
+          "verified": false
+        }
+      ]
     }
   }
 }
