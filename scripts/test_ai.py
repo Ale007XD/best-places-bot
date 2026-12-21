@@ -497,6 +497,20 @@ def test_dictionary() -> None:
             }
         }]
     }) == ["https://a.example/1", "https://b.example/2"]
+    # точечный поиск источников по конкретному блюду (find_dish_sources)
+    class SearchStub(StubLLM):
+        last_model = "gemini/gemini-2.5-flash"
+        last_grounding_urls: list[str] = []
+
+        def complete(self, messages, **_kw):
+            self.last_grounding_urls = ["https://a.example/pad", "https://b.example/pad"]
+            return "See https://f.example/pad."
+
+    merged_s, rep_s = dictionary.run_city(
+        base, city, SearchStub({"specialties": [dish("pad_s", "ผัดไทย", "Pad Thai", ["https://c.example/404"])]}), http
+    )
+    assert [d["id"] for d in merged_s["cities"]["pattaya"]["specialties"]] == ["pad_s"]
+    assert "model: gemini/gemini-2.5-flash" in rep_s
     # невалидный ответ модели (нет обязательных полей) не проходит проверку
     assert dictionary.check_payload(city)({"specialties": [{"id": "x"}]})
     assert dictionary.next_city(base, {"cities": [city]})["id"] == "pattaya"

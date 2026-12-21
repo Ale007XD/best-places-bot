@@ -200,6 +200,8 @@ def _extract_gemini_grounding_urls(payload: Any) -> list[str]:
 class _BaseClient:
     requests: int = 0
     last_grounding_urls: list[str] = []
+    last_model: str = ""
+    last_primary_error: str = ""
 
     def complete(
         self,
@@ -312,6 +314,7 @@ class GeminiClient(_BaseClient):
             text, reason = _extract_gemini_content(data)
             if text.strip():
                 self.last_grounding_urls = _extract_gemini_grounding_urls(data)
+                self.last_model = f"gemini/{model}"
                 return text
             errors.append(f"gemini/{model}: {reason}")
         raise LLMError(f"Gemini: ни одна модель не ответила ({'; '.join(errors) or 'нет моделей'})")
@@ -324,6 +327,8 @@ class FallbackClient(_BaseClient):
         self.primary = primary
         self.fallback = fallback
         self.last_grounding_urls: list[str] = []
+        self.last_model: str = ""
+        self.last_primary_error: str = ""
 
     @property
     def requests(self) -> int:
@@ -339,13 +344,17 @@ class FallbackClient(_BaseClient):
         web_search: bool = False,
     ) -> str:
         self.last_grounding_urls = []
+        self.last_model = ""
+        self.last_primary_error = ""
         try:
             out = self.primary.complete(
                 messages, max_tokens=max_tokens, temperature=temperature, json_mode=json_mode, web_search=web_search
             )
             self.last_grounding_urls = list(self.primary.last_grounding_urls)
+            self.last_model = self.primary.last_model
             return out
         except LLMError as primary_err:
+            self.last_primary_error = str(primary_err)
             try:
                 out = self.fallback.complete(
                     messages,
@@ -355,6 +364,7 @@ class FallbackClient(_BaseClient):
                     web_search=web_search,
                 )
                 self.last_grounding_urls = list(self.fallback.last_grounding_urls)
+                self.last_model = self.fallback.last_model
                 return out
             except QuotaExhausted:
                 if isinstance(primary_err, QuotaExhausted):
@@ -431,6 +441,7 @@ class Client(_BaseClient):
         """Текст ответа первой модели цепочки, которая ответила; остальные — запасные."""
         del json_mode, web_search  # OpenRouter free-модели не поддерживают response_format/grounding — разбираем extract_json
         errors: list[str] = []
+        self.last_model = ""
         for model in self.models:
             self.requests += 1
             payload_msgs = _messages_for_model(model, messages)
@@ -468,6 +479,7 @@ class Client(_BaseClient):
                 continue
             text, reason = _extract_content(data)
             if text.strip():
+                self.last_model = f"openrouter/{model}"
                 return text
             errors.append(f"{model}: {reason}")
         raise LLMError(f"ни одна модель не ответила ({'; '.join(errors) or 'нет моделей'})")

@@ -217,22 +217,77 @@ def enough_sources(
     return len(clean) >= need and len({_domain(u) for u in clean}) >= need
 
 
+def _extract_urls(text: str) -> list[str]:
+    import re
+
+    return re.findall(r"https?://[^\s<>\"')\]]+", text or "")
+
+
+def find_dish_sources(llm: Any, city: dict[str, Any], dish: dict[str, Any]) -> list[str]:
+    """Точечный веб-поиск источников для одного блюда через Google Search grounding."""
+    if not hasattr(llm, "complete"):
+        return []
+    prompt = (
+        f"Use web search to find 5 independent live web articles (Wikipedia, national news, "
+        f"editorial food guides — no tour agencies or booking sites) describing the dish "
+        f"\"{dish.get('title_ascii')}\" ({dish.get('title_local')}) in {city['name_en']}, {city['country_code']}. "
+        f"List their exact URLs."
+    )
+    try:
+        text = llm.complete(
+            [{"role": "user", "content": prompt}],
+            max_tokens=400,
+            temperature=0.1,
+            json_mode=False,
+            web_search=True,
+        )
+    except (LLMError, QuotaExhausted):
+        return []
+    urls: list[str] = []
+    seen: set[str] = set()
+    for u in (*(getattr(llm, "last_grounding_urls", []) or ()), *_extract_urls(text)):
+        u = u.rstrip(".,;:)")
+        if u not in seen:
+            seen.add(u)
+            urls.append(u)
+    return urls
+
+
 def run_city(dictionary: dict[str, Any], city: dict[str, Any], llm: Client, http: httpx.Client) -> tuple[dict[str, Any], str]:
     """Возвращает (новый словарь, отчёт в Markdown). Исходный словарь не изменяется."""
     specialties, _fold = _specialties()
     min_src, blocked = load_source_rules()
     payload = llm.json(city_messages(city), check_payload(city), web_search=True)
     grounding_urls = list(getattr(llm, "last_grounding_urls", []) or [])
+    model_used = str(getattr(llm, "last_model", "") or "")
+    primary_err = str(getattr(llm, "last_primary_error", "") or "")
     notes = payload.get("notes") if isinstance(payload.get("notes"), dict) else {}
     header = f"## {city['name_ru']} ({city['id']}) — предложено блюд: {len(payload['specialties'])}"
+    meta_parts = []
+    if model_used:
+        meta_parts.append(f"model: {model_used}")
     if grounding_urls:
-        header += f" (grounding URLs: {len(grounding_urls)})"
+        meta_parts.append(f"grounding URLs: {len(grounding_urls)}")
+    if primary_err:
+        meta_parts.append(f"fallback after: {primary_err}")
+    if meta_parts:
+        header += f" ({', '.join(meta_parts)})"
     kept_dishes, lines = [], [header, ""]
     page_cache: dict[str, tuple[str, str | None, str]] = {}
     for dish in payload["specialties"]:
         good, report = verify_sources(
             http, dish, blocked=blocked, extra_urls=grounding_urls, page_cache=page_cache
         )
+        if not enough_sources(good, min_sources=min_src, blocked=blocked):
+            dish_urls = find_dish_sources(llm, city, dish)
+            if dish_urls:
+                good, report = verify_sources(
+                    http,
+                    dish,
+                    blocked=blocked,
+                    extra_urls=[*grounding_urls, *dish_urls],
+                    page_cache=page_cache,
+                )
         ok = enough_sources(good, min_sources=min_src, blocked=blocked)
         status = "принято (verified=false)" if ok else f"ОТБРОШЕНО: нужно ≥ {min_src} независимых источников"
         lines += [f"### {dish.get('title_local')} — {status}", f"Тип/обоснование модели: {notes.get(dish.get('id'), '—')}", *[f"- {r}" for r in report], ""]
