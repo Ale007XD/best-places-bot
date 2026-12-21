@@ -2031,6 +2031,100 @@
           "locality_type": "local_favorite"
         }
       ]
+    },
+    "pattaya": {
+      "name_ru": "Паттайя",
+      "name_en": "Pattaya",
+      "country_code": "TH",
+      "center": {
+        "lat": 12.9236,
+        "lon": 100.8825
+      },
+      "radius_km": 12.0,
+      "specialties": [
+        {
+          "id": "khao_lam_nong_mon",
+          "title_ru": "Као Лам Ном Мон (сладкий рис в бамбуке)",
+          "title_local": "ข้าวหลามหนองมน",
+          "title_ascii": "Khao Lam Nong Mon",
+          "short_desc": "Сладкий клейкий рис с кокосовым молоком и бобами, запеченный в бамбуковых трубках. Популярный десерт из района Ном Мон.",
+          "how_to_eat": "Разломайте бамбук и извлеките ароматный рис. Едят как самостоятельный десерт или легкий перекус.",
+          "title_en": "Khao Lam Nong Mon (Sweet Bamboo Sticky Rice)",
+          "short_desc_en": "Sweet sticky rice with coconut milk and beans, baked in bamboo tubes. A popular dessert from the Nong Mon area.",
+          "how_to_eat_en": "Break open the bamboo and scoop out the fragrant rice. Eat as a standalone dessert or a light snack.",
+          "search_tokens": [
+            "khao lam",
+            "kao lam",
+            "khao lam nong mon",
+            "kao lam nong mon",
+            "ข้าวหลาม",
+            "ข้าวหลามหนองมน",
+            "bamboo sticky rice",
+            "thai dessert"
+          ],
+          "cuisine_tags": [
+            "dessert",
+            "sweet",
+            "rice",
+            "coconut"
+          ],
+          "venue_tokens": [
+            "nong mon",
+            "หนองมน",
+            "khao lam",
+            "ข้าวหลาม"
+          ],
+          "locality_type": "regional",
+          "sources": [
+            "https://th.wikipedia.org/wiki/%E0%B8%95%E0%B8%A5%E0%B8%B2%E0%B8%94%E0%B8%AB%E0%B8%99%E0%B8%AD%E0%B8%87%E0%B8%A1%E0%B8%99",
+            "https://www.thailandtourismdirectory.go.th/attraction/2499",
+            "https://www.komchadluek.net/news/472862"
+          ],
+          "verified": false
+        },
+        {
+          "id": "gaeng_som_pla",
+          "title_ru": "Гаенг Сом Пла (кислый рыбный суп)",
+          "title_local": "แกงส้มปลา",
+          "title_ascii": "Gaeng Som Pla",
+          "short_desc": "Острый и кислый суп на основе тамаринда с рыбой и овощами, такими как папайя или капуста. Типичен для восточного побережья.",
+          "how_to_eat": "Ешьте ложкой, наслаждаясь насыщенным бульоном и мягкой рыбой. Хорошо сочетается с рисом.",
+          "title_en": "Gaeng Som Pla (Sour Fish Curry)",
+          "short_desc_en": "A spicy and sour tamarind-based soup with fish and vegetables like papaya or cabbage. Typical of the eastern coast.",
+          "how_to_eat_en": "Eat with a spoon, savoring the rich broth and tender fish. Pairs well with rice.",
+          "search_tokens": [
+            "gaeng som",
+            "kaeng som",
+            "gaeng som pla",
+            "kaeng som pla",
+            "แกงส้ม",
+            "แกงส้มปลา",
+            "sour curry",
+            "fish curry"
+          ],
+          "cuisine_tags": [
+            "soup",
+            "curry",
+            "spicy",
+            "sour",
+            "fish",
+            "seafood"
+          ],
+          "venue_tokens": [
+            "gaeng som",
+            "แกงส้ม",
+            "seafood",
+            "ร้านอาหารทะเล"
+          ],
+          "locality_type": "regional",
+          "sources": [
+            "https://en.wikipedia.org/wiki/Kaeng_som",
+            "https://recipe-thai.blogspot.com/2008/07/ingredients-shrimps-12-kilo-canned-fish.html",
+            "https://www.malaysia-trulyasia.com/tourism/slow_food_malaysia.htm"
+          ],
+          "verified": false
+        }
+      ]
     }
   }
 }
