@@ -6,3 +6,8 @@ __pycache__/
 *.pyc
 scripts/
 README.md
+
+# Локальная база Overture — в контейнер не печём (маунтится через docker-compose)
+bot/data/overture_places.db
+bot/data/overture_report.json
+.cache/

@@ -41,13 +41,19 @@ class Settings(BaseSettings):
     GEOAPIFY_DISH_LIMIT: int = 300
     # Порядок провайдеров БАЗОВОГО поиска; один запрос обслуживается ОДНИМ провайдером
     # (первый с >= 3 местами, иначе тот, у кого мест больше) — данные разных источников не
-    # смешиваются (лицензии Foursquare и OSM/ODbL). Своё зеркало Overpass → Geoapify → бесплатный FSQ base.
-    BASE_PROVIDERS: str = "overpass,geoapify,fsq"
+    # смешиваются (лицензии Foursquare и OSM/ODbL). Своё зеркало Overpass → локальная
+    # выжимка Overture → Geoapify → бесплатный FSQ base.
+    BASE_PROVIDERS: str = "overpass,overture,geoapify,fsq"
     # Кэш данных OSM/Geoapify (ODbL это допускает). Ответы Foursquare не хранятся вообще:
     # правила Foursquare запрещают серверный кэш.
     OSM_CACHE_TTL: int = 86400
     # OpenStreetMap (Overpass): бесплатный фолбэк без ключа, места без рейтинга
     OVERPASS_ENABLED: bool = True
+    # Overture Maps Places (CDLA Permissive 2.0, кэш разрешён): локальная SQLite-выжимка
+    # из scripts/overture_sync.py — без ключей, квот и сети. Нет файла — провайдер
+    # молча пропускается (анонимный доступ к S3 нужен только при пересборке базы).
+    OVERTURE_ENABLED: bool = True
+    OVERTURE_DB: str = "bot/data/overture_places.db"  # путь от корня проекта
     # Один или несколько адресов через запятую; пробуются по порядку.
     # В проде первым стоит своё зеркало (OVERPASS_URL в .env), далее — аварийные публичные:
     # private.coffee (бывший kumi.systems) и VK Maps (без лимита FOSSGIS overpass-api.de).

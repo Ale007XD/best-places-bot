@@ -1,0 +1,73 @@
+name: Build Overture Places DB
+
+on:
+  schedule:
+    # Релизы Overture выходят ~16-го числа каждого месяца; собираем 19-го в 04:00 UTC.
+    - cron: "0 4 19 * *"
+  workflow_dispatch:
+    inputs:
+      release:
+        description: "Релиз Overture (auto = самый свежий)"
+        required: false
+        default: "auto"
+      min_confidence:
+        description: "Минимальный порог confidence (0.7–0.85)"
+        required: false
+        default: "0.75"
+      regions:
+        description: "Регионы через запятую (vn,th)"
+        required: false
+        default: "vn,th"
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install DuckDB
+        run: pip install --upgrade pip duckdb
+
+      - name: Sync Overture Places -> SQLite
+        env:
+          RELEASE: ${{ inputs.release || 'auto' }}
+          MIN_CONFIDENCE: ${{ inputs.min_confidence || '0.75' }}
+          REGIONS: ${{ inputs.regions || 'vn,th' }}
+        run: |
+          python -m scripts.overture_sync \
+            --release "$RELEASE" \
+            --regions "$REGIONS" \
+            --min-confidence "$MIN_CONFIDENCE" \
+            --threads 4 \
+            --memory-limit 4GB
+          gzip -9 -c bot/data/overture_places.db > overture_places.db.gz
+          ls -lh bot/data/overture_places.db overture_places.db.gz
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: overture-places-db
+          path: |
+            overture_places.db.gz
+            bot/data/overture_report.json
+          retention-days: 35
+
+      - name: Publish rolling release asset (overture-latest)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh release view overture-latest >/dev/null 2>&1; then
+            gh release upload overture-latest overture_places.db.gz bot/data/overture_report.json --clobber
+          else
+            gh release create overture-latest overture_places.db.gz bot/data/overture_report.json \
+              --title "Overture Places DB (rolling)" \
+              --notes "Ежемесячная выжимка Overture Maps Places (VN+TH, SQLite, gzip). Скачивание на VPS без DuckDB."
+          fi

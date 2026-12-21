@@ -9,13 +9,15 @@
   хранится только fsq_id в отметках пользователей. Единственное исключение — одновременные
   дубли не схлопываются: общего ответа между пользователями нет.
 • Geoapify и Overpass (данные OSM, ODbL) кэшируются по ячейке ~100 м: запрос идёт из центра
-  ячейки с запасом радиуса, а расстояния считаются от точки пользователя.
+  ячейки с запасом радиуса, а расстояния считаются от точки пользователя. Overture (CDLA
+  Permissive 2.0, локальная SQLite-база) кэшируется тем же механизмом — лицензия тоже
+  разрешает хранение.
 
 Flow:
 1. Платный поиск (with_ratings): Foursquare с рейтингами/фото. Если мест меньше TOP_N —
    пробуем базовых провайдеров и берём того, у кого мест больше (без смешивания).
-2. Базовый поиск: провайдеры по BASE_PROVIDERS (geoapify, fsq, overpass) — первый, давший
-   >= TOP_N мест; иначе тот, у кого мест больше. Mapbox — только если совсем пусто.
+2. Базовый поиск: провайдеры по BASE_PROVIDERS (overpass, overture, geoapify, fsq) — первый,
+   давший >= TOP_N мест; иначе тот, у кого мест больше. Mapbox — только если совсем пусто.
    Все провайдеры сбоят — SearchUnavailable (это не «мест нет»).
 3. Дедупликация (нормализованное имя + близость).
 4. Локальный фильтр категории и минимального рейтинга, ранжирование.
@@ -45,6 +47,8 @@ from bot.utils.geospatial import calculate_distance
 from bot.utils.mapbox_api import find_places_mapbox
 from bot.utils.overpass_api import DEFAULT_LIMIT as OVERPASS_LIMIT
 from bot.utils.overpass_api import find_places_overpass
+from bot.utils.overture_api import DEFAULT_LIMIT as OVERTURE_LIMIT
+from bot.utils.overture_api import find_places_overture, overture_available
 from bot.utils.querytools import classify_kind, matches_kind
 from bot.utils.textnorm import matches as text_matches
 from bot.utils.venue_filter import drop_non_food
@@ -57,7 +61,10 @@ EMPTY_CACHE_TTL = 3600  # пустой, но успешный ответ OSM-п�
 CELL_DECIMALS = 3
 FETCH_MARGIN_M = 80
 FETCH_RADII = (600, 1100)  # два «ведра» радиуса запроса — мало ключей, один ответ на все шаги
-OSM_PROVIDERS = frozenset({"geoapify", "overpass"})
+# Провайдеры с кэшем по ячейке и «вёдрами» радиуса (см. coverage_m). Кроме OSM-источников
+# сюда входит и Overture: локальная база тоже запрашивается из центра ячейки с запасом —
+# единый механизм вместо особого случая (кэш Overture мало что даёт, но и не вредит).
+OSM_PROVIDERS = frozenset({"geoapify", "overpass", "overture"})
 TOP_N = 3  # сколько мест показываем
 RESULT_LIMIT = 10  # сколько возвращаем наверх (с запасом)
 DEDUP_DISTANCE_M = 40  # то же имя: дубль, только если ближе (разные филиалы сети — не дубль)
@@ -113,6 +120,8 @@ def provider_limit(provider: str, deep: bool = False) -> int:
         return min(max(settings.GEOAPIFY_DISH_LIMIT, GEOAPIFY_BASE_LIMIT), 500) if deep else GEOAPIFY_BASE_LIMIT
     if provider == "overpass":
         return OVERPASS_LIMIT
+    if provider == "overture":
+        return OVERTURE_LIMIT
     return 0
 
 
@@ -592,6 +601,7 @@ def _base_providers(skip: frozenset[str] = frozenset()) -> list[str]:
         if (
             (name == "geoapify" and settings.GEOAPIFY_API_KEY)
             or (name == "overpass" and settings.OVERPASS_ENABLED)
+            or (name == "overture" and settings.OVERTURE_ENABLED and overture_available())
             or (name == "fsq" and settings.FSQ_API_KEY)
         ):
             out.append(name)
@@ -608,16 +618,18 @@ async def _osm_provider(
     kind: str,
     deep: bool = False,
 ) -> LoadInfo | None:
-    """Geoapify / Overpass: кэш по ячейке (ODbL разрешает). None — сбой провайдера.
+    """Geoapify / Overpass / Overture: кэш по ячейке (ODbL и CDLA это разрешают). None — сбой
+    провайдера.
 
     deep — поиск блюда: у Geoapify лимит выше (GEOAPIFY_DISH_LIMIT), кэш отдельный: набор из
-    100 мест не должен подменять набор из 300. У Overpass лимит один — ключ общий."""
+    100 мест не должен подменять набор из 300. У Overpass и Overture лимит один — ключ общий."""
     deep = deep and name == "geoapify"
+    used_osm = name in ("geoapify", "overpass")  # Overture — не OSM: атрибуция другая
     key = _make_cache_key(lat, lon, radius, lang_code, f"{name}:deep" if deep else name, kind)
     raw = await _read_cache(redis_conn, key)
     if raw is not None:
         logger.info("CACHE HIT (%s)", name)
-        return LoadInfo(raw, True, True, True, False, name, is_truncated(name, len(raw), deep))
+        return LoadInfo(raw, True, True, used_osm, False, name, is_truncated(name, len(raw), deep))
 
     if len(_inflight) > 1000:  # не копим замки бесконечно
         for k in [k for k, lk in _inflight.items() if not lk.locked()]:
@@ -625,7 +637,7 @@ async def _osm_provider(
     async with _inflight.setdefault(key, asyncio.Lock()):
         raw = await _read_cache(redis_conn, key)  # мог заполнить первый
         if raw is not None:
-            return LoadInfo(raw, True, True, True, False, name, is_truncated(name, len(raw), deep))
+            return LoadInfo(raw, True, True, used_osm, False, name, is_truncated(name, len(raw), deep))
         clat, clon = _cell(lat, lon)
         frad = fetch_radius(radius)
         if name == "geoapify":
@@ -639,12 +651,14 @@ async def _osm_provider(
                 limit=provider_limit(name, deep),
                 url=settings.GEOAPIFY_URL,
             )
+        elif name == "overture":
+            raw = await find_places_overture(clat, clon, frad, kind=kind)
         else:
             raw = await find_places_overpass(clat, clon, frad, settings.OVERPASS_URL, kind=kind)
         if raw is None:
             return None
         await _write_cache(redis_conn, key, raw)
-        return LoadInfo(raw, False, True, True, False, name, is_truncated(name, len(raw), deep))
+        return LoadInfo(raw, False, True, used_osm, False, name, is_truncated(name, len(raw), deep))
 
 
 async def _fsq_provider(

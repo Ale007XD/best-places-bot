@@ -112,6 +112,17 @@ async def _overpass(url: str) -> tuple[bool, str]:
     return n > 0, f"{n} объектов · {status}"
 
 
+async def _overture() -> tuple[bool, str]:
+    from bot.utils.overture_api import find_places_overture, overture_available
+
+    if not overture_available():
+        return False, f"файл {settings.OVERTURE_DB} не найден (провайдер пропускается)"
+    places = await find_places_overture(*HCMC, 300, limit=5)
+    if places is None:
+        return False, "ошибка чтения SQLite — подробности в логах бота"
+    return bool(places), f"{len(places)} мест ({settings.OVERTURE_DB})"
+
+
 async def _nominatim() -> tuple[bool, str]:
     r = await get_client().get(
         settings.GEOCODER_URL,
@@ -141,6 +152,8 @@ async def run_diagnostics(*, premium: bool = False, bot=None, redis_conn=None) -
         tasks.append(_timed("Foursquare (рейтинги+фото, Premium)", lambda: _foursquare(True)))
     if settings.GEOAPIFY_API_KEY:
         tasks.append(_timed("Geoapify (базовый слой)", _geoapify))
+    if settings.OVERTURE_ENABLED:
+        tasks.append(_timed("Overture (локальная SQLite)", _overture))
     for url in [u.strip() for u in settings.OVERPASS_URL.split(",") if u.strip()]:
         host = url.split("//", 1)[-1].split("/", 1)[0]
         tasks.append(_timed(f"Overpass {host}", partial(_overpass, url)))

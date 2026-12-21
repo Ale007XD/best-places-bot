@@ -4,6 +4,7 @@
 _BY_PROVIDER = {
     "geoapify": "🗺 Powered by Geoapify · © OpenStreetMap contributors",
     "overpass": "🗺 © OpenStreetMap contributors",
+    "overture": "🗺 © Overture Maps Foundation",
     "fsq": "📍 Powered by Foursquare",
 }
 

@@ -8,6 +8,11 @@ services:
     depends_on:
       redis:
         condition: service_healthy
+    volumes:
+      # bot/data — данные: JSON-конфиги + локальная база Overture Places, которую собирает
+      # scripts/overture_sync.py на хосте. Бот сюда не пишет; маунт избавляет от пересборки
+      # образа при ежемесячном обновлении базы.
+      - ./bot/data:/app/bot/data
     logging:
       driver: json-file
       options:
