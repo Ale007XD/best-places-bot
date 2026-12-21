@@ -9,6 +9,7 @@ from bot.config import settings
 from bot.services.translator import get_string
 
 _CJK = re.compile(r"[\u3040-\u30ff\u3400-\u9fff\uac00-\ud7af]")
+_HAS_DIGIT = re.compile(r"\d")
 
 
 def site_url(lang: str, page: str) -> str:
@@ -24,10 +25,10 @@ def map_url(place: dict[str, Any]) -> str:
     Радиуса или границ в Google Maps URL нет (только query/query_place_id), а `/@lat,lon,z`
     задаёт лишь центр карты: если по тексту ничего не нашлось рядом, Google ищет по всему
     миру («тёзка в Китае»). Поэтому:
-    • есть название и адрес → поиск по тексту «название, адрес, город» с центром на месте
+    • есть название и адрес с номером дома или городом → поиск по тексту с центром на месте
       (откроется карточка заведения);
-    • безымянное место, место без адреса или название с иероглифами (главный источник
-      тёзок) → по координатам: точный пин без тёзок, но без карточки Google.
+    • безымянное место, место без адреса, улица без номера дома и города, либо иероглифы
+      (главный источник тёзок) → по координатам: точный пин без тёзок.
     """
     unnamed = bool(place.get("unnamed"))
     name = "" if unnamed else str(place.get("name") or "").strip()
@@ -42,7 +43,8 @@ def map_url(place: dict[str, Any]) -> str:
 
     if lat is None or lon is None:
         return f"https://www.google.com/maps/search/?api=1&query={quote_plus(q)}"
-    if not name or not addr or _CJK.search(name):
+    has_precise_addr = bool(addr) and (bool(_HAS_DIGIT.search(addr)) or bool(locality))
+    if not name or not has_precise_addr or _CJK.search(name):
         return f"https://www.google.com/maps/search/?api=1&query={lat},{lon}"
     return f"https://www.google.com/maps/search/{quote(q, safe='')}/@{lat},{lon},18z"
 

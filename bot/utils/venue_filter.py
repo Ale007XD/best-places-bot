@@ -107,6 +107,24 @@ NON_FOOD_PHRASES: tuple[str, ...] = (
     "quan net",
 )
 
+# Свадебные и банкетные залы («Nhà Hàng Tiệc Cưới …») — режутся безусловно,
+# даже если в названии есть «Nhà Hàng» / «Restaurant».
+BANQUET_HALL_PHRASES: tuple[str, ...] = tuple(
+    fold(p)
+    for p in (
+        "tiec cuoi",
+        "trung tam hoi nghi",
+        "wedding hall",
+        "wedding venue",
+        "wedding center",
+        "banquet hall",
+        "convention center",
+        "convention centre",
+        "банкетный зал",
+        "банкетного зала",
+    )
+)
+
 # Swarm-спам (личные квартиры, дворы, лавочки в базе Foursquare) — режется безусловно.
 SWARM_JUNK_TOKENS: frozenset[str] = frozenset({
     "хата", "хате", "хату", "хаты",
@@ -375,6 +393,13 @@ def has_conflicting_tags(
     return False
 
 
+def has_banquet_hall(name: str) -> bool:
+    folded = fold(name)
+    if not folded:
+        return False
+    return _has_phrase(f" {folded} ", BANQUET_HALL_PHRASES)
+
+
 def reject_reason(place: Mapping[str, Any]) -> str | None:
     """Причина отсева места или None, если проверка пройдена."""
     name = str(place.get("name") or "")
@@ -382,6 +407,8 @@ def reject_reason(place: Mapping[str, Any]) -> str | None:
         return "emoji_spam"
     if has_swarm_junk(name):
         return "swarm_junk"
+    if has_banquet_hall(name):
+        return "banquet_hall"
     if is_casual_checkin(place):
         return "casual_checkin"
     if has_food_anchor(name):

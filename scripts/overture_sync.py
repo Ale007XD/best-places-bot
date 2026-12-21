@@ -145,6 +145,7 @@ def _connect(threads: int, memory_limit: str) -> Any:
 
     con = duckdb.connect()
     con.execute("INSTALL httpfs; LOAD httpfs;")
+    con.execute("INSTALL spatial; LOAD spatial;")
     con.execute("SET s3_region='us-west-2';")
     con.execute(f"SET threads={threads};")
     con.execute(f"SET memory_limit='{memory_limit}';")
@@ -176,8 +177,8 @@ def extract_raw(
             SELECT
                 id,
                 names."primary"       AS name,
-                bbox.ymin             AS lat,
-                bbox.xmin             AS lng,
+                ST_Y(geometry)        AS lat,
+                ST_X(geometry)        AS lng,
                 basic_category,
                 taxonomy."primary"    AS subtype,
                 confidence,

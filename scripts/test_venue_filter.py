@@ -12,6 +12,10 @@ def main() -> None:
     assert reject_reason({"name": "Студия пилатеса Баланс"}) == "name_non_food"
     assert reject_reason({"name": "Завод Дорожных Знаков", "primary_type": "Дайнер"}) == "name_non_food"
     assert reject_reason({"name": "Бар Завод", "primary_type": "Бар"}) is None
+    # Банкетные и свадебные залы режутся даже с «Nhà Hàng» / «Restaurant»
+    assert reject_reason({"name": "Nhà Hàng Tiệc Cưới Mương Cát", "primary_type": "Restaurant"}) == "banquet_hall"
+    assert reject_reason({"name": "Golden Lotus Wedding Hall", "primary_type": "Restaurant"}) == "banquet_hall"
+    assert reject_reason({"name": "Банкетный зал Престиж", "primary_type": "Restaurant"}) == "banquet_hall"
 
     # Swarm-спам Foursquare: эмодзи, частные чекины, нецелевые подкатегории
     assert (

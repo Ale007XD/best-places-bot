@@ -180,6 +180,10 @@ def check_links_and_points() -> None:
     street_only = {"name": "Olivia", "vicinity": "14 Tran Quang Khai", "lat": 12.2335, "lon": 109.1963}
     assert "/@12.2335,109.1963" in links.map_url(street_only), links.map_url(street_only)
     assert "Nha%20Trang" in links.map_url({**street_only, "locality": "Nha Trang"})
+    # улица без номера дома и без города → по координатам (иначе Google уводит в другой город)
+    bare_street = {"name": "Cà Phê Suối Nguồn", "vicinity": "Đường Ngô Gia Tự", "lat": 11.564, "lon": 108.988}
+    assert "?api=1&query=11.564,108.988" in links.map_url(bare_street), links.map_url(bare_street)
+    assert "Phan%20Rang" in links.map_url({**bare_street, "locality": "Phan Rang"})
     name_only = links.map_url({"name": "Giai Dieu", "lat": 11.5, "lon": 108.9})
     assert "?api=1&query=11.5,108.9" in name_only, name_only
     # иероглифы в названии (тёзки в Китае) и безымянные места → по координатам
