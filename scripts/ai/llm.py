@@ -53,8 +53,9 @@ def free_models(catalog: dict[str, Any], limit: int = MAX_MODELS) -> list[str]:
 
 
 def gemini_models(catalog: dict[str, Any], limit: int = MAX_MODELS) -> list[str]:
-    """Текстовые Gemini Flash-модели из GET /v1beta/models (свежие версии первыми, без хардкода)."""
-    scored: list[tuple[tuple[int, ...], int, int, int, str]] = []
+    """Текстовые Gemini Flash-модели из GET /v1beta/models (свежие версии, чередуя flash и flash-lite)."""
+    flash: list[tuple[tuple[int, ...], int, int, str]] = []
+    lite: list[tuple[tuple[int, ...], int, int, str]] = []
     for m in catalog.get("models", []):
         methods = m.get("supportedGenerationMethods") or []
         if "generateContent" not in methods:
@@ -67,12 +68,22 @@ def gemini_models(catalog: dict[str, Any], limit: int = MAX_MODELS) -> list[str]
             continue
         ver_match = re.match(r"gemini-(\d+)(?:\.(\d+))?", low)
         ver = (int(ver_match.group(1)), int(ver_match.group(2) or 0)) if ver_match else (0, 0)
-        is_non_lite = 0 if "lite" in low else 1
         is_stable = 0 if ("preview" in low or "exp" in low) else 1
         is_alias = 1 if ("latest" in low or not re.search(r"-\d{2}-\d{4}$|-\d{3}$", low)) else 0
-        scored.append((ver, is_non_lite, is_stable, is_alias, mid))
-    scored.sort(reverse=True)
-    return [mid for *_, mid in scored[:limit]]
+        bucket = lite if "lite" in low else flash
+        bucket.append((ver, is_stable, is_alias, mid))
+    flash.sort(reverse=True)
+    lite.sort(reverse=True)
+    out: list[str] = []
+    fi = li = 0
+    while len(out) < limit and (fi < len(flash) or li < len(lite)):
+        if fi < len(flash):
+            out.append(flash[fi][3])
+            fi += 1
+        if len(out) < limit and li < len(lite):
+            out.append(lite[li][3])
+            li += 1
+    return out
 
 
 def extract_json(text: str) -> Any:
@@ -332,8 +343,8 @@ class GeminiClient(_BaseClient):
                 low = r.text.lower()
                 if "perday" in low or "per-day" in low or "per day" in low or "daily" in low:
                     raise QuotaExhausted(f"gemini/{model}: суточный лимит запросов")
-                errors.append(f"gemini/{model}: 429")
-                self._sleep(3)
+                errors.append(f"gemini/{model}: {_error_detail(r)}")
+                self._sleep(2)
                 continue
             if r.status_code in (401, 403):
                 raise LLMError(f"Gemini отказал ({r.status_code}): проверьте GEMINI_API_KEY и права")

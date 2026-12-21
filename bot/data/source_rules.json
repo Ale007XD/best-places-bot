@@ -21,5 +21,40 @@
     "vinwonders.com",
     "paracelresort.com",
     "mtvtimetour.com"
-  ]
+  ],
+  "skip_search_domains": [
+    "archive.org",
+    "wikimedia.org",
+    "wiktionary.org",
+    "wikidata.org",
+    "youtube.com",
+    "youtu.be",
+    "facebook.com",
+    "instagram.com",
+    "tiktok.com",
+    "twitter.com",
+    "x.com",
+    "pinterest.com",
+    "amazon.com",
+    "books.google.com",
+    "podcasts.apple.com",
+    "spotify.com",
+    "reddit.com",
+    "imdb.com",
+    "doi.org",
+    "worldcat.org",
+    "jstor.org",
+    "msn.com",
+    "yahoo.com",
+    "realtor.com"
+  ],
+  "country_search": {
+    "TH": {"wiki_lang": "th", "country_en": "Thailand", "context": ["thailand", "thai", "ไทย"]},
+    "VN": {"wiki_lang": "vi", "country_en": "Vietnam", "context": ["vietnam", "vietnamese", "viet nam"]},
+    "ID": {"wiki_lang": "id", "country_en": "Indonesia", "context": ["indonesia", "indonesian"]},
+    "MY": {"wiki_lang": "ms", "country_en": "Malaysia", "context": ["malaysia", "malaysian"]},
+    "SG": {"wiki_lang": "en", "country_en": "Singapore", "context": ["singapore", "singaporean"]},
+    "KH": {"wiki_lang": "km", "country_en": "Cambodia", "context": ["cambodia", "cambodian", "khmer"]},
+    "LA": {"wiki_lang": "lo", "country_en": "Laos", "context": ["laos", "lao"]}
+  }
 }

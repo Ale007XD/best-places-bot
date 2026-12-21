@@ -196,8 +196,8 @@ def test_llm() -> None:
     })
     assert cat_models == [
         "gemini-3.0-flash",
-        "gemini-3-flash-preview",
         "gemini-3.0-flash-lite",
+        "gemini-3-flash-preview",
         "gemini-2.5-flash",
     ], cat_models
     gc_auto = llm.GeminiClient(
@@ -522,20 +522,47 @@ def test_dictionary() -> None:
             }
         }]
     }) == ["https://a.example/1", "https://b.example/2"]
-    # точечный поиск источников по конкретному блюду (find_dish_sources)
-    class SearchStub(StubLLM):
-        last_model = "gemini/gemini-2.5-flash"
-        last_grounding_urls: list[str] = []
+    # разные языки Wikipedia считаются одним сайтом (нельзя закрыть 3 источника двумя Википедиями)
+    assert not dictionary.enough_sources([
+        "https://en.wikipedia.org/wiki/Pad_thai",
+        "https://th.wikipedia.org/wiki/Pad_thai",
+        "https://a.example/pad",
+    ])
 
-        def complete(self, messages, **_kw):
-            self.last_grounding_urls = ["https://a.example/pad", "https://b.example/pad"]
-            return "See https://f.example/pad."
+    # детерминированный поиск источников в Python (Wikipedia API + Bing News RSS + extlinks)
+    # спасает блюдо без веб-поиска LLM, даже если модель выдала одни 404
+    def discovery_site(request: httpx.Request) -> httpx.Response:
+        u = str(request.url)
+        if "en.wikipedia.org/w/api.php" in u and "list=search" in u:
+            assert "NearbyNinjaBot" in request.headers.get("user-agent", "")
+            return httpx.Response(200, json={"query": {"search": [{"title": "Pad thai", "snippet": "Pad thai is a Thai dish"}]}})
+        if "en.wikipedia.org/w/api.php" in u and "prop=extlinks" in u:
+            return httpx.Response(200, json={"query": {"pages": {"1": {"extlinks": [{"*": "https://ref.example/pad-thai#sec"}]}}}})
+        if "bing.com/news/search" in u:
+            rss = (
+                '<?xml version="1.0"?><rss version="2.0"><channel><item>'
+                '<link>https://www.bing.com/news/apiclick.aspx?url=https%3A%2F%2Fnews.example%2Fthai-pad</link>'
+                '</item></channel></rss>'
+            )
+            return httpx.Response(200, text=rss, headers={"content-type": "application/xml"})
+        if u == "https://en.wikipedia.org/wiki/Pad_thai":
+            return httpx.Response(200, text="<html>Pad thai is a dish in Thailand</html>", headers={"content-type": "text/html"})
+        if u == "https://news.example/thai-pad":
+            return httpx.Response(200, text="<html>Street food Pad Thai in Pattaya, Thailand</html>", headers={"content-type": "text/html"})
+        if u == "https://ref.example/pad-thai":
+            return httpx.Response(200, text="<html>History of Pad Thai in Thailand</html>", headers={"content-type": "text/html"})
+        return httpx.Response(404, text="nope")
 
-    merged_s, rep_s = dictionary.run_city(
-        base, city, SearchStub({"specialties": [dish("pad_s", "ผัดไทย", "Pad Thai", ["https://c.example/404"])]}), http
-    )
-    assert [d["id"] for d in merged_s["cities"]["pattaya"]["specialties"]] == ["pad_s"]
-    assert "model: gemini/gemini-2.5-flash" in rep_s
+    stub_disc = StubLLM({"specialties": [dish("pad_d", "ผัดไทย", "Pad Thai", ["https://dead.example/404"])]})
+    stub_disc.last_model = "openrouter/google/gemini-2.5-flash-lite"
+    merged_d, rep_d = dictionary.run_city(base, city, stub_disc, mock(discovery_site))
+    assert [d["id"] for d in merged_d["cities"]["pattaya"]["specialties"]] == ["pad_d"]
+    assert merged_d["cities"]["pattaya"]["specialties"][0]["sources"] == [
+        "https://en.wikipedia.org/wiki/Pad_thai",
+        "https://news.example/thai-pad",
+        "https://ref.example/pad-thai",
+    ]
+    assert "model: openrouter/google/gemini-2.5-flash-lite" in rep_d
     # невалидный ответ модели (нет обязательных полей) не проходит проверку
     assert dictionary.check_payload(city)({"specialties": [{"id": "x"}]})
     assert dictionary.next_city(base, {"cities": [city]})["id"] == "pattaya"

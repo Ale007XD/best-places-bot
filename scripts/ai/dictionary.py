@@ -15,9 +15,10 @@ tokens — venue_tokens (слова из названий заведений) д
 import argparse
 import json
 import sys
+import xml.etree.ElementTree as ET
 from pathlib import Path
 from typing import Any
-from urllib.parse import urlparse
+from urllib.parse import parse_qs, quote, urlparse
 
 import httpx
 
@@ -36,15 +37,24 @@ DISH_KEYS = {
     "cuisine_tags", "title_en", "short_desc_en", "how_to_eat_en", "venue_tokens", "sources",
 }  # fmt: skip
 MIN_SOURCES = 3
+MAX_DISCOVERY_PROBES = 12
 UA = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
+WIKI_UA = "NearbyNinjaBot/1.0 (https://github.com/Ale007XD/best-places-bot)"
+_SKIP_EXTS = (".pdf", ".jpg", ".jpeg", ".png", ".gif", ".webp", ".mp3", ".mp4")
+
+
+def _load_rules_doc(path: Path | None = None) -> dict[str, Any]:
+    p = path or SOURCE_RULES
+    if not p.exists():
+        return {}
+    return json.loads(p.read_text(encoding="utf-8"))
 
 
 def load_source_rules(path: Path | None = None) -> tuple[int, frozenset[str]]:
     """Читает min_sources и стоп-лист доменов из bot/data/source_rules.json (минимум хардкода)."""
-    p = path or SOURCE_RULES
-    if not p.exists():
+    data = _load_rules_doc(path)
+    if not data:
         return MIN_SOURCES, frozenset()
-    data = json.loads(p.read_text(encoding="utf-8"))
     min_src = max(1, int(data.get("min_sources") or MIN_SOURCES))
     blocked = frozenset(str(d).strip().lower().removeprefix("www.") for d in (data.get("blocked_domains") or []) if d)
     return min_src, blocked
@@ -52,6 +62,20 @@ def load_source_rules(path: Path | None = None) -> tuple[int, frozenset[str]]:
 
 def _domain(url: str) -> str:
     return urlparse(url).netloc.lower().removeprefix("www.")
+
+
+def _site_key(url: str) -> str:
+    """Ключ независимого сайта (разные языки Wikipedia/Wikivoyage считаются одним сайтом)."""
+    dom = _domain(url)
+    if dom.endswith(".wikipedia.org") or dom == "wikipedia.org":
+        return "wikipedia.org"
+    if dom.endswith(".wikivoyage.org") or dom == "wikivoyage.org":
+        return "wikivoyage.org"
+    return dom
+
+
+def _ua_for(url: str) -> str:
+    return WIKI_UA if _site_key(url) in ("wikipedia.org", "wikivoyage.org") else UA
 
 
 def is_blocked_domain(url: str, blocked: frozenset[str] | None = None) -> bool:
@@ -128,32 +152,44 @@ def check_payload(city: dict[str, Any]):
     return check
 
 
+def _is_skipped_url(url: str, blocked: frozenset[str], skip_domains: frozenset[str]) -> bool:
+    clean = url.split("#", 1)[0]
+    dom = _domain(clean)
+    if not dom or is_blocked_domain(clean, blocked):
+        return True
+    if any(dom == s or dom.endswith("." + s) for s in skip_domains):
+        return True
+    return clean.lower().endswith(_SKIP_EXTS)
+
+
 def _fetch_page(
     http: httpx.Client,
     url: str,
     fold,
     blocked: frozenset[str],
     cache: dict[str, tuple[str, str | None, str]],
+    timeout: float = 8.0,
 ) -> tuple[str, str | None, str]:
-    """Возвращает (final_url, folded_text | None, error_reason). Кэширует загрузку по исходному URL."""
-    if url in cache:
-        return cache[url]
-    if is_blocked_domain(url, blocked):
-        res = (url, None, "домен в стоп-листе (туроператор/агрегатор)")
-        cache[url] = res
+    """Возвращает (final_url, folded_text | None, error_reason). Кэширует загрузку по URL без #fragment."""
+    clean_url = url.split("#", 1)[0]
+    if clean_url in cache:
+        return cache[clean_url]
+    if is_blocked_domain(clean_url, blocked):
+        res = (clean_url, None, "домен в стоп-листе (туроператор/агрегатор)")
+        cache[clean_url] = res
         return res
     try:
         r = http.get(
-            url,
-            headers={"User-Agent": UA, "Accept-Language": "en-US,en;q=0.9"},
+            clean_url,
+            headers={"User-Agent": _ua_for(clean_url), "Accept-Language": "en-US,en;q=0.9"},
             follow_redirects=True,
-            timeout=15,
+            timeout=timeout,
         )
     except httpx.HTTPError as e:
-        res = (url, None, f"не открылась ({type(e).__name__})")
-        cache[url] = res
+        res = (clean_url, None, f"не открылась ({type(e).__name__})")
+        cache[clean_url] = res
         return res
-    final_url = str(r.url) if getattr(r, "url", None) else url
+    final_url = (str(r.url) if getattr(r, "url", None) else clean_url).split("#", 1)[0]
     if is_blocked_domain(final_url, blocked):
         res = (final_url, None, "домен в стоп-листе (туроператор/агрегатор)")
     elif r.status_code >= 400:
@@ -161,9 +197,132 @@ def _fetch_page(
     elif "html" not in r.headers.get("content-type", "html").lower():
         res = (final_url, None, "не HTML")
     else:
-        res = (final_url, fold(r.text[:400_000]), "")
-    cache[url] = res
+        res = (final_url, fold(r.text[:250_000]), "")
+    cache[clean_url] = res
     return res
+
+
+def _search_wikipedia(
+    http: httpx.Client,
+    query: str,
+    lang: str,
+    needles: list[str],
+    fold,
+    blocked: frozenset[str],
+    skip_domains: frozenset[str],
+) -> tuple[list[str], list[str]]:
+    """Возвращает (urls_статей, urls_внешних_ссылок_из_статьи) через Wikipedia MediaWiki API."""
+    if not query or not lang:
+        return [], []
+    try:
+        r = http.get(
+            f"https://{lang}.wikipedia.org/w/api.php",
+            params={"action": "query", "list": "search", "srsearch": query, "format": "json", "srlimit": 3},
+            headers={"User-Agent": WIKI_UA},
+            timeout=6.0,
+        )
+        if r.status_code != 200:
+            return [], []
+        hits = (r.json().get("query") or {}).get("search") or []
+    except (httpx.HTTPError, ValueError):
+        return [], []
+
+    articles, ext_https, ext_http = [], [], []
+    for h in hits[:2]:
+        title = str(h.get("title") or "").strip()
+        if not title or title.lower().startswith("list of "):
+            continue
+        snippet = fold(title + " " + str(h.get("snippet") or ""))
+        if not any(n in snippet for n in needles):
+            continue
+        articles.append(f"https://{lang}.wikipedia.org/wiki/{quote(title.replace(' ', '_'))}")
+        try:
+            r2 = http.get(
+                f"https://{lang}.wikipedia.org/w/api.php",
+                params={"action": "query", "titles": title, "prop": "extlinks", "ellimit": 30, "format": "json"},
+                headers={"User-Agent": WIKI_UA},
+                timeout=6.0,
+            )
+            if r2.status_code == 200:
+                for page in ((r2.json().get("query") or {}).get("pages") or {}).values():
+                    for el in page.get("extlinks") or []:
+                        u = str(el.get("*") or el.get("url") or "").split("#", 1)[0]
+                        if not u.startswith(("http://", "https://")) or _is_skipped_url(u, blocked, skip_domains):
+                            continue
+                        (ext_https if u.startswith("https://") else ext_http).append(u)
+        except (httpx.HTTPError, ValueError):
+            pass
+        break
+    return articles, ext_https[:10] + ext_http[:4]
+
+
+def _search_bing_news(
+    http: httpx.Client,
+    query: str,
+    blocked: frozenset[str],
+    skip_domains: frozenset[str],
+) -> list[str]:
+    """Возвращает живые URL новостей/статей по запросу из Bing News RSS (без API-ключей)."""
+    if not query:
+        return []
+    try:
+        r = http.get(
+            "https://www.bing.com/news/search",
+            params={"q": query, "format": "rss"},
+            headers={"User-Agent": UA, "Accept-Language": "en-US,en;q=0.9"},
+            timeout=6.0,
+        )
+        if r.status_code != 200 or "<rss" not in r.text[:400]:
+            return []
+        root = ET.fromstring(r.text)
+    except (httpx.HTTPError, ET.ParseError):
+        return []
+
+    out: list[str] = []
+    for item in root.findall(".//item")[:8]:
+        link = (item.findtext("link") or "").strip()
+        if "bing.com/news/apiclick" in link:
+            qs = parse_qs(urlparse(link).query)
+            if qs.get("url"):
+                link = qs["url"][0]
+        link = link.split("#", 1)[0]
+        if link.startswith(("http://", "https://")) and not _is_skipped_url(link, blocked, skip_domains):
+            out.append(link)
+    return out
+
+
+def discover_sources(
+    http: httpx.Client,
+    city: dict[str, Any],
+    dish: dict[str, Any],
+    *,
+    blocked: frozenset[str],
+    skip_domains: frozenset[str],
+    country_cfg: dict[str, Any],
+) -> list[str]:
+    """Детерминированный поиск живых источников в Python: Wikipedia + Bing News RSS + ссылки из Wikipedia."""
+    specialties, fold = _specialties()
+    needles = [n for n in (*specialties.dish_needles(dish), fold(dish.get("title_en", ""))) if len(n) >= 3]
+    ascii_name = str(dish.get("title_ascii") or dish.get("title_en") or "").strip()
+    local_name = str(dish.get("title_local") or "").strip()
+    wiki_lang = str(country_cfg.get("wiki_lang") or "").strip().lower()
+    country_en = str(country_cfg.get("country_en") or city.get("name_en") or "").strip()
+
+    en_art, en_ext = _search_wikipedia(http, ascii_name, "en", needles, fold, blocked, skip_domains)
+    loc_art, loc_ext = (
+        _search_wikipedia(http, local_name, wiki_lang, needles, fold, blocked, skip_domains)
+        if wiki_lang and wiki_lang != "en" and local_name
+        else ([], [])
+    )
+    news = _search_bing_news(http, f'"{ascii_name}" {country_en}' if ascii_name else "", blocked, skip_domains)
+    # Порядок: статья Wikipedia → свежие статьи Bing News → проверенные ссылки из Wikipedia
+    seen: set[str] = set()
+    ordered: list[str] = []
+    for u in (*en_art, *loc_art, *news, *en_ext, *loc_ext):
+        if u not in seen:
+            seen.add(u)
+            ordered.append(u)
+    return ordered
 
 
 def verify_sources(
@@ -173,6 +332,9 @@ def verify_sources(
     blocked: frozenset[str] | None = None,
     extra_urls: list[str] | None = None,
     page_cache: dict[str, tuple[str, str | None, str]] | None = None,
+    context_needles: tuple[str, ...] = (),
+    target_sites: int | None = None,
+    max_extra_probes: int = MAX_DISCOVERY_PROBES,
 ) -> tuple[list[str], list[str]]:
     """(рабочие ссылки, строки отчёта). Рабочая: не в стоп-листе, открылась (< 400), HTML и содержит название блюда."""
     specialties, fold = _specialties()
@@ -180,10 +342,14 @@ def verify_sources(
         _, blocked = load_source_rules()
     cache = page_cache if page_cache is not None else {}
     needles = [n for n in (*specialties.dish_needles(dish), fold(dish.get("title_en", ""))) if len(n) >= 3]
+    ctx = tuple(fold(c) for c in context_needles if c and fold(c))
     kept, report = [], []
     seen_final: set[str] = set()
+    kept_sites: set[str] = set()
 
-    def _check(url: str, *, silent_miss: bool = False) -> None:
+    def _check(url: str, *, silent_miss: bool = False, require_ctx: bool = False) -> None:
+        if silent_miss and _site_key(url) in kept_sites:
+            return
         final_url, text, err = _fetch_page(http, url, fold, blocked, cache)
         if final_url in seen_final:
             return
@@ -196,14 +362,29 @@ def verify_sources(
             if not silent_miss:
                 report.append(f"✗ {final_url} — название блюда на странице не найдено")
             return
+        if require_ctx and ctx and not any(c in text for c in ctx):
+            return
+        site = _site_key(final_url)
+        if silent_miss and site in kept_sites:
+            return
         seen_final.add(final_url)
+        kept_sites.add(site)
         kept.append(final_url)
         report.append(f"✓ {final_url}")
 
     for url in dish.get("sources", []):
-        _check(url, silent_miss=False)
+        _check(url, silent_miss=False, require_ctx=False)
+
+    probes = 0
     for url in extra_urls or ():
-        _check(url, silent_miss=True)
+        if target_sites is not None and len(kept_sites) >= target_sites:
+            break
+        if probes >= max_extra_probes:
+            break
+        if _site_key(url) in kept_sites:
+            continue
+        probes += 1
+        _check(url, silent_miss=True, require_ctx=bool(ctx))
     return kept, report
 
 
@@ -214,50 +395,26 @@ def enough_sources(
     need = cfg_min if min_sources is None else min_sources
     bl = cfg_blocked if blocked is None else blocked
     clean = [u for u in urls if not is_blocked_domain(u, bl)]
-    return len(clean) >= need and len({_domain(u) for u in clean}) >= need
-
-
-def _extract_urls(text: str) -> list[str]:
-    import re
-
-    return re.findall(r"https?://[^\s<>\"')\]]+", text or "")
-
-
-def find_dish_sources(llm: Any, city: dict[str, Any], dish: dict[str, Any]) -> list[str]:
-    """Точечный веб-поиск источников для одного блюда через Google Search grounding."""
-    if not hasattr(llm, "complete"):
-        return []
-    prompt = (
-        f"Use web search to find 5 independent live web articles (Wikipedia, national news, "
-        f"editorial food guides — no tour agencies or booking sites) describing the dish "
-        f"\"{dish.get('title_ascii')}\" ({dish.get('title_local')}) in {city['name_en']}, {city['country_code']}. "
-        f"List their exact URLs."
-    )
-    try:
-        text = llm.complete(
-            [{"role": "user", "content": prompt}],
-            max_tokens=400,
-            temperature=0.1,
-            json_mode=False,
-            web_search=True,
-        )
-    except (LLMError, QuotaExhausted):
-        return []
-    urls: list[str] = []
-    seen: set[str] = set()
-    for u in (*(getattr(llm, "last_grounding_urls", []) or ()), *_extract_urls(text)):
-        u = u.rstrip(".,;:)")
-        if u not in seen:
-            seen.add(u)
-            urls.append(u)
-    return urls
+    return len(clean) >= need and len({_site_key(u) for u in clean}) >= need
 
 
 def run_city(dictionary: dict[str, Any], city: dict[str, Any], llm: Client, http: httpx.Client) -> tuple[dict[str, Any], str]:
     """Возвращает (новый словарь, отчёт в Markdown). Исходный словарь не изменяется."""
     specialties, _fold = _specialties()
+    rules = _load_rules_doc()
     min_src, blocked = load_source_rules()
-    payload = llm.json(city_messages(city), check_payload(city), web_search=True)
+    skip_domains = frozenset(
+        str(d).strip().lower().removeprefix("www.") for d in (rules.get("skip_search_domains") or []) if d
+    )
+    cc = str(city.get("country_code") or "").upper()
+    country_cfg = (rules.get("country_search") or {}).get(cc) or {}
+    context_needles = tuple(
+        x for x in (*(country_cfg.get("context") or ()), city.get("name_en", ""), city.get("name_ru", "")) if x
+    )
+
+    # Один быстрый JSON-запрос к LLM без web_search — работает и на Gemini, и на OpenRouter :free;
+    # реальные живые URL добирает детерминированный Python-поиск (Wikipedia + Bing News RSS).
+    payload = llm.json(city_messages(city), check_payload(city))
     grounding_urls = list(getattr(llm, "last_grounding_urls", []) or [])
     model_used = str(getattr(llm, "last_model", "") or "")
     primary_err = str(getattr(llm, "last_primary_error", "") or "")
@@ -276,17 +433,21 @@ def run_city(dictionary: dict[str, Any], city: dict[str, Any], llm: Client, http
     page_cache: dict[str, tuple[str, str | None, str]] = {}
     for dish in payload["specialties"]:
         good, report = verify_sources(
-            http, dish, blocked=blocked, extra_urls=grounding_urls, page_cache=page_cache
+            http, dish, blocked=blocked, extra_urls=grounding_urls, page_cache=page_cache, target_sites=min_src
         )
         if not enough_sources(good, min_sources=min_src, blocked=blocked):
-            dish_urls = find_dish_sources(llm, city, dish)
-            if dish_urls:
+            discovered = discover_sources(
+                http, city, dish, blocked=blocked, skip_domains=skip_domains, country_cfg=country_cfg
+            )
+            if discovered:
                 good, report = verify_sources(
                     http,
                     dish,
                     blocked=blocked,
-                    extra_urls=[*grounding_urls, *dish_urls],
+                    extra_urls=[*grounding_urls, *discovered],
                     page_cache=page_cache,
+                    context_needles=context_needles,
+                    target_sites=min_src,
                 )
         ok = enough_sources(good, min_sources=min_src, blocked=blocked)
         status = "принято (verified=false)" if ok else f"ОТБРОШЕНО: нужно ≥ {min_src} независимых источников"
