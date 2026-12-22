@@ -63,7 +63,7 @@ jobs:
           BAIDU_PUSH_TOKEN: ${{ secrets.BAIDU_PUSH_TOKEN }}
       - name: audit
         run: python -m seo audit --dir _site --report seo/reports/audit-build.md
-      - uses: actions/upload-artifact@v5
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: seo-audit-build
@@ -88,7 +88,7 @@ jobs:
         run: python -m seo keywords --refresh --out seo/keywords
       - name: сводный отчёт (аудит живого сайта + карта ключей)
         run: python -m seo report --out seo/reports/seo-report.md
-      - uses: actions/upload-artifact@v5
+      - uses: actions/upload-artifact@v7
         with:
           name: seo-weekly
           path: |
