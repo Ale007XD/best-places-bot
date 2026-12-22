@@ -23,7 +23,7 @@ jobs:
         run: pip install -r requirements-dev.txt
 
       - name: ruff check
-        run: ruff check bot/ scripts/
+        run: ruff check bot/ scripts/ seo/gsc.py seo/ywm.py
 
       - name: Bytecode check
         run: python -m compileall -q bot/ scripts/

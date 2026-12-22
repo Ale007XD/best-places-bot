@@ -11,6 +11,9 @@ patches/
 *Zone.Identifier
 _site/
 
+# Ключ сервисного аккаунта Google для --gsc api (секрет; см. seo/README.md)
+gsc-sa*.json
+
 # Локальная база Overture (выжимка scripts/overture_sync.py, ~155 МБ) и её сырой кэш
 bot/data/overture_places.db
 bot/data/overture_report.json

@@ -94,7 +94,7 @@ def main(argv: list[str] | None = None) -> int:
     src = parser.add_mutually_exclusive_group()
     src.add_argument("--site", help="URL живого сайта")
     src.add_argument("--dir", help="локальная сборка")
-    parser.add_argument("--gsc", default=None, help="CSV-экспорт Search Console")
+    parser.add_argument("--gsc", default=None, help="CSV-экспорт Search Console или api/yandex — забрать по API (как в rank)")
     parser.add_argument("--out", default=None, help="куда сохранить отчёт")
     parser.add_argument("--verbose", action="store_true")
     args = parser.parse_args(argv)
