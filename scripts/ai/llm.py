@@ -281,7 +281,10 @@ class _BaseClient:
                     + ". Верни исправленный JSON целиком, без пояснений.",
                 },
             ]
-        raise LLMError("ответ не прошёл проверку: " + "; ".join(problems[:6]))
+        model_tag = f" [model: {self.last_model}]" if getattr(self, "last_model", "") else ""
+        preview = " ".join((text or "").split())[:200]
+        tail = f" | ответ: {preview}" if preview else ""
+        raise LLMError("ответ не прошёл проверку: " + "; ".join(problems[:6]) + model_tag + tail)
 
 
 class GeminiClient(_BaseClient):
