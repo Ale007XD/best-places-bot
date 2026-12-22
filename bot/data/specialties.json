@@ -2063,7 +2063,7 @@
             "street_food",
             "regional"
           ],
-          "verified": false,
+          "verified": true,
           "title_en": "Khao Lam Nong Mon (bamboo sticky rice)",
           "short_desc_en": "Glutinous rice with coconut milk, sugar and black beans, roasted in bamboo tubes over charcoal. A signature souvenir of Nong Mon Market in Chonburi, sold in Pattaya and along the road from it.",
           "how_to_eat_en": "Split or peel open the bamboo and eat the rice warm or at room temperature, by hand or spoon. Keeps 1–2 days.",
@@ -2101,7 +2101,7 @@
             "street_food",
             "regional"
           ],
-          "verified": false,
+          "verified": true,
           "title_en": "Hoi Jor Pu (crispy crab rolls)",
           "short_desc_en": "Teochew-style crab rolls: crab meat and pork wrapped in tofu skin, steamed then deep-fried crisp. A Chonburi coast classic (Nong Mon, Ang Sila), sold at Pattaya markets and street stalls.",
           "how_to_eat_en": "Eat hot, dipped in sweet plum sauce (nam buai) or Thai seafood sauce.",
@@ -2140,7 +2140,7 @@
             "soup",
             "regional"
           ],
-          "verified": false,
+          "verified": true,
           "title_en": "Kaeng Som Pla (sour fish curry soup)",
           "short_desc_en": "Hot and sour fish curry soup without coconut milk. A nationwide Thai dish; Chonburi versions also use kaffir lime, and Pattaya seafood restaurants favor the fish-roe variant (kaeng som khai pla).",
           "how_to_eat_en": "Eat with steamed rice: spoon fish, vegetables and sharp sour-spicy broth over rice to balance the heat.",
