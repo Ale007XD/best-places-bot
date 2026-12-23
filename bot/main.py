@@ -1,5 +1,7 @@
 import asyncio
 import logging
+import time
+from pathlib import Path
 
 import redis.asyncio as redis
 from aiogram import Bot, Dispatcher
@@ -23,6 +25,26 @@ logger = logging.getLogger(__name__)
 
 # Геопозиция и параметры лежат в FSM — не держим их дольше этого срока.
 FSM_TTL_SEC = 6 * 3600
+# Heartbeat для Docker healthcheck: проверяем, что event loop и Redis живы.
+HEARTBEAT_FILE = Path("/tmp/bot_heartbeat")
+HEARTBEAT_INTERVAL_SEC = 30
+
+
+async def _heartbeat_loop(
+    redis_conn: redis.Redis,
+    path: Path = HEARTBEAT_FILE,
+    interval: float = HEARTBEAT_INTERVAL_SEC,
+) -> None:
+    """Периодически пингует Redis и обновляет метку времени для container healthcheck."""
+    while True:
+        try:
+            await redis_conn.ping()
+            path.write_text(f"{time.time():.0f}", encoding="utf-8")
+        except asyncio.CancelledError:
+            raise
+        except Exception as e:
+            logger.warning("Heartbeat check failed: %s", e)
+        await asyncio.sleep(interval)
 
 
 async def main():
@@ -65,12 +87,14 @@ async def main():
     report_task: asyncio.Task | None = None
     if settings.PARTNER_REPORT_ENABLED:
         report_task = asyncio.create_task(reports.weekly_report_loop(bot, redis_conn))
+    heartbeat_task = asyncio.create_task(_heartbeat_loop(redis_conn))
 
     try:
         await bot.delete_webhook(drop_pending_updates=True)
         logger.info("Запуск бота...")
         await dp.start_polling(bot)
     finally:
+        heartbeat_task.cancel()
         if report_task is not None:
             report_task.cancel()
         await bot.session.close()

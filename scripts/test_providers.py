@@ -642,6 +642,47 @@ async def main() -> None:
     finally:
         settings.FSQ_API_KEY = saved_key
 
+    # 34. drop_suspect_pins с грид-бакетингом: граница ячейки (~2 м) и набор из 500 точек
+    import tempfile
+    import time
+    from pathlib import Path
+
+    lat_step = ps._SAME_PIN_M / 110_000.0
+    edge_lat = round(LAT / lat_step) * lat_step
+    bulk = [
+        {"name": f"Good {i}", "lat": LAT + (i + 1) * 0.0002, "lon": LON, "vicinity": f"{i} Main St"}
+        for i in range(500)
+    ]
+    # Две точки по разные стороны границы ячейки, но в ~2 м друг от друга и на разных улицах
+    bulk.append({"name": "Bad A", "lat": edge_lat - 0.000009, "lon": LON, "vicinity": "1 Alpha Rd"})
+    bulk.append({"name": "Bad B", "lat": edge_lat + 0.000009, "lon": LON, "vicinity": "2 Beta Rd"})
+    # Две точки в одной точке на одной улице (фудкорт) — не трогаем
+    bulk.append({"name": "Mall A", "lat": edge_lat, "lon": LON + 0.001, "vicinity": "10 Mall St"})
+    bulk.append({"name": "Mall B", "lat": edge_lat, "lon": LON + 0.001, "vicinity": "12 Mall St"})
+    cleaned = ps.drop_suspect_pins(bulk)
+    names = {p["name"] for p in cleaned}
+    assert "Bad A" not in names and "Bad B" not in names, "suspect pair across grid edge must be dropped"
+    assert "Mall A" in names and "Mall B" in names and len(cleaned) == 502, len(cleaned)
+
+    # 35. Heartbeat-петля бота: пингует Redis и пишет актуальную метку времени
+    from bot.main import _heartbeat_loop
+
+    with tempfile.TemporaryDirectory() as td:
+        hb = Path(td) / "bot_heartbeat"
+        task = asyncio.create_task(_heartbeat_loop(redis, path=hb, interval=60))
+        try:
+            for _ in range(50):
+                if hb.exists():
+                    break
+                await asyncio.sleep(0.01)
+            assert hb.exists() and abs(time.time() - float(hb.read_text())) < 5
+        finally:
+            task.cancel()
+            try:
+                await task
+            except asyncio.CancelledError:
+                pass
+
     print("providers ok")
 
 

@@ -1,10 +1,10 @@
-# Региональное зеркало Overpass API (Вьетнам, только POI) для best-places-bot.
+# Региональное зеркало Overpass API (Вьетнам + Таиланд, только POI) для best-places-bot.
 # Сервер: 2 vCPU, 2–4 ГБ RAM, 10 ГБ диска (~$5–7/мес).
 # Первичная сборка и еженедельное обновление (blue-green): ./reinit.sh
 
 services:
   overpass:
-    image: wiktorn/overpass-api:latest
+    image: ${OVERPASS_IMAGE:-wiktorn/overpass-api:v0.7.62.11}
     container_name: best_places_overpass
     restart: unless-stopped
     ports:
@@ -23,7 +23,7 @@ services:
       OVERPASS_SPACE: "4294967296"
       # Бот и бенчмарк ходят с одного IP — разрешаем одинаковые запросы с одного IP.
       OVERPASS_ALLOW_DUPLICATE_QUERIES: "yes"
-      OVERPASS_PLANET_URL: "file:///data/vietnam-poi.osm.bz2"
+      OVERPASS_PLANET_URL: "file:///data/region-poi.osm.bz2"
       OVERPASS_RULES_LOAD: "0"
     healthcheck:
       test: ["CMD-SHELL", "curl -fsS --max-time 5 -d 'data=[out:json][timeout:4][maxsize:33554432];node(1);out;' http://localhost/api/interpreter | grep -q 'Overpass'"]

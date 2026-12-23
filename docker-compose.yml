@@ -13,6 +13,12 @@ services:
       # scripts/overture_sync.py на хосте. Бот сюда не пишет; маунт избавляет от пересборки
       # образа при ежемесячном обновлении базы.
       - ./bot/data:/app/bot/data
+    healthcheck:
+      test: ["CMD", "python", "-c", "import pathlib, time; assert time.time() - float(pathlib.Path('/tmp/bot_heartbeat').read_text()) < 90"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
     logging:
       driver: json-file
       options:

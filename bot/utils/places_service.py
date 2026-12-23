@@ -190,7 +190,24 @@ def drop_suspect_pins(places: list[dict[str, Any]]) -> list[dict[str, Any]]:
     одном здании (фудкорт, торговый центр) имеют общую улицу и не затрагиваются.
     """
     located = [p for p in places if p.get("lat") is not None and p.get("lon") is not None]
+    if len(located) < 2:
+        return places
     # Кластеры «одной точки» (single linkage, _SAME_PIN_M): устойчиво к округлению координат.
+    # Грид-бакетинг с шагом ≥ _SAME_PIN_M: любая пара ближе _SAME_PIN_M гарантированно попадает
+    # в ту же или соседнюю ячейку 3×3 — результат идентичен полному перебору, но за O(n).
+    coords = [(float(p["lat"]), float(p["lon"])) for p in located]
+    lat_step = _SAME_PIN_M / 110_000.0
+    max_abs_lat = max(abs(lat) for lat, _ in coords)
+    cos_lat = max(math.cos(math.radians(max_abs_lat)), 0.05)
+    lon_step = _SAME_PIN_M / (110_000.0 * cos_lat)
+
+    grid: dict[tuple[int, int], list[int]] = {}
+    cells: list[tuple[int, int]] = []
+    for i, (lat, lon) in enumerate(coords):
+        cell = (math.floor(lat / lat_step), math.floor(lon / lon_step))
+        cells.append(cell)
+        grid.setdefault(cell, []).append(i)
+
     parent = list(range(len(located)))
 
     def find(i: int) -> int:
@@ -199,16 +216,16 @@ def drop_suspect_pins(places: list[dict[str, Any]]) -> list[dict[str, Any]]:
             i = parent[i]
         return i
 
-    for i, a in enumerate(located):
-        for j in range(i + 1, len(located)):
-            b = located[j]
-            if (
-                calculate_distance(
-                    float(a["lat"]), float(a["lon"]), float(b["lat"]), float(b["lon"])
-                )
-                <= _SAME_PIN_M
-            ):
-                parent[find(j)] = find(i)
+    for i, (cy, cx) in enumerate(cells):
+        lat_a, lon_a = coords[i]
+        for dy in (-1, 0, 1):
+            for dx in (-1, 0, 1):
+                for j in grid.get((cy + dy, cx + dx), ()):
+                    if j <= i:
+                        continue
+                    lat_b, lon_b = coords[j]
+                    if calculate_distance(lat_a, lon_a, lat_b, lon_b) <= _SAME_PIN_M:
+                        parent[find(j)] = find(i)
 
     clusters: dict[int, list[dict[str, Any]]] = {}
     for i, p in enumerate(located):

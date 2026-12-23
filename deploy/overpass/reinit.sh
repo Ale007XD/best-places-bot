@@ -24,7 +24,7 @@ DATA_DIR="$BASE_DIR/data"
 COUNTRIES_RAW="${OVERPASS_COUNTRIES:-${OVERPASS_COUNTRY:-vietnam,thailand}}"
 IFS=',' read -r -a COUNTRIES <<< "$COUNTRIES_RAW"
 PBF_HOST="download.geofabrik.de"
-IMAGE="${OVERPASS_IMAGE:-wiktorn/overpass-api:latest}"
+IMAGE="${OVERPASS_IMAGE:-wiktorn/overpass-api:v0.7.62.11}"
 POI_BZ2="$DATA_DIR/region-poi.osm.bz2"
 POI_TMP="$DATA_DIR/region-poi.tmp.osm.bz2"
 T_START=$SECONDS
@@ -59,8 +59,15 @@ for raw_c in "${COUNTRIES[@]}"; do
   else
     echo "Downloading ${c}-latest.osm.pbf..."
     wget "${WGET_FLAGS[@]}" "$pbf_url" -O "${raw_pbf}.tmp"
+    expected_md5="$(wget -qO- "${pbf_url}.md5" | awk '{print $1}')"
+    actual_md5="$(md5sum "${raw_pbf}.tmp" | awk '{print $1}')"
+    if [ -z "$expected_md5" ] || [ "$expected_md5" != "$actual_md5" ]; then
+      rm -f "${raw_pbf}.tmp"
+      echo "[$(date -Is)] ERROR: MD5 mismatch for ${c} (expected=${expected_md5:-empty}, actual=${actual_md5})" >&2
+      exit 1
+    fi
     mv "${raw_pbf}.tmp" "$raw_pbf"
-    echo "Downloaded ${c}: $(du -h "$raw_pbf" | cut -f1)"
+    echo "Downloaded ${c}: $(du -h "$raw_pbf" | cut -f1) (md5 ok)"
   fi
   RAW_FILES+=("$c:$raw_pbf")
 done
