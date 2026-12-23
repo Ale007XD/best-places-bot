@@ -2378,7 +2378,7 @@
             "seafood",
             "hotpot"
           ],
-          "verified": false,
+          "verified": true,
           "title_en": "Lau Tha (Mui Ne fish hotpot)",
           "short_desc_en": "Mui Ne–Phan Thiet signature hotpot: small sea fish (cá mai, cá đục, cá suốt), pork, omelette, green mango and herbs arranged like petals on banana bracts, served with a peanut-tamarind fish sauce.",
           "how_to_eat_en": "Put fish, greens and vermicelli in a bowl, dress with the thick sauce and toss, or ladle hot light broth over it; eat with crisp rice paper.",
@@ -2417,7 +2417,7 @@
             "seafood",
             "snack"
           ],
-          "verified": false,
+          "verified": true,
           "title_en": "Banh Quai Vac (Phan Thiet tapioca dumplings)",
           "short_desc_en": "Phan Thiet street classic: translucent chewy tapioca dumplings filled with shrimp and pork, boiled unwrapped rather than fried, served with thick sweet-chili fish sauce, fried shallots and pork cracklings.",
           "how_to_eat_en": "Drizzle with the thick chili fish sauce, top with fried shallots and eat warm; locals also call them bánh quai dạc.",
@@ -2456,7 +2456,7 @@
             "snack",
             "breakfast"
           ],
-          "verified": false,
+          "verified": true,
           "title_en": "Banh Can Phan Thiet (clay-mold rice cakes)",
           "short_desc_en": "Mini rice-flour cakes baked in clay molds over charcoal. The Phan Thiet spread stands out with braised-fish sauce (nước cá kho), xíu mại meatballs, pork skin, cracklings, eggs and shredded green mango.",
           "how_to_eat_en": "Dip each hot pair of scallion-topped cakes into the cá kho or xíu mại sauce bowl, adding pork cracklings and green mango.",
@@ -2496,7 +2496,7 @@
             "street_food",
             "grill"
           ],
-          "verified": false,
+          "verified": true,
           "title_en": "Rang Muc Nuong (grilled squid 'teeth')",
           "short_desc_en": "Phan Thiet street snack: squid 'teeth' are the crunchy cartilaginous ring around the mouth (the hard black beak is removed). Marinated, skewered and charcoal-grilled, served with pickles and rau răm.",
           "how_to_eat_en": "Eat hot off the skewer dipped in chili sauce, with pickled vegetables (đồ chua) and rau răm on the side; also served deep-fried.",
@@ -2533,7 +2533,7 @@
             "noodle_soup",
             "duck"
           ],
-          "verified": false,
+          "verified": true,
           "title_en": "Mi Quang Vit (Phan Thiet duck noodles)",
           "short_desc_en": "Phan Thiet's take on mì Quảng differs sharply from Central Vietnam: thin noodles in a generous, slightly sweet broth topped with tender braised duck (or pork), herbs and roasted peanuts.",
           "how_to_eat_en": "Eat it as a full noodle soup: mix the noodles, broth, braised duck, herbs and peanuts; add chili and lime to taste.",
@@ -2568,7 +2568,7 @@
             "salad",
             "regional"
           ],
-          "verified": false,
+          "verified": true,
           "title_en": "Goi Ca Mai (mai fish salad)",
           "short_desc_en": "Salad of small silvery cá mai fish cured in lime or vinegar with herbs and peanuts. A south-central coast dish; Phan Thiet's hallmark is a thick dipping sauce of mắm nhĩ, tamarind, banana and peanuts.",
           "how_to_eat_en": "Roll the fish and herbs in rice paper or scoop with a crisp rice cracker and dip in the sauce. It is raw fish — pick a trusted spot.",
