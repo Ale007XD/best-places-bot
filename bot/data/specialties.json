@@ -2345,6 +2345,247 @@
           "locality_type": "regional"
         }
       ]
+    },
+    "phan_thiet": {
+      "name_ru": "Фантьет",
+      "name_en": "Phan Thiet",
+      "country_code": "VN",
+      "center": {
+        "lat": 10.935,
+        "lon": 108.19
+      },
+      "radius_km": 18.0,
+      "tz_offset": 7,
+      "specialties": [
+        {
+          "id": "lau_tha_mui_ne",
+          "title_ru": "Лау тха (рыбный хот-пот Муйне)",
+          "title_local": "Lẩu thả Mũi Né",
+          "title_ascii": "Lau tha Mui Ne",
+          "short_desc": "Фирменный хот-пот Муйне–Фантьета: мелкая морская рыба (cá mai, cá đục, cá suốt), свинина, омлет, зелёное манго и травы выложены «лепестками» на банановом соцветии; к ним — арахисово-тамариндовый соус на nước mắm.",
+          "how_to_eat": "Сложите рыбу, овощи и вермишель в пиалу, полейте густым соусом и перемешайте либо залейте горячим бульоном; ешьте с рисовым крекером.",
+          "search_tokens": [
+            "lau tha",
+            "lẩu thả",
+            "lau tha mui ne",
+            "lẩu thả mũi né",
+            "lau tha phan thiet",
+            "mui ne hotpot",
+            "лау тха"
+          ],
+          "cuisine_tags": [
+            "vietnamese",
+            "seafood",
+            "hotpot"
+          ],
+          "verified": false,
+          "title_en": "Lau Tha (Mui Ne fish hotpot)",
+          "short_desc_en": "Mui Ne–Phan Thiet signature hotpot: small sea fish (cá mai, cá đục, cá suốt), pork, omelette, green mango and herbs arranged like petals on banana bracts, served with a peanut-tamarind fish sauce.",
+          "how_to_eat_en": "Put fish, greens and vermicelli in a bowl, dress with the thick sauce and toss, or ladle hot light broth over it; eat with crisp rice paper.",
+          "sources": [
+            "https://vnexpress.net/lau-tha-dac-san-cua-dan-mien-bien-phan-thiet-3212685.html",
+            "https://vietnamnet.vn/en/a-dish-that-tells-a-story-of-sea-culture-and-balance-2504794.html",
+            "https://thanhnien.vn/lau-tha-mon-ngon-dan-da-o-mui-ne-185263660.htm",
+            "https://dantri.com.vn/du-lich/mon-lau-tha-phan-thiet-xac-lap-ky-luc-chau-a-co-gi-dac-biet-20241028223858899.htm",
+            "https://tuoitre.vn/lau-tha-mui-ne-ngon-mieng-da-mat-2026041416522096.htm"
+          ],
+          "venue_tokens": [
+            "lẩu thả",
+            "sóc nâu"
+          ],
+          "locality_type": "city_specialty"
+        },
+        {
+          "id": "banh_quai_vac_phan_thiet",
+          "title_ru": "Бань куай вак (пельмени из тапиоки)",
+          "title_local": "Bánh quai vạc",
+          "title_ascii": "Banh quai vac",
+          "short_desc": "Уличная классика Фантьета: прозрачные упругие полумесяцы из тапиоки с креветкой и свининой, отваренные без бананового листа. Подают с густым сладко-острым рыбным соусом, жареным луком и шкварками.",
+          "how_to_eat": "Полейте пельмешки густым чили-рыбным соусом, посыпьте жареным луком и ешьте тёплыми; местные также называют их bánh quai dạc.",
+          "search_tokens": [
+            "banh quai vac",
+            "bánh quai vạc",
+            "banh quai dac",
+            "bánh quai dạc",
+            "banh bot loc phan thiet",
+            "tapioca dumplings",
+            "бань куай вак"
+          ],
+          "cuisine_tags": [
+            "vietnamese",
+            "street_food",
+            "seafood",
+            "snack"
+          ],
+          "verified": false,
+          "title_en": "Banh Quai Vac (Phan Thiet tapioca dumplings)",
+          "short_desc_en": "Phan Thiet street classic: translucent chewy tapioca dumplings filled with shrimp and pork, boiled unwrapped rather than fried, served with thick sweet-chili fish sauce, fried shallots and pork cracklings.",
+          "how_to_eat_en": "Drizzle with the thick chili fish sauce, top with fried shallots and eat warm; locals also call them bánh quai dạc.",
+          "sources": [
+            "https://vnexpress.net/banh-quai-vac-mon-dac-san-kho-quen-o-phan-thiet-3264617.html",
+            "https://tuoitre.vn/banh-quai-vac-phan-thiet-cang-nhai-cang-ghien-20240905161827835.htm",
+            "https://vietnamnet.vn/mon-banh-quai-vac-ten-la-re-nhu-cho-khach-an-vai-dia-o-phan-thiet-2219162.html",
+            "https://thanhnien.vn/troi-mua-hit-ha-voi-banh-quai-vac-185576038.htm",
+            "https://vi.wikipedia.org/wiki/B%C3%A1nh_quai_v%E1%BA%A1c"
+          ],
+          "venue_tokens": [
+            "bánh quai vạc",
+            "bánh quai dạc",
+            "bà huê"
+          ],
+          "locality_type": "city_specialty"
+        },
+        {
+          "id": "banh_can_phan_thiet",
+          "title_ru": "Бань кан по-фантьетски (рисовые лепёшки)",
+          "title_local": "Bánh căn Phan Thiết",
+          "title_ascii": "Banh can Phan Thiet",
+          "short_desc": "Рисовые мини-лепёшки из глиняных форм на углях. Фантьетская подача богаче других городов: миска соуса из тушёной рыбы (nước cá kho), фрикадельки xíu mại, свиная кожа, шкварки, яйца и тёртое зелёное манго.",
+          "how_to_eat": "Макайте горячую пару лепёшек с зелёным луком в миску с соусом cá kho или xíu mại, добавляя шкварки и нитки зелёного манго.",
+          "search_tokens": [
+            "banh can",
+            "bánh căn",
+            "banh can phan thiet",
+            "bánh căn phan thiết",
+            "banh cang",
+            "бань кан фантьет"
+          ],
+          "cuisine_tags": [
+            "vietnamese",
+            "street_food",
+            "snack",
+            "breakfast"
+          ],
+          "verified": false,
+          "title_en": "Banh Can Phan Thiet (clay-mold rice cakes)",
+          "short_desc_en": "Mini rice-flour cakes baked in clay molds over charcoal. The Phan Thiet spread stands out with braised-fish sauce (nước cá kho), xíu mại meatballs, pork skin, cracklings, eggs and shredded green mango.",
+          "how_to_eat_en": "Dip each hot pair of scallion-topped cakes into the cá kho or xíu mại sauce bowl, adding pork cracklings and green mango.",
+          "sources": [
+            "https://vnexpress.net/7-dac-san-nguoi-dan-phan-thiet-goi-y-4036855.html",
+            "https://tuoitre.vn/dulichtphcm/du-khach-den-phan-thiet-nhat-dinh-phai-an-banh-can-10778035.htm",
+            "https://baolamdong.vn/nho-vi-banh-can-phan-thiet-357315.html",
+            "https://www.vietnamplus.vn/thuong-thuc-dac-san-hap-dan-banh-can-binh-thuan-post1038072.vnp",
+            "https://www.vietnamcoracle.com/seafood-treats-in-phan-thiet/"
+          ],
+          "venue_tokens": [
+            "bánh căn",
+            "bánh căng",
+            "lân nguyệt"
+          ],
+          "locality_type": "city_specialty"
+        },
+        {
+          "id": "rang_muc_nuong_phan_thiet",
+          "title_ru": "Ранг мык ныонг («зубы кальмара» на гриле)",
+          "title_local": "Răng mực nướng",
+          "title_ascii": "Rang muc nuong",
+          "short_desc": "Фирменный уличный снек Фантьета: «зубы» кальмара — круглая хрящеватая мышца у рта кальмара (сам чёрный клюв удаляют). Маринуют и жарят на шпажках на углях, подают с маринованными овощами и rau răm.",
+          "how_to_eat": "Ешьте горячими со шпажки, макая в чили-соус, вприкуску с маринованными овощами (đồ chua) и травой rau răm; бывают и во фритюре.",
+          "search_tokens": [
+            "rang muc",
+            "răng mực",
+            "rang muc nuong",
+            "răng mực nướng",
+            "squid teeth",
+            "ранг мык",
+            "зубы кальмара"
+          ],
+          "cuisine_tags": [
+            "vietnamese",
+            "seafood",
+            "street_food",
+            "grill"
+          ],
+          "verified": false,
+          "title_en": "Rang Muc Nuong (grilled squid 'teeth')",
+          "short_desc_en": "Phan Thiet street snack: squid 'teeth' are the crunchy cartilaginous ring around the mouth (the hard black beak is removed). Marinated, skewered and charcoal-grilled, served with pickles and rau răm.",
+          "how_to_eat_en": "Eat hot off the skewer dipped in chili sauce, with pickled vegetables (đồ chua) and rau răm on the side; also served deep-fried.",
+          "sources": [
+            "https://thanhnien.vn/ra-phan-thiet-an-rang-muc-185632468.htm",
+            "https://vnexpress.net/7-dac-san-nguoi-dan-phan-thiet-goi-y-4036855.html",
+            "https://vietnamnet.vn/dac-san-ten-la-o-phan-thiet-trang-gion-san-sat-nuong-an-rat-ngon-2399648.html",
+            "https://dantri.com.vn/du-lich/trung-muc-va-rang-muc-dac-san-cho-nguoi-sanh-an-20170816083347771.htm",
+            "https://www.vietnamcoracle.com/seafood-treats-in-phan-thiet/"
+          ],
+          "venue_tokens": [
+            "răng mực",
+            "răng mực loan"
+          ],
+          "locality_type": "city_specialty"
+        },
+        {
+          "id": "mi_quang_vit_phan_thiet",
+          "title_ru": "Ми куанг с уткой по-фантьетски",
+          "title_local": "Mì Quảng vịt Phan Thiết",
+          "title_ascii": "Mi Quang vit Phan Thiet",
+          "short_desc": "Фантьетская версия mì Quảng заметно отличается от центральной: тонкая лапша, много слегка сладковатого бульона и мягкая тушёная утка (бывает и со свининой) с зеленью и арахисом.",
+          "how_to_eat": "Ешьте как суп: перемешайте лапшу в бульоне с тушёной уткой, зеленью и арахисом; остроту и лайм добавляйте по вкусу.",
+          "search_tokens": [
+            "mi quang vit",
+            "mì quảng vịt",
+            "mi quang phan thiet",
+            "mì quảng phan thiết",
+            "duck mi quang",
+            "ми куанг фантьет"
+          ],
+          "cuisine_tags": [
+            "vietnamese",
+            "noodle_soup",
+            "duck"
+          ],
+          "verified": false,
+          "title_en": "Mi Quang Vit (Phan Thiet duck noodles)",
+          "short_desc_en": "Phan Thiet's take on mì Quảng differs sharply from Central Vietnam: thin noodles in a generous, slightly sweet broth topped with tender braised duck (or pork), herbs and roasted peanuts.",
+          "how_to_eat_en": "Eat it as a full noodle soup: mix the noodles, broth, braised duck, herbs and peanuts; add chili and lime to taste.",
+          "sources": [
+            "https://tuoitre.vn/mi-quang-phan-thiet-mon-an-gay-soc-van-hoa-20220420194654112.htm",
+            "https://thanhnien.vn/phan-thiet-mi-quang-va-banh-can-185231210091714446.htm",
+            "https://baolamdong.vn/thien-duong-am-thuc-bien-goi-ten-phan-thiet-386511.html"
+          ],
+          "venue_tokens": [
+            "mì quảng",
+            "mì quảng vịt"
+          ],
+          "locality_type": "city_specialty"
+        },
+        {
+          "id": "goi_ca_mai_phan_thiet",
+          "title_ru": "Гой ка май (салат из рыбки май)",
+          "title_local": "Gỏi cá mai",
+          "title_ascii": "Goi ca mai",
+          "short_desc": "Салат из мелкой серебристой рыбки cá mai, «дошедшей» в лайме или уксусе, с травами и арахисом. Блюдо южно-центрального побережья; фишка Фантьета — густой соус из mắm nhĩ, тамаринда, банана и арахиса.",
+          "how_to_eat": "Заверните рыбу с зеленью в рисовую бумагу или зачерпните хрустящей лепёшкой и макайте в соус. Рыба сырая — берите в проверенных местах.",
+          "search_tokens": [
+            "goi ca mai",
+            "gỏi cá mai",
+            "goi ca mai phan thiet",
+            "mai fish salad",
+            "гой ка май"
+          ],
+          "cuisine_tags": [
+            "vietnamese",
+            "seafood",
+            "salad",
+            "regional"
+          ],
+          "verified": false,
+          "title_en": "Goi Ca Mai (mai fish salad)",
+          "short_desc_en": "Salad of small silvery cá mai fish cured in lime or vinegar with herbs and peanuts. A south-central coast dish; Phan Thiet's hallmark is a thick dipping sauce of mắm nhĩ, tamarind, banana and peanuts.",
+          "how_to_eat_en": "Roll the fish and herbs in rice paper or scoop with a crisp rice cracker and dip in the sauce. It is raw fish — pick a trusted spot.",
+          "sources": [
+            "https://vnexpress.net/goi-ca-mai-chua-thu-nhu-chua-den-phan-thiet-4515798.html",
+            "https://dantri.com.vn/du-lich/5-dac-san-dam-vi-bien-phan-thiet-nghe-thay-da-them-1432563181.htm",
+            "https://baolamdong.vn/goi-ca-mai-338229.html",
+            "https://www.vietnamcoracle.com/seafood-treats-in-phan-thiet/"
+          ],
+          "venue_tokens": [
+            "gỏi cá mai",
+            "bún cá mai",
+            "cá mai"
+          ],
+          "locality_type": "regional"
+        }
+      ]
     }
   }
 }

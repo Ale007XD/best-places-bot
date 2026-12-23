@@ -5474,6 +5474,54 @@
    "verification": {
     "decision": "confirmed"
    }
+  },
+  "phan_thiet/lau_tha_mui_ne": {
+   "status": "audited",
+   "note": "Сводный независимый аудит 3 отчётов (2026-12-23): единогласный консенсус — city_specialty (фирменная подача Муйне–Фантьета на банановых прицветниках с соусом на nước mắm, арахисе, тамаринде и банане; спорные даты азиатского рекорда в текст не выносились). 5 проверенных независимых доменов (VnExpress, VietNamNet, Thanh Niên, Dân Trí, Tuổi Trẻ).",
+   "locality_type": "city_specialty",
+   "verification": {
+    "decision": "confirmed"
+   }
+  },
+  "phan_thiet/banh_quai_vac_phan_thiet": {
+   "status": "audited",
+   "note": "Сводный независимый аудит 3 отчётов (2026-12-23): единогласный консенсус — city_specialty (варёные прозрачные полумесяцы из тапиоки без бананового листа, локальное название bánh quai dạc, густой сладко-острый рыбный соус). 5 проверенных независимых доменов (VnExpress, Tuổi Trẻ, VietNamNet, Thanh Niên, vi.Wikipedia).",
+   "locality_type": "city_specialty",
+   "verification": {
+    "decision": "confirmed"
+   }
+  },
+  "phan_thiet/banh_can_phan_thiet": {
+   "status": "audited",
+   "note": "Сводный независимый аудит 3 отчётов (2026-12-23): единогласный консенсус — city_specialty (само блюдо чамского/ниньтхуанского происхождения, но фантьетская подача с nước cá kho, xíu mại, свиной кожей, шкварками и зелёным манго чётко выделяется среди других городов). 5 проверенных независимых доменов (VnExpress, Tuổi Trẻ, Báo Lâm Đồng, VietnamPlus, Vietnam Coracle).",
+   "locality_type": "city_specialty",
+   "verification": {
+    "decision": "confirmed"
+   }
+  },
+  "phan_thiet/rang_muc_nuong_phan_thiet": {
+   "status": "audited",
+   "note": "Сводный независимый аудит 3 отчётов (2026-12-23): единогласный консенсус — city_specialty (уличный снек Фантьета; анатомия уточнена по Thanh Niên / VNAT / VietNamNet — круглая хрящеватая мышца у рта кальмара, сам твёрдый чёрный клюв удаляется). 5 проверенных независимых доменов (Thanh Niên, VnExpress, VietNamNet, Dân Trí, Vietnam Coracle).",
+   "locality_type": "city_specialty",
+   "verification": {
+    "decision": "confirmed"
+   }
+  },
+  "phan_thiet/mi_quang_vit_phan_thiet": {
+   "status": "audited",
+   "note": "Независимый аудит (2026-12-23): city_specialty — ярко выраженная фантьетская версия mì Quảng с тонкой лапшой, большим количеством слегка сладковатого бульона и тушёной уткой (выбрано 6-м блюдом для бота заведений вместо сувенирного bánh rế). 3 проверенных независимых домена (Tuổi Trẻ, Thanh Niên, Báo Lâm Đồng).",
+   "locality_type": "city_specialty",
+   "verification": {
+    "decision": "confirmed"
+   }
+  },
+  "phan_thiet/goi_ca_mai_phan_thiet": {
+   "status": "audited",
+   "note": "Сводный независимый аудит 3 отчётов (2026-12-23): единогласный консенсус — regional (блюдо всего южно-центрального побережья — Нячанг, Ниньтхуан, Фуйен, Фантьет; у Фантьета узнаваемый густой соус из mắm nhĩ, тамаринда, банана и арахиса). 4 проверенных независимых домена (VnExpress, Dân Trí, Báo Lâm Đồng, Vietnam Coracle).",
+   "locality_type": "regional",
+   "verification": {
+    "decision": "confirmed"
+   }
   }
  }
 }
