@@ -150,6 +150,30 @@ def _tp_wrap(target_url: str, marker: str, promo_id: int, sub_id: str) -> str | 
     return f"{redirect_url}?{urlencode(params)}"
 
 
+def _city_meta(city_id: str) -> dict[str, Any] | None:
+    """Метаданные города для CPA: из cpa.json, а если там нет — автофолбэк из specialties.json."""
+    data = load()
+    explicit = (data.get("cities") or {}).get(city_id)
+    if explicit:
+        return explicit
+    sp_city = (specialties.load().get("cities") or {}).get(city_id)
+    if not sp_city:
+        return None
+    cc = str(sp_city.get("country_code") or "").upper()
+    slugs = data.get("country_slugs") or {}
+    country = str(slugs.get(cc) or cc.lower() or "vietnam")
+    name_en = str(sp_city.get("name_en") or city_id.replace("_", " ").title())
+    name_ru = str(sp_city.get("name_ru") or name_en)
+    return {
+        "name_ru": name_ru,
+        "name_en": name_en,
+        "country": country,
+        "tripster_slug": city_id,
+        "gyg_query": name_en,
+        "klook_slug": city_id.replace("_", "-"),
+    }
+
+
 def build_url(
     city_id: str,
     network: str,
@@ -157,7 +181,7 @@ def build_url(
 ) -> str | None:
     """Партнёрская ссылка с UTM/sub_id для города и сети, или None если сеть не настроена/выключена."""
     data = load()
-    city = (data.get("cities") or {}).get(city_id)
+    city = _city_meta(city_id)
     if not city:
         return None
 
@@ -220,7 +244,7 @@ def links_for_point(
         return None
     cid = city["id"]
     data = load()
-    city_cfg = (data.get("cities") or {}).get(cid)
+    city_cfg = _city_meta(cid)
     if not city_cfg:
         return None
 

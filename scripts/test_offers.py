@@ -392,6 +392,50 @@ async def test_cpa_redis_admin_and_env_fallback():
         settings.CPA_SHORT_URLS = orig_short
 
 
+def test_cpa_thailand_and_specialties_autofallback():
+    from bot.config import settings
+    from bot.services import cpa, specialties
+
+    orig_marker = settings.CPA_TRAVELPAYOUTS_MARKER
+    orig_gyg = settings.CPA_GYG_PARTNER_ID
+    settings.CPA_TRAVELPAYOUTS_MARKER = "M42"
+    settings.CPA_GYG_PARTNER_ID = "GYG42"
+    try:
+        # 1. Новые города Таиланда в cpa.json
+        for cid, slug in (("bangkok", "bangkok"), ("chiang_mai", "chiang-mai"), ("pattaya", "pattaya")):
+            u_ai = cpa.build_url(cid, "airalo")
+            u_kl = cpa.build_url(cid, "klook")
+            assert u_ai and "thailand-esim" in u_ai, (cid, u_ai)
+            assert u_kl and f"city%2F{slug}" in u_kl, (cid, u_kl)
+
+        # 2. Автофолбэк из specialties.json для города, которого нет в cpa.json
+        real_sp_load = specialties.load
+        try:
+            specialties.load = lambda: {
+                "cities": {
+                    "koh_samui": {
+                        "name_ru": "Самуи",
+                        "name_en": "Koh Samui",
+                        "country_code": "TH",
+                        "center": {"lat": 9.512, "lon": 100.013},
+                        "radius_km": 20.0,
+                        "specialties": [],
+                    }
+                }
+            }
+            u_ai = cpa.build_url("koh_samui", "airalo")
+            u_gyg = cpa.build_url("koh_samui", "gyg")
+            assert u_ai and "thailand-esim" in u_ai and "sub_id=koh_samui_airalo" in u_ai, u_ai
+            assert u_gyg and "q=Koh+Samui" in u_gyg and "utm_campaign=cpa_koh_samui" in u_gyg, u_gyg
+            res = cpa.links_for_point(9.512, 100.013, "ru")
+            assert res is not None and res["city_id"] == "koh_samui" and res["city_name"] == "Самуи", res
+        finally:
+            specialties.load = real_sp_load
+    finally:
+        settings.CPA_TRAVELPAYOUTS_MARKER = orig_marker
+        settings.CPA_GYG_PARTNER_ID = orig_gyg
+
+
 def main():
     test_validation_and_static_file()
     test_slots_rendering_and_no_placeholders()
@@ -399,6 +443,7 @@ def main():
     asyncio.run(test_cpa_top3_and_vote_coupon())
     asyncio.run(test_sprint5_declarative_cpa_inline_and_reports())
     asyncio.run(test_cpa_redis_admin_and_env_fallback())
+    test_cpa_thailand_and_specialties_autofallback()
     print("offers ok")
 
 

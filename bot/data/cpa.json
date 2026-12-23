@@ -153,6 +153,34 @@
       "tripster_slug": "dalat",
       "gyg_query": "Da Lat",
       "klook_slug": "da-lat"
+    },
+    "bangkok": {
+      "name_ru": "Бангкок",
+      "name_en": "Bangkok",
+      "country": "thailand",
+      "tripster_slug": "bangkok",
+      "gyg_query": "Bangkok",
+      "klook_slug": "bangkok"
+    },
+    "chiang_mai": {
+      "name_ru": "Чиангмай",
+      "name_en": "Chiang Mai",
+      "country": "thailand",
+      "tripster_slug": "chiang_mai",
+      "gyg_query": "Chiang Mai",
+      "klook_slug": "chiang-mai"
+    },
+    "pattaya": {
+      "name_ru": "Паттайя",
+      "name_en": "Pattaya",
+      "country": "thailand",
+      "tripster_slug": "pattaya",
+      "gyg_query": "Pattaya",
+      "klook_slug": "pattaya"
     }
+  },
+  "country_slugs": {
+    "VN": "vietnam",
+    "TH": "thailand"
   }
 }

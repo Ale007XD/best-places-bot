@@ -1,23 +1,28 @@
 name: seo-generate
 
-# Ручная генерация АИ-гайдов на GitHub: Actions → seo-generate → Run workflow.
-# Результат (site/generated/) коммитится в main, затем запускается деплой pages.
-# Нужен секрет GEMINI_API_KEY и/или OPENROUTER_API_KEY. Без ключа job падает: иначе
-# seo generate молча уйдёт в шаблонный режим, а с --force затёр бы готовые АИ-тексты шаблонами.
+# Автоматическая и ручная генерация AI-гайдов:
+# - при изменении bot/data/specialties.json на main догенерируются только недостающие гайды;
+# - вручную (Actions → seo-generate → Run workflow) можно задать города/языки и force=true.
+# Результат (site/generated/) коммитится в main, затем запускается деплой pages.yml.
+# Нужен секрет GEMINI_API_KEY и/или OPENROUTER_API_KEY.
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - "bot/data/specialties.json"
   workflow_dispatch:
     inputs:
       cities:
-        description: "id городов через пробел"
-        default: "hoi_an chiang_mai phuket"
+        description: "id городов через пробел (пусто = все недостающие)"
+        default: ""
       langs:
         description: "языки через пробел"
         default: "ru en zh"
       force:
         description: "перегенерировать, даже если кэш есть"
         type: boolean
-        default: true
+        default: false
 
 permissions:
   contents: write   # коммит site/generated в main
@@ -35,8 +40,8 @@ jobs:
       FSQ_API_KEY: fake
       GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
       OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
-      CITIES: ${{ inputs.cities }}
-      LANGS: ${{ inputs.langs }}
+      CITIES: ${{ inputs.cities || '' }}
+      LANGS: ${{ inputs.langs || 'ru en zh' }}
       FORCE_FLAG: ${{ inputs.force && '--force' || '' }}
     steps:
       - uses: actions/checkout@v7
@@ -55,7 +60,15 @@ jobs:
           fi
 
       - name: генерация
-        run: python -m seo generate --cities $CITIES --langs $LANGS $FORCE_FLAG
+        run: |
+          args=(--langs $LANGS)
+          if [ -n "$CITIES" ]; then
+            args+=(--cities $CITIES)
+          fi
+          if [ -n "$FORCE_FLAG" ]; then
+            args+=("$FORCE_FLAG")
+          fi
+          python -m seo generate "${args[@]}"
 
       - name: проверка сборки с новыми текстами
         run: |
@@ -74,6 +87,6 @@ jobs:
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "seo: guides refresh ($CITIES / $LANGS)"
+          git commit -m "seo: guides refresh (${CITIES:-auto} / $LANGS)"
           git push
           gh workflow run pages.yml --ref main
