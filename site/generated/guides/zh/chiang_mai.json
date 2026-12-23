@@ -1,0 +1,59 @@
+{
+ "city_id": "chiang_mai",
+ "lang": "zh",
+ "generated_at": "2026-12-23",
+ "intro": "在 Chiang Mai，你可以品尝到浓郁的椰香咖喱面 Khao Soi 和炭烤猪肉香肠 Sai Ua。这里的特色还包括用猪肉、西红柿和辣椒熬制的 Nam Prik Ong 酱，以及慢炖五花肉咖喱 Gaeng Hang Lay。",
+ "meta_title": "在 Chiang Mai 吃什么",
+ "meta_description": "Chiang Mai 美食指南，推荐本地人常吃的 Khao Soi 面条、Sai Ua 香肠和 Gaeng Hang Lay 咖喱。",
+ "faq": [
+  {
+   "q": "在碗里挤入青柠汁，并加入旁边小碟里的酸菜和小红葱头。",
+   "a": "在碗里挤入青柠汁，并加入旁边小碟里的酸菜和小红葱头。"
+  },
+  {
+   "q": "吃 Sai Ua 时可以搭配什么？",
+   "a": "可以把香肠切成小块，与温热的糯米饭和新鲜香草一起吃，或者搭配 nam prik 酱料。"
+  },
+  {
+   "q": "最知名的摊位位于古城北门旁，于傍晚营业，桌上备有大蒜和辣椒可供自行取用。",
+   "a": "最知名的摊位位于古城北门旁，于傍晚营业，桌上备有大蒜和辣椒可供自行取用。"
+  }
+ ],
+ "dishes_zh": {
+  "khao_soi_chiang_mai": {
+   "title": "泰北金面 (Khao Soi)",
+   "desc": "浓郁的椰奶咖喱汤底，搭配软糯的鸡蛋面和炖鸡肉或牛肉，上面覆盖一层酥脆的炸面条。",
+   "tip": "食用前挤入青柠汁，并加入配菜中的酸菜和红葱头。"
+  },
+  "sai_ua_chiang_mai": {
+   "title": "泰北香草烤肠 (Sai Ua)",
+   "desc": "炭烤猪肉香肠，融合了咖喱酱、香茅、柠檬叶和南姜的独特香气。",
+   "tip": "搭配温热的糯米饭、新鲜香草或蘸酱一起食用。"
+  },
+  "nam_prik_ong_num_chiang_mai": {
+   "title": "泰北番茄肉酱 (Nam Prik Ong)",
+   "desc": "一种温和的泰北蘸酱，由猪肉末、熟番茄、大蒜和红辣椒酱慢炖而成。",
+   "tip": "用蒸蔬菜、生菜、糯米饭或炸猪皮蘸着吃。"
+  },
+  "gaeng_hang_lay_chiang_mai": {
+   "title": "泰北炖猪肉咖喱 (Gaeng Hang Lay)",
+   "desc": "受缅甸影响的特色菜，五花肉慢炖而成，不含椰奶，带有姜、蒜、姜黄和罗望子的酸甜风味。",
+   "tip": "搭配温热的糯米饭或白米饭食用。"
+  },
+  "khao_kha_moo_chang_phueak_chiang_mai": {
+   "title": "泰式卤猪脚饭 (Khao Kha Moo)",
+   "desc": "慢炖入味的猪脚，搭配米饭、卤蛋和酸菜。",
+   "tip": "可根据个人口味添加桌上的大蒜和辣椒调味。"
+  },
+  "nam_prik_num_chiang_mai": {
+   "title": "泰北青椒蘸酱 (Nam Prik Num)",
+   "desc": "由炭烤青辣椒、大蒜和红葱头捣制而成的烟熏味蘸酱。",
+   "tip": "搭配温热的糯米饭、焯水蔬菜和酥脆的炸猪皮食用。"
+  },
+  "khanom_jeen_nam_ngiao_chiang_mai": {
+   "title": "泰北番茄米线 (Khanom Jeen Nam Ngiao)",
+   "desc": "新鲜米线浸泡在酸爽的番茄猪肉汤中，加入辣椒酱和木棉花，配以酥脆猪肉和蔬菜。",
+   "tip": "根据个人喜好加入配菜中的生蔬菜、酸菜和酥脆配料。"
+  }
+ }
+}
