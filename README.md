@@ -45,9 +45,12 @@ bot/
 ├── diag.py                 # диагностика сервисов и данных (CLI и /diag)
 ├── assets/widget_paid.html # интерактивный HTML-виджет для sendWidget (Bot API 10.4)
 ├── data/
-│   ├── specialties.json    # словарь «что попробовать здесь»
+│   ├── specialties.json    # словарь «что попробовать здесь» (11 городов, 59 verified-блюд)
+│   ├── city_backlog.json   # очередь городов для ИИ-конвейера dictionary.yml
+│   ├── expansion_cities.json # список городов для аудита экспансии (scripts/city_audit.py)
+│   ├── source_rules.json   # правила проверки источников (min_sources, стоп-лист доменов)
 │   ├── offers.json         # статический реестр B2B-офферов (слоты 1–2, top3, купоны)
-│   ├── cpa.json            # справочник городов для CPA (Tripster, Klook, Airalo, GYG)
+│   ├── cpa.json            # справочник городов для CPA (Tripster, Klook, Airalo, GYG и др.)
 │   ├── admin_commands.json # декларативный реестр админ-команд и CLI-шпаргалки
 │   └── bot_profile.json    # меню команд и описания бота по языкам (применяются при старте)
 ├── handlers/
@@ -62,6 +65,7 @@ bot/
 │   ├── cards.py            # Rich Messages (Bot API 10.3), HTML-виджет (10.4), classic/compact
 │   ├── results_view.py     # единая view-модель выдачи (места, блюда, офферы, CPA)
 │   ├── offers.py           # подбор B2B-слотов, валидация, Redis-счётчики без TTL
+│   ├── reports.py          # еженедельные авто-отчёты партнёрам и сводка админу
 │   ├── cpa.py              # UTM-ссылки Travelpayouts/GYG/Airalo и Redis-счётчики
 │   ├── quota.py            # лимиты, серия (streak), бонусные поиски, Pro, рефералы
 │   ├── products.py         # каталог товаров за Stars и их выдача
@@ -75,12 +79,13 @@ bot/
 ├── utils/
 │   ├── places_service.py   # оркестратор: провайдеры → чистка → дедуп → радиус → ранжирование
 │   ├── overpass_api.py     # OSM Overpass (своё зеркало + публичные фолбэки по очереди)
+│   ├── overture_api.py     # локальная SQLite-база Overture Places (VN+TH, без квот и ключей)
 │   ├── geoapify_api.py     # базовый слой OSM + reverse-геокодинг региона точки
 │   ├── foursquare_api.py   # Places API (бесплатный base-слой; premium — по флагу)
 │   ├── mapbox_api.py       # аварийный фолбэк
 │   ├── hours.py            # парсинг OSM opening_hours («открыто/закрыто/часы неизвестны»)
 │   ├── querytools.py       # токены inline-запроса: радиус, категория; классификация kind
-│   ├── attribution.py      # строки атрибуции по провайдеру (ODbL / Geoapify / FSQ)
+│   ├── attribution.py      # строки атрибуции по провайдеру (ODbL / Overture / Geoapify / FSQ)
 │   ├── textfmt.py          # очистка и экранирование внешних строк
 │   ├── textnorm.py         # fold(): «Phở» = «pho»; поиск написаний в названиях
 │   ├── venue_filter.py     # отсев нецелевых заведений (спорт, отели, клиники, Swarm-мусор)
@@ -90,11 +95,14 @@ bot/
 │   ├── geospatial.py       # расстояние / азимут / округление для показа
 │   └── analytics.py        # Redis-метрики (TTL 90 дней) и p95 задержек провайдеров
 └── locales/{ru,en,zh}.json
-deploy/overpass/            # своё зеркало Overpass: docker-compose, blue-green reinit.sh, bench.py
+deploy/
+├── overpass/               # своё зеркало Overpass: docker-compose, blue-green reinit.sh, bench.py
+└── overture/               # инструкция развёртывания локальной базы Overture Places
 docs/sales/                 # прайс-лист B2B-слотов и шаблон отчёта партнёру
-site/                       # лендинг RU/EN, гиды по городам (GitHub Pages)
-scripts/                    # smoke, test_*, merge_specialties, build_site (вне образа Docker)
-scripts/ai/                 # ИИ-конвейеры на OpenRouter: объявления, словарь, переводы
+site/                       # лендинг RU/EN/ZH, AI-гайды по городам, Mini App лаунчер (GitHub Pages)
+seo/                        # SEO-движок: generate, enhance, keywords, audit, rank (GSC/Яндекс API), report, indexnow (см. seo/README.md)
+scripts/                    # smoke, test_*, overture_sync, merge_specialties, build_site, guide_post, audit_venue_tokens, city_audit
+scripts/ai/                 # ИИ-конвейеры (Gemini API + OpenRouter): объявления, словарь, переводы
 ```
 
 ### Поиск
@@ -119,9 +127,11 @@ scripts/ai/                 # ИИ-конвейеры на OpenRouter: объя�
 5. **Радиус.** На экране параметров 100 / 200 / 500 / 1000 м (по умолчанию 200). Если мест меньше
    трёх, радиус расширяется шагами 100 → 200 → 300 → 500 → 1000 по уже загруженным данным, без нового
    запроса; предел — полнота данных (OSM-«ведро» 600 м даёт до 500 м, бакет поиска блюда и Foursquare — 1000 м). В
-   выдаче над местами появляется пометка о расширении. Если Telegram передал точность
-   геопозиции (`horizontal_accuracy`) хуже радиуса, поиск стартует с ближайшего шага не меньше
-   неё. У точки, выбранной на карте, точности нет.
+   выдаче над местами появляется пометка о расширении. Если базовый провайдер (обычно Overpass) не
+   набрал 3 именованных места в исходном радиусе и вынужден расширяться, дополнительно проверяется
+   локальный Overture (~5 мс, `$0`) и выбирается он, если даёт результат ближе или полнее (без смешивания
+   провайдеров). Если Telegram передал точность геопозиции (`horizontal_accuracy`) хуже радиуса, поиск
+   стартует с ближайшего шага не меньше неё. У точки, выбранной на карте, точности нет.
 6. **Ранжирование.** Среди мест с рейтингом: 0.7·рейтинг/5 − 0.03 за каждые 100 м расстояния
    (штраф абсолютный и не зависит от выбранного радиуса); безымянные — после именованных.
    Если мест с нужным рейтингом меньше трёх, добираются лучшие из остальных (с пометкой).
@@ -291,18 +301,21 @@ Foursquare (расходует 1 Premium-вызов).
 сведениям, геопозицию inline передают только мобильные клиенты после разрешения пользователя;
 Desktop — нет, поэтому нужен фолбэк на последнюю присланную боту точку.
 
-## Сайт и автоматизация
+## Сайт, SEO и автоматизация
 
-Сайт (лендинг RU/EN, условия, конфиденциальность, гиды по городам) **собирается из репозитория
-автоматически** и выкладывается на GitHub Pages; руками ничего не публикуется.
+Сайт (лендинг RU/EN/ZH, условия, конфиденциальность, гиды по городам, Mini App лаунчер `site/app/index.html`) **собирается из репозитория автоматически** и выкладывается на GitHub Pages; руками ничего не публикуется.
 
-- **Источники:** тексты — `site/content/{ru,en}.json` (структуры RU и EN должны совпадать, это
-  проверяется), настройки — `site/config.json` (имя бота, адрес сайта, ссылки на канал/чат/
-  поддержку, `money_enabled`), текст раздела «Покупки» — из локалей бота (`terms_text`), гиды —
-  из `bot/data/specialties.json`. **В гиды попадают только блюда `verified: true` со ссылками
-  на источники**; пока таких нет, гидов и рекламы «Что попробовать» на сайте нет.
-- **Сборка:** `python -m scripts.build_site --out _site --check` (внутренние ссылки, title/lang,
-  плейсхолдеры). Ссылки между страницами относительные: сайт живёт под `/<репозиторий>/`.
+- **Источники:** тексты — `site/content/{ru,en,zh}.json` (структуры RU и EN должны совпадать, это
+  проверяется; `zh` активируется файлом `zh.json`), настройки — `site/config.json` (имя бота, адрес сайта, ссылки на канал/чат/
+  поддержку, `money_enabled`, раздел `seo`), текст раздела «Покупки» — из локалей бота (`terms_text`), гиды —
+  из `bot/data/specialties.json` и AI-кэша `site/generated/guides/{ru,en,zh}/`. **В гиды попадают только блюда `verified: true` со ссылками
+  на источники**.
+- **Сборка и SEO-пост-обработка (`seo/`):** базовая сборка `python -m scripts.build_site --out _site --check`
+  (внутренние ссылки, title/lang, плейсхолдеры) + `python -m seo enhance --site _site` (JSON-LD, полный
+  `hreflang` с `x-default`, `zh`-страницы, `sitemap.xml` с `lastmod`, OG-карточка, теги Яндекс/Baidu) +
+  `python -m seo audit --dir _site` + `python -m seo indexnow` (уведомление Яндекса и Bing). Позиции
+  забираются через `python -m seo rank --gsc api|yandex` (Search Console API и API Яндекс.Вебмастера,
+  подробности — в `seo/README.md`).
 - **Выкладка:** `.github/workflows/pages.yml` — при изменении сайта, словаря или локалей на main.
   Один раз включить: Settings → Pages → Build and deployment → Source: **GitHub Actions**.
   Адрес по умолчанию — `https://<владелец>.github.io/<репозиторий>/`; пропишите его в
@@ -322,15 +335,21 @@ Desktop — нет, поэтому нужен фолбэк на последню
 
 Рутина вынесена в GitHub Actions; модель только готовит текст, решение остаётся за человеком там,
 где ошибка дорого стоит. Клиент — `scripts/ai/llm.py`: поддерживает прямой **Google Gemini API**
-(`GEMINI_API_KEY`, нативный JSON-режим `responseMimeType: application/json`) и **OpenRouter**
+(`GEMINI_API_KEY`, нативный JSON-режим `responseMimeType: application/json`, автоподбор свежих
+Flash-моделей из `GET /v1beta/models` при пустом `GEMINI_MODELS`) и **OpenRouter**
 (`OPENROUTER_API_KEY`, цепочка `:free`-моделей). Режим `LLM_PROVIDER=auto` (по умолчанию) использует
 Gemini основным и автоматически переключается на OpenRouter при сбое или исчерпании квоты.
 
 | Конвейер | Когда запускается | Что делает | Кто решает |
 |---|---|---|---|
 | `announce.yml` | выпуск релиза (Releases → Publish) или вручную | пишет объявление RU+EN по заметкам релиза и темам коммитов | **по умолчанию подтверждение**: черновик приходит админу в бот с кнопками «✅ Опубликовать» / «❌ Отклонить»; режим `auto` — сразу в канал |
-| `dictionary.yml` | раз в неделю (пн) или вручную | добавляет в словарь следующий город из `bot/data/city_backlog.json` (`mode=city`) либо `venue_tokens` (`mode=tokens`); **каждую ссылку скачивает**, отсеивает стоп-лист туроператоров (`bot/data/source_rules.json`) и оставляет блюда с ≥ 3 независимыми доменами | pull request с `verified: false`; `true` ставит человек |
+| `guide-post.yml` | раз в неделю или вручную (`city`) | готовит пост в Telegram-канал про гайд города (ротация городов с гайдами RU+EN) | подтверждение админа в боте (тот же механизм, что у `announce.yml`) |
+| `dictionary.yml` | раз в неделю (пн) или вручную | добавляет в словарь следующий город из `bot/data/city_backlog.json` (`mode=city`) либо `venue_tokens` (`mode=tokens`); модель отдаёт `sources: []`, реальные ссылки подбираются детерминированным поиском и **проверяются скачиванием** с отсевом стоп-листа (`bot/data/source_rules.json`, нужно ≥ 3 независимых домена) | pull request с `verified: false`; `true` ставит человек |
 | `translate.yml` | изменение `bot/locales/*.json` или вручную (`langs=vi,th`) | переводит недостающие строки; проверяет плейсхолдеры `{x}`, HTML-теги, длину | pull request; новый язык подключается в боте отдельно |
+| `seo-generate.yml` | вручную (`workflow_dispatch`) | генерирует AI-гайды городов в `site/generated/guides/` и запускает деплой `pages.yml` | коммит в `main` (при наличии ключа LLM) |
+| `seo.yml` | push в `main` (сайт/контент) и по расписанию | аудит локальной сборки (критика роняет job) и живого сайта + артефакт отчёта (`$0` COGS) | автоматически |
+| `overture-sync.yml` | 19-го числа каждого месяца или вручную | собирает локальную SQLite-базу Overture Places (VN+TH) | автоматически |
+| `project-snapshot.yml` | по расписанию или вручную | формирует сводный снимок проекта для LLM | автоматически |
 
 **Переключатель объявлений.** Переменная репозитория `ANNOUNCE_MODE`: `approval` (по умолчанию) или
 `auto`; при ручном запуске — поле `mode`. Для `approval` у бота должны быть `ADMIN_ID`, а у бота в `.env` —
@@ -407,9 +426,9 @@ inline `@бот pho bo` фильтрует ближайшие места так 
 
 - Поиск идёт по **названию и категории** заведения, меню мы не знаем — в выдаче так и сказано.
   Критерий — слова `venue_tokens` блюда (то, что встречается в названиях заведений: «pho», а не
-  «pho bo»); если поля нет, берутся `search_tokens` — полнота при этом заметно ниже. Сейчас поле заполнено
-  у 55 из 56 блюд (кофе с яйцом в Ханое оставлен без него: по названию заведения не опознать); слова
-  подобраны по общим знаниям и ещё не сверены с живыми данными — проверьте `bot.diag dish` на своих точках. Латиница
+  «pho bo»); если поля нет, берутся `search_tokens` — полнота при этом заметно ниже. Сейчас в словаре
+  11 городов и 59 подтверждённых блюд (`verified: true`), у всех 59 заполнен `venue_tokens` (сверка по
+  живым вывескам — `scripts/audit_venue_tokens.py` и `bot.diag dish`). Латиница
   сравнивается целыми словами («pho» не найдёт «Phong Lan»), тайский — подстрокой.
 - Это базовый слой: данные текущего провайдера (Geoapify/Overpass из кэша, FSQ живой), без платных
   рейтингов и без отдельных запросов под блюдо. Квота как у базового поиска, настройки
@@ -480,25 +499,28 @@ Telegram-интерфейса без «скрепки» возможен тол�
 
 ```bash
 pip install -r requirements-dev.txt fakeredis==2.40.0
-ruff check bot/ scripts/
+ruff check bot/ scripts/ seo/gsc.py seo/ywm.py
 export BOT_TOKEN=1:x ADMIN_ID=1 FSQ_API_KEY=x
-python -m scripts.smoke              # нужен Redis на localhost:6379
-python -m scripts.test_inline        # inline, радиусы, настройки (на fakeredis)
-python -m scripts.test_providers     # провайдеры, кэш, чистка данных, расширение радиуса, жалобы
-python -m scripts.test_dedup         # дедупликация
-python -m scripts.test_specialties   # словарь и карточка «Что попробовать здесь»
-python -m scripts.test_site          # сборка сайта
-python -m scripts.test_venue_filter  # отсев нецелевых заведений
-python -m scripts.test_bot_profile   # профиль бота, ссылки в /terms и /paysupport
-python -m scripts.test_ai            # ИИ-конвейеры (без сети: заглушки)
-python -m scripts.test_privacy       # /deleteme и удаление данных пользователя
-python -m scripts.test_dish_matching # матчинг блюд по названиям и диакритике
-python -m scripts.test_dictionary    # валидация и слияние словаря специалитетов
-python -m scripts.test_cards_ui      # Rich Messages, HTML-виджет, фолбэк и микросостояния
-python -m scripts.test_offers        # B2B-слоты, CPA-ссылки, top3, купон за 👍, /offers
-python -m scripts.test_community     # народный рейтинг %, «Похоже, закрыто», flush-cache
-python -m scripts.test_sprint6       # Stars-косметика без paywall и аудит экспансии городов
-python -m scripts.city_audit         # чек-лист готовности городов (--live — живой Overpass)
+python -m scripts.smoke                    # нужен Redis на localhost:6379
+python -m scripts.test_inline              # inline, радиусы, настройки (на fakeredis)
+python -m scripts.test_providers           # провайдеры, кэш, чистка данных, расширение радиуса, жалобы
+python -m scripts.test_dedup               # дедупликация
+python -m scripts.test_specialties         # словарь и карточка «Что попробовать здесь»
+python -m scripts.test_site                # сборка сайта
+python -m scripts.test_venue_filter        # отсев нецелевых заведений
+python -m scripts.test_bot_profile         # профиль бота, ссылки в /terms и /paysupport
+python -m scripts.test_ai                  # ИИ-конвейеры (без сети: заглушки)
+python -m scripts.test_privacy             # /deleteme и удаление данных пользователя
+python -m scripts.test_dish_matching       # матчинг блюд по названиям и диакритике
+python -m scripts.test_dictionary          # валидация и слияние словаря специалитетов
+python -m scripts.test_cards_ui            # Rich Messages, HTML-виджет, фолбэк и микросостояния
+python -m scripts.test_offers              # B2B-слоты, CPA-ссылки, top3, купон за 👍, /offers
+python -m scripts.test_community           # народный рейтинг %, «Похоже, закрыто», flush-cache
+python -m scripts.test_sprint6             # Stars-косметика без paywall и аудит экспансии городов
+python -m scripts.test_admin_help          # реестр админ-команд и персональное меню /admin
+python -m scripts.test_venue_tokens_audit  # сверка venue_tokens по вывескам Overpass
+python -m scripts.test_overture            # локальная SQLite-база Overture и умный выбор радиуса
+python -m scripts.city_audit               # чек-лист готовности городов (--live — живой Overpass)
 ```
 
 Те же шаги выполняет CI (`.github/workflows/ci.yml`).

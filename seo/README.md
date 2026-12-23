@@ -15,6 +15,7 @@ python -m seo keywords [--refresh] [--out seo/keywords] [--min-score 30]
 python -m seo audit    (--site URL | --dir _site) [--report файл.md]
 python -m seo rank     --gsc экспорт.csv [--prev прошлый.csv] [--keywords seo/keywords]  # или --gsc api|yandex [--days 28]
 python -m seo report   [--site URL | --dir _site] [--gsc экспорт.csv] [--out файл.md]
+python -m seo indexnow --write-key --site _site | --submit [--dry-run]
 ```
 
 ## Модули
@@ -33,6 +34,7 @@ python -m seo report   [--site URL | --dir _site] [--gsc экспорт.csv] [--
 | `audit.py`     | 35+ проверок в 9 категориях; exit 1 при критике — для CI |
 | `rank.py`      | позиции: разбор экспорта Search Console (RU/EN-шапки) + покрытие картой ключей; `--gsc api` — Search Analytics API напрямую (seo/gsc.py), `--gsc yandex` — API Яндекс.Вебмастера (seo/ywm.py); SerpAPI (Google/Яндекс/Baidu) опционально |
 | `report.py`    | сводный Markdown: аудит + ключи + позиции + чек-лист |
+| `indexnow.py`  | уведомление Яндекса и Bing об адресах сайта по протоколу IndexNow (`--write-key`, `--submit`) |
 
 ## Окружение
 
@@ -52,6 +54,7 @@ python -m seo report   [--site URL | --dir _site] [--gsc экспорт.csv] [--
 | `YANDEX_METRICA_ID`  | enhance   | номер счётчика Яндекс.Метрики (сниппет на все страницы, webvisor выкл) |
 | `BAIDU_VERIFICATION` | enhance   | содержимое meta baidu-site-verification (ziyan.baidu.com) |
 | `BAIDU_PUSH_TOKEN`   | enhance   | токен Baidu push API — отправка URL после сборки (нужен сайт, доступный из КНР) |
+| `INDEXNOW_KEY`       | indexnow  | публичный ключ протокола IndexNow (или `site/config.json` → `seo.indexnow_key`) |
 
 Те же настройки без CI кладутся в `site/config.json` → раздел `"seo"`, плюс `head_metas` —
 произвольные меты для любых других консолей (Sogou, 360 и т.п.). Окружение сильнее конфига.
