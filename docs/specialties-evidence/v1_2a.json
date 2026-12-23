@@ -5434,6 +5434,46 @@
    "verification": {
     "decision": "conditional"
    }
+  },
+  "phu_quoc/bun_quay_phu_quoc": {
+   "status": "audited",
+   "note": "Сводный независимый аудит 3 отчётов (2026-12-22): единогласный консенсус — city_specialty (прототип bún tôm из Биньдиня, формат DIY-соуса и свежепрессованной лапши оформился на Фукуоке; спорные даты в текст не выносились). 4 проверенных независимых источника (VnExpress, VietNamNet, Dân Trí, Vietnam.travel).",
+   "locality_type": "city_specialty",
+   "verification": {
+    "decision": "confirmed"
+   }
+  },
+  "phu_quoc/goi_ca_trich": {
+   "status": "audited",
+   "note": "Сводный независимый аудит 3 отчётов (2026-12-22): единогласный консенсус — city_specialty (сырая сельдь с кокосом, травами и арахисово-рыбным дипом; заправка лаймом или уксусом). 5 проверенных независимых источников (vi.Wikipedia, VnExpress, MICHELIN Guide 2027, VietNamNet, TasteAtlas).",
+   "locality_type": "city_specialty",
+   "verification": {
+    "decision": "confirmed"
+   }
+  },
+  "phu_quoc/bun_ken_phu_quoc": {
+   "status": "audited",
+   "note": "Сводный независимый аудит 3 отчётов (2026-12-22): кхмерская лапша в кокосово-карри бульоне; островная версия Фукуока готовится на рубленой морской рыбе (cá nhàu / cá ngân), в отличие от материкового змееголова (Чаудок/Хатьень). 4 проверенных независимых источника (VietNamNet, VnExpress, Thanh Niên, en.Wikipedia); блог туроператора scootersaigontour исключён.",
+   "locality_type": "city_specialty",
+   "verification": {
+    "decision": "confirmed"
+   }
+  },
+  "phu_quoc/ghe_ham_ninh": {
+   "status": "audited",
+   "note": "Сводный независимый аудит 3 отчётов (2026-12-22): единогласный консенсус — city_specialty (рыбацкая деревня Хамнинь в составе Фукуока; зарегистрированная коллективная торговая марка 2022). 4 проверенных независимых источника (Thanh Niên, VnExpress, TTXVN/vnanet.vn, VietNamNet).",
+   "locality_type": "city_specialty",
+   "verification": {
+    "decision": "confirmed"
+   }
+  },
+  "phu_quoc/nhum_bien_nuong_mo_hanh": {
+   "status": "audited",
+   "note": "Сводный независимый аудит 3 отчётов (2026-12-22): прибрежный деликатес юга и островов Вьетнама (Нячанг, Намду и др.), широко подаваемый на Фукуоке — честный locality_type=regional. 3 проверенных независимых источника (VnExpress, Thanh Niên, VietNamNet).",
+   "locality_type": "regional",
+   "verification": {
+    "decision": "confirmed"
+   }
   }
  }
 }
