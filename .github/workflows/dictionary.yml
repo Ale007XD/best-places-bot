@@ -1,15 +1,12 @@
-
 name: dictionary
 
-# Раз в неделю модель добавляет в словарь специалитетов следующий город из bot/data/city_backlog.json
+# Ручной запуск (workflow_dispatch): модель добавляет в словарь город из bot/data/city_backlog.json
 # (mode=city) или дописывает venue_tokens для «Найти блюдо» (mode=tokens). Источники проверяются
 # автоматически; результат — pull request с verified=false, который вычитывает человек.
+# Еженедельный cron отключён после проверки на Фукуоке: локальные СМИ лучше подбирать вручную.
 # Нужно разрешение: Settings → Actions → General → «Allow GitHub Actions to create and approve pull requests».
 
 on:
-  schedule:
-    - cron: "0 3 * * 1"
-
   workflow_dispatch:
     inputs:
       mode:

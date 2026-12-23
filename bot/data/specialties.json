@@ -2156,6 +2156,195 @@
           "locality_type": "regional"
         }
       ]
+    },
+    "phu_quoc": {
+      "name_ru": "Фукуок",
+      "name_en": "Phu Quoc",
+      "country_code": "VN",
+      "center": {
+        "lat": 10.2167,
+        "lon": 103.9571
+      },
+      "radius_km": 25.0,
+      "tz_offset": 7,
+      "specialties": [
+        {
+          "id": "bun_quay_phu_quoc",
+          "title_ru": "Бун куай (лапша с пастой из морепродуктов)",
+          "title_local": "Bún quậy Phú Quốc",
+          "title_ascii": "Bun quay Phu Quoc",
+          "short_desc": "Суп-конструктор: пасту из креветок, рыбы и кальмара намазывают на стенки пиалы и заваривают горячим бульоном, лапшу прессуют на месте. Соус каждый смешивает сам: соль, сахар, перец, чили, кумкват.",
+          "how_to_eat": "Размешайте («quậy») пасту в горячем бульоне, ложку соуса влейте в пиалу, а в остальное макайте лапшу и рыбные котлетки.",
+          "search_tokens": [
+            "bun quay",
+            "bun quay phu quoc",
+            "bún quậy",
+            "бун куай"
+          ],
+          "cuisine_tags": [
+            "vietnamese",
+            "seafood",
+            "noodle_soup"
+          ],
+          "verified": false,
+          "title_en": "Bun Quay (DIY seafood paste noodle soup)",
+          "short_desc_en": "DIY noodle soup: shrimp, fish and squid paste is smeared in the bowl and cooked by hot broth, with rice noodles pressed fresh on site. Diners mix their own sauce of salt, sugar, pepper, chili and kumquat.",
+          "how_to_eat_en": "Stir (quậy) the paste into the hot broth, add a spoon of sauce to the bowl and dip the noodles and seafood cakes in the rest.",
+          "sources": [
+            "https://vnexpress.net/bun-quay-phu-quoc-4066543.html",
+            "https://vietnamnet.vn/chu-quan-bun-ten-la-o-phu-quoc-tiet-lo-bi-quyet-chan-nuoc-soi-van-ngon-2495743.html",
+            "https://dantri.com.vn/du-lich/bao-hong-kong-gioi-thieu-mon-ngon-nen-thu-bun-ca-ha-noi-bun-quay-phu-quoc-20220825215254446.htm",
+            "https://vietnam.travel/things-to-do/phu-quoc-signature-noodle-bun-quay/"
+          ],
+          "venue_tokens": [
+            "bún quậy",
+            "kiến xây",
+            "thanh hùng"
+          ],
+          "locality_type": "city_specialty"
+        },
+        {
+          "id": "goi_ca_trich",
+          "title_ru": "Гой ка чик (салат из сырой сельди)",
+          "title_local": "Gỏi cá trích",
+          "title_ascii": "Goi ca trich",
+          "short_desc": "Фукуокский салат из сырой сельди: филе маринуют в лайме или уксусе и смешивают с луком, тёртым кокосом и арахисом. Подают с рисовой бумагой, зеленью и соусом из арахиса, чили и фукуокского рыбного соуса.",
+          "how_to_eat": "Заверните салат с зеленью в рисовую бумагу, обмакните в арахисово-рыбный соус и ешьте руками.",
+          "search_tokens": [
+            "goi ca trich",
+            "goi ca trich phu quoc",
+            "gỏi cá trích",
+            "herring salad",
+            "гой ка чик"
+          ],
+          "cuisine_tags": [
+            "vietnamese",
+            "seafood",
+            "salad"
+          ],
+          "verified": false,
+          "title_en": "Goi Ca Trich (Phu Quoc raw herring salad)",
+          "short_desc_en": "Phu Quoc raw herring salad: fillets cured in lime or vinegar and tossed with onion, grated coconut and peanuts. Served with rice paper, herbs and a dip of peanuts, chili and Phu Quoc fish sauce.",
+          "how_to_eat_en": "Roll the salad and herbs in rice paper, dip into the peanut-fish sauce and eat with your hands.",
+          "sources": [
+            "https://vi.wikipedia.org/wiki/G%E1%BB%8Fi_c%C3%A1_tr%C3%ADch",
+            "https://vnexpress.net/goi-ca-trich-tru-danh-cua-phu-quoc-4272758.html",
+            "https://guide.michelin.com/us/en/article/travel/best-places-to-travel-for-food-2027",
+            "https://vietnamnet.vn/7-dac-san-phu-quoc-de-gay-thuong-nho-voi-khach-du-lich-394389.html",
+            "https://www.tasteatlas.com/goi-ca-trich"
+          ],
+          "venue_tokens": [
+            "gỏi cá trích"
+          ],
+          "locality_type": "city_specialty"
+        },
+        {
+          "id": "bun_ken_phu_quoc",
+          "title_ru": "Бун кен (рыбная лапша в кокосовом карри)",
+          "title_local": "Bún kèn Phú Quốc",
+          "title_ascii": "Bun ken Phu Quoc",
+          "short_desc": "Кхмерская лапша с кокосовым молоком. На Фукуоке её варят из морской рыбы (cá nhàu / cá ngân): мясо растирают и томят с лемонграссом и карри; подают с вермишелью, зелёной папайей, ростками и травами.",
+          "how_to_eat": "Перемешайте вермишель с густым кокосово-рыбным бульоном, папайей, ростками и травами; по вкусу добавьте чили и рыбный соус.",
+          "search_tokens": [
+            "bun ken",
+            "bun ken phu quoc",
+            "bun khen",
+            "bún kèn",
+            "бун кен"
+          ],
+          "cuisine_tags": [
+            "vietnamese",
+            "seafood",
+            "noodle_soup",
+            "curry"
+          ],
+          "verified": false,
+          "title_en": "Bun Ken (fish noodles in coconut curry)",
+          "short_desc_en": "Khmer-style coconut curry noodles. The Phu Quoc version uses sea fish (cá nhàu / cá ngân), flaked and simmered with lemongrass and curry, served with vermicelli, green papaya, sprouts and herbs.",
+          "how_to_eat_en": "Toss the vermicelli with the thick coconut-fish broth, green papaya, sprouts and herbs; add chili and fish sauce to taste.",
+          "sources": [
+            "https://vietnamnet.vn/bun-ken-mon-dac-san-dan-da-ma-doc-dao-o-phu-quoc-278550.html",
+            "https://vnexpress.net/9-dac-san-phu-quoc-me-long-du-khach-3443024.html",
+            "https://thanhnien.vn/den-phu-quoc-nho-an-bun-ken-bun-nham-185217495.htm",
+            "https://en.wikipedia.org/wiki/B%C3%BAn_k%C3%A8n"
+          ],
+          "venue_tokens": [
+            "bún kèn",
+            "bún khèn",
+            "út lượm"
+          ],
+          "locality_type": "city_specialty"
+        },
+        {
+          "id": "ghe_ham_ninh",
+          "title_ru": "Ге Хамнинь (крабы деревни Хамнинь)",
+          "title_local": "Ghẹ Hàm Ninh",
+          "title_ascii": "Ghe Ham Ninh",
+          "short_desc": "Небольшие крабы-плавунцы из рыбацкой деревни Хамнинь на Фукуоке с плотным сладким мясом. Обычно варят или готовят на пару; название защищено коллективной торговой маркой.",
+          "how_to_eat": "Разберите краба руками и макайте мясо в соль с чёрным перцем и лаймом; у самок больше икры, у самцов плотнее мясо.",
+          "search_tokens": [
+            "ghe ham ninh",
+            "ghe ham ninh phu quoc",
+            "ghẹ hàm ninh",
+            "ham ninh crab",
+            "крабы хамнинь"
+          ],
+          "cuisine_tags": [
+            "vietnamese",
+            "seafood"
+          ],
+          "verified": false,
+          "title_en": "Ghe Ham Ninh (Ham Ninh blue swimming crabs)",
+          "short_desc_en": "Small blue swimming crabs from Ham Ninh fishing village on Phu Quoc, known for firm, sweet meat. Usually boiled or steamed; the name is a registered collective mark.",
+          "how_to_eat_en": "Pick the crab apart by hand and dip the meat in salt, black pepper and lime; females carry more roe, males have firmer flesh.",
+          "sources": [
+            "https://thanhnien.vn/xac-lap-ky-luc-100-mon-an-tu-ghe-ham-ninh-phu-quoc-185230412183856476.htm",
+            "https://vnexpress.net/6-mon-ngon-khong-dung-hang-o-phu-quoc-4511108.html",
+            "https://chinhsachcuocsong.vnanet.vn/ghe-ham-ninh-san-vat-dia-phuong-vuon-tam-thuong-hieu-quoc-gia/16301.html",
+            "https://vietnamnet.vn/7-dac-san-phu-quoc-de-gay-thuong-nho-voi-khach-du-lich-394389.html"
+          ],
+          "venue_tokens": [
+            "ghẹ hàm ninh",
+            "hàm ninh"
+          ],
+          "locality_type": "city_specialty"
+        },
+        {
+          "id": "nhum_bien_nuong_mo_hanh",
+          "title_ru": "Ньюм биен (морской ёж на гриле с луковым маслом)",
+          "title_local": "Nhum biển nướng mỡ hành",
+          "title_ascii": "Nhum bien nuong mo hanh",
+          "short_desc": "Морской ёж (nhum, cầu gai), разрезанный пополам и запечённый на углях с луковым маслом и дроблёным арахисом. Прибрежный деликатес юга Вьетнама, популярный на Фукуоке.",
+          "how_to_eat": "Возьмите половинку панциря, перемешайте икру с горячим луковым маслом и ешьте ложкой; по вкусу добавьте соль, перец и лайм.",
+          "search_tokens": [
+            "nhum",
+            "nhum bien",
+            "nhum nuong mo hanh",
+            "cau gai",
+            "sea urchin",
+            "морской еж"
+          ],
+          "cuisine_tags": [
+            "vietnamese",
+            "seafood",
+            "grill"
+          ],
+          "verified": false,
+          "title_en": "Nhum Bien Nuong Mo Hanh (grilled sea urchin)",
+          "short_desc_en": "Sea urchin (nhum, cầu gai) halved and grilled over charcoal with scallion oil and crushed peanuts. A coastal delicacy of southern Vietnam, popular on Phu Quoc.",
+          "how_to_eat_en": "Hold the half shell, stir the roe with the hot scallion oil and eat with a spoon; add salt, pepper and lime to taste.",
+          "sources": [
+            "https://vnexpress.net/9-dac-san-phu-quoc-me-long-du-khach-3443024.html",
+            "https://thanhnien.vn/di-phu-quoc-an-thu-chom-chom-cua-bien-ngon-het-y-185834927.htm",
+            "https://vietnamnet.vn/khach-nuoc-ngoai-thich-thu-thu-mon-duoc-vi-nhu-nhan-sam-cua-bien-o-viet-nam-2487492.html"
+          ],
+          "venue_tokens": [
+            "nhum",
+            "cầu gai"
+          ],
+          "locality_type": "regional"
+        }
+      ]
     }
   }
 }
