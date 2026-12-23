@@ -2186,7 +2186,7 @@
             "seafood",
             "noodle_soup"
           ],
-          "verified": false,
+          "verified": true,
           "title_en": "Bun Quay (DIY seafood paste noodle soup)",
           "short_desc_en": "DIY noodle soup: shrimp, fish and squid paste is smeared in the bowl and cooked by hot broth, with rice noodles pressed fresh on site. Diners mix their own sauce of salt, sugar, pepper, chili and kumquat.",
           "how_to_eat_en": "Stir (quậy) the paste into the hot broth, add a spoon of sauce to the bowl and dip the noodles and seafood cakes in the rest.",
@@ -2222,7 +2222,7 @@
             "seafood",
             "salad"
           ],
-          "verified": false,
+          "verified": true,
           "title_en": "Goi Ca Trich (Phu Quoc raw herring salad)",
           "short_desc_en": "Phu Quoc raw herring salad: fillets cured in lime or vinegar and tossed with onion, grated coconut and peanuts. Served with rice paper, herbs and a dip of peanuts, chili and Phu Quoc fish sauce.",
           "how_to_eat_en": "Roll the salad and herbs in rice paper, dip into the peanut-fish sauce and eat with your hands.",
@@ -2258,7 +2258,7 @@
             "noodle_soup",
             "curry"
           ],
-          "verified": false,
+          "verified": true,
           "title_en": "Bun Ken (fish noodles in coconut curry)",
           "short_desc_en": "Khmer-style coconut curry noodles. The Phu Quoc version uses sea fish (cá nhàu / cá ngân), flaked and simmered with lemongrass and curry, served with vermicelli, green papaya, sprouts and herbs.",
           "how_to_eat_en": "Toss the vermicelli with the thick coconut-fish broth, green papaya, sprouts and herbs; add chili and fish sauce to taste.",
@@ -2293,7 +2293,7 @@
             "vietnamese",
             "seafood"
           ],
-          "verified": false,
+          "verified": true,
           "title_en": "Ghe Ham Ninh (Ham Ninh blue swimming crabs)",
           "short_desc_en": "Small blue swimming crabs from Ham Ninh fishing village on Phu Quoc, known for firm, sweet meat. Usually boiled or steamed; the name is a registered collective mark.",
           "how_to_eat_en": "Pick the crab apart by hand and dip the meat in salt, black pepper and lime; females carry more roe, males have firmer flesh.",
@@ -2329,7 +2329,7 @@
             "seafood",
             "grill"
           ],
-          "verified": false,
+          "verified": true,
           "title_en": "Nhum Bien Nuong Mo Hanh (grilled sea urchin)",
           "short_desc_en": "Sea urchin (nhum, cầu gai) halved and grilled over charcoal with scallion oil and crushed peanuts. A coastal delicacy of southern Vietnam, popular on Phu Quoc.",
           "how_to_eat_en": "Hold the half shell, stir the roe with the hot scallion oil and eat with a spoon; add salt, pepper and lime to taste.",
