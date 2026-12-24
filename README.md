@@ -45,7 +45,7 @@ bot/
 ├── diag.py                 # диагностика сервисов и данных (CLI и /diag)
 ├── assets/widget_paid.html # интерактивный HTML-виджет для sendWidget (Bot API 10.4)
 ├── data/
-│   ├── specialties.json    # словарь «что попробовать здесь» (11 городов, 59 verified-блюд)
+│   ├── specialties.json    # словарь «что попробовать здесь» (города VN/TH, verified-блюда)
 │   ├── city_backlog.json   # очередь городов для ИИ-конвейера dictionary.yml
 │   ├── expansion_cities.json # список городов для аудита экспансии (scripts/city_audit.py)
 │   ├── source_rules.json   # правила проверки источников (min_sources, стоп-лист доменов)
@@ -346,7 +346,7 @@ Gemini основным и автоматически переключается
 | `guide-post.yml` | раз в неделю или вручную (`city`) | готовит пост в Telegram-канал про гайд города (ротация городов с гайдами RU+EN) | подтверждение админа в боте (тот же механизм, что у `announce.yml`) |
 | `dictionary.yml` | вручную (`workflow_dispatch`) | добавляет в словарь следующий город из `bot/data/city_backlog.json` (`mode=city`) либо `venue_tokens` (`mode=tokens`); модель отдаёт `sources: []`, реальные ссылки подбираются детерминированным поиском и **проверяются скачиванием** с отсевом стоп-листа (`bot/data/source_rules.json`, нужно ≥ 3 независимых домена) | pull request с `verified: false`; `true` ставит человек |
 | `translate.yml` | изменение `bot/locales/*.json` или вручную (`langs=vi,th`) | переводит недостающие строки; проверяет плейсхолдеры `{x}`, HTML-теги, длину | pull request; новый язык подключается в боте отдельно |
-| `seo-generate.yml` | push `bot/data/specialties.json` в `main` или вручную (`workflow_dispatch`) | догенерирует недостающие AI-гайды городов в `site/generated/guides/` (при `force=true` перегенерирует все выбранные) и запускает деплой `pages.yml` | коммит в `main` (при наличии ключа LLM) |
+| `seo-generate.yml` | push `bot/data/specialties.json` в `main` или вручную (`workflow_dispatch`) | догенерирует недостающие AI-гайды городов в `site/generated/guides/` (при `force=true` перегенерирует выбранные) | pull request на вычитку; после мёржа `pages.yml` выкладывает сайт сам |
 | `seo.yml` | push в `main` (сайт/контент) и по расписанию | аудит локальной сборки (критика роняет job) и живого сайта + артефакт отчёта (`$0` COGS) | автоматически |
 | `overture-sync.yml` | 19-го числа каждого месяца или вручную | собирает локальную SQLite-базу Overture Places (VN+TH) | автоматически |
 | `project-snapshot.yml` | по расписанию или вручную | формирует сводный снимок проекта для LLM | автоматически |
@@ -426,9 +426,9 @@ inline `@бот pho bo` фильтрует ближайшие места так 
 
 - Поиск идёт по **названию и категории** заведения, меню мы не знаем — в выдаче так и сказано.
   Критерий — слова `venue_tokens` блюда (то, что встречается в названиях заведений: «pho», а не
-  «pho bo»); если поля нет, берутся `search_tokens` — полнота при этом заметно ниже. Сейчас в словаре
-  11 городов и 59 подтверждённых блюд (`verified: true`), у всех 59 заполнен `venue_tokens` (сверка по
-  живым вывескам — `scripts/audit_venue_tokens.py` и `bot.diag dish`). Латиница
+  «pho bo»); если поля нет, берутся `search_tokens` — полнота при этом заметно ниже. У всех
+  подтверждённых блюд (`verified: true`) заполнен `venue_tokens` (сверка по живым вывескам —
+  `scripts/audit_venue_tokens.py` и `bot.diag dish`). Латиница
   сравнивается целыми словами («pho» не найдёт «Phong Lan»), тайский — подстрокой.
 - Это базовый слой: данные текущего провайдера (Geoapify/Overpass из кэша, FSQ живой), без платных
   рейтингов и без отдельных запросов под блюдо. Квота как у базового поиска, настройки

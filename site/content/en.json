@@ -171,7 +171,7 @@
     "items": [
       {
         "pain": "Hundreds of pins on the map, too much to choose from",
-        "fix": "The bot shows three places instead of a hundred: the nearest and well rated. Easy to choose."
+        "fix": "The bot shows the three nearest vetted places — no clutter or closed venues. Easy to choose."
       },
       {
         "pain": "You get there and it has closed for good",

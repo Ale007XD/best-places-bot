@@ -204,7 +204,7 @@ def guide_page(cfg: Config, lang: str, city: Any, gen: dict[str, Any], page_lang
     if others:
         links = " · ".join(
             f'<a href="{render.esc(render.rel(path, f"{lang}/guide/{c2.id}.html"))}">{render.esc(c2.name(lang))}</a>'
-            for c2 in others[:8]
+            for c2 in others
         )
         more = {"ru": "Гиды по другим городам", "en": "Guides to other cities", "zh": "其他城市美食指南"}[lang]
         blocks.append(f'<p class="note">{render.esc(more)}: {links}</p>')

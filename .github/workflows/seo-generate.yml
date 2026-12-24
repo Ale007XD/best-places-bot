@@ -3,7 +3,8 @@ name: seo-generate
 # Автоматическая и ручная генерация AI-гайдов:
 # - при изменении bot/data/specialties.json на main догенерируются только недостающие гайды;
 # - вручную (Actions → seo-generate → Run workflow) можно задать города/языки и force=true.
-# Результат (site/generated/) коммитится в main, затем запускается деплой pages.yml.
+# Результат (site/generated/) оформляется как Pull Request для вычитки человеком;
+# после мёржа PR в main деплой pages.yml запускается автоматически.
 # Нужен секрет GEMINI_API_KEY и/или OPENROUTER_API_KEY.
 
 on:
@@ -25,8 +26,8 @@ on:
         default: false
 
 permissions:
-  contents: write   # коммит site/generated в main
-  actions: write    # запуск pages.yml (пуш от GITHUB_TOKEN сам деплой не запускает)
+  contents: write        # ветка с site/generated
+  pull-requests: write   # открытие PR в main для ревью человеком
 
 concurrency:
   group: seo-generate
@@ -76,7 +77,7 @@ jobs:
           python -m seo enhance --site _site --today
           python -m seo audit --dir _site
 
-      - name: коммит и деплой
+      - name: pull request на вычитку
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -85,8 +86,12 @@ jobs:
             echo "Изменений нет — всё уже было свежо"
             exit 0
           fi
+          branch="seo/guides-${GITHUB_RUN_ID:-local}"
+          title="seo: guides refresh (${CITIES:-auto} / $LANGS)"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "seo: guides refresh (${CITIES:-auto} / $LANGS)"
-          git push
-          gh workflow run pages.yml --ref main
+          git checkout -b "$branch"
+          git commit -m "$title"
+          git push origin "$branch"
+          changed="$(git diff --name-only HEAD~1 HEAD | sed 's/^/- /')"
+          gh pr create --base main --head "$branch" --title "$title" --body "$(printf 'Сгенерированные AI-гайды на вычитку перед публикацией (после мёржа `pages.yml` выложит сайт автоматически):\n\n%s\n' "$changed")"
