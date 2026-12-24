@@ -2622,7 +2622,7 @@
             "spicy",
             "breakfast"
           ],
-          "verified": false,
+          "verified": true,
           "title_en": "Bun Bo Hue (spicy beef & pork noodle soup)",
           "short_desc_en": "Hue's iconic spicy soup: rice noodles, beef and pork hock in a broth of lemongrass, strained fermented shrimp paste (mắm ruốc) and annatto oil, often with crab cakes (chả cua). Locals simply call it bún bò.",
           "how_to_eat_en": "Add herbs, banana blossom, lime and chili to taste; ask to skip blood cubes if you prefer. Traditionally eaten for breakfast in Hue.",
@@ -2663,7 +2663,7 @@
             "spicy",
             "street_food"
           ],
-          "verified": false,
+          "verified": true,
           "title_en": "Com Hen (Hue baby-clam rice)",
           "short_desc_en": "Hue classic historically linked to Cồn Hến islet: cool rice topped with tiny freshwater clams, pork cracklings, crispy pork skin, peanuts, herbs and mắm ruốc paste; hot clam broth (nước hến) comes on the side.",
           "how_to_eat_en": "Mix the rice and toppings, then sip the hot nước hến separately or pour it over the bowl. Add chili gradually.",
@@ -2704,7 +2704,7 @@
             "shrimp",
             "snack"
           ],
-          "verified": false,
+          "verified": true,
           "title_en": "Banh Beo Hue (steamed rice cakes in cups)",
           "short_desc_en": "Delicate steamed rice cakes served in tiny ceramic saucers (bánh bèo chén), topped with dried shrimp (tôm chấy), pork cracklings, fried shallots and scallion oil, brought in sets with light sweet fish sauce.",
           "how_to_eat_en": "Spoon a little chili fish sauce into each saucer and scoop out the cake with a small spoon; normally ordered in trays of 6–10.",
@@ -2745,7 +2745,7 @@
             "shrimp",
             "snack"
           ],
-          "verified": false,
+          "verified": true,
           "title_en": "Banh Bot Loc Hue (clear tapioca dumplings)",
           "short_desc_en": "Chewy, translucent tapioca dumplings filled with a small shrimp and pork belly. Hue's classic version is steamed in banana leaf (bánh lọc gói), alongside a bare boiled style (trần), served with chili fish sauce.",
           "how_to_eat_en": "Unwrap the banana leaf (if wrapped) and dip into chili fish sauce; the shrimp inside often still has its shell on.",
@@ -2784,7 +2784,7 @@
             "seafood",
             "pork"
           ],
-          "verified": false,
+          "verified": true,
           "title_en": "Banh Khoai (Hue crispy rice pancake)",
           "short_desc_en": "A small, thick, crispy rice-flour pancake stuffed with shrimp, pork, bean sprouts and often egg. Unlike southern bánh xèo, it is eaten without rice paper, with herbs, local fig (vả) and thick liver-peanut nước lèo.",
           "how_to_eat_en": "Break off pieces with chopsticks, pair with herbs and fig, and dip into the warm nước lèo. Best eaten hot while crisp.",
@@ -2823,7 +2823,7 @@
             "street_food",
             "snack"
           ],
-          "verified": false,
+          "verified": true,
           "title_en": "Nem Lui Hue (lemongrass grilled pork skewers)",
           "short_desc_en": "Seasoned ground pork moulded around a lemongrass stalk (or bamboo skewer) and charcoal-grilled. Served with rice paper, fresh herbs, green banana and Hue's thick peanut-sesame dipping sauce (nước lèo).",
           "how_to_eat_en": "Place a skewer on rice paper with herbs and green banana, slide out the stalk, roll tightly and dip into nước lèo.",
@@ -2861,7 +2861,7 @@
             "snack",
             "tapioca"
           ],
-          "verified": false,
+          "verified": true,
           "title_en": "Banh Ep Hue (pressed tapioca pancake)",
           "short_desc_en": "Hue street snack linked to Thuan An coast: tapioca dough with egg and pork, pâté or shrimp pressed thin on a hot cast-iron mold. Comes soft (ướt) or crisp-dry (khô), served with herbs and pickles.",
           "how_to_eat_en": "Roll the soft style with herbs and pickled papaya, or crunch the dry one as is; dip into spicy fish sauce.",
