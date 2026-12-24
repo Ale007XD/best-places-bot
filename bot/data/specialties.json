@@ -2586,6 +2586,299 @@
           "locality_type": "regional"
         }
       ]
+    },
+    "hue": {
+      "name_ru": "Хюэ",
+      "name_en": "Hue",
+      "country_code": "VN",
+      "center": {
+        "lat": 16.4637,
+        "lon": 107.5909
+      },
+      "radius_km": 15.0,
+      "tz_offset": 7,
+      "specialties": [
+        {
+          "id": "bun_bo_hue",
+          "title_ru": "Бун бо Хюэ (пряный суп с говядиной)",
+          "title_local": "Bún bò Huế",
+          "title_ascii": "Bun bo Hue",
+          "short_desc": "Пряный суп из Хюэ: рисовая лапша, говядина и свиная рулька в бульоне с лемонграссом, процеженной пастой mắm ruốc и маслом аннато; часто добавляют крабовые котлетки chả cua. В городе его зовут просто bún bò.",
+          "how_to_eat": "Добавьте зелень, банановый цветок, лайм и чили по вкусу; если не едите кровяные кубики, попросите не класть. В Хюэ это классический завтрак.",
+          "search_tokens": [
+            "bun bo hue",
+            "bún bò huế",
+            "bun bo",
+            "bún bò",
+            "bun bo gio heo",
+            "hue beef noodle soup",
+            "бун бо хюэ"
+          ],
+          "cuisine_tags": [
+            "vietnamese",
+            "noodle_soup",
+            "beef",
+            "pork",
+            "spicy",
+            "breakfast"
+          ],
+          "verified": false,
+          "title_en": "Bun Bo Hue (spicy beef & pork noodle soup)",
+          "short_desc_en": "Hue's iconic spicy soup: rice noodles, beef and pork hock in a broth of lemongrass, strained fermented shrimp paste (mắm ruốc) and annatto oil, often with crab cakes (chả cua). Locals simply call it bún bò.",
+          "how_to_eat_en": "Add herbs, banana blossom, lime and chili to taste; ask to skip blood cubes if you prefer. Traditionally eaten for breakfast in Hue.",
+          "sources": [
+            "https://vnexpress.net/nguon-goc-cua-bun-bo-hue-hon-cot-co-do-4910854.html",
+            "https://thanhnien.vn/chuyen-an-o-hue-tu-co-bun-lang-van-cu-den-to-bun-bo-hue-tru-danh-185260928194739522.htm",
+            "https://baochinhphu.vn/tri-thuc-dan-gian-ve-bun-bo-hue-duoc-cong-nhan-di-san-van-hoa-phi-vat-the-quoc-gia-102250705162116955.htm",
+            "https://www.vietnamcoracle.com/hue-food-guide/",
+            "https://en.wikipedia.org/wiki/B%C3%BAn_b%C3%B2_Hu%E1%BA%BF"
+          ],
+          "venue_tokens": [
+            "bún bò",
+            "bún bò huế",
+            "bún bò giò heo"
+          ],
+          "locality_type": "city_origin"
+        },
+        {
+          "id": "com_hen_hue",
+          "title_ru": "Ком хен (рис с мелкими моллюсками)",
+          "title_local": "Cơm hến",
+          "title_ascii": "Com hen",
+          "short_desc": "Хюэская классика (исторически с островка Cồn Hến): остывший рис с мелкими пресноводными моллюсками, шкварками, хрустящей свиной кожей, арахисом, травами и пастой mắm ruốc; горячий бульон nước hến подают отдельно.",
+          "how_to_eat": "Перемешайте рис с добавками; горячий nước hến пейте отдельно или влейте в миску. Остроту регулируйте чили понемногу.",
+          "search_tokens": [
+            "com hen",
+            "cơm hến",
+            "com hen hue",
+            "cơm hến huế",
+            "bun hen",
+            "hue clam rice",
+            "ком хен"
+          ],
+          "cuisine_tags": [
+            "vietnamese",
+            "rice",
+            "seafood",
+            "spicy",
+            "street_food"
+          ],
+          "verified": false,
+          "title_en": "Com Hen (Hue baby-clam rice)",
+          "short_desc_en": "Hue classic historically linked to Cồn Hến islet: cool rice topped with tiny freshwater clams, pork cracklings, crispy pork skin, peanuts, herbs and mắm ruốc paste; hot clam broth (nước hến) comes on the side.",
+          "how_to_eat_en": "Mix the rice and toppings, then sip the hot nước hến separately or pour it over the bowl. Add chili gradually.",
+          "sources": [
+            "https://vnexpress.net/hon-hue-tu-phan-com-nguoi-4054735.html",
+            "https://thanhnien.vn/com-hen-banh-ep-tu-mon-an-thoi-kho-thanh-dac-san-am-thuc-hue-185260922132318399.htm",
+            "https://www.vietnamplus.vn/com-hen-xu-hue-an-mot-lan-la-nho-mai-huong-vi-thanh-mat-va-cay-cay-post912257.vnp",
+            "https://www.vietnamcoracle.com/hue-food-guide/",
+            "https://vi.wikipedia.org/wiki/C%C6%A1m_h%E1%BA%BFn"
+          ],
+          "venue_tokens": [
+            "cơm hến",
+            "bún hến"
+          ],
+          "locality_type": "city_origin"
+        },
+        {
+          "id": "banh_beo_hue",
+          "title_ru": "Бань бео Хюэ (паровые лепёшки в чашках)",
+          "title_local": "Bánh bèo Huế",
+          "title_ascii": "Banh beo Hue",
+          "short_desc": "Нежные паровые рисовые лепёшки в маленьких керамических чашечках (bánh bèo chén). Сверху — сушёная креветка tôm chấy, шкварки, жареный лук и масло зелёного лука; подают набором с лёгким сладковатым рыбным соусом.",
+          "how_to_eat": "Полейте каждую чашечку рыбным соусом с чили по вкусу и зачерпните лепёшку маленькой ложкой; обычно заказывают поднос на 6–10 штук.",
+          "search_tokens": [
+            "banh beo",
+            "bánh bèo",
+            "banh beo hue",
+            "bánh bèo huế",
+            "banh beo chen",
+            "bánh bèo chén",
+            "hue steamed rice cakes",
+            "бань бео хюэ"
+          ],
+          "cuisine_tags": [
+            "vietnamese",
+            "steamed",
+            "rice",
+            "shrimp",
+            "snack"
+          ],
+          "verified": false,
+          "title_en": "Banh Beo Hue (steamed rice cakes in cups)",
+          "short_desc_en": "Delicate steamed rice cakes served in tiny ceramic saucers (bánh bèo chén), topped with dried shrimp (tôm chấy), pork cracklings, fried shallots and scallion oil, brought in sets with light sweet fish sauce.",
+          "how_to_eat_en": "Spoon a little chili fish sauce into each saucer and scoop out the cake with a small spoon; normally ordered in trays of 6–10.",
+          "sources": [
+            "https://thanhnien.vn/thuong-nho-banh-beo-mien-trung-1851396282.htm",
+            "https://vietnamnet.vn/5-mon-banh-noi-tieng-xu-hue-2041817.html",
+            "https://www.vietnamcoracle.com/hue-food-guide/",
+            "https://vi.wikipedia.org/wiki/B%C3%A1nh_b%C3%A8o"
+          ],
+          "venue_tokens": [
+            "bánh bèo",
+            "bánh bèo chén",
+            "bèo nậm lọc"
+          ],
+          "locality_type": "city_specialty"
+        },
+        {
+          "id": "banh_bot_loc_hue",
+          "title_ru": "Бань бот лок Хюэ (пельмени из тапиоки)",
+          "title_local": "Bánh bột lọc Huế",
+          "title_ascii": "Banh bot loc Hue",
+          "short_desc": "Прозрачные упругие пельмени из тапиоки с маленькой креветкой и свининой. Хюэская классика — на пару в банановом листе (bánh lọc gói), бывает и вариант без листа (trần). Подают с рыбным соусом и чили.",
+          "how_to_eat": "Разверните банановый лист (если есть), полейте или обмакните пельмень в рыбный соус; креветка внутри часто в панцире.",
+          "search_tokens": [
+            "banh bot loc",
+            "bánh bột lọc",
+            "banh bot loc hue",
+            "bánh bột lọc huế",
+            "banh loc goi",
+            "banh loc tran",
+            "tapioca dumplings hue",
+            "бань бот лок хюэ"
+          ],
+          "cuisine_tags": [
+            "vietnamese",
+            "steamed",
+            "dumpling",
+            "shrimp",
+            "snack"
+          ],
+          "verified": false,
+          "title_en": "Banh Bot Loc Hue (clear tapioca dumplings)",
+          "short_desc_en": "Chewy, translucent tapioca dumplings filled with a small shrimp and pork belly. Hue's classic version is steamed in banana leaf (bánh lọc gói), alongside a bare boiled style (trần), served with chili fish sauce.",
+          "how_to_eat_en": "Unwrap the banana leaf (if wrapped) and dip into chili fish sauce; the shrimp inside often still has its shell on.",
+          "sources": [
+            "https://en.wikipedia.org/wiki/B%C3%A1nh_b%E1%BB%99t_l%E1%BB%8Dc",
+            "https://vnexpress.net/khac-biet-banh-bot-loc-ba-mien-4246986.html",
+            "https://vietnamnet.vn/en/explore-hue-s-food-scene-with-just-6-and-enjoy-up-to-seven-local-dishes-2574239.html",
+            "https://www.vietnamcoracle.com/hue-food-guide/"
+          ],
+          "venue_tokens": [
+            "bánh bột lọc",
+            "bánh lọc",
+            "bèo nậm lọc"
+          ],
+          "locality_type": "city_specialty"
+        },
+        {
+          "id": "banh_khoai_hue",
+          "title_ru": "Бань кхоай (хрустящий блинчик Хюэ)",
+          "title_local": "Bánh khoái",
+          "title_ascii": "Banh khoai",
+          "short_desc": "Небольшой толстый хрустящий блин с креветкой, свининой, ростками и часто яйцом. От южного bánh xèo отличается подачей: без рисовой бумаги, с зеленью, инжиром vả и густым соусом nước lèo (печень, арахис, кунжут).",
+          "how_to_eat": "Отламывайте кусочки палочками, берите с зеленью и инжиром и макайте в тёплый nước lèo. Ешьте горячим, пока держится хруст.",
+          "search_tokens": [
+            "banh khoai",
+            "bánh khoái",
+            "banh khoai hue",
+            "bánh khoái huế",
+            "hue crispy pancake",
+            "бань кхоай"
+          ],
+          "cuisine_tags": [
+            "vietnamese",
+            "pancake",
+            "crispy",
+            "seafood",
+            "pork"
+          ],
+          "verified": false,
+          "title_en": "Banh Khoai (Hue crispy rice pancake)",
+          "short_desc_en": "A small, thick, crispy rice-flour pancake stuffed with shrimp, pork, bean sprouts and often egg. Unlike southern bánh xèo, it is eaten without rice paper, with herbs, local fig (vả) and thick liver-peanut nước lèo.",
+          "how_to_eat_en": "Break off pieces with chopsticks, pair with herbs and fig, and dip into the warm nước lèo. Best eaten hot while crisp.",
+          "sources": [
+            "https://vnexpress.net/ly-giai-ten-goi-banh-khoai-cua-nguoi-hue-4239691.html",
+            "https://thanhnien.vn/ve-hue-nho-ghe-banh-khoai-thuong-tu-185458636.htm",
+            "https://tuoitre.vn/nld/phong-su-ky-su/banh-khoai-cua-nguoi-cam-95495.htm",
+            "https://www.vietnamcoracle.com/hue-food-guide/"
+          ],
+          "venue_tokens": [
+            "bánh khoái",
+            "tài phú",
+            "lạc thiện"
+          ],
+          "locality_type": "city_specialty"
+        },
+        {
+          "id": "nem_lui_hue",
+          "title_ru": "Нем луй Хюэ (свиные шашлычки на лемонграссе)",
+          "title_local": "Nem lụi Huế",
+          "title_ascii": "Nem lui Hue",
+          "short_desc": "Приправленный свиной фарш, сформированный вокруг стебля лемонграсса (иногда бамбуковой шпажки) и запечённый на углях. Подают с рисовой бумагой, зеленью, зелёным бананом и густым местным соусом nước lèo.",
+          "how_to_eat": "Положите шашлычок на рисовую бумагу с зеленью и бананом, стяните шпажку, сверните ролл и макайте в nước lèo.",
+          "search_tokens": [
+            "nem lui",
+            "nem lụi",
+            "nem lui hue",
+            "nem lụi huế",
+            "lemongrass pork skewers",
+            "нем луй хюэ"
+          ],
+          "cuisine_tags": [
+            "vietnamese",
+            "grill",
+            "pork",
+            "street_food",
+            "snack"
+          ],
+          "verified": false,
+          "title_en": "Nem Lui Hue (lemongrass grilled pork skewers)",
+          "short_desc_en": "Seasoned ground pork moulded around a lemongrass stalk (or bamboo skewer) and charcoal-grilled. Served with rice paper, fresh herbs, green banana and Hue's thick peanut-sesame dipping sauce (nước lèo).",
+          "how_to_eat_en": "Place a skewer on rice paper with herbs and green banana, slide out the stalk, roll tightly and dip into nước lèo.",
+          "sources": [
+            "https://vnexpress.net/doi-mon-voi-nem-lui-2393177.html",
+            "https://thanhnien.vn/nem-lui-xu-hue-185416686.htm",
+            "https://vietnamnet.vn/6-mon-nem-ngon-nuc-tieng-3-mien-viet-nam-272526.html",
+            "https://www.vietnamcoracle.com/hue-food-guide/"
+          ],
+          "venue_tokens": [
+            "nem lụi",
+            "nem lụi huế"
+          ],
+          "locality_type": "city_specialty"
+        },
+        {
+          "id": "banh_ep_hue",
+          "title_ru": "Бань эп Хюэ (прессованный блинчик из тапиоки)",
+          "title_local": "Bánh ép Huế",
+          "title_ascii": "Banh ep Hue",
+          "short_desc": "Уличная закуска Хюэ (родом с побережья Тхуанан): тонкую лепёшку из тапиокового теста с яйцом и мясом, паштетом или креветкой прессуют на раскалённой чугунной форме. Бывает мягкой (ướt) и хрустящей сухой (khô).",
+          "how_to_eat": "Мягкий вариант сверните с зеленью и маринованной папайей, сухой ешьте хрустящим; макайте в острый рыбный соус.",
+          "search_tokens": [
+            "banh ep",
+            "bánh ép",
+            "banh ep hue",
+            "bánh ép huế",
+            "banh ep thuan an",
+            "pressed tapioca cake hue",
+            "бань эп хюэ"
+          ],
+          "cuisine_tags": [
+            "vietnamese",
+            "street_food",
+            "snack",
+            "tapioca"
+          ],
+          "verified": false,
+          "title_en": "Banh Ep Hue (pressed tapioca pancake)",
+          "short_desc_en": "Hue street snack linked to Thuan An coast: tapioca dough with egg and pork, pâté or shrimp pressed thin on a hot cast-iron mold. Comes soft (ướt) or crisp-dry (khô), served with herbs and pickles.",
+          "how_to_eat_en": "Roll the soft style with herbs and pickled papaya, or crunch the dry one as is; dip into spicy fish sauce.",
+          "sources": [
+            "https://vnexpress.net/banh-ep-gia-di-tu-mon-vat-den-dac-san-hue-suot-40-nam-4956746.html",
+            "https://thanhnien.vn/com-hen-banh-ep-tu-mon-an-thoi-kho-thanh-dac-san-am-thuc-hue-185260922132318399.htm",
+            "https://vietnamnet.vn/4-mon-banh-dac-san-ten-la-gia-sieu-re-khach-an-chuc-chiec-chua-chan-o-hue-2500056.html",
+            "https://www.vietnamcoracle.com/hue-food-guide/"
+          ],
+          "venue_tokens": [
+            "bánh ép",
+            "bánh ép huế",
+            "gia di"
+          ],
+          "locality_type": "city_specialty"
+        }
+      ]
     }
   }
 }

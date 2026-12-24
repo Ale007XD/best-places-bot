@@ -5522,6 +5522,62 @@
    "verification": {
     "decision": "confirmed"
    }
+  },
+  "hue/bun_bo_hue": {
+   "status": "audited",
+   "note": "Сводный независимый аудит 3 отчётов (2026-12-24): city_origin — происхождение в Хюэ и статус национального нематериального наследия (QĐ 2203/QĐ-BVHTTDL от 27.06.2025, baochinhphu.vn); ключевые маркеры — лемонграсс и процеженная mắm ruốc, в самом Хюэ зовут просто bún bò. 5 проверенных независимых доменов (VnExpress, Thanh Niên, Báo Chính phủ, Vietnam Coracle, Wikipedia).",
+   "locality_type": "city_origin",
+   "verification": {
+    "decision": "confirmed"
+   }
+  },
+  "hue/com_hen_hue": {
+   "status": "audited",
+   "note": "Сводный независимый аудит 3 отчётов (2026-12-24): city_origin — исторически связано с островком Cồn Hến на реке Хыонг (без утверждения, что моллюсков добывают в реке сегодня, по поправке Vietnam Coracle); отдельный горячий бульон nước hến. 5 проверенных независимых доменов (VnExpress, Thanh Niên, VietnamPlus, Vietnam Coracle, Wikipedia).",
+   "locality_type": "city_origin",
+   "verification": {
+    "decision": "confirmed"
+   }
+  },
+  "hue/banh_beo_hue": {
+   "status": "audited",
+   "note": "Сводный независимый аудит 3 отчётов (2026-12-24): city_specialty — отдельная карточка (чистый токен bánh bèo); хюэская подача в мини-чашечках bánh bèo chén с сушёной креветкой tôm chấy и шкварками. 4 проверенных независимых домена (Thanh Niên, VietNamNet, Vietnam Coracle, Wikipedia).",
+   "locality_type": "city_specialty",
+   "verification": {
+    "decision": "confirmed"
+   }
+  },
+  "hue/banh_bot_loc_hue": {
+   "status": "audited",
+   "note": "Сводный независимый аудит 3 отчётов (2026-12-24): city_specialty — хюэские прозрачные пельмени из тапиоки в двух форматах (bánh lọc gói в банановом листе на пару и trần без листа), с чётким отличием от фантьетских bánh quai vạc. 4 проверенных независимых домена (Wikipedia, VnExpress, VietNamNet, Vietnam Coracle).",
+   "locality_type": "city_specialty",
+   "verification": {
+    "decision": "confirmed"
+   }
+  },
+  "hue/banh_khoai_hue": {
+   "status": "audited",
+   "note": "Сводный независимый аудит 3 отчётов (2026-12-24): city_specialty — хрустящий рисовый блин Хюэ, меньше и толще южного bánh xèo, едят палочками без рисовой бумаги с инжиром vả и густым соусом nước lèo (печень, арахис, кунжут, tương). 4 проверенных независимых домена (VnExpress, Thanh Niên, Tuổi Trẻ, Vietnam Coracle).",
+   "locality_type": "city_specialty",
+   "verification": {
+    "decision": "confirmed"
+   }
+  },
+  "hue/nem_lui_hue": {
+   "status": "audited",
+   "note": "Сводный независимый аудит 3 отчётов (2026-12-24): city_specialty — свиные шашлычки на стеблях лемонграсса (иногда бамбуке), заворачиваются в рисовую бумагу с зеленью и подаются с хюэским nước lèo. 4 проверенных независимых домена (VnExpress, Thanh Niên, VietNamNet, Vietnam Coracle).",
+   "locality_type": "city_specialty",
+   "verification": {
+    "decision": "confirmed"
+   }
+  },
+  "hue/banh_ep_hue": {
+   "status": "audited",
+   "note": "Сводный независимый аудит 3 отчётов (2026-12-24): city_specialty — прессованная на чугунной форме уличная лепёшка из тапиоки с яйцом и начинкой (Тхуанан / Хюэ), версии ướt и khô. 4 проверенных независимых домена (VnExpress, Thanh Niên, VietNamNet, Vietnam Coracle).",
+   "locality_type": "city_specialty",
+   "verification": {
+    "decision": "confirmed"
+   }
   }
  }
 }

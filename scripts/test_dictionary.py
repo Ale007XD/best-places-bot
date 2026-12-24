@@ -18,7 +18,7 @@ from scripts.merge_specialties import evidence, merge
 
 ROOT = Path(__file__).resolve().parent.parent
 EVIDENCE = ROOT / "docs" / "specialties-evidence" / "v1_2a.json"
-IMAGE_DICT_LIMIT = 150_000  # байт: словарь едет в образ Docker, доказательства (сотни КБ) — нет
+IMAGE_DICT_LIMIT = 250_000  # байт: словарь едет в образ Docker (~160 КБ на 14 городов), доказательства — нет
 # Пары «токен блюда A попадает в название блюда B того же города» — осознанные, не ошибка словаря.
 KNOWN_OVERLAP = {("nha_trang", "bun_ca_nha_trang", "bun_ca_sua_nha_trang")}
 
