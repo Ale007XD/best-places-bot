@@ -62,16 +62,22 @@ def load_source_rules(path: Path | None = None) -> tuple[int, frozenset[str]]:
 
 
 def _domain(url: str) -> str:
-    return urlparse(url).netloc.lower().removeprefix("www.")
+    return (urlparse(url).hostname or "").lower().removeprefix("www.")
 
 
-def _site_key(url: str) -> str:
-    """Ключ независимого сайта (разные языки Wikipedia/Wikivoyage считаются одним сайтом)."""
+def _canonical_roots(path: Path | None = None) -> tuple[str, ...]:
+    roots = _load_rules_doc(path).get("canonical_roots")
+    if roots:
+        return tuple(str(r).strip().lower().removeprefix("www.") for r in roots if r)
+    return ("wikipedia.org", "wikivoyage.org")
+
+
+def _site_key(url: str, roots: tuple[str, ...] | None = None) -> str:
+    """Ключ независимого сайта (поддомены из canonical_roots считаются одним сайтом)."""
     dom = _domain(url)
-    if dom.endswith(".wikipedia.org") or dom == "wikipedia.org":
-        return "wikipedia.org"
-    if dom.endswith(".wikivoyage.org") or dom == "wikivoyage.org":
-        return "wikivoyage.org"
+    for root in roots if roots is not None else _canonical_roots():
+        if dom == root or dom.endswith("." + root):
+            return root
     return dom
 
 

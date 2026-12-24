@@ -170,6 +170,26 @@ def main() -> None:
         if d["verified"]
     ), "verified=true допускается только при наличии доказательств и sources"
 
+    # 7. Строгая проверка источников для verified=true: >= min_sources независимых канонических
+    # доменов (e.vnexpress.net == vnexpress.net, vi.wikipedia.org == wikipedia.org) и 0 из стоп-листа
+    from scripts.ai import dictionary as ai_dict
+
+    min_src, blocked = ai_dict.load_source_rules()
+    roots = ai_dict._canonical_roots()
+    assert ai_dict._site_key("https://e.vnexpress.net/a", roots) == ai_dict._site_key("https://vnexpress.net/b", roots)
+    assert ai_dict._site_key("https://vi.wikipedia.org/a", roots) == ai_dict._site_key("https://en.wikipedia.org/b", roots)
+    assert ai_dict.is_blocked_domain("https://www.bazantravel.com/tour", blocked)
+
+    for cid, d in dishes:
+        if not d["verified"]:
+            continue
+        srcs = d.get("sources") or []
+        assert len(srcs) == len(set(srcs)), f"{cid}/{d['id']}: дубликаты URL в sources"
+        bad = [u for u in srcs if ai_dict.is_blocked_domain(u, blocked)]
+        assert not bad, f"{cid}/{d['id']}: источники из стоп-листа source_rules.json: {bad}"
+        sites = {ai_dict._site_key(u, roots) for u in srcs if ai_dict._domain(u)}
+        assert len(sites) >= min_src, f"{cid}/{d['id']}: нужно >= {min_src} независимых доменов, есть {sorted(sites)}"
+
     print("dictionary ok")
 
 

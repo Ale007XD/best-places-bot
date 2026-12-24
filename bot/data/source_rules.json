@@ -1,5 +1,13 @@
 {
   "min_sources": 3,
+  "canonical_roots": [
+    "wikipedia.org",
+    "wikivoyage.org",
+    "vnexpress.net",
+    "vnanet.vn",
+    "baophapluat.vn",
+    "baotintuc.vn"
+  ],
   "blocked_domains": [
     "bazantravel.com",
     "vietnambooking.com",
