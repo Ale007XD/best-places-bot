@@ -5578,6 +5578,62 @@
    "verification": {
     "decision": "confirmed"
    }
+  },
+  "koh_samui/wai_khua_samui": {
+   "status": "audited",
+   "note": "Сводный независимый аудит 4 отчётов (2026-12-24): city_specialty — самуйское блюдо из мелкого местного осьминога «вай» (ปลาหมึกสาย, не кальмар и не каракатица), томлённого в свежем кокосовом молоке с капи, лемонграссом, тамариндом и пальмовым сахаром. 5 проверенных независимых доменов (MICHELIN Guide, Krua.co, Dailynews, Thansettakij, TCI).",
+   "locality_type": "city_specialty",
+   "verification": {
+    "decision": "confirmed"
+   }
+  },
+  "koh_samui/kalamae_koh_samui": {
+   "status": "audited",
+   "note": "Сводный независимый аудит 4 отчётов (2026-12-24): city_specialty — фирменный OTOP-сувенир Самуи (GI не подтверждён), тягучие конфеты из клейкого риса, свежего кокосового молока и пальмового сахара; торговые хабы у Хин Та–Хин Яй и Натона. 5 проверенных независимых доменов (Khaosod/Sentangsedtee, MGR Online, Thairath, MOTS, TCI).",
+   "locality_type": "city_specialty",
+   "verification": {
+    "decision": "confirmed"
+   }
+  },
+  "koh_samui/moo_kho_samui": {
+   "status": "audited",
+   "note": "Сводный независимый аудит 4 отчётов (2026-12-24): regional (осторожная классификация: Michelin относит к общеюжным, хотя TCI ставит в топ-3 местных блюд Самуи, а Krua/Thansettakij описывают самуйскую технику с солью без соевого соуса). 5 проверенных независимых доменов (Krua.co, Thansettakij, TAT, MICHELIN Guide, TCI).",
+   "locality_type": "regional",
+   "verification": {
+    "decision": "confirmed"
+   }
+  },
+  "koh_samui/hoi_nang_rom_surat_samui": {
+   "status": "audited",
+   "note": "Сводный независимый аудит 4 отчётов (2026-12-24): regional — переформулировано из общетайского салата ยำหอยนางรม в GI-устрицы Сураттхани (зарегистрированы 28.06.2006, бухта Бан Дон), широко подаются на Самуи (Michelin Bib Gourmand Baan Suan Lung Khai). 5 проверенных независимых доменов (MOC Surat Thani, AgrinewsThai, PRD Surat Thani, MICHELIN Guide, TAT).",
+   "locality_type": "regional",
+   "verification": {
+    "decision": "confirmed"
+   }
+  },
+  "koh_samui/gaeng_som_tai_samui": {
+   "status": "audited",
+   "note": "Сводный независимый аудит 4 отчётов (2026-12-24): regional — южнотайский кислый жёлтый карри с куркумой без кокосового молока; на Самуи особенно популярен вариант с морским окунем и молодыми побегами кокосовой пальмы (ยอดมะพร้าว). 5 проверенных независимых доменов (Krua.co, Dailynews, MICHELIN Guide, Wikipedia, TasteAtlas).",
+   "locality_type": "regional",
+   "verification": {
+    "decision": "confirmed"
+   }
+  },
+  "koh_samui/khua_kling_samui": {
+   "status": "audited",
+   "note": "Сводный независимый аудит 4 отчётов (2026-12-24): regional — сухой очень острый южнотайский карри-фарш без кокосового молока, повсеместно представлен на Самуи. 5 проверенных независимых доменов (Wikipedia TH, TasteAtlas, Mahidol University INMU, Dailynews, The Standard).",
+   "locality_type": "regional",
+   "verification": {
+    "decision": "confirmed"
+   }
+  },
+  "koh_samui/khao_yam_samui": {
+   "status": "audited",
+   "note": "Сводный независимый аудит 4 отчётов (2026-12-24): regional — южнотайский рисовый салат с малайскими корнями, травами, помело, жареным кокосом и соусом нам буду; подаётся в южных ресторанах Самуи (Michelin). 4 проверенных независимых домена (ICH Thailand, Wikipedia TH, MICHELIN Guide, Hot Thai Kitchen).",
+   "locality_type": "regional",
+   "verification": {
+    "decision": "confirmed"
+   }
   }
  }
 }

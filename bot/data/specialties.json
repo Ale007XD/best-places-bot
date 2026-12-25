@@ -2879,6 +2879,311 @@
           "locality_type": "city_specialty"
         }
       ]
+    },
+    "koh_samui": {
+      "name_ru": "Ко Самуи",
+      "name_en": "Koh Samui",
+      "country_code": "TH",
+      "center": {
+        "lat": 9.512,
+        "lon": 100.0136
+      },
+      "radius_km": 20.0,
+      "tz_offset": 7,
+      "specialties": [
+        {
+          "id": "wai_khua_samui",
+          "title_ru": "Вай кхуа (осьминог в кокосовом молоке)",
+          "title_local": "วายคั่ว",
+          "title_ascii": "wai khua",
+          "short_desc": "Визитка Самуи: мелкий местный осьминог «вай» томится в свежем кокосовом молоке с креветочной пастой капи, лемонграссом, шалотом, листьями каффир-лайма, тамариндом и пальмовым сахаром.",
+          "how_to_eat": "Едят с горячим рисом или клейким рисом, поливая его сливочно-солоноватым соусом. Блюдо мягкое, не огненное; бывает не в каждом кафе — уточняйте заранее.",
+          "search_tokens": [
+            "wai khua",
+            "wai kua",
+            "khua wai",
+            "วายคั่ว",
+            "วายคั่วกะทิ",
+            "вай кхуа",
+            "samui octopus coconut"
+          ],
+          "cuisine_tags": [
+            "thai",
+            "southern_thai",
+            "seafood",
+            "coconut",
+            "curry"
+          ],
+          "verified": false,
+          "title_en": "Wai Khua (Samui octopus in coconut milk)",
+          "short_desc_en": "Samui's signature dish: small local 'wai' octopus simmered in fresh coconut milk with shrimp paste, lemongrass, shallots, kaffir lime leaves, tamarind and palm sugar.",
+          "how_to_eat_en": "Eat with steamed or sticky rice, spooning the creamy-savory sauce over it. Mild rather than fiery; not every cafe serves it, so ask first.",
+          "sources": [
+            "https://guide.michelin.com/th/en/article/dining-in/what-is-wai-khua-a-samui-dish-recipe",
+            "https://krua.co/food_story/local-food-koh-samui",
+            "https://www.dailynews.co.th/articles/6328373/",
+            "https://www.thansettakij.com/blogs/columnist/520752",
+            "https://so03.tci-thaijo.org/index.php/journal-peace/article/view/258237"
+          ],
+          "venue_tokens": [
+            "วายคั่ว",
+            "วายคั่วกะทิ",
+            "wai khua",
+            "คั่ววาย"
+          ],
+          "locality_type": "city_specialty"
+        },
+        {
+          "id": "kalamae_koh_samui",
+          "title_ru": "Каламэ Самуи (кокосовая карамель)",
+          "title_local": "กะละแมเกาะสมุย",
+          "title_ascii": "kalamae koh samui",
+          "short_desc": "Тягучие тёмные конфеты из клейкого риса (цельного зерна или муки), свежего кокосового молока и пальмового сахара, которые часами уваривают на огне. Главный OTOP-сувенир Самуи.",
+          "how_to_eat": "Откусывайте маленькими кусочками к несладкому чаю или берите в подарок. Свежие партии ищите у скал Хин Та – Хин Яй и у пирса Натон.",
+          "search_tokens": [
+            "kalamae",
+            "kalamae koh samui",
+            "kalamare",
+            "กะละแม",
+            "กาละแม",
+            "กะละแมเกาะสมุย",
+            "каламэ самуи"
+          ],
+          "cuisine_tags": [
+            "thai",
+            "southern_thai",
+            "dessert",
+            "coconut",
+            "souvenir"
+          ],
+          "verified": false,
+          "title_en": "Kalamae Koh Samui (coconut toffee)",
+          "short_desc_en": "Chewy dark caramel sweets made from glutinous rice (whole grain or flour), fresh coconut milk and palm sugar slow-stirred for hours. Koh Samui's flagship OTOP souvenir.",
+          "how_to_eat_en": "Enjoy small chewy pieces with unsweetened tea or pack as a gift. Look for fresh batches near Hin Ta – Hin Yai rocks and Na Thon pier.",
+          "sources": [
+            "https://www.khaosod.co.th/sentangsedtee/featured/article_205140",
+            "https://mgronline.com/south/detail/9670000032989",
+            "https://www.thairath.co.th/news/politic/1501580",
+            "https://www.mots.go.th/download/BannerLink/CruiseRouteToCommuityTourist.pdf",
+            "https://so03.tci-thaijo.org/index.php/journal-peace/article/view/258237"
+          ],
+          "venue_tokens": [
+            "กะละแม",
+            "กาละแม",
+            "กะละแมเกาะสมุย",
+            "ยาหนม",
+            "kalamae"
+          ],
+          "locality_type": "city_specialty"
+        },
+        {
+          "id": "moo_kho_samui",
+          "title_ru": "Му кхо (жареная свиная грудинка по-южному)",
+          "title_local": "หมูโค",
+          "title_ascii": "moo kho",
+          "short_desc": "Свиная грудинка, которую сначала уваривают до вытапливания собственного жира, а затем обжаривают до румяной корочки. Южное блюдо с сильной самуйской традицией; приправляют солью или соевым соусом.",
+          "how_to_eat": "Подают с горячим рисом и острым соусом нам прик: он уравновешивает насыщенность и жирность свинины.",
+          "search_tokens": [
+            "moo kho",
+            "moo ko",
+            "mu kho",
+            "หมูโค",
+            "หมูโคะ",
+            "му кхо",
+            "samui crispy pork"
+          ],
+          "cuisine_tags": [
+            "thai",
+            "southern_thai",
+            "pork",
+            "regional"
+          ],
+          "verified": false,
+          "title_en": "Moo Kho (Southern crispy braised pork belly)",
+          "short_desc_en": "Pork belly slow-cooked until its fat renders, then fried golden-crisp. A southern Thai staple with a strong Koh Samui tradition, seasoned with salt or soy sauce.",
+          "how_to_eat_en": "Eat with hot steamed rice and a spicy nam prik chili relish to cut through the richness of the pork.",
+          "sources": [
+            "https://krua.co/food_story/local-food-koh-samui",
+            "https://www.thansettakij.com/blogs/columnist/520752",
+            "https://api.tat.or.th/upload/multimedia/ebrochure/file/live/ROI-LICIOUS-1515728998.pdf",
+            "https://guide.michelin.com/th/th/article/dining-out/7-must-try-dishes-in-surat-thani-and-koh-samui",
+            "https://so03.tci-thaijo.org/index.php/journal-peace/article/view/258237"
+          ],
+          "venue_tokens": [
+            "หมูโค",
+            "หมูโคะ",
+            "moo kho",
+            "moo ko"
+          ],
+          "locality_type": "regional"
+        },
+        {
+          "id": "hoi_nang_rom_surat_samui",
+          "title_ru": "Устрицы Сураттхани (GI)",
+          "title_local": "หอยนางรมสุราษฎร์ธานี",
+          "title_ascii": "hoi nang rom surat thani",
+          "short_desc": "Крупные устрицы провинции Сураттхани (GI с 2006 года, бухта Бан Дон), которые широко подают на Самуи. Плотное кремово-белое сладковатое мясо; классика — сырыми с лаймом, нам прик пао, шалотом и кратином.",
+          "how_to_eat": "Сбрызните свежую устрицу лаймом, добавьте каплю нам прик пао, жареный шалот и побег кратина, затем проглотите целиком.",
+          "search_tokens": [
+            "hoi nang rom",
+            "hoi nang rom surat thani",
+            "yum hoi nang rom",
+            "หอยนางรม",
+            "หอยนางรมสุราษฎร์ธานี",
+            "устрицы сураттхани",
+            "surat thani oysters"
+          ],
+          "cuisine_tags": [
+            "thai",
+            "southern_thai",
+            "seafood",
+            "raw"
+          ],
+          "verified": false,
+          "title_en": "Surat Thani Oysters (GI)",
+          "short_desc_en": "Plump GI-registered oysters from Surat Thani's Ban Don Bay (since 2006), widely served on Koh Samui. Firm, sweet, clean meat, classically raw with lime, nam prik pao, fried shallots and krathin shoots.",
+          "how_to_eat_en": "Squeeze lime over the raw oyster, top with a dab of nam prik pao, fried shallots and young krathin shoots, and slurp whole.",
+          "sources": [
+            "https://suratthani.moc.go.th/th/content/category/detail/id/161/iid/30936",
+            "https://www.agrinewsthai.com/did-you-know/163013",
+            "https://suratthani.prd.go.th/th/content/category/detail/id/287/iid/412530",
+            "https://guide.michelin.com/th/en/article/dining-out/12-cheap-eats-surat-thani-koh-samui",
+            "https://thai.tourismthailand.org/About-Thailand/Destination/Surat-Thani"
+          ],
+          "venue_tokens": [
+            "หอยนางรม",
+            "หอยนางรมสุราษฎร์",
+            "ยำหอยนางรม",
+            "hoi nang rom"
+          ],
+          "locality_type": "regional"
+        },
+        {
+          "id": "gaeng_som_tai_samui",
+          "title_ru": "Кэнг сом тай (южный кислый жёлтый карри)",
+          "title_local": "แกงส้มใต้",
+          "title_ascii": "gaeng som tai",
+          "short_desc": "Остро-кислый рыбный суп-карри южного Таиланда: жёлтый от свежей куркумы, без кокосового молока и обычно без сахара. На Самуи особенно популярна версия с морским окунем и молодыми побегами кокосовой пальмы.",
+          "how_to_eat": "Поливайте кислым бульоном горячий рис понемногу, закусывая рыбой и побегами. Для самуйского варианта ищите ยอดมะพร้าว (йот мапрао).",
+          "search_tokens": [
+            "gaeng som",
+            "gaeng som tai",
+            "kaeng som",
+            "gaeng lueang",
+            "แกงส้มใต้",
+            "แกงเหลือง",
+            "แกงส้มยอดมะพร้าว",
+            "кэнг сом"
+          ],
+          "cuisine_tags": [
+            "thai",
+            "southern_thai",
+            "curry",
+            "seafood",
+            "spicy"
+          ],
+          "verified": false,
+          "title_en": "Gaeng Som Tai (Southern sour yellow curry)",
+          "short_desc_en": "Fiery, tangy southern Thai fish curry colored yellow with fresh turmeric, with no coconut milk and usually no sugar. On Samui it is often cooked with sea bass and crisp young coconut shoots.",
+          "how_to_eat_en": "Spoon a little sour broth over hot rice at a time with the fish and shoots. For the Samui-style twist, ask for yot maphrao (coconut shoots).",
+          "sources": [
+            "https://krua.co/food_story/local-food-koh-samui",
+            "https://www.dailynews.co.th/articles/6328373/",
+            "https://guide.michelin.com/th/en/article/dining-out/7-must-try-dishes-in-surat-thani-and-koh-samui",
+            "https://en.wikipedia.org/wiki/Kaeng_som",
+            "https://www.tasteatlas.com/kaeng-som"
+          ],
+          "venue_tokens": [
+            "แกงส้ม",
+            "แกงเหลือง",
+            "แกงส้มใต้",
+            "ยอดมะพร้าว",
+            "gaeng som"
+          ],
+          "locality_type": "regional"
+        },
+        {
+          "id": "khua_kling_samui",
+          "title_ru": "Кхуа клинг (сухой острый южный фарш)",
+          "title_local": "คั่วกลิ้ง",
+          "title_ascii": "khua kling",
+          "short_desc": "Сухой южнотайский карри: рубленое мясо (свинина, курица, говядина) или рыба обжаривается всухую с острой пастой, куркумой, лемонграссом и листьями каффир-лайма до рассыпчатости, без кокосового молока.",
+          "how_to_eat": "Берите понемногу с горячим рисом и обязательно со свежими хрустящими овощами — без них блюдо слишком острое.",
+          "search_tokens": [
+            "khua kling",
+            "kua kling",
+            "kua gling",
+            "คั่วกลิ้ง",
+            "คั่วกลิ้งหมู",
+            "кхуа клинг",
+            "southern dry curry"
+          ],
+          "cuisine_tags": [
+            "thai",
+            "southern_thai",
+            "curry",
+            "spicy"
+          ],
+          "verified": false,
+          "title_en": "Khua Kling (Southern dry-fried curry mince)",
+          "short_desc_en": "Dry southern Thai curry: minced meat (pork, chicken or beef) or fish stir-fried dry with fiery curry paste, turmeric, lemongrass and kaffir lime leaves until crumbly, with no coconut milk.",
+          "how_to_eat_en": "Take small spoonfuls with hot rice and plenty of fresh raw vegetables to tame the intense southern heat.",
+          "sources": [
+            "https://th.wikipedia.org/wiki/%E0%B8%84%E0%B8%B1%E0%B9%88%E0%B8%A7%E0%B8%81%E0%B8%A5%E0%B8%B4%E0%B9%89%E0%B8%87",
+            "https://www.tasteatlas.com/khua-kling",
+            "https://inmu.mahidol.ac.th/gallery/inmucooking/South_food/%E0%B8%84%E0%B8%B1%E0%B9%88%E0%B8%A7%E0%B8%81%E0%B8%A5%E0%B8%B4%E0%B9%89%E0%B8%87%E0%B8%AB%E0%B8%A1%E0%B8%B9.html",
+            "https://www.dailynews.co.th/articles/6328373/",
+            "https://thestandard.co/long-dtai/"
+          ],
+          "venue_tokens": [
+            "คั่วกลิ้ง",
+            "khua kling",
+            "kua kling"
+          ],
+          "locality_type": "regional"
+        },
+        {
+          "id": "khao_yam_samui",
+          "title_ru": "Кхао ям (южный рисовый салат)",
+          "title_local": "ข้าวยำ",
+          "title_ascii": "khao yam",
+          "short_desc": "Южнотайский рисовый салат с малайскими корнями: рис (иногда подкрашен цветком анчан) с нарезкой свежих трав, помело, жареным кокосом, сушёными креветками и солоновато-сладким ферментированным соусом нам буду.",
+          "how_to_eat": "Полейте рис соусом нам буду понемногу, добавьте лайм и чили по вкусу и тщательно перемешайте. Обычно едят на завтрак или обед.",
+          "search_tokens": [
+            "khao yam",
+            "khao yum",
+            "kao yam",
+            "ข้าวยำ",
+            "ข้าวยำน้ำบูดู",
+            "кхао ям",
+            "nam budu"
+          ],
+          "cuisine_tags": [
+            "thai",
+            "southern_thai",
+            "rice",
+            "salad"
+          ],
+          "verified": false,
+          "title_en": "Khao Yam (Southern Thai herb rice salad)",
+          "short_desc_en": "Southern Thai rice salad with Malay roots: rice (sometimes dyed blue with butterfly-pea flower) tossed with fresh herbs, pomelo, toasted coconut, dried shrimp and savory-sweet fermented nam budu sauce.",
+          "how_to_eat_en": "Add nam budu sauce a little at a time, squeeze lime and chili to taste, and toss everything well. Traditionally eaten for breakfast or lunch.",
+          "sources": [
+            "https://ich-thailand.org/heritage/detail/6291e5b8978f238e61f78381",
+            "https://th.wikipedia.org/wiki/%E0%B8%82%E0%B9%89%E0%B8%B2%E0%B8%A7%E0%B8%A2%E0%B8%B3",
+            "https://guide.michelin.com/th/en/article/features/anatomy-of-a-dish-1-khao-yam",
+            "https://hot-thai-kitchen.com/kao-yum/"
+          ],
+          "venue_tokens": [
+            "ข้าวยำ",
+            "ข้าวยำปักษ์ใต้",
+            "น้ำบูดู",
+            "khao yam",
+            "khao yum"
+          ],
+          "locality_type": "regional"
+        }
+      ]
     }
   }
 }
