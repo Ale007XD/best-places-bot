@@ -67,7 +67,7 @@ def _template_faq(cfg: Config, city: Any, lang: str) -> list[dict[str, str]]:
     Никаких выдуманных деталей — то, что проверяемо: бот бесплатный, даёт три ближайшие точки,
     языки ru/en/zh, команда /language существует (bot/handlers/user_handlers.py).
     """
-    from seo.config import ru_prepositional
+    from seo.config import ru_in_city
 
     def short(title: str) -> str:
         # «Као Лау (толстая лапша со свининой по-хойански)» → «Као Лау»: в ответе перечисляем
@@ -79,10 +79,10 @@ def _template_faq(cfg: Config, city: Any, lang: str) -> list[dict[str, str]]:
     top = [short(d["title_ru"] if lang == "ru" else d.get("title_en") or d["title_ru"]) for d in city.dishes[:3]]
     top_str = ", ".join(top[:-1]) + f' и {top[-1]}' if len(top) > 1 else (top[0] if top else "")
     if lang == "ru":
-        name_in = ru_prepositional(city.name_ru)
+        name_in = ru_in_city(city.name_ru)
         return [
             {
-                "q": f"Что попробовать в {name_in} в первую очередь?",
+                "q": f"Что попробовать {name_in} в первую очередь?",
                 "a": (
                     f"Начните с {top_str} — фирменных блюд города из нашего вычитанного словаря. "
                     "Полный список с описаниями и подсказками — ниже на этой странице."

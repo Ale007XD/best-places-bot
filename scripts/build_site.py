@@ -266,8 +266,24 @@ class Site:
                         f'<img src="{esc(img["url"])}" alt="{esc(alt)}" loading="lazy" decoding="async">'
                         f"<figcaption>{cap}</figcaption></figure>"
                     )
+                dish_heading = specialties.dish_title(d, lang)
+                aka_seen: list[str] = []
+                low_head = dish_heading.casefold()
+                for tok in (d.get("title_ascii"), *(d.get("search_tokens") or ())):
+                    tok_s = str(tok or "").strip()
+                    if not tok_s or tok_s.casefold() in low_head or any(tok_s.casefold() == s.casefold() for s in aka_seen):
+                        continue
+                    aka_seen.append(tok_s)
+                    if len(aka_seen) >= 4:
+                        break
+                aka_label = "Пишут также" if ru else "Also written"
+                aka_html = (
+                    f'<p class="dish-aka"><strong>{aka_label}:</strong> {esc(", ".join(aka_seen))}</p>'
+                    if aka_seen
+                    else ""
+                )
                 blocks.append(
-                    f'<div class="dish"><h3>{esc(specialties.dish_title(d, lang))}</h3>{photo}<p>{esc(desc)}</p>'
+                    f'<div class="dish"><h3>{esc(dish_heading)}</h3>{aka_html}{photo}<p>{esc(desc)}</p>'
                     f'<p class="tip"><strong>{esc(g["how_to_eat"])}:</strong> {esc(tip)}</p><ul class="sources">{srcs}</ul></div>'
                 )
             cta = f'<a class="btn" href="{esc(self.bot_url(f"site_guide_{lang}"))}"><span>{esc(g["open_bot"])}</span>{arrow_svg}</a>'

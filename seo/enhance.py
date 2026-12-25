@@ -34,7 +34,7 @@ from pathlib import Path
 from typing import Any
 
 from seo import engines, generated, render
-from seo.config import BASE_LANGS, GENERATED_DIR, SITE_DIR, Config, ru_prepositional
+from seo.config import BASE_LANGS, GENERATED_DIR, SITE_DIR, Config, ru_in_city
 from seo.config import load as load_config
 
 logger = logging.getLogger(__name__)
@@ -157,13 +157,44 @@ def _patch_built_pages(cfg: Config, site: Path) -> int:
 
 
 def _dish_texts(d: dict[str, Any], lang: str, gen: dict[str, Any] | None) -> tuple[str, str, str]:
-    """(title, desc, tip) блюда на языке; zh — из кэша генерации, ru/en — поля словаря."""
+    """(title, desc, tip) блюда на языке; заголовок включает локальное название (title_local)."""
+    local = str(d.get("title_local") or "").strip()
+
+    def _with_local(alt: str) -> str:
+        alt_s = alt.strip()
+        if not local:
+            return alt_s
+        if not alt_s or alt_s.casefold() == local.casefold() or local.casefold() in alt_s.casefold():
+            return alt_s or local
+        return f"{local} — {alt_s}"
+
     if lang == "zh" and gen and gen.get("dishes_zh", {}).get(d["id"]):
         z = gen["dishes_zh"][d["id"]]
-        return z["title"], z["desc"], z["tip"]
+        return _with_local(z["title"]), z["desc"], z["tip"]
     if lang == "ru":
-        return d["title_ru"], d["short_desc"], d["how_to_eat"]
-    return d.get("title_en") or d["title_ru"], d.get("short_desc_en") or d["short_desc"], d.get("how_to_eat_en") or d["how_to_eat"]
+        return _with_local(d["title_ru"]), d["short_desc"], d["how_to_eat"]
+    return (
+        _with_local(d.get("title_en") or d["title_ru"]),
+        d.get("short_desc_en") or d["short_desc"],
+        d.get("how_to_eat_en") or d["how_to_eat"],
+    )
+
+
+def _dish_aka(d: dict[str, Any], title: str, lang: str) -> str:
+    """Строка альтернативных написаний блюда из title_ascii и search_tokens (для поиска по латинице)."""
+    low_title = title.casefold()
+    seen: list[str] = []
+    for tok in (d.get("title_ascii"), *(d.get("search_tokens") or ())):
+        s = str(tok or "").strip()
+        if not s or s.casefold() in low_title or any(s.casefold() == x.casefold() for x in seen):
+            continue
+        seen.append(s)
+        if len(seen) >= 4:
+            break
+    if not seen:
+        return ""
+    label = {"ru": "Пишут также", "en": "Also written", "zh": "常见拼写"}.get(lang, "Also written")
+    return f'<p class="dish-aka"><strong>{render.esc(label)}:</strong> {render.esc(", ".join(seen))}</p>'
 
 
 def guide_page(cfg: Config, lang: str, city: Any, gen: dict[str, Any], page_langs: tuple[str, ...] | None = None) -> str:
@@ -177,7 +208,7 @@ def guide_page(cfg: Config, lang: str, city: Any, gen: dict[str, Any], page_lang
     path = f"{lang}/guide/{city.id}.html"
     index_path = f"{lang}/guide/index.html"
     h1 = {
-        "ru": f"Что попробовать в {ru_prepositional(name)}",
+        "ru": f"Что попробовать {ru_in_city(name)}",
         "en": f"What to try in {name}",
         "zh": f"{city.name_zh}美食指南",
     }[lang]
@@ -188,6 +219,7 @@ def guide_page(cfg: Config, lang: str, city: Any, gen: dict[str, Any], page_lang
     for d in city.dishes:
         title, desc, tip = _dish_texts(d, lang, gen)
         titles.append(title)
+        aka_html = _dish_aka(d, title, lang)
         srcs = "".join(
             f'<li><a href="{render.esc(u)}" rel="nofollow noopener">{render.esc(u)}</a></li>'
             for u in d.get("sources", [])
@@ -207,7 +239,7 @@ def guide_page(cfg: Config, lang: str, city: Any, gen: dict[str, Any], page_lang
                 f"<figcaption>{cap}</figcaption></figure>"
             )
         blocks.append(
-            f'<div class="dish" id="{anchor}"><h2>{render.esc(title)}</h2>{photo}<p>{render.esc(desc)}</p>'
+            f'<div class="dish" id="{anchor}"><h2>{render.esc(title)}</h2>{aka_html}{photo}<p>{render.esc(desc)}</p>'
             f'<p class="tip"><strong>{render.esc(g["how_to_eat"])}:</strong> {render.esc(tip)}</p>'
             f'<ul class="sources">{srcs}</ul></div>'
         )

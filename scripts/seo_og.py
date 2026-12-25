@@ -30,7 +30,7 @@ def draw(out_path: str = "site/static/og.png") -> Path:
     f_tag = ImageFont.truetype(FONT_BOLD, 44)
     f_sub = ImageFont.truetype(FONT_BOLD, 30)
     brand = "NearbyNinja"
-    tag = "Hungry? Three places nearby — in seconds"
+    tag = "Local dishes & three places nearby"
     sub = "RU · EN · 中文 · @NearbyNinjaBot"
     for text, font, y, fill in (
         (brand, f_brand, 342, "#ffffff"),

@@ -33,20 +33,20 @@ from typing import Any
 import httpx
 
 from seo import engines
-from seo.config import Config, ru_prepositional
+from seo.config import Config, ru_in_city
 from seo.config import load as load_config
 
 logger = logging.getLogger(__name__)
 
-# Интенты: (шаблон ru, en, zh, вес спроса 0-40); для ru город — сразу в предложном падеже
+# Интенты: (шаблон ru, en, zh, вес спроса 0-40); для ru {city} уже включает предлог («в Ханое», «на Пхукете»)
 _INTENTS = [
-    ("что попробовать в {city}", "what to try in {city}", "{city}必吃", 40),
-    ("где поесть в {city}", "where to eat in {city}", "{city}美食", 36),
-    ("лучшая еда в {city}", "best food in {city}", "{city}最好吃的", 34),
-    ("уличная еда в {city}", "street food in {city}", "{city}街头小吃", 28),
-    ("кафе в {city}", "cafes in {city}", "{city}咖啡馆", 24),
-    ("рестораны в {city}", "restaurants in {city}", "{city}餐厅推荐", 22),
-    ("национальная кухня в {city}", "local food in {city}", "{city}当地菜", 18),
+    ("что попробовать {city}", "what to try in {city}", "{city}必吃", 40),
+    ("где поесть {city}", "where to eat in {city}", "{city}美食", 36),
+    ("лучшая еда {city}", "best food in {city}", "{city}最好吃的", 34),
+    ("уличная еда {city}", "street food in {city}", "{city}街头小吃", 28),
+    ("кафе {city}", "cafes in {city}", "{city}咖啡馆", 24),
+    ("рестораны {city}", "restaurants in {city}", "{city}餐厅推荐", 22),
+    ("национальная кухня {city}", "local food in {city}", "{city}当地菜", 18),
 ]
 # Бот-ключи для лендинга (не города): (ru, en, zh, вес)
 _BOT_KEYS = [
@@ -129,7 +129,7 @@ def base_matrix(cfg: Config) -> list[Keyword]:
             name = city.name(lang)
             for ru_t, en_t, zh_t, demand in _INTENTS:
                 tpl = {"ru": ru_t, "en": en_t, "zh": zh_t}[lang]
-                phrase = tpl.format(city=ru_prepositional(name) if lang == "ru" else name)
+                phrase = tpl.format(city=ru_in_city(name) if lang == "ru" else name)
                 score = (
                     demand
                     + size
@@ -214,8 +214,8 @@ def _seed_for_suggest(cfg: Config, lang: str) -> list[tuple[str, dict[str, Any]]
     seeds: list[tuple[str, dict[str, Any]]] = []
     for city in cfg.cities:
         name = city.name(lang)
-        name_p = ru_prepositional(name) if lang == "ru" else name
-        for tpl in ("что попробовать в {}", "где поесть в {}", "лучшая еда в {}") if lang == "ru" else (
+        name_p = ru_in_city(name) if lang == "ru" else name
+        for tpl in ("что попробовать {}", "где поесть {}", "лучшая еда {}") if lang == "ru" else (
             "what to try in {}", "where to eat in {}", "best food in {}"
         ) if lang == "en" else ("{}必吃", "{}美食", "{}小吃"):
             seed_city = name_p
