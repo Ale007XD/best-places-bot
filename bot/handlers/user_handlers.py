@@ -639,7 +639,9 @@ async def change_params(
 
 
 @router.callback_query(F.data == "try_here")
-async def try_here(callback: CallbackQuery, state: FSMContext, lang_code: str):
+async def try_here(
+    callback: CallbackQuery, state: FSMContext, bot: Bot, lang_code: str, redis_conn
+):
     """Бесплатная карточка «Что попробовать здесь» по городу точки поиска (без внешних запросов)."""
     msg = _message_of(callback)
     data = await state.get_data()
@@ -652,6 +654,13 @@ async def try_here(callback: CallbackQuery, state: FSMContext, lang_code: str):
         return
     text, city, dishes = card
     await callback.answer()
+    layout = await cards.get_layout(redis_conn)
+    if layout in ("rich", "smart") and any((d.get("image") or {}).get("url") for d in dishes):
+        try:
+            await cards.send_rich(bot, msg.chat.id, cards.render_try_here_rich(lang_code, city, dishes))
+            return
+        except TelegramAPIError as e:
+            logger.warning("try_here rich failed, falling back to text: %s", e)
     await msg.answer(
         text,
         parse_mode="HTML",
@@ -916,6 +925,12 @@ async def _run_search(
             if tier == "free" and not dish
             else None
         )
+        dish_photo = None
+        if dish and (dish.get("image") or {}).get("url"):
+            dimg = dish["image"]
+            credit_txt = f"{dimg.get('author') or 'Wikimedia Commons'} · {dimg.get('license') or 'CC'}"
+            dish_photo = {"url": dimg["url"], "credit": credit_txt}
+            rich_footer.append(f"📷 {html.escape(credit_txt, quote=False)}")
         view = rv.build_view(
             lang=lang_code,
             tier=tier,
@@ -927,6 +942,7 @@ async def _run_search(
             radius=result.radius_used or radius,
             label=label,
             dish=dish_label,
+            dish_photo=dish_photo,
             notes=_rich_notes(lang_code, result, min_rating, tier, upsell, dish_label),
             cta=_rich_cta(lang_code, tier, upsell, dish is not None, quota_status),
             dishes=dishes_data,

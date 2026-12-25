@@ -565,10 +565,13 @@ def _footer_html(view: dict[str, Any]) -> str:
     return f"<footer>{'<br>'.join(lines)}</footer>" if lines else ""
 
 
-def render_free_rich_card(view: dict[str, Any]) -> str:
-    """Базовая выдача: шапка → специалитеты → (спонсор) → 3 места → партнёр → CPA → CTA → подвал."""
+def render_free_rich_card(view: dict[str, Any], with_photos: bool = True) -> str:
+    """Базовая выдача: шапка → (фото блюда) → специалитеты → (спонсор) → 3 места → партнёр → CPA → CTA → подвал."""
+    dp = (view.get("dish_photo") or {}).get("url") if with_photos else None
+    photo_html = f'<img src="{_xa(dp)}"/>' if dp else ""
     return (
         _head(view)
+        + photo_html
         + _dishes_html(view)
         + _sponsored_html(view)
         + _places_html(view)
@@ -904,16 +907,53 @@ async def edit_rich(bot: Bot, chat_id: int, message_id: int, html_code: str) -> 
             raise
 
 
+def render_try_here_rich(
+    lang: str, city: dict[str, Any], dishes: list[dict[str, Any]], with_photos: bool = True
+) -> str:
+    """Rich-карточка «Что попробовать здесь»: слайдшоу фото блюд + описания + кнопки поиска."""
+    ru = lang == "ru"
+    city_name = clean(city["name_ru"] if ru else city["name_en"])
+    header = get_string("rich_try_here", lang=lang)
+    out = f"<h3>🍜 {_x(header)}: {_x(city_name)}</h3>"
+    photos = [
+        (d.get("image") or {}).get("url")
+        for d in dishes
+        if (d.get("image") or {}).get("url")
+    ] if with_photos else []
+    if len(photos) == 1:
+        out += f'<img src="{_xa(photos[0])}"/>'
+    elif photos:
+        out += "<tg-slideshow>" + "".join(f'<img src="{_xa(u)}"/>' for u in photos[:8]) + "</tg-slideshow>"
+    unverified_tag = get_string("rich_unverified", lang=lang)
+    btns: list[str] = []
+    for d in dishes:
+        title = specialties.dish_title(d, lang)
+        desc = clean(d["short_desc"] if ru else d.get("short_desc_en") or d["short_desc"])
+        tip = clean(d["how_to_eat"] if ru else d.get("how_to_eat_en") or d["how_to_eat"])
+        badge = "" if d.get("verified") else f" · <i>⏳ {_x(unverified_tag)}</i>"
+        out += f"<p><b>{_x(title)}</b>{badge}<br>{_x(desc)}<br><i>💡 {_x(tip)}</i></p>"
+        cb = f"{specialties.DISH_PREFIX}{city['id']}:{d['id']}"
+        if len(cb.encode()) <= 64:
+            btns.append(_btn(f"🔎 {truncate(clean(d['title_local']), 24)}", data=cb))
+    for i in range(0, len(btns), 2):
+        out += _row(btns[i : i + 2])
+    if photos:
+        out += "<footer>📷 Wikimedia Commons (CC BY / CC BY-SA / PD)</footer>"
+    return out
+
+
 def render_view(view: dict[str, Any], with_photos: bool = True) -> str:
     if view["tier"] == "paid":
         return render_paid_rich_card(view, with_photos)
-    return render_free_rich_card(view)
+    return render_free_rich_card(view, with_photos)
 
 
 async def send_results_rich(bot: Bot, chat_id: int, view: dict[str, Any]) -> Message | None:
     """Rich-выдача с каскадом фолбэков: Rich (с фото) → Rich без фото → HTML-текст + сетка."""
     attempts = [render_view(view, True)]
-    if view["tier"] == "paid" and any(vp.get("photo") for vp in view["places"]):
+    has_paid_photos = view["tier"] == "paid" and any(vp.get("photo") for vp in view["places"])
+    has_dish_photo = bool((view.get("dish_photo") or {}).get("url"))
+    if has_paid_photos or has_dish_photo:
         attempts.append(render_view(view, False))  # битое фото не должно ронять выдачу
     for code in attempts:
         try:

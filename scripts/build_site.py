@@ -252,8 +252,22 @@ class Site:
                 srcs = "".join(
                     f'<li><a href="{esc(u)}" rel="nofollow noopener">{esc(u)}</a></li>' for u in d.get("sources", [])
                 )
+                img = d.get("image") or {}
+                photo = ""
+                if img.get("url"):
+                    alt = specialties.dish_title(d, lang)
+                    credit = f"{img.get('author') or 'Wikimedia Commons'} · {img.get('license') or 'CC'}"
+                    if img.get("source_url"):
+                        cap = f'<a href="{esc(img["source_url"])}" rel="nofollow noopener">{esc(credit)}</a>'
+                    else:
+                        cap = esc(credit)
+                    photo = (
+                        f'<figure class="dish-photo">'
+                        f'<img src="{esc(img["url"])}" alt="{esc(alt)}" loading="lazy" decoding="async">'
+                        f"<figcaption>{cap}</figcaption></figure>"
+                    )
                 blocks.append(
-                    f'<div class="dish"><h3>{esc(specialties.dish_title(d, lang))}</h3><p>{esc(desc)}</p>'
+                    f'<div class="dish"><h3>{esc(specialties.dish_title(d, lang))}</h3>{photo}<p>{esc(desc)}</p>'
                     f'<p class="tip"><strong>{esc(g["how_to_eat"])}:</strong> {esc(tip)}</p><ul class="sources">{srcs}</ul></div>'
                 )
             cta = f'<a class="btn" href="{esc(self.bot_url(f"site_guide_{lang}"))}"><span>{esc(g["open_bot"])}</span>{arrow_svg}</a>'

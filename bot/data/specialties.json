@@ -75,7 +75,13 @@
           "venue_tokens": [
             "nem nuong"
           ],
-          "locality_type": "city_specialty"
+          "locality_type": "city_specialty",
+          "image": {
+            "url": "https://upload.wikimedia.org/wikipedia/commons/7/77/M%E1%BA%B9t_nem_n%C6%B0%E1%BB%9Bng_Nha_Trang.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+            "author": "Letruongan1122",
+            "license": "CC BY-SA 4.0",
+            "source_url": "https://commons.wikimedia.org/wiki/File:M%E1%BA%B9t_nem_n%C6%B0%E1%BB%9Bng_Nha_Trang.jpg"
+          }
         },
         {
           "id": "banh_can_nha_trang",
@@ -106,7 +112,13 @@
           "venue_tokens": [
             "banh can"
           ],
-          "locality_type": "regional"
+          "locality_type": "regional",
+          "image": {
+            "url": "https://upload.wikimedia.org/wikipedia/commons/a/a3/B%C3%A1nh_c%C4%83n_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+            "author": "Memberofc1",
+            "license": "CC BY-SA 3.0",
+            "source_url": "https://commons.wikimedia.org/wiki/File:B%C3%A1nh_c%C4%83n_1.jpg"
+          }
         },
         {
           "id": "banh_xeo_muc_nha_trang",
@@ -139,7 +151,13 @@
           "venue_tokens": [
             "banh xeo"
           ],
-          "locality_type": "city_specialty"
+          "locality_type": "city_specialty",
+          "image": {
+            "url": "https://upload.wikimedia.org/wikipedia/commons/5/59/Banh_Xeo_with_fish_sauce_and_vegetables.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+            "author": "HungryHuy",
+            "license": "CC BY 2.0",
+            "source_url": "https://commons.wikimedia.org/wiki/File:Banh_Xeo_with_fish_sauce_and_vegetables.jpg"
+          }
         },
         {
           "id": "goi_ca_mai_nha_trang",
@@ -251,7 +269,13 @@
           "venue_tokens": [
             "bun cha"
           ],
-          "locality_type": "city_origin"
+          "locality_type": "city_origin",
+          "image": {
+            "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4d/B%C3%BAn_ch%E1%BA%A3_Vietnamese_food.jpg/960px-B%C3%BAn_ch%E1%BA%A3_Vietnamese_food.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+            "author": "stuart_spivack",
+            "license": "CC BY 2.0",
+            "source_url": "https://commons.wikimedia.org/wiki/File:B%C3%BAn_ch%E1%BA%A3_Vietnamese_food.jpg"
+          }
         },
         {
           "id": "pho_bo_hanoi",
@@ -284,7 +308,13 @@
           "venue_tokens": [
             "pho"
           ],
-          "locality_type": "regional"
+          "locality_type": "regional",
+          "image": {
+            "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/52/Bowl_of_Meatball_pho.jpg/960px-Bowl_of_Meatball_pho.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+            "author": "SerraKnightz",
+            "license": "CC BY 4.0",
+            "source_url": "https://commons.wikimedia.org/wiki/File:Bowl_of_Meatball_pho.jpg"
+          }
         },
         {
           "id": "cha_ca_la_vong_hanoi",
@@ -316,7 +346,13 @@
             "cha ca",
             "la vong"
           ],
-          "locality_type": "city_origin"
+          "locality_type": "city_origin",
+          "image": {
+            "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8a/Ch%E1%BA%A3_c%C3%A1_L%C3%A3_V%E1%BB%8Dng_H%C3%A0_N%E1%BB%99i.jpg/960px-Ch%E1%BA%A3_c%C3%A1_L%C3%A3_V%E1%BB%8Dng_H%C3%A0_N%E1%BB%99i.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+            "author": "Phương Huy (thảo luận)",
+            "license": "Public domain",
+            "source_url": "https://commons.wikimedia.org/wiki/File:Ch%E1%BA%A3_c%C3%A1_L%C3%A3_V%E1%BB%8Dng_H%C3%A0_N%E1%BB%99i.jpg"
+          }
         },
         {
           "id": "banh_cuon_hanoi",
@@ -350,7 +386,13 @@
           "venue_tokens": [
             "banh cuon"
           ],
-          "locality_type": "regional"
+          "locality_type": "regional",
+          "image": {
+            "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b2/B%C3%A1nh_cu%E1%BB%91n_Thanh_Tr%C3%AC.jpg/960px-B%C3%A1nh_cu%E1%BB%91n_Thanh_Tr%C3%AC.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+            "author": "Casablanca1911 at vi.wikipedia",
+            "license": "Public domain",
+            "source_url": "https://commons.wikimedia.org/wiki/File:B%C3%A1nh_cu%E1%BB%91n_Thanh_Tr%C3%AC.jpg"
+          }
         },
         {
           "id": "ca_phe_trung_hanoi",
@@ -385,7 +427,13 @@
             "ca phe trung",
             "cafe giang",
             "cafe dinh"
-          ]
+          ],
+          "image": {
+            "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/22/C%C3%A0_ph%C3%AA_tr%E1%BB%A9ng.jpg/960px-C%C3%A0_ph%C3%AA_tr%E1%BB%A9ng.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+            "author": "travel oriented",
+            "license": "CC BY-SA 2.0",
+            "source_url": "https://commons.wikimedia.org/wiki/File:C%C3%A0_ph%C3%AA_tr%E1%BB%A9ng.jpg"
+          }
         }
       ]
     },
@@ -434,7 +482,13 @@
           "venue_tokens": [
             "com tam"
           ],
-          "locality_type": "city_specialty"
+          "locality_type": "city_specialty",
+          "image": {
+            "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b0/C%C6%A1m_T%E1%BA%A5m%2C_Da_Nang%2C_Vietnam.jpg/960px-C%C6%A1m_T%E1%BA%A5m%2C_Da_Nang%2C_Vietnam.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+            "author": "Christopher Crouzet",
+            "license": "CC BY-SA 4.0",
+            "source_url": "https://commons.wikimedia.org/wiki/File:C%C6%A1m_T%E1%BA%A5m,_Da_Nang,_Vietnam.jpg"
+          }
         },
         {
           "id": "hu_tieu_nam_vang_hcmc",
@@ -468,7 +522,13 @@
             "hu tieu",
             "nam vang"
           ],
-          "locality_type": "local_favorite"
+          "locality_type": "local_favorite",
+          "image": {
+            "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2a/Hu_Tieu_Nam_Vang.jpg/960px-Hu_Tieu_Nam_Vang.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+            "author": "Dianne Flor Reyno",
+            "license": "CC BY 2.0",
+            "source_url": "https://commons.wikimedia.org/wiki/File:Hu_Tieu_Nam_Vang.jpg"
+          }
         },
         {
           "id": "banh_mi_saigon",
@@ -501,7 +561,13 @@
           "venue_tokens": [
             "banh mi"
           ],
-          "locality_type": "city_specialty"
+          "locality_type": "city_specialty",
+          "image": {
+            "url": "https://upload.wikimedia.org/wikipedia/commons/0/0c/B%C3%A1nh_m%C3%AC_th%E1%BB%8Bt_n%C6%B0%E1%BB%9Bng.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+            "author": "nsaum75¡שיחת!‎",
+            "license": "CC BY-SA 3.0",
+            "source_url": "https://commons.wikimedia.org/wiki/File:B%C3%A1nh_m%C3%AC_th%E1%BB%8Bt_n%C6%B0%E1%BB%9Bng.png"
+          }
         },
         {
           "id": "banh_trang_tron_hcmc",
@@ -532,7 +598,13 @@
           "venue_tokens": [
             "banh trang tron"
           ],
-          "locality_type": "local_favorite"
+          "locality_type": "local_favorite",
+          "image": {
+            "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a6/Mixed_rice_paper.jpg/960px-Mixed_rice_paper.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+            "author": "Khanh Ha, Tran",
+            "license": "CC BY-SA 4.0",
+            "source_url": "https://commons.wikimedia.org/wiki/File:Mixed_rice_paper.jpg"
+          }
         },
         {
           "id": "oc_saigon_hcmc",
@@ -611,7 +683,13 @@
             "mi quang",
             "my quang"
           ],
-          "locality_type": "city_specialty"
+          "locality_type": "city_specialty",
+          "image": {
+            "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/df/Mi_Quang_1A_Danang.jpg/960px-Mi_Quang_1A_Danang.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+            "author": "Jpatokal",
+            "license": "CC BY-SA 4.0",
+            "source_url": "https://commons.wikimedia.org/wiki/File:Mi_Quang_1A_Danang.jpg"
+          }
         },
         {
           "id": "banh_trang_cuon_thit_heo_da_nang",
@@ -643,7 +721,13 @@
             "banh trang cuon",
             "banh trang thit heo"
           ],
-          "locality_type": "city_specialty"
+          "locality_type": "city_specialty",
+          "image": {
+            "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4d/B%C3%A1nh_tr%C3%A1ng_cu%E1%BB%91n_th%E1%BB%8Bt_heo.jpg/960px-B%C3%A1nh_tr%C3%A1ng_cu%E1%BB%91n_th%E1%BB%8Bt_heo.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+            "author": "Lê Huỳnh Bộ",
+            "license": "CC BY-SA 4.0",
+            "source_url": "https://commons.wikimedia.org/wiki/File:B%C3%A1nh_tr%C3%A1ng_cu%E1%BB%91n_th%E1%BB%8Bt_heo.jpg"
+          }
         },
         {
           "id": "bun_cha_ca_da_nang",
@@ -677,7 +761,13 @@
           "venue_tokens": [
             "bun cha ca"
           ],
-          "locality_type": "city_specialty"
+          "locality_type": "city_specialty",
+          "image": {
+            "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b0/Bun_cha_ca_rau_can.jpg/960px-Bun_cha_ca_rau_can.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+            "author": "Nguyen Thi Quynh Tram",
+            "license": "CC BY 3.0",
+            "source_url": "https://commons.wikimedia.org/wiki/File:Bun_cha_ca_rau_can.jpg"
+          }
         },
         {
           "id": "banh_beo_nam_loc_da_nang",
@@ -716,7 +806,13 @@
             "banh loc",
             "banh bot loc"
           ],
-          "locality_type": "regional"
+          "locality_type": "regional",
+          "image": {
+            "url": "https://upload.wikimedia.org/wikipedia/commons/d/d3/B%C3%A1nh_b%C3%A8o.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+            "author": "Charles Haynes",
+            "license": "CC BY-SA 2.0",
+            "source_url": "https://commons.wikimedia.org/wiki/File:B%C3%A1nh_b%C3%A8o.jpg"
+          }
         },
         {
           "id": "bun_mam_nem_da_nang",
@@ -795,7 +891,13 @@
           "venue_tokens": [
             "com ga"
           ],
-          "locality_type": "local_favorite"
+          "locality_type": "local_favorite",
+          "image": {
+            "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/Com_ga_Viet_Nam_voi_ga_luoc_com_vang_va_nuoc_cham.jpg/960px-Com_ga_Viet_Nam_voi_ga_luoc_com_vang_va_nuoc_cham.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+            "author": "Taikhuong04",
+            "license": "CC BY-SA 4.0",
+            "source_url": "https://commons.wikimedia.org/wiki/File:Com_ga_Viet_Nam_voi_ga_luoc_com_vang_va_nuoc_cham.jpg"
+          }
         },
         {
           "id": "banh_canh_cha_ca_phan_rang",
@@ -858,7 +960,13 @@
           "venue_tokens": [
             "banh can"
           ],
-          "locality_type": "city_origin"
+          "locality_type": "city_origin",
+          "image": {
+            "url": "https://upload.wikimedia.org/wikipedia/commons/a/a3/B%C3%A1nh_c%C4%83n_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+            "author": "Memberofc1",
+            "license": "CC BY-SA 3.0",
+            "source_url": "https://commons.wikimedia.org/wiki/File:B%C3%A1nh_c%C4%83n_1.jpg"
+          }
         },
         {
           "id": "thit_cuu_phan_rang",
@@ -974,7 +1082,13 @@
             "boat noodles",
             "boat noodle"
           ],
-          "locality_type": "regional"
+          "locality_type": "regional",
+          "image": {
+            "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7c/Boat_noodles.jpg/960px-Boat_noodles.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+            "author": "Flickr user Alpha",
+            "license": "CC BY-SA 2.0",
+            "source_url": "https://commons.wikimedia.org/wiki/File:Boat_noodles.jpg"
+          }
         },
         {
           "id": "pad_kra_pao_bangkok",
@@ -1010,7 +1124,13 @@
             "krapao",
             "krapow"
           ],
-          "locality_type": "generic"
+          "locality_type": "generic",
+          "image": {
+            "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ae/Basil_fried_crispy_pork_with_rice_-_Chiang_Mai_-_2017-07-11_%28002%29.jpg/960px-Basil_fried_crispy_pork_with_rice_-_Chiang_Mai_-_2017-07-11_%28002%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+            "author": "Iudexvivorum",
+            "license": "CC0",
+            "source_url": "https://commons.wikimedia.org/wiki/File:Basil_fried_crispy_pork_with_rice_-_Chiang_Mai_-_2017-07-11_(002).jpg"
+          }
         },
         {
           "id": "tom_yum_kung_bangkok",
@@ -1046,7 +1166,13 @@
             "ต้มยำ",
             "tom yum"
           ],
-          "locality_type": "generic"
+          "locality_type": "generic",
+          "image": {
+            "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e8/Tom_yam_kung_maenam.jpg/960px-Tom_yam_kung_maenam.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+            "author": "Takeaway",
+            "license": "CC BY-SA 3.0",
+            "source_url": "https://commons.wikimedia.org/wiki/File:Tom_yam_kung_maenam.jpg"
+          }
         },
         {
           "id": "kai_jeow_poo_bangkok",
@@ -1115,7 +1241,13 @@
             "mango sticky rice",
             "khao niao mamuang"
           ],
-          "locality_type": "generic"
+          "locality_type": "generic",
+          "image": {
+            "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5d/Mango_sticy_rice_%283859549574%29.jpg/960px-Mango_sticy_rice_%283859549574%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+            "author": "Dennis Wong from Hong Kong, Hong Kong",
+            "license": "CC BY 2.0",
+            "source_url": "https://commons.wikimedia.org/wiki/File:Mango_sticy_rice_(3859549574).jpg"
+          }
         }
       ]
     },
@@ -1165,7 +1297,13 @@
             "khaosoi",
             "kao soi"
           ],
-          "locality_type": "city_specialty"
+          "locality_type": "city_specialty",
+          "image": {
+            "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cf/Khao_Soi_Northern_Thai_food_%E0%B8%82%E0%B9%89%E0%B8%B2%E0%B8%A7%E0%B8%8B%E0%B8%AD%E0%B8%A2_%E0%B8%9C%E0%B8%B1%E0%B8%81%E0%B8%94%E0%B8%AD%E0%B8%87.jpg/960px-Khao_Soi_Northern_Thai_food_%E0%B8%82%E0%B9%89%E0%B8%B2%E0%B8%A7%E0%B8%8B%E0%B8%AD%E0%B8%A2_%E0%B8%9C%E0%B8%B1%E0%B8%81%E0%B8%94%E0%B8%AD%E0%B8%87.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+            "author": "Chainwit.",
+            "license": "CC BY-SA 4.0",
+            "source_url": "https://commons.wikimedia.org/wiki/File:Khao_Soi_Northern_Thai_food_%E0%B8%82%E0%B9%89%E0%B8%B2%E0%B8%A7%E0%B8%8B%E0%B8%AD%E0%B8%A2_%E0%B8%9C%E0%B8%B1%E0%B8%81%E0%B8%94%E0%B8%AD%E0%B8%87.jpg"
+          }
         },
         {
           "id": "sai_ua_chiang_mai",
@@ -1202,7 +1340,13 @@
             "sai oua",
             "sai ua"
           ],
-          "locality_type": "regional"
+          "locality_type": "regional",
+          "image": {
+            "url": "https://upload.wikimedia.org/wikipedia/commons/c/cc/Lao_Sai_Oua.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+            "author": "Isan1985",
+            "license": "CC BY-SA 4.0",
+            "source_url": "https://commons.wikimedia.org/wiki/File:Lao_Sai_Oua.png"
+          }
         },
         {
           "id": "nam_prik_ong_num_chiang_mai",
@@ -1234,7 +1378,13 @@
             "น้ำพริกอ่อง",
             "nam prik ong"
           ],
-          "locality_type": "regional"
+          "locality_type": "regional",
+          "image": {
+            "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4f/Nam_phrik_ong_02.jpg/960px-Nam_phrik_ong_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+            "author": "Takeaway",
+            "license": "CC BY-SA 3.0",
+            "source_url": "https://commons.wikimedia.org/wiki/File:Nam_phrik_ong_02.jpg"
+          }
         },
         {
           "id": "gaeng_hang_lay_chiang_mai",
@@ -1270,7 +1420,13 @@
             "แกงฮังเล",
             "hang lay"
           ],
-          "locality_type": "regional"
+          "locality_type": "regional",
+          "image": {
+            "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fa/%E0%B9%81%E0%B8%81%E0%B8%87%E0%B8%AE%E0%B8%B1%E0%B8%87%E0%B9%80%E0%B8%A5_%E0%B8%97%E0%B8%B5%E0%B9%88_%E0%B8%AB%E0%B8%A5%E0%B8%B9%E0%B9%89%E0%B8%A5%E0%B8%B3.jpg/960px-%E0%B9%81%E0%B8%81%E0%B8%87%E0%B8%AE%E0%B8%B1%E0%B8%87%E0%B9%80%E0%B8%A5_%E0%B8%97%E0%B8%B5%E0%B9%88_%E0%B8%AB%E0%B8%A5%E0%B8%B9%E0%B9%89%E0%B8%A5%E0%B8%B3.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+            "author": "Chainwit.",
+            "license": "CC BY-SA 4.0",
+            "source_url": "https://commons.wikimedia.org/wiki/File:%E0%B9%81%E0%B8%81%E0%B8%87%E0%B8%AE%E0%B8%B1%E0%B8%87%E0%B9%80%E0%B8%A5_%E0%B8%97%E0%B8%B5%E0%B9%88_%E0%B8%AB%E0%B8%A5%E0%B8%B9%E0%B9%89%E0%B8%A5%E0%B8%B3.jpg"
+          }
         },
         {
           "id": "khao_kha_moo_chang_phueak_chiang_mai",
@@ -1305,7 +1461,13 @@
             "https://www.traveller.com.au/traveller/inspiration/nearly-a-decade-later-hungry-tourists-are-still-flocking-to-cowboy-hat-lady-20230824-p5dz6h.html",
             "https://www.explorepartsunknown.com/thailand/chiang-mai"
           ],
-          "locality_type": "local_favorite"
+          "locality_type": "local_favorite",
+          "image": {
+            "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/68/Khao_kha_mu_02.JPG/960px-Khao_kha_mu_02.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+            "author": "Takeaway",
+            "license": "CC BY-SA 3.0",
+            "source_url": "https://commons.wikimedia.org/wiki/File:Khao_kha_mu_02.JPG"
+          }
         },
         {
           "id": "nam_prik_num_chiang_mai",
@@ -1339,7 +1501,13 @@
             "น้ำพริกหนุ่ม",
             "nam prik num"
           ],
-          "locality_type": "regional"
+          "locality_type": "regional",
+          "image": {
+            "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9b/Nam_phrik_num.jpg/960px-Nam_phrik_num.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+            "author": "Takeaway",
+            "license": "CC BY-SA 3.0",
+            "source_url": "https://commons.wikimedia.org/wiki/File:Nam_phrik_num.jpg"
+          }
         },
         {
           "id": "khanom_jeen_nam_ngiao_chiang_mai",
@@ -1374,7 +1542,13 @@
             "น้ำเงี้ยว",
             "ขนมจีน"
           ],
-          "locality_type": "regional"
+          "locality_type": "regional",
+          "image": {
+            "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/03/Khanom_chin_nam_ngiao.jpg/960px-Khanom_chin_nam_ngiao.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+            "author": "Takeaway",
+            "license": "CC BY-SA 3.0",
+            "source_url": "https://commons.wikimedia.org/wiki/File:Khanom_chin_nam_ngiao.jpg"
+          }
         }
       ]
     },
@@ -1424,7 +1598,13 @@
             "hokkien mee",
             "mee sapam"
           ],
-          "locality_type": "city_specialty"
+          "locality_type": "city_specialty",
+          "image": {
+            "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/75/Newton_HokkienMee.JPG/960px-Newton_HokkienMee.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+            "author": "Jpatokal",
+            "license": "CC BY-SA 4.0",
+            "source_url": "https://commons.wikimedia.org/wiki/File:Newton_HokkienMee.JPG"
+          }
         },
         {
           "id": "moo_hong_phuket",
@@ -1492,7 +1672,13 @@
             "khanom jeen",
             "khanom chin"
           ],
-          "locality_type": "regional"
+          "locality_type": "regional",
+          "image": {
+            "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d9/Khanom_Chin_-_Thai_rice_noodles.JPG/960px-Khanom_Chin_-_Thai_rice_noodles.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+            "author": "User:Mattes",
+            "license": "Public domain",
+            "source_url": "https://commons.wikimedia.org/wiki/File:Khanom_Chin_-_Thai_rice_noodles.JPG"
+          }
         },
         {
           "id": "gaeng_som_pla_phuket",
@@ -1528,7 +1714,13 @@
             "gaeng som",
             "kaeng som"
           ],
-          "locality_type": "regional"
+          "locality_type": "regional",
+          "image": {
+            "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/79/Kaeng_som-marum63.JPG/960px-Kaeng_som-marum63.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+            "author": "Xufanc",
+            "license": "CC BY-SA 3.0",
+            "source_url": "https://commons.wikimedia.org/wiki/File:Kaeng_som-marum63.JPG"
+          }
         },
         {
           "id": "oh_aew_phuket",
@@ -1563,7 +1755,13 @@
             "oh aew",
             "o aew"
           ],
-          "locality_type": "city_specialty"
+          "locality_type": "city_specialty",
+          "image": {
+            "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/17/Oh_Aew.jpg/960px-Oh_Aew.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+            "author": "Government of Thailand",
+            "license": "CC BY 2.0",
+            "source_url": "https://commons.wikimedia.org/wiki/File:Oh_Aew.jpg"
+          }
         },
         {
           "id": "o_tao_phuket",
@@ -1645,7 +1843,13 @@
           "venue_tokens": [
             "cao lau"
           ],
-          "locality_type": "city_origin"
+          "locality_type": "city_origin",
+          "image": {
+            "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4e/Cao_l%E1%BA%A7u_H%E1%BB%99i_An_%282024%29.jpg/960px-Cao_l%E1%BA%A7u_H%E1%BB%99i_An_%282024%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+            "author": "Chainwit.",
+            "license": "CC BY 4.0",
+            "source_url": "https://commons.wikimedia.org/wiki/File:Cao_l%E1%BA%A7u_H%E1%BB%99i_An_(2024).jpg"
+          }
         },
         {
           "id": "com_ga_hoi_an",
@@ -1678,7 +1882,13 @@
           "venue_tokens": [
             "com ga"
           ],
-          "locality_type": "city_specialty"
+          "locality_type": "city_specialty",
+          "image": {
+            "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/Com_ga_Viet_Nam_voi_ga_luoc_com_vang_va_nuoc_cham.jpg/960px-Com_ga_Viet_Nam_voi_ga_luoc_com_vang_va_nuoc_cham.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+            "author": "Taikhuong04",
+            "license": "CC BY-SA 4.0",
+            "source_url": "https://commons.wikimedia.org/wiki/File:Com_ga_Viet_Nam_voi_ga_luoc_com_vang_va_nuoc_cham.jpg"
+          }
         },
         {
           "id": "banh_bao_banh_vac_hoi_an",
@@ -1713,7 +1923,13 @@
             "banh vac",
             "white rose"
           ],
-          "locality_type": "city_specialty"
+          "locality_type": "city_specialty",
+          "image": {
+            "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/B%C3%A1nh_bao_b%C3%A1nh_v%E1%BA%A1c_-_hoi_an_%282024%29.jpg/960px-B%C3%A1nh_bao_b%C3%A1nh_v%E1%BA%A1c_-_hoi_an_%282024%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+            "author": "Chainwit.",
+            "license": "CC BY 4.0",
+            "source_url": "https://commons.wikimedia.org/wiki/File:B%C3%A1nh_bao_b%C3%A1nh_v%E1%BA%A1c_-_hoi_an_(2024).jpg"
+          }
         },
         {
           "id": "banh_mi_hoi_an",
@@ -1745,7 +1961,13 @@
           "venue_tokens": [
             "banh mi"
           ],
-          "locality_type": "local_favorite"
+          "locality_type": "local_favorite",
+          "image": {
+            "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0f/B%C3%A1nh_M%C3%AC_Ph%C6%B0%E1%BB%A3ng_%282024%29_-_img_04.jpg/960px-B%C3%A1nh_M%C3%AC_Ph%C6%B0%E1%BB%A3ng_%282024%29_-_img_04.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+            "author": "Chainwit.",
+            "license": "CC BY 4.0",
+            "source_url": "https://commons.wikimedia.org/wiki/File:B%C3%A1nh_M%C3%AC_Ph%C6%B0%E1%BB%A3ng_(2024)_-_img_04.jpg"
+          }
         },
         {
           "id": "banh_dap_hen_xao_hoi_an",
@@ -1858,7 +2080,13 @@
           "venue_tokens": [
             "banh trang nuong"
           ],
-          "locality_type": "city_specialty"
+          "locality_type": "city_specialty",
+          "image": {
+            "url": "https://upload.wikimedia.org/wikipedia/commons/3/36/B%C3%A1nh_tr%C3%A1ng_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+            "author": "Jessica G from Germany",
+            "license": "CC BY 2.0",
+            "source_url": "https://commons.wikimedia.org/wiki/File:B%C3%A1nh_tr%C3%A1ng_1.jpg"
+          }
         },
         {
           "id": "banh_mi_xiu_mai_da_lat",
@@ -1892,7 +2120,13 @@
             "xiu mai",
             "banh mi xiu mai"
           ],
-          "locality_type": "city_specialty"
+          "locality_type": "city_specialty",
+          "image": {
+            "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c1/B%C3%A1nh_m%C3%AC_x%C3%ADu_m%E1%BA%A1i-meatball-sandwich.jpg/960px-B%C3%A1nh_m%C3%AC_x%C3%ADu_m%E1%BA%A1i-meatball-sandwich.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+            "author": "Nummymuffin",
+            "license": "Public domain",
+            "source_url": "https://commons.wikimedia.org/wiki/File:B%C3%A1nh_m%C3%AC_x%C3%ADu_m%E1%BA%A1i-meatball-sandwich.jpg"
+          }
         },
         {
           "id": "banh_can_da_lat",
@@ -1925,7 +2159,13 @@
           "venue_tokens": [
             "banh can"
           ],
-          "locality_type": "local_favorite"
+          "locality_type": "local_favorite",
+          "image": {
+            "url": "https://upload.wikimedia.org/wikipedia/commons/a/a3/B%C3%A1nh_c%C4%83n_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+            "author": "Memberofc1",
+            "license": "CC BY-SA 3.0",
+            "source_url": "https://commons.wikimedia.org/wiki/File:B%C3%A1nh_c%C4%83n_1.jpg"
+          }
         },
         {
           "id": "banh_uot_long_ga_da_lat",
@@ -2077,7 +2317,13 @@
             "ข้าวหลาม",
             "ข้าวหลามหนองมน"
           ],
-          "locality_type": "regional"
+          "locality_type": "regional",
+          "image": {
+            "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d9/Paung_din.JPG/960px-Paung_din.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+            "author": "Wagaung at en.wikipedia",
+            "license": "CC BY-SA 3.0",
+            "source_url": "https://commons.wikimedia.org/wiki/File:Paung_din.JPG"
+          }
         },
         {
           "id": "hoi_jor_pu_pattaya",
@@ -2117,7 +2363,13 @@
             "ฮ่อยจ๊อ",
             "จ๊อปู"
           ],
-          "locality_type": "regional"
+          "locality_type": "regional",
+          "image": {
+            "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4c/Fried_crab_dumpling_%28hoicho%29_-_Bangkok_-_2017-10-01.jpg/960px-Fried_crab_dumpling_%28hoicho%29_-_Bangkok_-_2017-10-01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+            "author": "Iudexvivorum",
+            "license": "CC0",
+            "source_url": "https://commons.wikimedia.org/wiki/File:Fried_crab_dumpling_(hoicho)_-_Bangkok_-_2017-10-01.jpg"
+          }
         },
         {
           "id": "kaeng_som_pla_pattaya",
@@ -2153,7 +2405,13 @@
           "venue_tokens": [
             "แกงส้ม"
           ],
-          "locality_type": "regional"
+          "locality_type": "regional",
+          "image": {
+            "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/79/Kaeng_som-marum63.JPG/960px-Kaeng_som-marum63.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+            "author": "Xufanc",
+            "license": "CC BY-SA 3.0",
+            "source_url": "https://commons.wikimedia.org/wiki/File:Kaeng_som-marum63.JPG"
+          }
         }
       ]
     },
@@ -2236,7 +2494,13 @@
           "venue_tokens": [
             "gỏi cá trích"
           ],
-          "locality_type": "city_specialty"
+          "locality_type": "city_specialty",
+          "image": {
+            "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cb/G%E1%BB%8Fi_C%C3%A1_Tr%C3%ADch.jpg/960px-G%E1%BB%8Fi_C%C3%A1_Tr%C3%ADch.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+            "author": "OlBoes",
+            "license": "CC BY-SA 4.0",
+            "source_url": "https://commons.wikimedia.org/wiki/File:G%E1%BB%8Fi_C%C3%A1_Tr%C3%ADch.jpg"
+          }
         },
         {
           "id": "bun_ken_phu_quoc",
@@ -2472,7 +2736,13 @@
             "bánh căng",
             "lân nguyệt"
           ],
-          "locality_type": "city_specialty"
+          "locality_type": "city_specialty",
+          "image": {
+            "url": "https://upload.wikimedia.org/wikipedia/commons/a/a3/B%C3%A1nh_c%C4%83n_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+            "author": "Memberofc1",
+            "license": "CC BY-SA 3.0",
+            "source_url": "https://commons.wikimedia.org/wiki/File:B%C3%A1nh_c%C4%83n_1.jpg"
+          }
         },
         {
           "id": "rang_muc_nuong_phan_thiet",
@@ -2638,7 +2908,13 @@
             "bún bò huế",
             "bún bò giò heo"
           ],
-          "locality_type": "city_origin"
+          "locality_type": "city_origin",
+          "image": {
+            "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/04/B%C3%BAn_b%C3%B2_Hu%E1%BA%BF_-_Ch%E1%BB%A3_%C4%90%C3%B4ng_Ba_%282024%29_-_img_02.jpg/960px-B%C3%BAn_b%C3%B2_Hu%E1%BA%BF_-_Ch%E1%BB%A3_%C4%90%C3%B4ng_Ba_%282024%29_-_img_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+            "author": "Chainwit.",
+            "license": "CC BY 4.0",
+            "source_url": "https://commons.wikimedia.org/wiki/File:B%C3%BAn_b%C3%B2_Hu%E1%BA%BF_-_Ch%E1%BB%A3_%C4%90%C3%B4ng_Ba_(2024)_-_img_02.jpg"
+          }
         },
         {
           "id": "com_hen_hue",
@@ -2678,7 +2954,13 @@
             "cơm hến",
             "bún hến"
           ],
-          "locality_type": "city_origin"
+          "locality_type": "city_origin",
+          "image": {
+            "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/H%E1%BA%BFn_tr%E1%BB%99n.jpg/960px-H%E1%BA%BFn_tr%E1%BB%99n.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+            "author": "Lucas Jans from USA",
+            "license": "CC BY-SA 2.0",
+            "source_url": "https://commons.wikimedia.org/wiki/File:H%E1%BA%BFn_tr%E1%BB%99n.jpg"
+          }
         },
         {
           "id": "banh_beo_hue",
@@ -2719,7 +3001,13 @@
             "bánh bèo chén",
             "bèo nậm lọc"
           ],
-          "locality_type": "city_specialty"
+          "locality_type": "city_specialty",
+          "image": {
+            "url": "https://upload.wikimedia.org/wikipedia/commons/d/d3/B%C3%A1nh_b%C3%A8o.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+            "author": "Charles Haynes",
+            "license": "CC BY-SA 2.0",
+            "source_url": "https://commons.wikimedia.org/wiki/File:B%C3%A1nh_b%C3%A8o.jpg"
+          }
         },
         {
           "id": "banh_bot_loc_hue",
@@ -2760,7 +3048,13 @@
             "bánh lọc",
             "bèo nậm lọc"
           ],
-          "locality_type": "city_specialty"
+          "locality_type": "city_specialty",
+          "image": {
+            "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/ff/Transluent_ravioli_in_Hanoi.jpg/960px-Transluent_ravioli_in_Hanoi.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+            "author": "Amenoc",
+            "license": "CC0",
+            "source_url": "https://commons.wikimedia.org/wiki/File:Transluent_ravioli_in_Hanoi.jpg"
+          }
         },
         {
           "id": "banh_khoai_hue",
@@ -2799,7 +3093,13 @@
             "tài phú",
             "lạc thiện"
           ],
-          "locality_type": "city_specialty"
+          "locality_type": "city_specialty",
+          "image": {
+            "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a5/B%C3%A1nh_x%C3%A8o_with_n%C6%B0%E1%BB%9Bc_m%E1%BA%AFm.jpg/960px-B%C3%A1nh_x%C3%A8o_with_n%C6%B0%E1%BB%9Bc_m%E1%BA%AFm.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+            "author": "Vivian D Nguyen",
+            "license": "CC BY-SA 2.0",
+            "source_url": "https://commons.wikimedia.org/wiki/File:B%C3%A1nh_x%C3%A8o_with_n%C6%B0%E1%BB%9Bc_m%E1%BA%AFm.jpg"
+          }
         },
         {
           "id": "nem_lui_hue",
@@ -2837,7 +3137,13 @@
             "nem lụi",
             "nem lụi huế"
           ],
-          "locality_type": "city_specialty"
+          "locality_type": "city_specialty",
+          "image": {
+            "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2e/AE_li%C3%AAn_hoan%2C_Nem_l%E1%BB%A5i_%E1%BB%9F_B%C3%ACnh_T%C3%A2n%2C_ng8th2n2020_%282%29.jpg/960px-AE_li%C3%AAn_hoan%2C_Nem_l%E1%BB%A5i_%E1%BB%9F_B%C3%ACnh_T%C3%A2n%2C_ng8th2n2020_%282%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+            "author": "Phương Huy",
+            "license": "CC0",
+            "source_url": "https://commons.wikimedia.org/wiki/File:AE_li%C3%AAn_hoan,_Nem_l%E1%BB%A5i_%E1%BB%9F_B%C3%ACnh_T%C3%A2n,_ng8th2n2020_(2).jpg"
+          }
         },
         {
           "id": "banh_ep_hue",
@@ -3100,7 +3406,13 @@
             "ยอดมะพร้าว",
             "gaeng som"
           ],
-          "locality_type": "regional"
+          "locality_type": "regional",
+          "image": {
+            "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/79/Kaeng_som-marum63.JPG/960px-Kaeng_som-marum63.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+            "author": "Xufanc",
+            "license": "CC BY-SA 3.0",
+            "source_url": "https://commons.wikimedia.org/wiki/File:Kaeng_som-marum63.JPG"
+          }
         },
         {
           "id": "khua_kling_samui",
@@ -3140,7 +3452,13 @@
             "khua kling",
             "kua kling"
           ],
-          "locality_type": "regional"
+          "locality_type": "regional",
+          "image": {
+            "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/93/Khua_kling.JPG/960px-Khua_kling.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+            "author": "Takeaway",
+            "license": "CC BY-SA 3.0",
+            "source_url": "https://commons.wikimedia.org/wiki/File:Khua_kling.JPG"
+          }
         },
         {
           "id": "khao_yam_samui",
@@ -3181,7 +3499,13 @@
             "khao yam",
             "khao yum"
           ],
-          "locality_type": "regional"
+          "locality_type": "regional",
+          "image": {
+            "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/32/Khao_yam.jpg/960px-Khao_yam.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+            "author": "Vee Satayamas",
+            "license": "CC BY 2.0",
+            "source_url": "https://commons.wikimedia.org/wiki/File:Khao_yam.jpg"
+          }
         }
       ]
     }

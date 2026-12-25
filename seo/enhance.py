@@ -193,8 +193,21 @@ def guide_page(cfg: Config, lang: str, city: Any, gen: dict[str, Any], page_lang
             for u in d.get("sources", [])
         )
         anchor = d["id"].replace("_", "-")
+        img = d.get("image") or {}
+        photo = ""
+        if img.get("url"):
+            credit = f"{img.get('author') or 'Wikimedia Commons'} · {img.get('license') or 'CC'}"
+            if img.get("source_url"):
+                cap = f'<a href="{render.esc(img["source_url"])}" rel="nofollow noopener">{render.esc(credit)}</a>'
+            else:
+                cap = render.esc(credit)
+            photo = (
+                f'<figure class="dish-photo">'
+                f'<img src="{render.esc(img["url"])}" alt="{render.esc(title)}" loading="lazy" decoding="async">'
+                f"<figcaption>{cap}</figcaption></figure>"
+            )
         blocks.append(
-            f'<div class="dish" id="{anchor}"><h2>{render.esc(title)}</h2><p>{render.esc(desc)}</p>'
+            f'<div class="dish" id="{anchor}"><h2>{render.esc(title)}</h2>{photo}<p>{render.esc(desc)}</p>'
             f'<p class="tip"><strong>{render.esc(g["how_to_eat"])}:</strong> {render.esc(tip)}</p>'
             f'<ul class="sources">{srcs}</ul></div>'
         )

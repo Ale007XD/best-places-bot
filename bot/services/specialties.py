@@ -48,7 +48,7 @@ _DISH_REQUIRED = {
     "id", "title_ru", "title_local", "title_ascii", "short_desc", "how_to_eat",
     "search_tokens", "cuisine_tags", "verified",
 }  # fmt: skip
-_DISH_OPTIONAL = {"title_en", "short_desc_en", "how_to_eat_en", "sources", "venue_tokens", "locality_type"}
+_DISH_OPTIONAL = {"title_en", "short_desc_en", "how_to_eat_en", "sources", "venue_tokens", "locality_type", "image"}
 DISH_FIELDS = frozenset(_DISH_REQUIRED | _DISH_OPTIONAL)  # всё, что вправе лежать в словаре у блюда
 LOCALITY_TYPES = ("city_origin", "city_specialty", "local_favorite", "regional", "generic")
 _LOCALITY_RANK = {name: rank for rank, name in enumerate(LOCALITY_TYPES)}
@@ -166,6 +166,16 @@ def _validate_dish(cid: Any, d: Any, seen: set[str]) -> list[str]:
         errs.append(f"{tag}: sources — список ссылок http(s)")
     elif d.get("verified") is True and not src:
         errs.append(f"{tag}: verified=true требует хотя бы одну ссылку в sources")
+    img = d.get("image")
+    if "image" in d:
+        if not (isinstance(img, dict) and isinstance(img.get("url"), str) and img["url"].startswith("https://")):
+            errs.append(f"{tag}: image — объект с url https://...")
+        else:
+            for k in ("author", "license"):
+                if k in img and not _is_text(img[k], 1, 120):
+                    errs.append(f"{tag}: image.{k} — строка до 120 символов")
+            if "source_url" in img and not (isinstance(img["source_url"], str) and img["source_url"].startswith("http")):
+                errs.append(f"{tag}: image.source_url — ссылка http(s)")
     if len(f"{DISH_PREFIX}{cid}:{did}".encode()) > 64:
         errs.append(f"{tag}: id города и блюда слишком длинные для callback_data (≤ 64 байт)")
     return errs

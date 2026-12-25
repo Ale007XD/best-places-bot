@@ -121,6 +121,7 @@ def build_view(
     radius: int,
     label: str | None = None,
     dish: str | None = None,
+    dish_photo: dict[str, str] | None = None,
     notes: list[str] | None = None,
     cta: dict[str, str] | None = None,
     dishes: dict[str, Any] | None = None,
@@ -139,6 +140,7 @@ def build_view(
         "radius": radius,
         "label": label,
         "dish": dish,
+        "dish_photo": dish_photo,
         "notes": notes or [],
         "places": vps,
         "mine": {},  # pid → "up" | "down"

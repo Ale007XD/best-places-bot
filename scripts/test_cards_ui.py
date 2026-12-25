@@ -146,6 +146,20 @@ def test_free_rich_card():
     assert 'type="disabled">✓ 200 м</tg-button>' in html_code
     assert 'data="rr:500"' in html_code
 
+    # Фото конкретного блюда при поиске по блюду (с фолбэком without_photos)
+    dish_view = {**view, "dish": "Bánh căn", "dish_photo": {"url": "https://upload.wikimedia.org/a.jpg", "credit": "CC"}}
+    assert '<img src="https://upload.wikimedia.org/a.jpg"/>' in cards.render_free_rich_card(dish_view, True)
+    assert '<img src="https://upload.wikimedia.org/a.jpg"/>' not in cards.render_free_rich_card(dish_view, False)
+
+    # Rich-карточка «Что попробовать здесь» со слайдшоу фото блюд
+    city_obj = {"id": "nha_trang", "name_ru": "Нячанг", "name_en": "Nha Trang"}
+    sample_dishes = [
+        {"id": "d1", "title_ru": "Блюдо 1", "title_local": "Món 1", "short_desc": "Описание 1", "how_to_eat": "Есть так", "verified": True, "image": {"url": "https://upload.wikimedia.org/1.jpg"}},
+        {"id": "d2", "title_ru": "Блюдо 2", "title_local": "Món 2", "short_desc": "Описание 2", "how_to_eat": "Есть сяк", "verified": True, "image": {"url": "https://upload.wikimedia.org/2.jpg"}},
+    ]
+    th_html = cards.render_try_here_rich("ru", city_obj, sample_dishes)
+    assert "<tg-slideshow>" in th_html and "Wikimedia Commons" in th_html and 'data="dish:nha_trang:d1"' in th_html
+
     # Фолбэк на обычный HTML-текст + сетка
     text, markup = cards.render_text_fallback(view)
     assert "───" in text
