@@ -1,6 +1,6 @@
 # SEO-система NearbyNinja: интеграция и план продвижения
 
-АИ-система SEO-продвижения для страниц сайта (`ale007xd.github.io/best-places-bot`): генерация
+АИ-система SEO-продвижения для сайта [`nearbyninja.top`](https://nearbyninja.top) (исторически `ale007xd.github.io/best-places-bot`, сейчас стоит 301-редирект на основной домен): генерация
 контента городских гайдов на трёх языках, техническая доработка сборки, семантика, аудит и
 мониторинг позиций. Построена на уже существующей основе репозитория: `scripts/ai/llm.py`
 (OpenAI-совместимый OpenRouter → Gemini fallback), `scripts/build_site.py`, словарь
@@ -11,15 +11,13 @@
 ```
 seo/                          Python-пакет движка (см. seo/README.md)
 .github/workflows/seo.yml     CI: аудит сборки на push + еженедельный отчёт по живому сайту
-.github/workflows/pages.yml    ПАТЧ существующего: шаг «seo enhance» + ФИКС триггера ветки
+.github/workflows/pages.yml   Сборка + «seo enhance» + выкладка на GitHub Pages (nearbyninja.top)
 site/content/zh.json          Готовый перевод сайта на китайский (структура = en.json)
-site/generated/guides/…       Кэш генерации гайдов: города с verified-блюдами × ru/en; 7 из них × zh
-                              (Хойан/Чиангмай/Пхукет — шаблонный режим с честным FAQ из словаря;
-                              перегенерация с LLM превратит их в полноценные АИ-гайды)
+site/generated/guides/…       Кэш генерации гайдов: 15 городов с verified-блюдами × ru/en/zh
 site/static/og.png            Карточка Open Graph 1200×630 для соцсетей
 scripts/seo_og.py             Регенерация og.png (PIL, шрифты Noto)
 docs/seo.md                   Этот файл
-seo/keywords/                 Карта ключей: <lang>.json + keywords.csv (582 ключа — Google/DDG/Яндекс/Baidu, сбор 19.12.2026)
+seo/keywords/                 Карта ключей: <lang>.json + keywords.csv (15 городов, Google/DDG/Яндекс/Baidu)
 seo/reports/                  Отчёты: аудит живого сайта, аудит сборки, rank-демо, сводный
 ```
 
@@ -121,8 +119,8 @@ API: спрос интента + размер города (радиус сло�
 - [ ] Задеплоить: сайт станет трёхъязычным с JSON-LD, x-default, lastmod, og.png
 
 **Недели 2–3 — индексация**
-- [ ] Google Search Console: добавить префикс `https://ale007xd.github.io/best-places-bot`,
-      подтвердить (HTML-файл), отправить sitemap.xml
+- [ ] Google Search Console: добавить ресурс `https://nearbyninja.top`,
+      подтвердить (мета-тег в `site/config.json`), отправить `sitemap.xml`
 - [ ] Bing Webmaster: импорт из GSC одной кнопкой
 - [ ] Яндекс.Вебмастер: добавить сайт, подтвердить мета-тегом → секрет YANDEX_VERIFICATION;
       отправить sitemap.xml; создать счётчик Метрики → YANDEX_METRICA_ID (детали — раздел 8)
