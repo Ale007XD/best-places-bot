@@ -1,5 +1,14 @@
 [
  {
+  "phrase": "清迈美食市集kad manee market湖畔凉席夜市",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 50,
+  "page": "zh/guide/chiang_mai.html",
+  "source": "suggest",
+  "city_id": "chiang_mai"
+ },
+ {
   "phrase": "河内美食 món ngon hà nội",
   "lang": "zh",
   "intent": "suggest",
@@ -9,6 +18,24 @@
   "city_id": "hanoi"
  },
  {
+  "phrase": "会安必吃",
+  "lang": "zh",
+  "intent": "{city}必吃",
+  "score": 48,
+  "page": "zh/guide/hoi_an.html",
+  "source": "base",
+  "city_id": "hoi_an"
+ },
+ {
+  "phrase": "清迈小吃 kao soi 咖喱面",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 48,
+  "page": "zh/guide/chiang_mai.html",
+  "source": "suggest",
+  "city_id": "chiang_mai"
+ },
+ {
   "phrase": "河内小吃 花坛越南美食 相片",
   "lang": "zh",
   "intent": "suggest",
@@ -16,6 +43,24 @@
   "page": "zh/guide/hanoi.html",
   "source": "suggest",
   "city_id": "hanoi"
+ },
+ {
+  "phrase": "会安美食 评分最高",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 46,
+  "page": "zh/guide/hoi_an.html",
+  "source": "suggest",
+  "city_id": "hoi_an"
+ },
+ {
+  "phrase": "会安美食 越南",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 46,
+  "page": "zh/guide/hoi_an.html",
+  "source": "suggest",
+  "city_id": "hoi_an"
  },
  {
   "phrase": "大叻必吃",
@@ -45,6 +90,33 @@
   "city_id": "da_lat"
  },
  {
+  "phrase": "富国岛必吃",
+  "lang": "zh",
+  "intent": "{city}必吃",
+  "score": 46,
+  "page": "zh/guide/phu_quoc.html",
+  "source": "base",
+  "city_id": "phu_quoc"
+ },
+ {
+  "phrase": "富国岛美食 dcard",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 46,
+  "page": "zh/guide/phu_quoc.html",
+  "source": "suggest",
+  "city_id": "phu_quoc"
+ },
+ {
+  "phrase": "富国岛美食 评分最高",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 46,
+  "page": "zh/guide/phu_quoc.html",
+  "source": "suggest",
+  "city_id": "phu_quoc"
+ },
+ {
   "phrase": "岘港必吃",
   "lang": "zh",
   "intent": "{city}必吃",
@@ -70,6 +142,24 @@
   "page": "zh/guide/da_nang.html",
   "source": "suggest",
   "city_id": "da_nang"
+ },
+ {
+  "phrase": "普吉岛必吃",
+  "lang": "zh",
+  "intent": "{city}必吃",
+  "score": 46,
+  "page": "zh/guide/phuket.html",
+  "source": "base",
+  "city_id": "phuket"
+ },
+ {
+  "phrase": "曼谷小吃 熊大上菜",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 46,
+  "page": "zh/guide/bangkok.html",
+  "source": "suggest",
+  "city_id": "bangkok"
  },
  {
   "phrase": "曼谷小吃 美食",
@@ -162,15 +252,6 @@
   "city_id": "hanoi"
  },
  {
-  "phrase": "河内必吃 餐厅",
-  "lang": "zh",
-  "intent": "suggest",
-  "score": 46,
-  "page": "zh/guide/hanoi.html",
-  "source": "suggest",
-  "city_id": "hanoi"
- },
- {
   "phrase": "河内美食bun mi",
   "lang": "zh",
   "intent": "suggest",
@@ -180,6 +261,60 @@
   "city_id": "hanoi"
  },
  {
+  "phrase": "清迈必吃",
+  "lang": "zh",
+  "intent": "{city}必吃",
+  "score": 46,
+  "page": "zh/guide/chiang_mai.html",
+  "source": "base",
+  "city_id": "chiang_mai"
+ },
+ {
+  "phrase": "清迈必吃 餐厅",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 46,
+  "page": "zh/guide/chiang_mai.html",
+  "source": "suggest",
+  "city_id": "chiang_mai"
+ },
+ {
+  "phrase": "清迈美食 澳门",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 46,
+  "page": "zh/guide/chiang_mai.html",
+  "source": "suggest",
+  "city_id": "chiang_mai"
+ },
+ {
+  "phrase": "清迈美食 知乎",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 46,
+  "page": "zh/guide/chiang_mai.html",
+  "source": "suggest",
+  "city_id": "chiang_mai"
+ },
+ {
+  "phrase": "清迈美食 评分最高",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 46,
+  "page": "zh/guide/chiang_mai.html",
+  "source": "suggest",
+  "city_id": "chiang_mai"
+ },
+ {
+  "phrase": "潘切必吃",
+  "lang": "zh",
+  "intent": "{city}必吃",
+  "score": 46,
+  "page": "zh/guide/phan_thiet.html",
+  "source": "base",
+  "city_id": "phan_thiet"
+ },
+ {
   "phrase": "潘朗必吃",
   "lang": "zh",
   "intent": "{city}必吃",
@@ -187,15 +322,6 @@
   "page": "zh/guide/phan_rang.html",
   "source": "base",
   "city_id": "phan_rang"
- },
- {
-  "phrase": "熊大上菜 曼谷小吃",
-  "lang": "zh",
-  "intent": "suggest",
-  "score": 46,
-  "page": "zh/guide/bangkok.html",
-  "source": "suggest",
-  "city_id": "bangkok"
  },
  {
   "phrase": "胡志明市必吃",
@@ -234,6 +360,33 @@
   "city_id": "ho_chi_minh"
  },
  {
+  "phrase": "芭堤雅必吃",
+  "lang": "zh",
+  "intent": "{city}必吃",
+  "score": 46,
+  "page": "zh/guide/pattaya.html",
+  "source": "base",
+  "city_id": "pattaya"
+ },
+ {
+  "phrase": "芭堤雅美食 評分最高",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 46,
+  "page": "zh/guide/pattaya.html",
+  "source": "suggest",
+  "city_id": "pattaya"
+ },
+ {
+  "phrase": "芭堤雅美食 评分最高",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 46,
+  "page": "zh/guide/pattaya.html",
+  "source": "suggest",
+  "city_id": "pattaya"
+ },
+ {
   "phrase": "芽庄必吃",
   "lang": "zh",
   "intent": "{city}必吃",
@@ -241,6 +394,96 @@
   "page": "zh/guide/nha_trang.html",
   "source": "base",
   "city_id": "nha_trang"
+ },
+ {
+  "phrase": "苏梅岛必吃",
+  "lang": "zh",
+  "intent": "{city}必吃",
+  "score": 46,
+  "page": "zh/guide/koh_samui.html",
+  "source": "base",
+  "city_id": "koh_samui"
+ },
+ {
+  "phrase": "越南 顺化美食",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 46,
+  "page": "zh/guide/hue.html",
+  "source": "suggest",
+  "city_id": "hue"
+ },
+ {
+  "phrase": "顺化必吃",
+  "lang": "zh",
+  "intent": "{city}必吃",
+  "score": 46,
+  "page": "zh/guide/hue.html",
+  "source": "base",
+  "city_id": "hue"
+ },
+ {
+  "phrase": "会安必吃四宝风味飨宴",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 45,
+  "page": "zh/guide/hoi_an.html",
+  "source": "suggest",
+  "city_id": "hoi_an"
+ },
+ {
+  "phrase": "会安必吃四宝风味飨宴+乡土甘蔗汁",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 45,
+  "page": "zh/guide/hoi_an.html",
+  "source": "suggest",
+  "city_id": "hoi_an"
+ },
+ {
+  "phrase": "会安必吃法国面包",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 45,
+  "page": "zh/guide/hoi_an.html",
+  "source": "suggest",
+  "city_id": "hoi_an"
+ },
+ {
+  "phrase": "会安必吃美食",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 45,
+  "page": "zh/guide/hoi_an.html",
+  "source": "suggest",
+  "city_id": "hoi_an"
+ },
+ {
+  "phrase": "会安美食dcard",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 45,
+  "page": "zh/guide/hoi_an.html",
+  "source": "suggest",
+  "city_id": "hoi_an"
+ },
+ {
+  "phrase": "会安美食介绍",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 45,
+  "page": "zh/guide/hoi_an.html",
+  "source": "suggest",
+  "city_id": "hoi_an"
+ },
+ {
+  "phrase": "会安美食餐厅",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 45,
+  "page": "zh/guide/hoi_an.html",
+  "source": "suggest",
+  "city_id": "hoi_an"
  },
  {
   "phrase": "大叻必吃美食",
@@ -288,15 +531,6 @@
   "city_id": "da_lat"
  },
  {
-  "phrase": "大叻美食推荐",
-  "lang": "zh",
-  "intent": "suggest",
-  "score": 45,
-  "page": "zh/guide/da_lat.html",
-  "source": "suggest",
-  "city_id": "da_lat"
- },
- {
   "phrase": "大叻美食推薦",
   "lang": "zh",
   "intent": "suggest",
@@ -313,6 +547,240 @@
   "page": "zh/guide/da_lat.html",
   "source": "suggest",
   "city_id": "da_lat"
+ },
+ {
+  "phrase": "富国岛小吃部",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 45,
+  "page": "zh/guide/phu_quoc.html",
+  "source": "suggest",
+  "city_id": "phu_quoc"
+ },
+ {
+  "phrase": "富国岛必吃10件菜",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 45,
+  "page": "zh/guide/phu_quoc.html",
+  "source": "suggest",
+  "city_id": "phu_quoc"
+ },
+ {
+  "phrase": "富国岛必吃dcard",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 45,
+  "page": "zh/guide/phu_quoc.html",
+  "source": "suggest",
+  "city_id": "phu_quoc"
+ },
+ {
+  "phrase": "富国岛必吃十大美食",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 45,
+  "page": "zh/guide/phu_quoc.html",
+  "source": "suggest",
+  "city_id": "phu_quoc"
+ },
+ {
+  "phrase": "富国岛必吃小卷米粉",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 45,
+  "page": "zh/guide/phu_quoc.html",
+  "source": "suggest",
+  "city_id": "phu_quoc"
+ },
+ {
+  "phrase": "富国岛必吃必买",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 45,
+  "page": "zh/guide/phu_quoc.html",
+  "source": "suggest",
+  "city_id": "phu_quoc"
+ },
+ {
+  "phrase": "富国岛必吃榜第一名",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 45,
+  "page": "zh/guide/phu_quoc.html",
+  "source": "suggest",
+  "city_id": "phu_quoc"
+ },
+ {
+  "phrase": "富国岛必吃海鲜指南",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 45,
+  "page": "zh/guide/phu_quoc.html",
+  "source": "suggest",
+  "city_id": "phu_quoc"
+ },
+ {
+  "phrase": "富国岛必吃海鲜有哪些",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 45,
+  "page": "zh/guide/phu_quoc.html",
+  "source": "suggest",
+  "city_id": "phu_quoc"
+ },
+ {
+  "phrase": "富国岛必吃的特色美食有哪些",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 45,
+  "page": "zh/guide/phu_quoc.html",
+  "source": "suggest",
+  "city_id": "phu_quoc"
+ },
+ {
+  "phrase": "富国岛必吃美食",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 45,
+  "page": "zh/guide/phu_quoc.html",
+  "source": "suggest",
+  "city_id": "phu_quoc"
+ },
+ {
+  "phrase": "富国岛必吃美食清单",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 45,
+  "page": "zh/guide/phu_quoc.html",
+  "source": "suggest",
+  "city_id": "phu_quoc"
+ },
+ {
+  "phrase": "富国岛必吃餐厅",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 45,
+  "page": "zh/guide/phu_quoc.html",
+  "source": "suggest",
+  "city_id": "phu_quoc"
+ },
+ {
+  "phrase": "富国岛美食2026",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 45,
+  "page": "zh/guide/phu_quoc.html",
+  "source": "suggest",
+  "city_id": "phu_quoc"
+ },
+ {
+  "phrase": "富国岛美食哪里最便宜",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 45,
+  "page": "zh/guide/phu_quoc.html",
+  "source": "suggest",
+  "city_id": "phu_quoc"
+ },
+ {
+  "phrase": "富国岛美食图片大全",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 45,
+  "page": "zh/guide/phu_quoc.html",
+  "source": "suggest",
+  "city_id": "phu_quoc"
+ },
+ {
+  "phrase": "富国岛美食地图",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 45,
+  "page": "zh/guide/phu_quoc.html",
+  "source": "suggest",
+  "city_id": "phu_quoc"
+ },
+ {
+  "phrase": "富国岛美食大概多少钱",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 45,
+  "page": "zh/guide/phu_quoc.html",
+  "source": "suggest",
+  "city_id": "phu_quoc"
+ },
+ {
+  "phrase": "富国岛美食小吃",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 45,
+  "page": "zh/guide/phu_quoc.html",
+  "source": "suggest",
+  "city_id": "phu_quoc"
+ },
+ {
+  "phrase": "富国岛美食推介",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 45,
+  "page": "zh/guide/phu_quoc.html",
+  "source": "suggest",
+  "city_id": "phu_quoc"
+ },
+ {
+  "phrase": "富国岛美食推荐",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 45,
+  "page": "zh/guide/phu_quoc.html",
+  "source": "suggest",
+  "city_id": "phu_quoc"
+ },
+ {
+  "phrase": "富国岛美食推荐餐厅",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 45,
+  "page": "zh/guide/phu_quoc.html",
+  "source": "suggest",
+  "city_id": "phu_quoc"
+ },
+ {
+  "phrase": "富国岛美食攻略",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 45,
+  "page": "zh/guide/phu_quoc.html",
+  "source": "suggest",
+  "city_id": "phu_quoc"
+ },
+ {
+  "phrase": "富国岛美食街在哪里",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 45,
+  "page": "zh/guide/phu_quoc.html",
+  "source": "suggest",
+  "city_id": "phu_quoc"
+ },
+ {
+  "phrase": "富国岛美食餐厅",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 45,
+  "page": "zh/guide/phu_quoc.html",
+  "source": "suggest",
+  "city_id": "phu_quoc"
+ },
+ {
+  "phrase": "富国岛美食餐厅推荐",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 45,
+  "page": "zh/guide/phu_quoc.html",
+  "source": "suggest",
+  "city_id": "phu_quoc"
  },
  {
   "phrase": "岘港小吃",
@@ -414,7 +882,25 @@
   "city_id": "da_nang"
  },
  {
+  "phrase": "岘港必吃的当地美食",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 45,
+  "page": "zh/guide/da_nang.html",
+  "source": "suggest",
+  "city_id": "da_nang"
+ },
+ {
   "phrase": "岘港必吃的餐厅推荐",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 45,
+  "page": "zh/guide/da_nang.html",
+  "source": "suggest",
+  "city_id": "da_nang"
+ },
+ {
+  "phrase": "岘港必吃美食",
   "lang": "zh",
   "intent": "suggest",
   "score": 45,
@@ -558,6 +1044,204 @@
   "city_id": "da_nang"
  },
  {
+  "phrase": "普吉岛小吃欧儿",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 45,
+  "page": "zh/guide/phuket.html",
+  "source": "suggest",
+  "city_id": "phuket"
+ },
+ {
+  "phrase": "普吉岛必吃十大海鲜排名",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 45,
+  "page": "zh/guide/phuket.html",
+  "source": "suggest",
+  "city_id": "phuket"
+ },
+ {
+  "phrase": "普吉岛必吃十大美食",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 45,
+  "page": "zh/guide/phuket.html",
+  "source": "suggest",
+  "city_id": "phuket"
+ },
+ {
+  "phrase": "普吉岛必吃榜第一名",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 45,
+  "page": "zh/guide/phuket.html",
+  "source": "suggest",
+  "city_id": "phuket"
+ },
+ {
+  "phrase": "普吉岛必吃海鲜",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 45,
+  "page": "zh/guide/phuket.html",
+  "source": "suggest",
+  "city_id": "phuket"
+ },
+ {
+  "phrase": "普吉岛必吃的东西",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 45,
+  "page": "zh/guide/phuket.html",
+  "source": "suggest",
+  "city_id": "phuket"
+ },
+ {
+  "phrase": "普吉岛必吃美食",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 45,
+  "page": "zh/guide/phuket.html",
+  "source": "suggest",
+  "city_id": "phuket"
+ },
+ {
+  "phrase": "普吉岛必吃美食推荐",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 45,
+  "page": "zh/guide/phuket.html",
+  "source": "suggest",
+  "city_id": "phuket"
+ },
+ {
+  "phrase": "普吉岛必吃美食有哪些",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 45,
+  "page": "zh/guide/phuket.html",
+  "source": "suggest",
+  "city_id": "phuket"
+ },
+ {
+  "phrase": "普吉岛必吃美食清单",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 45,
+  "page": "zh/guide/phuket.html",
+  "source": "suggest",
+  "city_id": "phuket"
+ },
+ {
+  "phrase": "普吉岛必吃美食餐厅",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 45,
+  "page": "zh/guide/phuket.html",
+  "source": "suggest",
+  "city_id": "phuket"
+ },
+ {
+  "phrase": "普吉岛必吃餐厅",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 45,
+  "page": "zh/guide/phuket.html",
+  "source": "suggest",
+  "city_id": "phuket"
+ },
+ {
+  "phrase": "普吉岛美食价格表",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 45,
+  "page": "zh/guide/phuket.html",
+  "source": "suggest",
+  "city_id": "phuket"
+ },
+ {
+  "phrase": "普吉岛美食和美景文案",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 45,
+  "page": "zh/guide/phuket.html",
+  "source": "suggest",
+  "city_id": "phuket"
+ },
+ {
+  "phrase": "普吉岛美食图片",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 45,
+  "page": "zh/guide/phuket.html",
+  "source": "suggest",
+  "city_id": "phuket"
+ },
+ {
+  "phrase": "普吉岛美食推荐",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 45,
+  "page": "zh/guide/phuket.html",
+  "source": "suggest",
+  "city_id": "phuket"
+ },
+ {
+  "phrase": "普吉岛美食攻略",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 45,
+  "page": "zh/guide/phuket.html",
+  "source": "suggest",
+  "city_id": "phuket"
+ },
+ {
+  "phrase": "普吉岛美食攻略图",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 45,
+  "page": "zh/guide/phuket.html",
+  "source": "suggest",
+  "city_id": "phuket"
+ },
+ {
+  "phrase": "普吉岛美食攻略必吃小吃",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 45,
+  "page": "zh/guide/phuket.html",
+  "source": "suggest",
+  "city_id": "phuket"
+ },
+ {
+  "phrase": "普吉岛美食有哪些",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 45,
+  "page": "zh/guide/phuket.html",
+  "source": "suggest",
+  "city_id": "phuket"
+ },
+ {
+  "phrase": "普吉岛美食消费",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 45,
+  "page": "zh/guide/phuket.html",
+  "source": "suggest",
+  "city_id": "phuket"
+ },
+ {
+  "phrase": "普吉岛美食短句合集",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 45,
+  "page": "zh/guide/phuket.html",
+  "source": "suggest",
+  "city_id": "phuket"
+ },
+ {
   "phrase": "曼谷小吃",
   "lang": "zh",
   "intent": "suggest",
@@ -604,15 +1288,6 @@
  },
  {
   "phrase": "曼谷小吃最多的地方",
-  "lang": "zh",
-  "intent": "suggest",
-  "score": 45,
-  "page": "zh/guide/bangkok.html",
-  "source": "suggest",
-  "city_id": "bangkok"
- },
- {
-  "phrase": "曼谷小吃最好吃的夜市",
   "lang": "zh",
   "intent": "suggest",
   "score": 45,
@@ -675,6 +1350,15 @@
   "city_id": "bangkok"
  },
  {
+  "phrase": "曼谷小吃街游戏",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 45,
+  "page": "zh/guide/bangkok.html",
+  "source": "suggest",
+  "city_id": "bangkok"
+ },
+ {
   "phrase": "曼谷必吃2026",
   "lang": "zh",
   "intent": "suggest",
@@ -721,15 +1405,6 @@
  },
  {
   "phrase": "曼谷必吃小吃",
-  "lang": "zh",
-  "intent": "suggest",
-  "score": 45,
-  "page": "zh/guide/bangkok.html",
-  "source": "suggest",
-  "city_id": "bangkok"
- },
- {
-  "phrase": "曼谷必吃小吃清单",
   "lang": "zh",
   "intent": "suggest",
   "score": 45,
@@ -801,6 +1476,15 @@
   "city_id": "bangkok"
  },
  {
+  "phrase": "曼谷必吃美食攻略",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 45,
+  "page": "zh/guide/bangkok.html",
+  "source": "suggest",
+  "city_id": "bangkok"
+ },
+ {
   "phrase": "曼谷必吃美食有哪些",
   "lang": "zh",
   "intent": "suggest",
@@ -828,16 +1512,7 @@
   "city_id": "bangkok"
  },
  {
-  "phrase": "曼谷必吃自助餐",
-  "lang": "zh",
-  "intent": "suggest",
-  "score": 45,
-  "page": "zh/guide/bangkok.html",
-  "source": "suggest",
-  "city_id": "bangkok"
- },
- {
-  "phrase": "曼谷必吃餐厅",
+  "phrase": "曼谷必吃船面",
   "lang": "zh",
   "intent": "suggest",
   "score": 45,
@@ -909,6 +1584,15 @@
   "city_id": "bangkok"
  },
  {
+  "phrase": "曼谷美食地图",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 45,
+  "page": "zh/guide/bangkok.html",
+  "source": "suggest",
+  "city_id": "bangkok"
+ },
+ {
   "phrase": "曼谷美食地圖",
   "lang": "zh",
   "intent": "suggest",
@@ -928,15 +1612,6 @@
  },
  {
   "phrase": "曼谷美食巴士",
-  "lang": "zh",
-  "intent": "suggest",
-  "score": 45,
-  "page": "zh/guide/bangkok.html",
-  "source": "suggest",
-  "city_id": "bangkok"
- },
- {
-  "phrase": "曼谷美食必吃",
   "lang": "zh",
   "intent": "suggest",
   "score": 45,
@@ -1242,6 +1917,15 @@
   "city_id": "hanoi"
  },
  {
+  "phrase": "河内必吃餐厅",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 45,
+  "page": "zh/guide/hanoi.html",
+  "source": "suggest",
+  "city_id": "hanoi"
+ },
+ {
   "phrase": "河内必吃餐厅前十名",
   "lang": "zh",
   "intent": "suggest",
@@ -1296,15 +1980,6 @@
   "city_id": "hanoi"
  },
  {
-  "phrase": "河内美食推介",
-  "lang": "zh",
-  "intent": "suggest",
-  "score": 45,
-  "page": "zh/guide/hanoi.html",
-  "source": "suggest",
-  "city_id": "hanoi"
- },
- {
   "phrase": "河内美食推荐",
   "lang": "zh",
   "intent": "suggest",
@@ -1341,15 +2016,6 @@
   "city_id": "hanoi"
  },
  {
-  "phrase": "河内美食街",
-  "lang": "zh",
-  "intent": "suggest",
-  "score": 45,
-  "page": "zh/guide/hanoi.html",
-  "source": "suggest",
-  "city_id": "hanoi"
- },
- {
   "phrase": "河内美食街在哪里",
   "lang": "zh",
   "intent": "suggest",
@@ -1360,6 +2026,15 @@
  },
  {
   "phrase": "河内美食街在哪里最出名",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 45,
+  "page": "zh/guide/hanoi.html",
+  "source": "suggest",
+  "city_id": "hanoi"
+ },
+ {
+  "phrase": "河内美食说说",
   "lang": "zh",
   "intent": "suggest",
   "score": 45,
@@ -1384,6 +2059,294 @@
   "page": "zh/guide/hanoi.html",
   "source": "suggest",
   "city_id": "hanoi"
+ },
+ {
+  "phrase": "清迈小吃",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 45,
+  "page": "zh/guide/chiang_mai.html",
+  "source": "suggest",
+  "city_id": "chiang_mai"
+ },
+ {
+  "phrase": "清迈小吃必点十大小吃",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 45,
+  "page": "zh/guide/chiang_mai.html",
+  "source": "suggest",
+  "city_id": "chiang_mai"
+ },
+ {
+  "phrase": "清迈小吃街",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 45,
+  "page": "zh/guide/chiang_mai.html",
+  "source": "suggest",
+  "city_id": "chiang_mai"
+ },
+ {
+  "phrase": "清迈必吃十大美食",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 45,
+  "page": "zh/guide/chiang_mai.html",
+  "source": "suggest",
+  "city_id": "chiang_mai"
+ },
+ {
+  "phrase": "清迈必吃宵夜",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 45,
+  "page": "zh/guide/chiang_mai.html",
+  "source": "suggest",
+  "city_id": "chiang_mai"
+ },
+ {
+  "phrase": "清迈必吃小吃",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 45,
+  "page": "zh/guide/chiang_mai.html",
+  "source": "suggest",
+  "city_id": "chiang_mai"
+ },
+ {
+  "phrase": "清迈必吃小吃TOP10",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 45,
+  "page": "zh/guide/chiang_mai.html",
+  "source": "suggest",
+  "city_id": "chiang_mai"
+ },
+ {
+  "phrase": "清迈必吃必买",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 45,
+  "page": "zh/guide/chiang_mai.html",
+  "source": "suggest",
+  "city_id": "chiang_mai"
+ },
+ {
+  "phrase": "清迈必吃早餐",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 45,
+  "page": "zh/guide/chiang_mai.html",
+  "source": "suggest",
+  "city_id": "chiang_mai"
+ },
+ {
+  "phrase": "清迈必吃甜点",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 45,
+  "page": "zh/guide/chiang_mai.html",
+  "source": "suggest",
+  "city_id": "chiang_mai"
+ },
+ {
+  "phrase": "清迈必吃的三个地方",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 45,
+  "page": "zh/guide/chiang_mai.html",
+  "source": "suggest",
+  "city_id": "chiang_mai"
+ },
+ {
+  "phrase": "清迈必吃的十大食物",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 45,
+  "page": "zh/guide/chiang_mai.html",
+  "source": "suggest",
+  "city_id": "chiang_mai"
+ },
+ {
+  "phrase": "清迈必吃米其林",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 45,
+  "page": "zh/guide/chiang_mai.html",
+  "source": "suggest",
+  "city_id": "chiang_mai"
+ },
+ {
+  "phrase": "清迈必吃米其林餐厅",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 45,
+  "page": "zh/guide/chiang_mai.html",
+  "source": "suggest",
+  "city_id": "chiang_mai"
+ },
+ {
+  "phrase": "清迈必吃美食",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 45,
+  "page": "zh/guide/chiang_mai.html",
+  "source": "suggest",
+  "city_id": "chiang_mai"
+ },
+ {
+  "phrase": "清迈必吃美食推荐",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 45,
+  "page": "zh/guide/chiang_mai.html",
+  "source": "suggest",
+  "city_id": "chiang_mai"
+ },
+ {
+  "phrase": "清迈必吃美食有哪些",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 45,
+  "page": "zh/guide/chiang_mai.html",
+  "source": "suggest",
+  "city_id": "chiang_mai"
+ },
+ {
+  "phrase": "清迈必吃美食清单",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 45,
+  "page": "zh/guide/chiang_mai.html",
+  "source": "suggest",
+  "city_id": "chiang_mai"
+ },
+ {
+  "phrase": "清迈必吃餐厅",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 45,
+  "page": "zh/guide/chiang_mai.html",
+  "source": "suggest",
+  "city_id": "chiang_mai"
+ },
+ {
+  "phrase": "清迈必吃餐厅前十名",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 45,
+  "page": "zh/guide/chiang_mai.html",
+  "source": "suggest",
+  "city_id": "chiang_mai"
+ },
+ {
+  "phrase": "清迈美食dcard",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 45,
+  "page": "zh/guide/chiang_mai.html",
+  "source": "suggest",
+  "city_id": "chiang_mai"
+ },
+ {
+  "phrase": "清迈美食图片大全",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 45,
+  "page": "zh/guide/chiang_mai.html",
+  "source": "suggest",
+  "city_id": "chiang_mai"
+ },
+ {
+  "phrase": "清迈美食地图",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 45,
+  "page": "zh/guide/chiang_mai.html",
+  "source": "suggest",
+  "city_id": "chiang_mai"
+ },
+ {
+  "phrase": "清迈美食必吃",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 45,
+  "page": "zh/guide/chiang_mai.html",
+  "source": "suggest",
+  "city_id": "chiang_mai"
+ },
+ {
+  "phrase": "清迈美食必吃清单",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 45,
+  "page": "zh/guide/chiang_mai.html",
+  "source": "suggest",
+  "city_id": "chiang_mai"
+ },
+ {
+  "phrase": "清迈美食排行榜前十名",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 45,
+  "page": "zh/guide/chiang_mai.html",
+  "source": "suggest",
+  "city_id": "chiang_mai"
+ },
+ {
+  "phrase": "清迈美食推介",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 45,
+  "page": "zh/guide/chiang_mai.html",
+  "source": "suggest",
+  "city_id": "chiang_mai"
+ },
+ {
+  "phrase": "清迈美食攻略",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 45,
+  "page": "zh/guide/chiang_mai.html",
+  "source": "suggest",
+  "city_id": "chiang_mai"
+ },
+ {
+  "phrase": "清迈美食攻略必吃小吃",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 45,
+  "page": "zh/guide/chiang_mai.html",
+  "source": "suggest",
+  "city_id": "chiang_mai"
+ },
+ {
+  "phrase": "清迈美食文案",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 45,
+  "page": "zh/guide/chiang_mai.html",
+  "source": "suggest",
+  "city_id": "chiang_mai"
+ },
+ {
+  "phrase": "清迈美食有哪些",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 45,
+  "page": "zh/guide/chiang_mai.html",
+  "source": "suggest",
+  "city_id": "chiang_mai"
+ },
+ {
+  "phrase": "清迈美食餐厅",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 45,
+  "page": "zh/guide/chiang_mai.html",
+  "source": "suggest",
+  "city_id": "chiang_mai"
  },
  {
   "phrase": "胡志明市小吃",
@@ -1441,6 +2404,15 @@
  },
  {
   "phrase": "胡志明市必吃的10道越南菜",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 45,
+  "page": "zh/guide/ho_chi_minh.html",
+  "source": "suggest",
+  "city_id": "ho_chi_minh"
+ },
+ {
+  "phrase": "胡志明市必吃的当地小吃",
   "lang": "zh",
   "intent": "suggest",
   "score": 45,
@@ -1593,6 +2565,69 @@
   "city_id": "ho_chi_minh"
  },
  {
+  "phrase": "芭堤雅必吃美食",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 45,
+  "page": "zh/guide/pattaya.html",
+  "source": "suggest",
+  "city_id": "pattaya"
+ },
+ {
+  "phrase": "芭堤雅必吃餐厅",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 45,
+  "page": "zh/guide/pattaya.html",
+  "source": "suggest",
+  "city_id": "pattaya"
+ },
+ {
+  "phrase": "芭堤雅美食2026",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 45,
+  "page": "zh/guide/pattaya.html",
+  "source": "suggest",
+  "city_id": "pattaya"
+ },
+ {
+  "phrase": "芭堤雅美食推介",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 45,
+  "page": "zh/guide/pattaya.html",
+  "source": "suggest",
+  "city_id": "pattaya"
+ },
+ {
+  "phrase": "芭堤雅美食推介2026",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 45,
+  "page": "zh/guide/pattaya.html",
+  "source": "suggest",
+  "city_id": "pattaya"
+ },
+ {
+  "phrase": "芭堤雅美食推荐",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 45,
+  "page": "zh/guide/pattaya.html",
+  "source": "suggest",
+  "city_id": "pattaya"
+ },
+ {
+  "phrase": "芭堤雅美食攻略必吃餐厅",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 45,
+  "page": "zh/guide/pattaya.html",
+  "source": "suggest",
+  "city_id": "pattaya"
+ },
+ {
   "phrase": "芽庄小吃图片欣赏",
   "lang": "zh",
   "intent": "suggest",
@@ -1666,6 +2701,15 @@
  },
  {
   "phrase": "芽庄必吃美食清单",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 45,
+  "page": "zh/guide/nha_trang.html",
+  "source": "suggest",
+  "city_id": "nha_trang"
+ },
+ {
+  "phrase": "芽庄必吃餐厅",
   "lang": "zh",
   "intent": "suggest",
   "score": 45,
@@ -1764,16 +2808,43 @@
   "city_id": "nha_trang"
  },
  {
-  "phrase": "越南岘港必吃十大美食",
+  "phrase": "苏梅岛小吃街",
   "lang": "zh",
   "intent": "suggest",
   "score": 45,
-  "page": "zh/guide/da_nang.html",
+  "page": "zh/guide/koh_samui.html",
   "source": "suggest",
-  "city_id": "da_nang"
+  "city_id": "koh_samui"
  },
  {
-  "phrase": "越南岘港美食",
+  "phrase": "苏梅岛必吃餐厅美食",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 45,
+  "page": "zh/guide/koh_samui.html",
+  "source": "suggest",
+  "city_id": "koh_samui"
+ },
+ {
+  "phrase": "苏梅岛美食攻略",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 45,
+  "page": "zh/guide/koh_samui.html",
+  "source": "suggest",
+  "city_id": "koh_samui"
+ },
+ {
+  "phrase": "越南会安美食",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 45,
+  "page": "zh/guide/hoi_an.html",
+  "source": "suggest",
+  "city_id": "hoi_an"
+ },
+ {
+  "phrase": "越南岘港必吃十大美食",
   "lang": "zh",
   "intent": "suggest",
   "score": 45,
@@ -1791,6 +2862,51 @@
   "city_id": "nha_trang"
  },
  {
+  "phrase": "顺化小吃多少钱",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 45,
+  "page": "zh/guide/hue.html",
+  "source": "suggest",
+  "city_id": "hue"
+ },
+ {
+  "phrase": "顺化美食推荐",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 45,
+  "page": "zh/guide/hue.html",
+  "source": "suggest",
+  "city_id": "hue"
+ },
+ {
+  "phrase": "顺化美食越南语",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 45,
+  "page": "zh/guide/hue.html",
+  "source": "suggest",
+  "city_id": "hue"
+ },
+ {
+  "phrase": "会安美食",
+  "lang": "zh",
+  "intent": "{city}美食",
+  "score": 44,
+  "page": "zh/guide/hoi_an.html",
+  "source": "base",
+  "city_id": "hoi_an"
+ },
+ {
+  "phrase": "会安最好吃的",
+  "lang": "zh",
+  "intent": "{city}最好吃的",
+  "score": 42,
+  "page": "zh/guide/hoi_an.html",
+  "source": "base",
+  "city_id": "hoi_an"
+ },
+ {
   "phrase": "大叻美食",
   "lang": "zh",
   "intent": "{city}美食",
@@ -1800,6 +2916,15 @@
   "city_id": "da_lat"
  },
  {
+  "phrase": "富国岛美食",
+  "lang": "zh",
+  "intent": "{city}美食",
+  "score": 42,
+  "page": "zh/guide/phu_quoc.html",
+  "source": "base",
+  "city_id": "phu_quoc"
+ },
+ {
   "phrase": "岘港美食",
   "lang": "zh",
   "intent": "{city}美食",
@@ -1807,6 +2932,15 @@
   "page": "zh/guide/da_nang.html",
   "source": "base",
   "city_id": "da_nang"
+ },
+ {
+  "phrase": "普吉岛美食",
+  "lang": "zh",
+  "intent": "{city}美食",
+  "score": 42,
+  "page": "zh/guide/phuket.html",
+  "source": "base",
+  "city_id": "phuket"
  },
  {
   "phrase": "曼谷美食",
@@ -1827,6 +2961,24 @@
   "city_id": "hanoi"
  },
  {
+  "phrase": "清迈美食",
+  "lang": "zh",
+  "intent": "{city}美食",
+  "score": 42,
+  "page": "zh/guide/chiang_mai.html",
+  "source": "base",
+  "city_id": "chiang_mai"
+ },
+ {
+  "phrase": "潘切美食",
+  "lang": "zh",
+  "intent": "{city}美食",
+  "score": 42,
+  "page": "zh/guide/phan_thiet.html",
+  "source": "base",
+  "city_id": "phan_thiet"
+ },
+ {
   "phrase": "潘朗美食",
   "lang": "zh",
   "intent": "{city}美食",
@@ -1845,6 +2997,15 @@
   "city_id": "ho_chi_minh"
  },
  {
+  "phrase": "芭堤雅美食",
+  "lang": "zh",
+  "intent": "{city}美食",
+  "score": 42,
+  "page": "zh/guide/pattaya.html",
+  "source": "base",
+  "city_id": "pattaya"
+ },
+ {
   "phrase": "芽庄美食",
   "lang": "zh",
   "intent": "{city}美食",
@@ -1852,6 +3013,24 @@
   "page": "zh/guide/nha_trang.html",
   "source": "base",
   "city_id": "nha_trang"
+ },
+ {
+  "phrase": "苏梅岛美食",
+  "lang": "zh",
+  "intent": "{city}美食",
+  "score": 42,
+  "page": "zh/guide/koh_samui.html",
+  "source": "base",
+  "city_id": "koh_samui"
+ },
+ {
+  "phrase": "顺化美食",
+  "lang": "zh",
+  "intent": "{city}美食",
+  "score": 42,
+  "page": "zh/guide/hue.html",
+  "source": "base",
+  "city_id": "hue"
  },
  {
   "phrase": "大叻最好吃的",
@@ -1863,6 +3042,15 @@
   "city_id": "da_lat"
  },
  {
+  "phrase": "富国岛最好吃的",
+  "lang": "zh",
+  "intent": "{city}最好吃的",
+  "score": 40,
+  "page": "zh/guide/phu_quoc.html",
+  "source": "base",
+  "city_id": "phu_quoc"
+ },
+ {
   "phrase": "岘港最好吃的",
   "lang": "zh",
   "intent": "{city}最好吃的",
@@ -1870,6 +3058,15 @@
   "page": "zh/guide/da_nang.html",
   "source": "base",
   "city_id": "da_nang"
+ },
+ {
+  "phrase": "普吉岛最好吃的",
+  "lang": "zh",
+  "intent": "{city}最好吃的",
+  "score": 40,
+  "page": "zh/guide/phuket.html",
+  "source": "base",
+  "city_id": "phuket"
  },
  {
   "phrase": "曼谷最好吃的",
@@ -1890,6 +3087,24 @@
   "city_id": "hanoi"
  },
  {
+  "phrase": "清迈最好吃的",
+  "lang": "zh",
+  "intent": "{city}最好吃的",
+  "score": 40,
+  "page": "zh/guide/chiang_mai.html",
+  "source": "base",
+  "city_id": "chiang_mai"
+ },
+ {
+  "phrase": "潘切最好吃的",
+  "lang": "zh",
+  "intent": "{city}最好吃的",
+  "score": 40,
+  "page": "zh/guide/phan_thiet.html",
+  "source": "base",
+  "city_id": "phan_thiet"
+ },
+ {
   "phrase": "潘朗最好吃的",
   "lang": "zh",
   "intent": "{city}最好吃的",
@@ -1908,6 +3123,15 @@
   "city_id": "ho_chi_minh"
  },
  {
+  "phrase": "芭堤雅最好吃的",
+  "lang": "zh",
+  "intent": "{city}最好吃的",
+  "score": 40,
+  "page": "zh/guide/pattaya.html",
+  "source": "base",
+  "city_id": "pattaya"
+ },
+ {
   "phrase": "芽庄最好吃的",
   "lang": "zh",
   "intent": "{city}最好吃的",
@@ -1915,6 +3139,51 @@
   "page": "zh/guide/nha_trang.html",
   "source": "base",
   "city_id": "nha_trang"
+ },
+ {
+  "phrase": "苏梅岛最好吃的",
+  "lang": "zh",
+  "intent": "{city}最好吃的",
+  "score": 40,
+  "page": "zh/guide/koh_samui.html",
+  "source": "base",
+  "city_id": "koh_samui"
+ },
+ {
+  "phrase": "顺化最好吃的",
+  "lang": "zh",
+  "intent": "{city}最好吃的",
+  "score": 40,
+  "page": "zh/guide/hue.html",
+  "source": "base",
+  "city_id": "hue"
+ },
+ {
+  "phrase": "会安 必吃餐厅",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 38,
+  "page": "zh/guide/hoi_an.html",
+  "source": "suggest",
+  "city_id": "hoi_an"
+ },
+ {
+  "phrase": "会安 美食",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 38,
+  "page": "zh/guide/hoi_an.html",
+  "source": "suggest",
+  "city_id": "hoi_an"
+ },
+ {
+  "phrase": "会安 美食推荐",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 38,
+  "page": "zh/guide/hoi_an.html",
+  "source": "suggest",
+  "city_id": "hoi_an"
  },
  {
   "phrase": "岘港 必吃餐厅",
@@ -1926,13 +3195,31 @@
   "city_id": "da_nang"
  },
  {
-  "phrase": "曼谷 必吃美食",
+  "phrase": "曼谷 必吃",
   "lang": "zh",
   "intent": "suggest",
   "score": 38,
   "page": "zh/guide/bangkok.html",
   "source": "suggest",
   "city_id": "bangkok"
+ },
+ {
+  "phrase": "清迈 小吃",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 38,
+  "page": "zh/guide/chiang_mai.html",
+  "source": "suggest",
+  "city_id": "chiang_mai"
+ },
+ {
+  "phrase": "清迈 小吃推荐",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 38,
+  "page": "zh/guide/chiang_mai.html",
+  "source": "suggest",
+  "city_id": "chiang_mai"
  },
  {
   "phrase": "胡志明市 美食推荐",
@@ -1944,13 +3231,58 @@
   "city_id": "ho_chi_minh"
  },
  {
-  "phrase": "芽庄 必吃",
+  "phrase": "会安古镇有什么好吃的",
   "lang": "zh",
   "intent": "suggest",
-  "score": 38,
-  "page": "zh/guide/nha_trang.html",
+  "score": 37,
+  "page": "zh/guide/hoi_an.html",
   "source": "suggest",
-  "city_id": "nha_trang"
+  "city_id": "hoi_an"
+ },
+ {
+  "phrase": "会安古镇美食",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 37,
+  "page": "zh/guide/hoi_an.html",
+  "source": "suggest",
+  "city_id": "hoi_an"
+ },
+ {
+  "phrase": "会安古镇美食攻略",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 37,
+  "page": "zh/guide/hoi_an.html",
+  "source": "suggest",
+  "city_id": "hoi_an"
+ },
+ {
+  "phrase": "会安古镇街头小吃",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 37,
+  "page": "zh/guide/hoi_an.html",
+  "source": "suggest",
+  "city_id": "hoi_an"
+ },
+ {
+  "phrase": "会安有什么别处吃不到的小吃",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 37,
+  "page": "zh/guide/hoi_an.html",
+  "source": "suggest",
+  "city_id": "hoi_an"
+ },
+ {
+  "phrase": "会安有什么特色美食",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 37,
+  "page": "zh/guide/hoi_an.html",
+  "source": "suggest",
+  "city_id": "hoi_an"
  },
  {
   "phrase": "元朗必吃榜第一名",
@@ -1972,6 +3304,15 @@
  },
  {
   "phrase": "南朗美食",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 37,
+  "page": "zh/guide/phan_rang.html",
+  "source": "suggest",
+  "city_id": "phan_rang"
+ },
+ {
+  "phrase": "南朗美食推荐",
   "lang": "zh",
   "intent": "suggest",
   "score": 37,
@@ -2025,6 +3366,24 @@
   "city_id": "da_lat"
  },
  {
+  "phrase": "大叻有哪些必去景点和美食",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 37,
+  "page": "zh/guide/da_lat.html",
+  "source": "suggest",
+  "city_id": "da_lat"
+ },
+ {
+  "phrase": "大叻美食推荐",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 37,
+  "page": "zh/guide/da_lat.html",
+  "source": "suggest",
+  "city_id": "da_lat"
+ },
+ {
   "phrase": "大叻越南风味餐厅",
   "lang": "zh",
   "intent": "suggest",
@@ -2043,6 +3402,24 @@
   "city_id": "phan_rang"
  },
  {
+  "phrase": "大朗小吃街",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 37,
+  "page": "zh/guide/phan_rang.html",
+  "source": "suggest",
+  "city_id": "phan_rang"
+ },
+ {
+  "phrase": "大朗必吃小吃清单",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 37,
+  "page": "zh/guide/phan_rang.html",
+  "source": "suggest",
+  "city_id": "phan_rang"
+ },
+ {
   "phrase": "大朗美食",
   "lang": "zh",
   "intent": "suggest",
@@ -2050,6 +3427,51 @@
   "page": "zh/guide/phan_rang.html",
   "source": "suggest",
   "city_id": "phan_rang"
+ },
+ {
+  "phrase": "富国岛十大名吃",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 37,
+  "page": "zh/guide/phu_quoc.html",
+  "source": "suggest",
+  "city_id": "phu_quoc"
+ },
+ {
+  "phrase": "富国岛夜市必吃小吃",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 37,
+  "page": "zh/guide/phu_quoc.html",
+  "source": "suggest",
+  "city_id": "phu_quoc"
+ },
+ {
+  "phrase": "富国岛夜市必吃小吃有哪些",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 37,
+  "page": "zh/guide/phu_quoc.html",
+  "source": "suggest",
+  "city_id": "phu_quoc"
+ },
+ {
+  "phrase": "富国岛有哪些必吃美食",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 37,
+  "page": "zh/guide/phu_quoc.html",
+  "source": "suggest",
+  "city_id": "phu_quoc"
+ },
+ {
+  "phrase": "富国岛特色美食",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 37,
+  "page": "zh/guide/phu_quoc.html",
+  "source": "suggest",
+  "city_id": "phu_quoc"
  },
  {
   "phrase": "小吃小潘",
@@ -2061,13 +3483,13 @@
   "city_id": "phan_rang"
  },
  {
-  "phrase": "小潘美食",
+  "phrase": "岘港哪里吃自助餐",
   "lang": "zh",
   "intent": "suggest",
   "score": 37,
-  "page": "zh/guide/phan_rang.html",
+  "page": "zh/guide/da_nang.html",
   "source": "suggest",
-  "city_id": "phan_rang"
+  "city_id": "da_nang"
  },
  {
   "phrase": "岘港有什么必吃的",
@@ -2106,7 +3528,43 @@
   "city_id": "phan_rang"
  },
  {
-  "phrase": "朗县小吃",
+  "phrase": "惠安美食",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 37,
+  "page": "zh/guide/hoi_an.html",
+  "source": "suggest",
+  "city_id": "hoi_an"
+ },
+ {
+  "phrase": "普吉岛最出名的三个餐厅",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 37,
+  "page": "zh/guide/phuket.html",
+  "source": "suggest",
+  "city_id": "phuket"
+ },
+ {
+  "phrase": "普吉岛最著名三个小吃",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 37,
+  "page": "zh/guide/phuket.html",
+  "source": "suggest",
+  "city_id": "phuket"
+ },
+ {
+  "phrase": "普吉岛特色美食",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 37,
+  "page": "zh/guide/phuket.html",
+  "source": "suggest",
+  "city_id": "phuket"
+ },
+ {
+  "phrase": "松潘小吃",
   "lang": "zh",
   "intent": "suggest",
   "score": 37,
@@ -2131,6 +3589,51 @@
   "page": "zh/guide/hanoi.html",
   "source": "suggest",
   "city_id": "hanoi"
+ },
+ {
+  "phrase": "清迈十大必吃餐厅",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 37,
+  "page": "zh/guide/chiang_mai.html",
+  "source": "suggest",
+  "city_id": "chiang_mai"
+ },
+ {
+  "phrase": "清迈必吃的10种美食",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 37,
+  "page": "zh/guide/chiang_mai.html",
+  "source": "suggest",
+  "city_id": "chiang_mai"
+ },
+ {
+  "phrase": "清迈必吃美食TOP10",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 37,
+  "page": "zh/guide/chiang_mai.html",
+  "source": "suggest",
+  "city_id": "chiang_mai"
+ },
+ {
+  "phrase": "潘伟斌美食",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 37,
+  "page": "zh/guide/phan_thiet.html",
+  "source": "suggest",
+  "city_id": "phan_thiet"
+ },
+ {
+  "phrase": "潘南金每天吃一片可以吗",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 37,
+  "page": "zh/guide/phan_rang.html",
+  "source": "suggest",
+  "city_id": "phan_rang"
  },
  {
   "phrase": "潘姥姥做美食公司食堂",
@@ -2160,6 +3663,15 @@
   "city_id": "phan_rang"
  },
  {
+  "phrase": "潘家园最火三个小吃",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 37,
+  "page": "zh/guide/phan_thiet.html",
+  "source": "suggest",
+  "city_id": "phan_thiet"
+ },
+ {
   "phrase": "潘帕斯蓝吃播",
   "lang": "zh",
   "intent": "suggest",
@@ -2178,25 +3690,34 @@
   "city_id": "phan_rang"
  },
  {
-  "phrase": "潘然吃播",
+  "phrase": "潘桥美食",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 37,
+  "page": "zh/guide/phan_thiet.html",
+  "source": "suggest",
+  "city_id": "phan_thiet"
+ },
+ {
+  "phrase": "潘泻叶吃了有什么坏处和好处",
   "lang": "zh",
   "intent": "suggest",
   "score": 37,
   "page": "zh/guide/phan_rang.html",
   "source": "suggest",
   "city_id": "phan_rang"
+ },
+ {
+  "phrase": "潘涂农贸市场小吃价格大概是多少",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 37,
+  "page": "zh/guide/phan_thiet.html",
+  "source": "suggest",
+  "city_id": "phan_thiet"
  },
  {
   "phrase": "潘石榴吃了对身体有什么好处",
-  "lang": "zh",
-  "intent": "suggest",
-  "score": 37,
-  "page": "zh/guide/phan_rang.html",
-  "source": "suggest",
-  "city_id": "phan_rang"
- },
- {
-  "phrase": "潘石榴吃了有什么好处",
   "lang": "zh",
   "intent": "suggest",
   "score": 37,
@@ -2212,6 +3733,15 @@
   "page": "zh/guide/phan_rang.html",
   "source": "suggest",
   "city_id": "phan_rang"
+ },
+ {
+  "phrase": "番禺小吃街",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 37,
+  "page": "zh/guide/phan_thiet.html",
+  "source": "suggest",
+  "city_id": "phan_thiet"
  },
  {
   "phrase": "胡志明市十大必吃美食",
@@ -2232,7 +3762,7 @@
   "city_id": "ho_chi_minh"
  },
  {
-  "phrase": "胡志明市夜市美食",
+  "phrase": "胡志明市有什么必吃美食",
   "lang": "zh",
   "intent": "suggest",
   "score": 37,
@@ -2241,7 +3771,7 @@
   "city_id": "ho_chi_minh"
  },
  {
-  "phrase": "胡志明市有什么必吃美食",
+  "phrase": "胡志明市有什么街头小吃",
   "lang": "zh",
   "intent": "suggest",
   "score": 37,
@@ -2257,6 +3787,69 @@
   "page": "zh/guide/ho_chi_minh.html",
   "source": "suggest",
   "city_id": "ho_chi_minh"
+ },
+ {
+  "phrase": "芭堤雅21航站楼美食",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 37,
+  "page": "zh/guide/pattaya.html",
+  "source": "suggest",
+  "city_id": "pattaya"
+ },
+ {
+  "phrase": "芭堤雅夜市美食攻略",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 37,
+  "page": "zh/guide/pattaya.html",
+  "source": "suggest",
+  "city_id": "pattaya"
+ },
+ {
+  "phrase": "芭堤雅有网红悬崖餐厅",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 37,
+  "page": "zh/guide/pattaya.html",
+  "source": "suggest",
+  "city_id": "pattaya"
+ },
+ {
+  "phrase": "芭提雅小吃街地址",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 37,
+  "page": "zh/guide/pattaya.html",
+  "source": "suggest",
+  "city_id": "pattaya"
+ },
+ {
+  "phrase": "芭提雅必吃10家餐厅",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 37,
+  "page": "zh/guide/pattaya.html",
+  "source": "suggest",
+  "city_id": "pattaya"
+ },
+ {
+  "phrase": "芭提雅必吃美食",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 37,
+  "page": "zh/guide/pattaya.html",
+  "source": "suggest",
+  "city_id": "pattaya"
+ },
+ {
+  "phrase": "芭提雅美食",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 37,
+  "page": "zh/guide/pattaya.html",
+  "source": "suggest",
+  "city_id": "pattaya"
  },
  {
   "phrase": "芽庄10大自助餐厅",
@@ -2313,6 +3906,15 @@
   "city_id": "nha_trang"
  },
  {
+  "phrase": "苏梅岛美食必吃清单",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 37,
+  "page": "zh/guide/koh_samui.html",
+  "source": "suggest",
+  "city_id": "koh_samui"
+ },
+ {
   "phrase": "蓬朗老街必吃小吃",
   "lang": "zh",
   "intent": "suggest",
@@ -2320,6 +3922,60 @@
   "page": "zh/guide/phan_rang.html",
   "source": "suggest",
   "city_id": "phan_rang"
+ },
+ {
+  "phrase": "越南潘朗市美食",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 37,
+  "page": "zh/guide/phan_rang.html",
+  "source": "suggest",
+  "city_id": "phan_rang"
+ },
+ {
+  "phrase": "顺化宫廷美食",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 37,
+  "page": "zh/guide/hue.html",
+  "source": "suggest",
+  "city_id": "hue"
+ },
+ {
+  "phrase": "顺化必买小吃",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 37,
+  "page": "zh/guide/hue.html",
+  "source": "suggest",
+  "city_id": "hue"
+ },
+ {
+  "phrase": "顺化有什么必看的景点和美食",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 37,
+  "page": "zh/guide/hue.html",
+  "source": "suggest",
+  "city_id": "hue"
+ },
+ {
+  "phrase": "顺化有什么特色美食",
+  "lang": "zh",
+  "intent": "suggest",
+  "score": 37,
+  "page": "zh/guide/hue.html",
+  "source": "suggest",
+  "city_id": "hue"
+ },
+ {
+  "phrase": "会安街头小吃",
+  "lang": "zh",
+  "intent": "{city}街头小吃",
+  "score": 36,
+  "page": "zh/guide/hoi_an.html",
+  "source": "base",
+  "city_id": "hoi_an"
  },
  {
   "phrase": "大叻街头小吃",
@@ -2331,6 +3987,15 @@
   "city_id": "da_lat"
  },
  {
+  "phrase": "富国岛街头小吃",
+  "lang": "zh",
+  "intent": "{city}街头小吃",
+  "score": 34,
+  "page": "zh/guide/phu_quoc.html",
+  "source": "base",
+  "city_id": "phu_quoc"
+ },
+ {
   "phrase": "岘港街头小吃",
   "lang": "zh",
   "intent": "{city}街头小吃",
@@ -2338,6 +4003,15 @@
   "page": "zh/guide/da_nang.html",
   "source": "base",
   "city_id": "da_nang"
+ },
+ {
+  "phrase": "普吉岛街头小吃",
+  "lang": "zh",
+  "intent": "{city}街头小吃",
+  "score": 34,
+  "page": "zh/guide/phuket.html",
+  "source": "base",
+  "city_id": "phuket"
  },
  {
   "phrase": "曼谷街头小吃",
@@ -2358,6 +4032,24 @@
   "city_id": "hanoi"
  },
  {
+  "phrase": "清迈街头小吃",
+  "lang": "zh",
+  "intent": "{city}街头小吃",
+  "score": 34,
+  "page": "zh/guide/chiang_mai.html",
+  "source": "base",
+  "city_id": "chiang_mai"
+ },
+ {
+  "phrase": "潘切街头小吃",
+  "lang": "zh",
+  "intent": "{city}街头小吃",
+  "score": 34,
+  "page": "zh/guide/phan_thiet.html",
+  "source": "base",
+  "city_id": "phan_thiet"
+ },
+ {
   "phrase": "潘朗街头小吃",
   "lang": "zh",
   "intent": "{city}街头小吃",
@@ -2376,6 +4068,15 @@
   "city_id": "ho_chi_minh"
  },
  {
+  "phrase": "芭堤雅街头小吃",
+  "lang": "zh",
+  "intent": "{city}街头小吃",
+  "score": 34,
+  "page": "zh/guide/pattaya.html",
+  "source": "base",
+  "city_id": "pattaya"
+ },
+ {
   "phrase": "芽庄街头小吃",
   "lang": "zh",
   "intent": "{city}街头小吃",
@@ -2383,6 +4084,24 @@
   "page": "zh/guide/nha_trang.html",
   "source": "base",
   "city_id": "nha_trang"
+ },
+ {
+  "phrase": "苏梅岛街头小吃",
+  "lang": "zh",
+  "intent": "{city}街头小吃",
+  "score": 34,
+  "page": "zh/guide/koh_samui.html",
+  "source": "base",
+  "city_id": "koh_samui"
+ },
+ {
+  "phrase": "顺化街头小吃",
+  "lang": "zh",
+  "intent": "{city}街头小吃",
+  "score": 34,
+  "page": "zh/guide/hue.html",
+  "source": "base",
+  "city_id": "hue"
  },
  {
   "phrase": "找附近美食的Telegram机器人",
@@ -2394,6 +4113,24 @@
   "city_id": ""
  },
  {
+  "phrase": "会安咖啡馆",
+  "lang": "zh",
+  "intent": "{city}咖啡馆",
+  "score": 32,
+  "page": "zh/guide/hoi_an.html",
+  "source": "base",
+  "city_id": "hoi_an"
+ },
+ {
+  "phrase": "会安餐厅推荐",
+  "lang": "zh",
+  "intent": "{city}餐厅推荐",
+  "score": 30,
+  "page": "zh/guide/hoi_an.html",
+  "source": "base",
+  "city_id": "hoi_an"
+ },
+ {
   "phrase": "大叻咖啡馆",
   "lang": "zh",
   "intent": "{city}咖啡馆",
@@ -2403,6 +4140,15 @@
   "city_id": "da_lat"
  },
  {
+  "phrase": "富国岛咖啡馆",
+  "lang": "zh",
+  "intent": "{city}咖啡馆",
+  "score": 30,
+  "page": "zh/guide/phu_quoc.html",
+  "source": "base",
+  "city_id": "phu_quoc"
+ },
+ {
   "phrase": "岘港咖啡馆",
   "lang": "zh",
   "intent": "{city}咖啡馆",
@@ -2410,6 +4156,15 @@
   "page": "zh/guide/da_nang.html",
   "source": "base",
   "city_id": "da_nang"
+ },
+ {
+  "phrase": "普吉岛咖啡馆",
+  "lang": "zh",
+  "intent": "{city}咖啡馆",
+  "score": 30,
+  "page": "zh/guide/phuket.html",
+  "source": "base",
+  "city_id": "phuket"
  },
  {
   "phrase": "曼谷咖啡馆",
@@ -2430,6 +4185,24 @@
   "city_id": "hanoi"
  },
  {
+  "phrase": "清迈咖啡馆",
+  "lang": "zh",
+  "intent": "{city}咖啡馆",
+  "score": 30,
+  "page": "zh/guide/chiang_mai.html",
+  "source": "base",
+  "city_id": "chiang_mai"
+ },
+ {
+  "phrase": "潘切咖啡馆",
+  "lang": "zh",
+  "intent": "{city}咖啡馆",
+  "score": 30,
+  "page": "zh/guide/phan_thiet.html",
+  "source": "base",
+  "city_id": "phan_thiet"
+ },
+ {
   "phrase": "潘朗咖啡馆",
   "lang": "zh",
   "intent": "{city}咖啡馆",
@@ -2448,6 +4221,15 @@
   "city_id": "ho_chi_minh"
  },
  {
+  "phrase": "芭堤雅咖啡馆",
+  "lang": "zh",
+  "intent": "{city}咖啡馆",
+  "score": 30,
+  "page": "zh/guide/pattaya.html",
+  "source": "base",
+  "city_id": "pattaya"
+ },
+ {
   "phrase": "芽庄咖啡馆",
   "lang": "zh",
   "intent": "{city}咖啡馆",
@@ -2455,5 +4237,23 @@
   "page": "zh/guide/nha_trang.html",
   "source": "base",
   "city_id": "nha_trang"
+ },
+ {
+  "phrase": "苏梅岛咖啡馆",
+  "lang": "zh",
+  "intent": "{city}咖啡馆",
+  "score": 30,
+  "page": "zh/guide/koh_samui.html",
+  "source": "base",
+  "city_id": "koh_samui"
+ },
+ {
+  "phrase": "顺化咖啡馆",
+  "lang": "zh",
+  "intent": "{city}咖啡馆",
+  "score": 30,
+  "page": "zh/guide/hue.html",
+  "source": "base",
+  "city_id": "hue"
  }
 ]

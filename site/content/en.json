@@ -5,6 +5,7 @@
     "description": "Local dishes across Vietnam and Thailand, how to eat them, and three places nearby — right in Telegram. Free, nothing to install."
   },
   "nav": {
+    "guides": "Guides",
     "how": "How it works",
     "pains": "Sound familiar?",
     "faq": "Questions",
@@ -98,6 +99,10 @@
   "guides": {
     "title": "What to try: city guides",
     "lead": "Hand-reviewed lists of local dishes and drinks.",
+    "popular_title": "Popular city guides",
+    "popular_lead": "Verified lists of local dishes across Vietnam and Thailand — open right in your browser.",
+    "all_link": "All city guides",
+    "pain_link": "Browse city guides",
     "open_bot": "Find such places nearby",
     "how_to_eat": "How to eat",
     "back": "All cities"

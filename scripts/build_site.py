@@ -95,7 +95,10 @@ class Site:
             f'<link rel="alternate" hreflang="{code}" href="{self.base}/{p}">'
             for code, p in ((lang, path), (other, alt_path))
         )
-        nav = "".join(
+        nav = ""
+        if self.cities:
+            nav += f'<a href="{self.rel(path, f"{lang}/guide/index.html")}">{esc(c["nav"]["guides"])}</a>'
+        nav += "".join(
             f'<a href="{self.rel(path, f"{lang}/index.html")}#{anchor}">{esc(c["nav"][key])}</a>'
             for key, anchor in (("pains", "pains"), ("how", "how"), ("faq", "faq"))
         )
@@ -173,10 +176,41 @@ class Site:
             f'<li class="step"><h3>{esc(s["title"])}</h3><p>{esc(s["text"])}</p></li>' for s in c["how"]["steps"]
         )
         items = [i for i in c["pains"]["items"] if i.get("id") != "guides" or self.cities]
-        pains = "".join(
-            f'<div class="pain-item"><p class="pain">{esc(i["pain"])}</p><p>{esc(fill(i["fix"]))}</p></div>'
-            for i in items
-        )
+        guides_index_rel = self.rel(f"{lang}/index.html", f"{lang}/guide/index.html")
+        pain_parts = []
+        for i in items:
+            extra_link = ""
+            if i.get("id") == "guides" and self.cities:
+                extra_link = (
+                    f'<br><a class="pain-link" href="{esc(guides_index_rel)}">'
+                    f'{esc(c["guides"]["pain_link"])} ({len(self.cities)}) →</a>'
+                )
+            pain_parts.append(
+                f'<div class="pain-item"><p class="pain">{esc(i["pain"])}</p>'
+                f'<p>{esc(fill(i["fix"]))}{extra_link}</p></div>'
+            )
+        pains = "".join(pain_parts)
+        guides_sec = ""
+        if self.cities:
+            ru = lang == "ru"
+            by_id = {city["id"]: city for city in self.cities}
+            featured = [by_id[cid] for cid in ("hanoi", "ho_chi_minh", "bangkok", "phuket") if cid in by_id]
+            if not featured:
+                featured = self.cities[:4]
+            pills = "".join(
+                f'<a class="btn btn-secondary" href="{esc(self.rel(f"{lang}/index.html", lang + "/guide/" + city["id"] + ".html"))}">'
+                f'{esc(city["name_ru"] if ru else city["name_en"])}</a>'
+                for city in featured
+            )
+            pills += (
+                f'<a class="btn btn-secondary" href="{esc(guides_index_rel)}">'
+                f'{esc(c["guides"]["all_link"])} ({len(self.cities)}) →</a>'
+            )
+            guides_sec = (
+                f'<section id="guides"><h2>{esc(c["guides"]["popular_title"])}</h2>'
+                f'<p class="lede">{esc(c["guides"]["popular_lead"])}</p>'
+                f'<div class="guide-links">{pills}</div></section>'
+            )
         p = c["pricing"]
         pricing = (
             f'<div class="tier"><h3>{esc(p["free_title"])}</h3><p>{esc(p["free_text"])}</p></div>'
@@ -197,6 +231,7 @@ class Site:
 <section class="hero"><h1>{esc(c["hero"]["h1"])}</h1><p class="lead">{esc(c["hero"]["lead"])}</p>
 <div class="cta-row"><a class="btn" href="{esc(cta)}"><span>{esc(c["hero"]["cta"])}</span>{arrow_svg}</a></div><p class="note">{esc(c["hero"]["cta_note"])}</p></section>
 <section id="pains"><h2>{esc(c["pains"]["title"])}</h2><p class="lede">{esc(c["pains"]["lead"])}</p><div class="pain-list">{pains}</div></section>
+{guides_sec}
 <section id="how"><h2>{esc(c["how"]["title"])}</h2><ol class="steps">{steps}</ol></section>
 <section id="pricing"><h2>{esc(p["title"])}</h2><div class="tier-grid">{pricing}</div></section>
 <section id="faq"><h2>{esc(c["faq"]["title"])}</h2><div class="faq-list">{faq}</div></section>
@@ -305,9 +340,15 @@ class Site:
 <noscript><meta http-equiv="refresh" content="0; url=en/index.html"></noscript></head>
 <body><p><a href="ru/index.html">Русский</a> · <a href="en/index.html">English</a></p></body></html>
 """
+        not_found_links = [
+            f'<a href="{self.base}/ru/index.html">Русский</a>',
+            f'<a href="{self.base}/en/index.html">English</a>',
+        ]
+        if "zh" in (self.cfg.get("languages") or ()):
+            not_found_links.append(f'<a href="{self.base}/zh/index.html">中文</a>')
         not_found = f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><title>404</title><meta name="viewport" content="width=device-width,initial-scale=1"></head>
-<body><p>404 · <a href="{self.base}/ru/index.html">Русский</a> · <a href="{self.base}/en/index.html">English</a></p></body></html>
+<body><p>404 · {" · ".join(not_found_links)}</p></body></html>
 """
         return {"sitemap.xml": sitemap, "robots.txt": robots, "index.html": redirect, "404.html": not_found, ".nojekyll": ""}
 

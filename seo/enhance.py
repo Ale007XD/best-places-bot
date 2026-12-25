@@ -216,6 +216,7 @@ def guide_page(cfg: Config, lang: str, city: Any, gen: dict[str, Any], page_lang
     meta_description = (gen.get("meta_description") or f"{name}: {g['lead']}")[:170]
     blocks: list[str] = [f'<p class="lede">{render.esc(gen.get("intro", ""))}</p>']
     titles: list[str] = []
+    dish_urls: list[str] = []
     for d in city.dishes:
         title, desc, tip = _dish_texts(d, lang, gen)
         titles.append(title)
@@ -225,6 +226,7 @@ def guide_page(cfg: Config, lang: str, city: Any, gen: dict[str, Any], page_lang
             for u in d.get("sources", [])
         )
         anchor = d["id"].replace("_", "-")
+        dish_urls.append(f"{cfg.url(path)}#{anchor}")
         img = d.get("image") or {}
         photo = ""
         if img.get("url"):
@@ -265,7 +267,7 @@ def guide_page(cfg: Config, lang: str, city: Any, gen: dict[str, Any], page_lang
     )
     schemas = [
         render.schema_breadcrumbs(cfg, lang, name, path),
-        render.schema_itemlist(cfg, h1, titles),
+        render.schema_itemlist(cfg, h1, titles, dish_urls),
         render.schema_article(cfg, lang, h1, meta_description, path),
     ]
     if gen.get("faq"):
@@ -297,12 +299,43 @@ def _build_zh_landing(cfg: Config, site: Path) -> bool:
         f'<li class="step"><h3>{render.esc(s["title"])}</h3><p>{render.esc(s["text"])}</p></li>'
         for s in c["how"]["steps"]
     )
-    pains = "".join(
-        f'<div class="pain-item"><p class="pain">{render.esc(i["pain"])}</p>'
-        f'<p>{render.esc(i["fix"].replace("{bot}", bot))}</p></div>'
-        for i in c["pains"]["items"]
-        if i.get("id") != "guides" or cfg.cities
-    )
+    zh_cities = [city for city in cfg.cities if (g2 := generated.load("zh", city.id)) and g2.get("dishes_zh")]
+    guides_index_rel = render.rel(f"{lang}/index.html", f"{lang}/guide/index.html")
+    pain_parts = []
+    for i in c["pains"]["items"]:
+        if i.get("id") == "guides" and not zh_cities:
+            continue
+        extra_link = ""
+        if i.get("id") == "guides" and zh_cities:
+            extra_link = (
+                f'<br><a class="pain-link" href="{render.esc(guides_index_rel)}">'
+                f'{render.esc(c["guides"]["pain_link"])} ({len(zh_cities)}) →</a>'
+            )
+        pain_parts.append(
+            f'<div class="pain-item"><p class="pain">{render.esc(i["pain"])}</p>'
+            f'<p>{render.esc(i["fix"].replace("{bot}", bot))}{extra_link}</p></div>'
+        )
+    pains = "".join(pain_parts)
+    guides_sec = ""
+    if zh_cities:
+        by_id = {city.id: city for city in zh_cities}
+        featured = [by_id[cid] for cid in ("hanoi", "ho_chi_minh", "bangkok", "phuket") if cid in by_id]
+        if not featured:
+            featured = zh_cities[:4]
+        pills = "".join(
+            f'<a class="btn btn-secondary" href="{render.esc(render.rel(f"{lang}/index.html", f"{lang}/guide/{city.id}.html"))}">'
+            f'{render.esc(city.name(lang))}</a>'
+            for city in featured
+        )
+        pills += (
+            f'<a class="btn btn-secondary" href="{render.esc(guides_index_rel)}">'
+            f'{render.esc(c["guides"]["all_link"])} ({len(zh_cities)}) →</a>'
+        )
+        guides_sec = (
+            f'<section id="guides"><h2>{render.esc(c["guides"]["popular_title"])}</h2>'
+            f'<p class="lede">{render.esc(c["guides"]["popular_lead"])}</p>'
+            f'<div class="guide-links">{pills}</div></section>'
+        )
     p = c["pricing"]
     pricing = (
         f'<div class="tier"><h3>{render.esc(p["free_title"])}</h3><p>{render.esc(p["free_text"])}</p></div>'
@@ -328,6 +361,7 @@ def _build_zh_landing(cfg: Config, site: Path) -> bool:
 <section class="hero"><h1>{render.esc(c["hero"]["h1"])}</h1><p class="lead">{render.esc(c["hero"]["lead"])}</p>
 <div class="cta-row"><a class="btn" href="{render.esc(cta)}"><span>{render.esc(c["hero"]["cta"])}</span>{render._ICONS["arrow"]}</a></div><p class="note">{render.esc(c["hero"]["cta_note"])}</p></section>
 <section id="pains"><h2>{render.esc(c["pains"]["title"])}</h2><p class="lede">{render.esc(c["pains"]["lead"])}</p><div class="pain-list">{pains}</div></section>
+{guides_sec}
 <section id="how"><h2>{render.esc(c["how"]["title"])}</h2><ol class="steps">{steps}</ol></section>
 <section id="pricing"><h2>{render.esc(p["title"])}</h2><div class="tier-grid">{pricing}</div></section>
 <section id="faq"><h2>{render.esc(c["faq"]["title"])}</h2><div class="faq-list">{faq}</div></section>
@@ -410,16 +444,19 @@ def _guide_index(cfg: Config, site: Path, lang: str) -> None:
     path = f"{lang}/guide/index.html"
     rows = ""
     titles: list[str] = []
+    city_urls: list[str] = []
     for city in cfg.cities:
         gen = generated.load(lang, city.id)
         if lang == "zh" and not gen:
             continue  # в zh нет карточек — город не показываем, страница не создаётся
+        city_rel = f"{lang}/guide/{city.id}.html"
         rows += (
-            f'<a class="city-row" href="{render.esc(render.rel(path, f"{lang}/guide/{city.id}.html"))}">'
+            f'<a class="city-row" href="{render.esc(render.rel(path, city_rel))}">'
             f'<span class="city-name">{render.esc(city.name(lang))}</span>'
             f'<span class="city-meta"><span>{len(city.dishes)}</span>{render._ICONS["chev"]}</span></a>'
         )
         titles.append(city.name(lang))
+        city_urls.append(cfg.url(city_rel))
     if not rows:
         return
     # хаб-текст: иероглифам счётчик городов/блюд не помеха, а странице — объём и контекст
@@ -452,7 +489,8 @@ def _guide_index(cfg: Config, site: Path, lang: str) -> None:
         "mainEntity": {
             "@type": "ItemList",
             "itemListElement": [
-                {"@type": "ListItem", "position": i + 1, "name": t} for i, t in enumerate(titles)
+                {"@type": "ListItem", "position": i + 1, "name": t, "url": city_urls[i]}
+                for i, t in enumerate(titles)
             ],
         },
     }

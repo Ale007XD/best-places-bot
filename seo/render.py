@@ -145,14 +145,18 @@ def schema_article(cfg: Config, lang: str, title: str, description: str, path: s
     }
 
 
-def schema_itemlist(cfg: Config, name: str, dish_titles: list[str]) -> dict[str, Any]:
+def schema_itemlist(cfg: Config, name: str, dish_titles: list[str], urls: list[str] | None = None) -> dict[str, Any]:
+    items = []
+    for i, t in enumerate(dish_titles):
+        entry: dict[str, Any] = {"@type": "ListItem", "position": i + 1, "name": t}
+        if urls and i < len(urls) and urls[i]:
+            entry["url"] = urls[i]
+        items.append(entry)
     return {
         "@context": "https://schema.org",
         "@type": "ItemList",
         "name": name,
-        "itemListElement": [
-            {"@type": "ListItem", "position": i + 1, "name": t} for i, t in enumerate(dish_titles)
-        ],
+        "itemListElement": items,
     }
 
 
@@ -211,7 +215,10 @@ def chrome(
     langs = tuple(page_langs) if page_langs else cfg.langs
     alts = {code: path.replace(path.split("/")[0], code, 1) for code in langs}
     c = cfg.content(lang)
-    nav = "".join(
+    nav = ""
+    if cfg.cities:
+        nav += f'<a href="{esc(rel(path, f"{lang}/guide/index.html"))}">{esc(c["nav"]["guides"])}</a>'
+    nav += "".join(
         f'<a href="{esc(rel(path, f"{lang}/index.html"))}#{anchor}">{esc(c["nav"][key])}</a>'
         for key, anchor in (("pains", "pains"), ("how", "how"), ("faq", "faq"))
     )

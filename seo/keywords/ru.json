@@ -9,13 +9,13 @@
   "city_id": "nha_trang"
  },
  {
-  "phrase": "где вкусно и недорого поесть в бангкоке",
+  "phrase": "фукуок рестораны и кафе где поесть на фукуоке",
   "lang": "ru",
   "intent": "suggest",
-  "score": 56,
-  "page": "ru/guide/bangkok.html",
+  "score": 57,
+  "page": "ru/guide/phu_quoc.html",
   "source": "suggest",
-  "city_id": "bangkok"
+  "city_id": "phu_quoc"
  },
  {
   "phrase": "где вкусно и недорого поесть в хошимине",
@@ -45,13 +45,22 @@
   "city_id": "nha_trang"
  },
  {
-  "phrase": "где поесть вкусный том ям в бангкоке",
+  "phrase": "где поесть в паттайе недорого и вкусно",
   "lang": "ru",
   "intent": "suggest",
   "score": 56,
-  "page": "ru/guide/bangkok.html",
+  "page": "ru/guide/pattaya.html",
   "source": "suggest",
-  "city_id": "bangkok"
+  "city_id": "pattaya"
+ },
+ {
+  "phrase": "где вкусно поесть на фукуоке вьетнам",
+  "lang": "ru",
+  "intent": "suggest",
+  "score": 55,
+  "page": "ru/guide/phu_quoc.html",
+  "source": "suggest",
+  "city_id": "phu_quoc"
  },
  {
   "phrase": "где поесть в нячанге вкусно отзывы",
@@ -63,6 +72,15 @@
   "city_id": "nha_trang"
  },
  {
+  "phrase": "где поесть в чайнатауне в бангкоке",
+  "lang": "ru",
+  "intent": "suggest",
+  "score": 55,
+  "page": "ru/guide/bangkok.html",
+  "source": "suggest",
+  "city_id": "bangkok"
+ },
+ {
   "phrase": "где поесть морепродукты в нячанге недорого",
   "lang": "ru",
   "intent": "suggest",
@@ -70,6 +88,24 @@
   "page": "ru/guide/nha_trang.html",
   "source": "suggest",
   "city_id": "nha_trang"
+ },
+ {
+  "phrase": "что поесть в тайланде на пхукете",
+  "lang": "ru",
+  "intent": "suggest",
+  "score": 55,
+  "page": "ru/guide/phuket.html",
+  "source": "suggest",
+  "city_id": "phuket"
+ },
+ {
+  "phrase": "что поесть на пхукете в тайланде",
+  "lang": "ru",
+  "intent": "suggest",
+  "score": 55,
+  "page": "ru/guide/phuket.html",
+  "source": "suggest",
+  "city_id": "phuket"
  },
  {
   "phrase": "что попробовать в дананге из еды",
@@ -90,6 +126,15 @@
   "city_id": "nha_trang"
  },
  {
+  "phrase": "что попробовать в паттайе из еды",
+  "lang": "ru",
+  "intent": "suggest",
+  "score": 55,
+  "page": "ru/guide/pattaya.html",
+  "source": "suggest",
+  "city_id": "pattaya"
+ },
+ {
   "phrase": "что попробовать из еды в нячанге",
   "lang": "ru",
   "intent": "suggest",
@@ -99,6 +144,42 @@
   "city_id": "nha_trang"
  },
  {
+  "phrase": "что попробовать из еды в паттайе",
+  "lang": "ru",
+  "intent": "suggest",
+  "score": 55,
+  "page": "ru/guide/pattaya.html",
+  "source": "suggest",
+  "city_id": "pattaya"
+ },
+ {
+  "phrase": "что попробовать из еды на фукуоке",
+  "lang": "ru",
+  "intent": "suggest",
+  "score": 55,
+  "page": "ru/guide/phu_quoc.html",
+  "source": "suggest",
+  "city_id": "phu_quoc"
+ },
+ {
+  "phrase": "что попробовать на пхукете из еды",
+  "lang": "ru",
+  "intent": "suggest",
+  "score": 55,
+  "page": "ru/guide/phuket.html",
+  "source": "suggest",
+  "city_id": "phuket"
+ },
+ {
+  "phrase": "где обязательно поесть в бангкоке",
+  "lang": "ru",
+  "intent": "suggest",
+  "score": 54,
+  "page": "ru/guide/bangkok.html",
+  "source": "suggest",
+  "city_id": "bangkok"
+ },
+ {
   "phrase": "где поесть в нячанге морепродукты",
   "lang": "ru",
   "intent": "suggest",
@@ -106,6 +187,15 @@
   "page": "ru/guide/nha_trang.html",
   "source": "suggest",
   "city_id": "nha_trang"
+ },
+ {
+  "phrase": "где поесть крокодила на фукуоке",
+  "lang": "ru",
+  "intent": "suggest",
+  "score": 54,
+  "page": "ru/guide/phu_quoc.html",
+  "source": "suggest",
+  "city_id": "phu_quoc"
  },
  {
   "phrase": "где поесть морепродукты в бангкоке",
@@ -126,6 +216,42 @@
   "city_id": "da_nang"
  },
  {
+  "phrase": "где поесть морепродукты в паттайе",
+  "lang": "ru",
+  "intent": "suggest",
+  "score": 54,
+  "page": "ru/guide/pattaya.html",
+  "source": "suggest",
+  "city_id": "pattaya"
+ },
+ {
+  "phrase": "где поесть морепродукты на пхукете",
+  "lang": "ru",
+  "intent": "suggest",
+  "score": 54,
+  "page": "ru/guide/phuket.html",
+  "source": "suggest",
+  "city_id": "phuket"
+ },
+ {
+  "phrase": "где поесть морепродукты на самуи",
+  "lang": "ru",
+  "intent": "suggest",
+  "score": 54,
+  "page": "ru/guide/koh_samui.html",
+  "source": "suggest",
+  "city_id": "koh_samui"
+ },
+ {
+  "phrase": "где поесть морепродукты на фукуоке",
+  "lang": "ru",
+  "intent": "suggest",
+  "score": 54,
+  "page": "ru/guide/phu_quoc.html",
+  "source": "suggest",
+  "city_id": "phu_quoc"
+ },
+ {
   "phrase": "что вкусного попробовать в нячанге",
   "lang": "ru",
   "intent": "suggest",
@@ -133,6 +259,15 @@
   "page": "ru/guide/nha_trang.html",
   "source": "suggest",
   "city_id": "nha_trang"
+ },
+ {
+  "phrase": "что попробовать в Хойане",
+  "lang": "ru",
+  "intent": "что попробовать {city}",
+  "score": 54,
+  "page": "ru/guide/hoi_an.html",
+  "source": "base",
+  "city_id": "hoi_an"
  },
  {
   "phrase": "где поесть в нячанге на карте",
@@ -162,6 +297,15 @@
   "city_id": "bangkok"
  },
  {
+  "phrase": "где поесть том ям на фукуоке",
+  "lang": "ru",
+  "intent": "suggest",
+  "score": 53,
+  "page": "ru/guide/phu_quoc.html",
+  "source": "suggest",
+  "city_id": "phu_quoc"
+ },
+ {
   "phrase": "где поесть фо бо в ханое",
   "lang": "ru",
   "intent": "suggest",
@@ -178,6 +322,15 @@
   "page": "ru/guide/ho_chi_minh.html",
   "source": "suggest",
   "city_id": "ho_chi_minh"
+ },
+ {
+  "phrase": "что попробовать на Ко Самуи",
+  "lang": "ru",
+  "intent": "что попробовать {city}",
+  "score": 53,
+  "page": "ru/guide/koh_samui.html",
+  "source": "base",
+  "city_id": "koh_samui"
  },
  {
   "phrase": "где вкусно поесть в бангкоке",
@@ -207,6 +360,24 @@
   "city_id": "da_nang"
  },
  {
+  "phrase": "где вкусно поесть в паттайе",
+  "lang": "ru",
+  "intent": "suggest",
+  "score": 52,
+  "page": "ru/guide/pattaya.html",
+  "source": "suggest",
+  "city_id": "pattaya"
+ },
+ {
+  "phrase": "где вкусно поесть в фантьете",
+  "lang": "ru",
+  "intent": "suggest",
+  "score": 52,
+  "page": "ru/guide/phan_thiet.html",
+  "source": "suggest",
+  "city_id": "phan_thiet"
+ },
+ {
   "phrase": "где вкусно поесть в ханое",
   "lang": "ru",
   "intent": "suggest",
@@ -214,6 +385,15 @@
   "page": "ru/guide/hanoi.html",
   "source": "suggest",
   "city_id": "hanoi"
+ },
+ {
+  "phrase": "где вкусно поесть в хойане",
+  "lang": "ru",
+  "intent": "suggest",
+  "score": 52,
+  "page": "ru/guide/hoi_an.html",
+  "source": "suggest",
+  "city_id": "hoi_an"
  },
  {
   "phrase": "где вкусно поесть в хошимине",
@@ -225,6 +405,33 @@
   "city_id": "ho_chi_minh"
  },
  {
+  "phrase": "где вкусно поесть на пхукете",
+  "lang": "ru",
+  "intent": "suggest",
+  "score": 52,
+  "page": "ru/guide/phuket.html",
+  "source": "suggest",
+  "city_id": "phuket"
+ },
+ {
+  "phrase": "где вкусно поесть на самуи",
+  "lang": "ru",
+  "intent": "suggest",
+  "score": 52,
+  "page": "ru/guide/koh_samui.html",
+  "source": "suggest",
+  "city_id": "koh_samui"
+ },
+ {
+  "phrase": "где вкусно поесть на фукуоке",
+  "lang": "ru",
+  "intent": "suggest",
+  "score": 52,
+  "page": "ru/guide/phu_quoc.html",
+  "source": "suggest",
+  "city_id": "phu_quoc"
+ },
+ {
   "phrase": "где вкусно покушать в дананге",
   "lang": "ru",
   "intent": "suggest",
@@ -232,6 +439,33 @@
   "page": "ru/guide/da_nang.html",
   "source": "suggest",
   "city_id": "da_nang"
+ },
+ {
+  "phrase": "где вкусно покушать на пхукете",
+  "lang": "ru",
+  "intent": "suggest",
+  "score": 52,
+  "page": "ru/guide/phuket.html",
+  "source": "suggest",
+  "city_id": "phuket"
+ },
+ {
+  "phrase": "где дешево поесть в паттайе",
+  "lang": "ru",
+  "intent": "suggest",
+  "score": 52,
+  "page": "ru/guide/pattaya.html",
+  "source": "suggest",
+  "city_id": "pattaya"
+ },
+ {
+  "phrase": "где дешево поесть на пхукете",
+  "lang": "ru",
+  "intent": "suggest",
+  "score": 52,
+  "page": "ru/guide/phuket.html",
+  "source": "suggest",
+  "city_id": "phuket"
  },
  {
   "phrase": "где недорого поесть в бангкоке",
@@ -259,6 +493,15 @@
   "page": "ru/guide/ho_chi_minh.html",
   "source": "suggest",
   "city_id": "ho_chi_minh"
+ },
+ {
+  "phrase": "где недорого поесть на фукуоке",
+  "lang": "ru",
+  "intent": "suggest",
+  "score": 52,
+  "page": "ru/guide/phu_quoc.html",
+  "source": "suggest",
+  "city_id": "phu_quoc"
  },
  {
   "phrase": "где поесть в бангкоке ночью",
@@ -306,6 +549,15 @@
   "city_id": "nha_trang"
  },
  {
+  "phrase": "где поесть в паттайе ночью",
+  "lang": "ru",
+  "intent": "suggest",
+  "score": 52,
+  "page": "ru/guide/pattaya.html",
+  "source": "suggest",
+  "city_id": "pattaya"
+ },
+ {
   "phrase": "где поесть крокодила в дананге",
   "lang": "ru",
   "intent": "suggest",
@@ -322,6 +574,15 @@
   "page": "ru/guide/nha_trang.html",
   "source": "suggest",
   "city_id": "nha_trang"
+ },
+ {
+  "phrase": "где поесть крокодила в паттайе",
+  "lang": "ru",
+  "intent": "suggest",
+  "score": 52,
+  "page": "ru/guide/pattaya.html",
+  "source": "suggest",
+  "city_id": "pattaya"
  },
  {
   "phrase": "где поесть лобстера в бангкоке",
@@ -351,6 +612,60 @@
   "city_id": "nha_trang"
  },
  {
+  "phrase": "где поесть лобстера в паттайе",
+  "lang": "ru",
+  "intent": "suggest",
+  "score": 52,
+  "page": "ru/guide/pattaya.html",
+  "source": "suggest",
+  "city_id": "pattaya"
+ },
+ {
+  "phrase": "где поесть лобстера на самуи",
+  "lang": "ru",
+  "intent": "suggest",
+  "score": 52,
+  "page": "ru/guide/koh_samui.html",
+  "source": "suggest",
+  "city_id": "koh_samui"
+ },
+ {
+  "phrase": "где поесть на пхукете карон",
+  "lang": "ru",
+  "intent": "suggest",
+  "score": 52,
+  "page": "ru/guide/phuket.html",
+  "source": "suggest",
+  "city_id": "phuket"
+ },
+ {
+  "phrase": "где поесть на пхукете ката",
+  "lang": "ru",
+  "intent": "suggest",
+  "score": 52,
+  "page": "ru/guide/phuket.html",
+  "source": "suggest",
+  "city_id": "phuket"
+ },
+ {
+  "phrase": "где поесть на пхукете патонг",
+  "lang": "ru",
+  "intent": "suggest",
+  "score": 52,
+  "page": "ru/guide/phuket.html",
+  "source": "suggest",
+  "city_id": "phuket"
+ },
+ {
+  "phrase": "где поесть на фукуоке вьетнам",
+  "lang": "ru",
+  "intent": "suggest",
+  "score": 52,
+  "page": "ru/guide/phu_quoc.html",
+  "source": "suggest",
+  "city_id": "phu_quoc"
+ },
+ {
   "phrase": "где поесть роллы в дананге",
   "lang": "ru",
   "intent": "suggest",
@@ -360,13 +675,31 @@
   "city_id": "da_nang"
  },
  {
-  "phrase": "где поесть роллы в нячанге",
+  "phrase": "где поесть роллы в паттайе",
   "lang": "ru",
   "intent": "suggest",
   "score": 52,
-  "page": "ru/guide/nha_trang.html",
+  "page": "ru/guide/pattaya.html",
   "source": "suggest",
-  "city_id": "nha_trang"
+  "city_id": "pattaya"
+ },
+ {
+  "phrase": "где поесть роллы на пхукете",
+  "lang": "ru",
+  "intent": "suggest",
+  "score": 52,
+  "page": "ru/guide/phuket.html",
+  "source": "suggest",
+  "city_id": "phuket"
+ },
+ {
+  "phrase": "где поесть роллы на фукуоке",
+  "lang": "ru",
+  "intent": "suggest",
+  "score": 52,
+  "page": "ru/guide/phu_quoc.html",
+  "source": "suggest",
+  "city_id": "phu_quoc"
  },
  {
   "phrase": "где поесть стейки в дананге",
@@ -396,6 +729,60 @@
   "city_id": "da_nang"
  },
  {
+  "phrase": "где поесть суши в нячанге",
+  "lang": "ru",
+  "intent": "suggest",
+  "score": 52,
+  "page": "ru/guide/nha_trang.html",
+  "source": "suggest",
+  "city_id": "nha_trang"
+ },
+ {
+  "phrase": "где поесть суши в паттайе",
+  "lang": "ru",
+  "intent": "suggest",
+  "score": 52,
+  "page": "ru/guide/pattaya.html",
+  "source": "suggest",
+  "city_id": "pattaya"
+ },
+ {
+  "phrase": "где поесть суши на пхукете",
+  "lang": "ru",
+  "intent": "suggest",
+  "score": 52,
+  "page": "ru/guide/phuket.html",
+  "source": "suggest",
+  "city_id": "phuket"
+ },
+ {
+  "phrase": "где поесть суши на фукуоке",
+  "lang": "ru",
+  "intent": "suggest",
+  "score": 52,
+  "page": "ru/guide/phu_quoc.html",
+  "source": "suggest",
+  "city_id": "phu_quoc"
+ },
+ {
+  "phrase": "где поесть устрицы в паттайе",
+  "lang": "ru",
+  "intent": "suggest",
+  "score": 52,
+  "page": "ru/guide/pattaya.html",
+  "source": "suggest",
+  "city_id": "pattaya"
+ },
+ {
+  "phrase": "где поесть устрицы на пхукете",
+  "lang": "ru",
+  "intent": "suggest",
+  "score": 52,
+  "page": "ru/guide/phuket.html",
+  "source": "suggest",
+  "city_id": "phuket"
+ },
+ {
   "phrase": "где поесть шашлык в дананге",
   "lang": "ru",
   "intent": "suggest",
@@ -412,6 +799,15 @@
   "page": "ru/guide/nha_trang.html",
   "source": "suggest",
   "city_id": "nha_trang"
+ },
+ {
+  "phrase": "лучшая тайская еда на пхукете",
+  "lang": "ru",
+  "intent": "suggest",
+  "score": 52,
+  "page": "ru/guide/phuket.html",
+  "source": "suggest",
+  "city_id": "phuket"
  },
  {
   "phrase": "что вкусного поесть в нячанге",
@@ -434,7 +830,7 @@
  {
   "phrase": "что попробовать в Бангкоке",
   "lang": "ru",
-  "intent": "что попробовать в {city}",
+  "intent": "что попробовать {city}",
   "score": 52,
   "page": "ru/guide/bangkok.html",
   "source": "base",
@@ -443,7 +839,7 @@
  {
   "phrase": "что попробовать в Далате",
   "lang": "ru",
-  "intent": "что попробовать в {city}",
+  "intent": "что попробовать {city}",
   "score": 52,
   "page": "ru/guide/da_lat.html",
   "source": "base",
@@ -452,7 +848,7 @@
  {
   "phrase": "что попробовать в Дананге",
   "lang": "ru",
-  "intent": "что попробовать в {city}",
+  "intent": "что попробовать {city}",
   "score": 52,
   "page": "ru/guide/da_nang.html",
   "source": "base",
@@ -461,25 +857,43 @@
  {
   "phrase": "что попробовать в Нячанге",
   "lang": "ru",
-  "intent": "что попробовать в {city}",
+  "intent": "что попробовать {city}",
   "score": 52,
   "page": "ru/guide/nha_trang.html",
   "source": "base",
   "city_id": "nha_trang"
  },
  {
+  "phrase": "что попробовать в Паттайе",
+  "lang": "ru",
+  "intent": "что попробовать {city}",
+  "score": 52,
+  "page": "ru/guide/pattaya.html",
+  "source": "base",
+  "city_id": "pattaya"
+ },
+ {
   "phrase": "что попробовать в Фанранге",
   "lang": "ru",
-  "intent": "что попробовать в {city}",
+  "intent": "что попробовать {city}",
   "score": 52,
   "page": "ru/guide/phan_rang.html",
   "source": "base",
   "city_id": "phan_rang"
  },
  {
+  "phrase": "что попробовать в Фантьете",
+  "lang": "ru",
+  "intent": "что попробовать {city}",
+  "score": 52,
+  "page": "ru/guide/phan_thiet.html",
+  "source": "base",
+  "city_id": "phan_thiet"
+ },
+ {
   "phrase": "что попробовать в Ханое",
   "lang": "ru",
-  "intent": "что попробовать в {city}",
+  "intent": "что попробовать {city}",
   "score": 52,
   "page": "ru/guide/hanoi.html",
   "source": "base",
@@ -488,11 +902,74 @@
  {
   "phrase": "что попробовать в Хошимине",
   "lang": "ru",
-  "intent": "что попробовать в {city}",
+  "intent": "что попробовать {city}",
   "score": 52,
   "page": "ru/guide/ho_chi_minh.html",
   "source": "base",
   "city_id": "ho_chi_minh"
+ },
+ {
+  "phrase": "что попробовать в Хюэ",
+  "lang": "ru",
+  "intent": "что попробовать {city}",
+  "score": 52,
+  "page": "ru/guide/hue.html",
+  "source": "base",
+  "city_id": "hue"
+ },
+ {
+  "phrase": "что попробовать в Чиангмае",
+  "lang": "ru",
+  "intent": "что попробовать {city}",
+  "score": 52,
+  "page": "ru/guide/chiang_mai.html",
+  "source": "base",
+  "city_id": "chiang_mai"
+ },
+ {
+  "phrase": "что попробовать на Пхукете",
+  "lang": "ru",
+  "intent": "что попробовать {city}",
+  "score": 52,
+  "page": "ru/guide/phuket.html",
+  "source": "base",
+  "city_id": "phuket"
+ },
+ {
+  "phrase": "что попробовать на Фукуоке",
+  "lang": "ru",
+  "intent": "что попробовать {city}",
+  "score": 52,
+  "page": "ru/guide/phu_quoc.html",
+  "source": "base",
+  "city_id": "phu_quoc"
+ },
+ {
+  "phrase": "где поесть в пхукете",
+  "lang": "ru",
+  "intent": "suggest",
+  "score": 51,
+  "page": "ru/guide/phuket.html",
+  "source": "suggest",
+  "city_id": "phuket"
+ },
+ {
+  "phrase": "где поесть на самуи",
+  "lang": "ru",
+  "intent": "suggest",
+  "score": 51,
+  "page": "ru/guide/koh_samui.html",
+  "source": "suggest",
+  "city_id": "koh_samui"
+ },
+ {
+  "phrase": "доставка еды в паттайе",
+  "lang": "ru",
+  "intent": "suggest",
+  "score": 51,
+  "page": "ru/guide/pattaya.html",
+  "source": "suggest",
+  "city_id": "pattaya"
  },
  {
   "phrase": "что поесть в бангкоке",
@@ -522,6 +999,15 @@
   "city_id": "nha_trang"
  },
  {
+  "phrase": "что поесть в паттайе",
+  "lang": "ru",
+  "intent": "suggest",
+  "score": 51,
+  "page": "ru/guide/pattaya.html",
+  "source": "suggest",
+  "city_id": "pattaya"
+ },
+ {
   "phrase": "что поесть в ханое",
   "lang": "ru",
   "intent": "suggest",
@@ -531,9 +1017,63 @@
   "city_id": "hanoi"
  },
  {
+  "phrase": "что поесть на пхукете",
+  "lang": "ru",
+  "intent": "suggest",
+  "score": 51,
+  "page": "ru/guide/phuket.html",
+  "source": "suggest",
+  "city_id": "phuket"
+ },
+ {
+  "phrase": "что поесть на фукуоке",
+  "lang": "ru",
+  "intent": "suggest",
+  "score": 51,
+  "page": "ru/guide/phu_quoc.html",
+  "source": "suggest",
+  "city_id": "phu_quoc"
+ },
+ {
+  "phrase": "где поесть в Хойане",
+  "lang": "ru",
+  "intent": "где поесть {city}",
+  "score": 50,
+  "page": "ru/guide/hoi_an.html",
+  "source": "base",
+  "city_id": "hoi_an"
+ },
+ {
+  "phrase": "где вкусно и недорого поесть на кароне пхукет",
+  "lang": "ru",
+  "intent": "suggest",
+  "score": 49,
+  "page": "ru/guide/phuket.html",
+  "source": "suggest",
+  "city_id": "phuket"
+ },
+ {
+  "phrase": "где поесть на Ко Самуи",
+  "lang": "ru",
+  "intent": "где поесть {city}",
+  "score": 49,
+  "page": "ru/guide/koh_samui.html",
+  "source": "base",
+  "city_id": "koh_samui"
+ },
+ {
+  "phrase": "где.поесть в.хюэ",
+  "lang": "ru",
+  "intent": "suggest",
+  "score": 49,
+  "page": "ru/guide/hue.html",
+  "source": "suggest",
+  "city_id": "hue"
+ },
+ {
   "phrase": "где поесть в Бангкоке",
   "lang": "ru",
-  "intent": "где поесть в {city}",
+  "intent": "где поесть {city}",
   "score": 48,
   "page": "ru/guide/bangkok.html",
   "source": "base",
@@ -542,7 +1082,7 @@
  {
   "phrase": "где поесть в Далате",
   "lang": "ru",
-  "intent": "где поесть в {city}",
+  "intent": "где поесть {city}",
   "score": 48,
   "page": "ru/guide/da_lat.html",
   "source": "base",
@@ -551,7 +1091,7 @@
  {
   "phrase": "где поесть в Дананге",
   "lang": "ru",
-  "intent": "где поесть в {city}",
+  "intent": "где поесть {city}",
   "score": 48,
   "page": "ru/guide/da_nang.html",
   "source": "base",
@@ -560,25 +1100,43 @@
  {
   "phrase": "где поесть в Нячанге",
   "lang": "ru",
-  "intent": "где поесть в {city}",
+  "intent": "где поесть {city}",
   "score": 48,
   "page": "ru/guide/nha_trang.html",
   "source": "base",
   "city_id": "nha_trang"
  },
  {
+  "phrase": "где поесть в Паттайе",
+  "lang": "ru",
+  "intent": "где поесть {city}",
+  "score": 48,
+  "page": "ru/guide/pattaya.html",
+  "source": "base",
+  "city_id": "pattaya"
+ },
+ {
   "phrase": "где поесть в Фанранге",
   "lang": "ru",
-  "intent": "где поесть в {city}",
+  "intent": "где поесть {city}",
   "score": 48,
   "page": "ru/guide/phan_rang.html",
   "source": "base",
   "city_id": "phan_rang"
  },
  {
+  "phrase": "где поесть в Фантьете",
+  "lang": "ru",
+  "intent": "где поесть {city}",
+  "score": 48,
+  "page": "ru/guide/phan_thiet.html",
+  "source": "base",
+  "city_id": "phan_thiet"
+ },
+ {
   "phrase": "где поесть в Ханое",
   "lang": "ru",
-  "intent": "где поесть в {city}",
+  "intent": "где поесть {city}",
   "score": 48,
   "page": "ru/guide/hanoi.html",
   "source": "base",
@@ -587,16 +1145,79 @@
  {
   "phrase": "где поесть в Хошимине",
   "lang": "ru",
-  "intent": "где поесть в {city}",
+  "intent": "где поесть {city}",
   "score": 48,
   "page": "ru/guide/ho_chi_minh.html",
   "source": "base",
   "city_id": "ho_chi_minh"
  },
  {
+  "phrase": "где поесть в Хюэ",
+  "lang": "ru",
+  "intent": "где поесть {city}",
+  "score": 48,
+  "page": "ru/guide/hue.html",
+  "source": "base",
+  "city_id": "hue"
+ },
+ {
+  "phrase": "где поесть в Чиангмае",
+  "lang": "ru",
+  "intent": "где поесть {city}",
+  "score": 48,
+  "page": "ru/guide/chiang_mai.html",
+  "source": "base",
+  "city_id": "chiang_mai"
+ },
+ {
+  "phrase": "где поесть на Пхукете",
+  "lang": "ru",
+  "intent": "где поесть {city}",
+  "score": 48,
+  "page": "ru/guide/phuket.html",
+  "source": "base",
+  "city_id": "phuket"
+ },
+ {
+  "phrase": "где поесть на Фукуоке",
+  "lang": "ru",
+  "intent": "где поесть {city}",
+  "score": 48,
+  "page": "ru/guide/phu_quoc.html",
+  "source": "base",
+  "city_id": "phu_quoc"
+ },
+ {
+  "phrase": "лучшая еда в Хойане",
+  "lang": "ru",
+  "intent": "лучшая еда {city}",
+  "score": 48,
+  "page": "ru/guide/hoi_an.html",
+  "source": "base",
+  "city_id": "hoi_an"
+ },
+ {
+  "phrase": "что попробовать в тайланде из еды паттайя",
+  "lang": "ru",
+  "intent": "suggest",
+  "score": 48,
+  "page": "ru/guide/pattaya.html",
+  "source": "suggest",
+  "city_id": "pattaya"
+ },
+ {
+  "phrase": "лучшая еда на Ко Самуи",
+  "lang": "ru",
+  "intent": "лучшая еда {city}",
+  "score": 47,
+  "page": "ru/guide/koh_samui.html",
+  "source": "base",
+  "city_id": "koh_samui"
+ },
+ {
   "phrase": "лучшая еда в Бангкоке",
   "lang": "ru",
-  "intent": "лучшая еда в {city}",
+  "intent": "лучшая еда {city}",
   "score": 46,
   "page": "ru/guide/bangkok.html",
   "source": "base",
@@ -605,7 +1226,7 @@
  {
   "phrase": "лучшая еда в Далате",
   "lang": "ru",
-  "intent": "лучшая еда в {city}",
+  "intent": "лучшая еда {city}",
   "score": 46,
   "page": "ru/guide/da_lat.html",
   "source": "base",
@@ -614,7 +1235,7 @@
  {
   "phrase": "лучшая еда в Дананге",
   "lang": "ru",
-  "intent": "лучшая еда в {city}",
+  "intent": "лучшая еда {city}",
   "score": 46,
   "page": "ru/guide/da_nang.html",
   "source": "base",
@@ -623,25 +1244,43 @@
  {
   "phrase": "лучшая еда в Нячанге",
   "lang": "ru",
-  "intent": "лучшая еда в {city}",
+  "intent": "лучшая еда {city}",
   "score": 46,
   "page": "ru/guide/nha_trang.html",
   "source": "base",
   "city_id": "nha_trang"
  },
  {
+  "phrase": "лучшая еда в Паттайе",
+  "lang": "ru",
+  "intent": "лучшая еда {city}",
+  "score": 46,
+  "page": "ru/guide/pattaya.html",
+  "source": "base",
+  "city_id": "pattaya"
+ },
+ {
   "phrase": "лучшая еда в Фанранге",
   "lang": "ru",
-  "intent": "лучшая еда в {city}",
+  "intent": "лучшая еда {city}",
   "score": 46,
   "page": "ru/guide/phan_rang.html",
   "source": "base",
   "city_id": "phan_rang"
  },
  {
+  "phrase": "лучшая еда в Фантьете",
+  "lang": "ru",
+  "intent": "лучшая еда {city}",
+  "score": 46,
+  "page": "ru/guide/phan_thiet.html",
+  "source": "base",
+  "city_id": "phan_thiet"
+ },
+ {
   "phrase": "лучшая еда в Ханое",
   "lang": "ru",
-  "intent": "лучшая еда в {city}",
+  "intent": "лучшая еда {city}",
   "score": 46,
   "page": "ru/guide/hanoi.html",
   "source": "base",
@@ -650,11 +1289,47 @@
  {
   "phrase": "лучшая еда в Хошимине",
   "lang": "ru",
-  "intent": "лучшая еда в {city}",
+  "intent": "лучшая еда {city}",
   "score": 46,
   "page": "ru/guide/ho_chi_minh.html",
   "source": "base",
   "city_id": "ho_chi_minh"
+ },
+ {
+  "phrase": "лучшая еда в Хюэ",
+  "lang": "ru",
+  "intent": "лучшая еда {city}",
+  "score": 46,
+  "page": "ru/guide/hue.html",
+  "source": "base",
+  "city_id": "hue"
+ },
+ {
+  "phrase": "лучшая еда в Чиангмае",
+  "lang": "ru",
+  "intent": "лучшая еда {city}",
+  "score": 46,
+  "page": "ru/guide/chiang_mai.html",
+  "source": "base",
+  "city_id": "chiang_mai"
+ },
+ {
+  "phrase": "лучшая еда на Пхукете",
+  "lang": "ru",
+  "intent": "лучшая еда {city}",
+  "score": 46,
+  "page": "ru/guide/phuket.html",
+  "source": "base",
+  "city_id": "phuket"
+ },
+ {
+  "phrase": "лучшая еда на Фукуоке",
+  "lang": "ru",
+  "intent": "лучшая еда {city}",
+  "score": 46,
+  "page": "ru/guide/phu_quoc.html",
+  "source": "base",
+  "city_id": "phu_quoc"
  },
  {
   "phrase": "100 мест где поесть бангкок",
@@ -666,6 +1341,33 @@
   "city_id": "bangkok"
  },
  {
+  "phrase": "100 мест где поесть паттайя",
+  "lang": "ru",
+  "intent": "suggest",
+  "score": 44,
+  "page": "ru/guide/pattaya.html",
+  "source": "suggest",
+  "city_id": "pattaya"
+ },
+ {
+  "phrase": "где поесть на кароне пхукет",
+  "lang": "ru",
+  "intent": "suggest",
+  "score": 44,
+  "page": "ru/guide/phuket.html",
+  "source": "suggest",
+  "city_id": "phuket"
+ },
+ {
+  "phrase": "где поесть на кате пхукет",
+  "lang": "ru",
+  "intent": "suggest",
+  "score": 44,
+  "page": "ru/guide/phuket.html",
+  "source": "suggest",
+  "city_id": "phuket"
+ },
+ {
   "phrase": "сто мест где поесть бангкок",
   "lang": "ru",
   "intent": "suggest",
@@ -675,9 +1377,54 @@
   "city_id": "bangkok"
  },
  {
+  "phrase": "доставка русской еды паттайя",
+  "lang": "ru",
+  "intent": "suggest",
+  "score": 43,
+  "page": "ru/guide/pattaya.html",
+  "source": "suggest",
+  "city_id": "pattaya"
+ },
+ {
+  "phrase": "паттайя где поесть",
+  "lang": "ru",
+  "intent": "suggest",
+  "score": 42,
+  "page": "ru/guide/pattaya.html",
+  "source": "suggest",
+  "city_id": "pattaya"
+ },
+ {
+  "phrase": "уличная еда в Хойане",
+  "lang": "ru",
+  "intent": "уличная еда {city}",
+  "score": 42,
+  "page": "ru/guide/hoi_an.html",
+  "source": "base",
+  "city_id": "hoi_an"
+ },
+ {
+  "phrase": "фукуок где поесть",
+  "lang": "ru",
+  "intent": "suggest",
+  "score": 42,
+  "page": "ru/guide/phu_quoc.html",
+  "source": "suggest",
+  "city_id": "phu_quoc"
+ },
+ {
+  "phrase": "уличная еда на Ко Самуи",
+  "lang": "ru",
+  "intent": "уличная еда {city}",
+  "score": 41,
+  "page": "ru/guide/koh_samui.html",
+  "source": "base",
+  "city_id": "koh_samui"
+ },
+ {
   "phrase": "уличная еда в Бангкоке",
   "lang": "ru",
-  "intent": "уличная еда в {city}",
+  "intent": "уличная еда {city}",
   "score": 40,
   "page": "ru/guide/bangkok.html",
   "source": "base",
@@ -686,7 +1433,7 @@
  {
   "phrase": "уличная еда в Далате",
   "lang": "ru",
-  "intent": "уличная еда в {city}",
+  "intent": "уличная еда {city}",
   "score": 40,
   "page": "ru/guide/da_lat.html",
   "source": "base",
@@ -695,7 +1442,7 @@
  {
   "phrase": "уличная еда в Дананге",
   "lang": "ru",
-  "intent": "уличная еда в {city}",
+  "intent": "уличная еда {city}",
   "score": 40,
   "page": "ru/guide/da_nang.html",
   "source": "base",
@@ -704,25 +1451,43 @@
  {
   "phrase": "уличная еда в Нячанге",
   "lang": "ru",
-  "intent": "уличная еда в {city}",
+  "intent": "уличная еда {city}",
   "score": 40,
   "page": "ru/guide/nha_trang.html",
   "source": "base",
   "city_id": "nha_trang"
  },
  {
+  "phrase": "уличная еда в Паттайе",
+  "lang": "ru",
+  "intent": "уличная еда {city}",
+  "score": 40,
+  "page": "ru/guide/pattaya.html",
+  "source": "base",
+  "city_id": "pattaya"
+ },
+ {
   "phrase": "уличная еда в Фанранге",
   "lang": "ru",
-  "intent": "уличная еда в {city}",
+  "intent": "уличная еда {city}",
   "score": 40,
   "page": "ru/guide/phan_rang.html",
   "source": "base",
   "city_id": "phan_rang"
  },
  {
+  "phrase": "уличная еда в Фантьете",
+  "lang": "ru",
+  "intent": "уличная еда {city}",
+  "score": 40,
+  "page": "ru/guide/phan_thiet.html",
+  "source": "base",
+  "city_id": "phan_thiet"
+ },
+ {
   "phrase": "уличная еда в Ханое",
   "lang": "ru",
-  "intent": "уличная еда в {city}",
+  "intent": "уличная еда {city}",
   "score": 40,
   "page": "ru/guide/hanoi.html",
   "source": "base",
@@ -731,11 +1496,56 @@
  {
   "phrase": "уличная еда в Хошимине",
   "lang": "ru",
-  "intent": "уличная еда в {city}",
+  "intent": "уличная еда {city}",
   "score": 40,
   "page": "ru/guide/ho_chi_minh.html",
   "source": "base",
   "city_id": "ho_chi_minh"
+ },
+ {
+  "phrase": "уличная еда в Хюэ",
+  "lang": "ru",
+  "intent": "уличная еда {city}",
+  "score": 40,
+  "page": "ru/guide/hue.html",
+  "source": "base",
+  "city_id": "hue"
+ },
+ {
+  "phrase": "уличная еда в Чиангмае",
+  "lang": "ru",
+  "intent": "уличная еда {city}",
+  "score": 40,
+  "page": "ru/guide/chiang_mai.html",
+  "source": "base",
+  "city_id": "chiang_mai"
+ },
+ {
+  "phrase": "уличная еда на Пхукете",
+  "lang": "ru",
+  "intent": "уличная еда {city}",
+  "score": 40,
+  "page": "ru/guide/phuket.html",
+  "source": "base",
+  "city_id": "phuket"
+ },
+ {
+  "phrase": "уличная еда на Фукуоке",
+  "lang": "ru",
+  "intent": "уличная еда {city}",
+  "score": 40,
+  "page": "ru/guide/phu_quoc.html",
+  "source": "base",
+  "city_id": "phu_quoc"
+ },
+ {
+  "phrase": "кафе в Хойане",
+  "lang": "ru",
+  "intent": "кафе {city}",
+  "score": 37,
+  "page": "ru/guide/hoi_an.html",
+  "source": "base",
+  "city_id": "hoi_an"
  },
  {
   "phrase": "бот где поесть рядом",
@@ -749,7 +1559,7 @@
  {
   "phrase": "кафе в Бангкоке",
   "lang": "ru",
-  "intent": "кафе в {city}",
+  "intent": "кафе {city}",
   "score": 35,
   "page": "ru/guide/bangkok.html",
   "source": "base",
@@ -758,7 +1568,7 @@
  {
   "phrase": "кафе в Далате",
   "lang": "ru",
-  "intent": "кафе в {city}",
+  "intent": "кафе {city}",
   "score": 35,
   "page": "ru/guide/da_lat.html",
   "source": "base",
@@ -767,7 +1577,7 @@
  {
   "phrase": "кафе в Дананге",
   "lang": "ru",
-  "intent": "кафе в {city}",
+  "intent": "кафе {city}",
   "score": 35,
   "page": "ru/guide/da_nang.html",
   "source": "base",
@@ -776,34 +1586,106 @@
  {
   "phrase": "кафе в Нячанге",
   "lang": "ru",
-  "intent": "кафе в {city}",
+  "intent": "кафе {city}",
   "score": 35,
   "page": "ru/guide/nha_trang.html",
   "source": "base",
   "city_id": "nha_trang"
  },
  {
+  "phrase": "кафе в Паттайе",
+  "lang": "ru",
+  "intent": "кафе {city}",
+  "score": 35,
+  "page": "ru/guide/pattaya.html",
+  "source": "base",
+  "city_id": "pattaya"
+ },
+ {
   "phrase": "кафе в Фанранге",
   "lang": "ru",
-  "intent": "кафе в {city}",
+  "intent": "кафе {city}",
   "score": 35,
   "page": "ru/guide/phan_rang.html",
   "source": "base",
   "city_id": "phan_rang"
  },
  {
+  "phrase": "кафе в Фантьете",
+  "lang": "ru",
+  "intent": "кафе {city}",
+  "score": 35,
+  "page": "ru/guide/phan_thiet.html",
+  "source": "base",
+  "city_id": "phan_thiet"
+ },
+ {
   "phrase": "кафе в Хошимине",
   "lang": "ru",
-  "intent": "кафе в {city}",
+  "intent": "кафе {city}",
   "score": 35,
   "page": "ru/guide/ho_chi_minh.html",
   "source": "base",
   "city_id": "ho_chi_minh"
  },
  {
+  "phrase": "кафе в Чиангмае",
+  "lang": "ru",
+  "intent": "кафе {city}",
+  "score": 35,
+  "page": "ru/guide/chiang_mai.html",
+  "source": "base",
+  "city_id": "chiang_mai"
+ },
+ {
+  "phrase": "кафе на Пхукете",
+  "lang": "ru",
+  "intent": "кафе {city}",
+  "score": 35,
+  "page": "ru/guide/phuket.html",
+  "source": "base",
+  "city_id": "phuket"
+ },
+ {
+  "phrase": "кафе на Фукуоке",
+  "lang": "ru",
+  "intent": "кафе {city}",
+  "score": 35,
+  "page": "ru/guide/phu_quoc.html",
+  "source": "base",
+  "city_id": "phu_quoc"
+ },
+ {
+  "phrase": "рестораны в Хойане",
+  "lang": "ru",
+  "intent": "рестораны {city}",
+  "score": 35,
+  "page": "ru/guide/hoi_an.html",
+  "source": "base",
+  "city_id": "hoi_an"
+ },
+ {
+  "phrase": "рестораны на Ко Самуи",
+  "lang": "ru",
+  "intent": "рестораны {city}",
+  "score": 34,
+  "page": "ru/guide/koh_samui.html",
+  "source": "base",
+  "city_id": "koh_samui"
+ },
+ {
+  "phrase": "кафе на Ко Самуи",
+  "lang": "ru",
+  "intent": "кафе {city}",
+  "score": 33,
+  "page": "ru/guide/koh_samui.html",
+  "source": "base",
+  "city_id": "koh_samui"
+ },
+ {
   "phrase": "рестораны в Бангкоке",
   "lang": "ru",
-  "intent": "рестораны в {city}",
+  "intent": "рестораны {city}",
   "score": 33,
   "page": "ru/guide/bangkok.html",
   "source": "base",
@@ -812,7 +1694,7 @@
  {
   "phrase": "рестораны в Далате",
   "lang": "ru",
-  "intent": "рестораны в {city}",
+  "intent": "рестораны {city}",
   "score": 33,
   "page": "ru/guide/da_lat.html",
   "source": "base",
@@ -821,7 +1703,7 @@
  {
   "phrase": "рестораны в Дананге",
   "lang": "ru",
-  "intent": "рестораны в {city}",
+  "intent": "рестораны {city}",
   "score": 33,
   "page": "ru/guide/da_nang.html",
   "source": "base",
@@ -830,25 +1712,43 @@
  {
   "phrase": "рестораны в Нячанге",
   "lang": "ru",
-  "intent": "рестораны в {city}",
+  "intent": "рестораны {city}",
   "score": 33,
   "page": "ru/guide/nha_trang.html",
   "source": "base",
   "city_id": "nha_trang"
  },
  {
+  "phrase": "рестораны в Паттайе",
+  "lang": "ru",
+  "intent": "рестораны {city}",
+  "score": 33,
+  "page": "ru/guide/pattaya.html",
+  "source": "base",
+  "city_id": "pattaya"
+ },
+ {
   "phrase": "рестораны в Фанранге",
   "lang": "ru",
-  "intent": "рестораны в {city}",
+  "intent": "рестораны {city}",
   "score": 33,
   "page": "ru/guide/phan_rang.html",
   "source": "base",
   "city_id": "phan_rang"
  },
  {
+  "phrase": "рестораны в Фантьете",
+  "lang": "ru",
+  "intent": "рестораны {city}",
+  "score": 33,
+  "page": "ru/guide/phan_thiet.html",
+  "source": "base",
+  "city_id": "phan_thiet"
+ },
+ {
   "phrase": "рестораны в Ханое",
   "lang": "ru",
-  "intent": "рестораны в {city}",
+  "intent": "рестораны {city}",
   "score": 33,
   "page": "ru/guide/hanoi.html",
   "source": "base",
@@ -857,20 +1757,83 @@
  {
   "phrase": "рестораны в Хошимине",
   "lang": "ru",
-  "intent": "рестораны в {city}",
+  "intent": "рестораны {city}",
   "score": 33,
   "page": "ru/guide/ho_chi_minh.html",
   "source": "base",
   "city_id": "ho_chi_minh"
  },
  {
+  "phrase": "рестораны в Хюэ",
+  "lang": "ru",
+  "intent": "рестораны {city}",
+  "score": 33,
+  "page": "ru/guide/hue.html",
+  "source": "base",
+  "city_id": "hue"
+ },
+ {
+  "phrase": "рестораны в Чиангмае",
+  "lang": "ru",
+  "intent": "рестораны {city}",
+  "score": 33,
+  "page": "ru/guide/chiang_mai.html",
+  "source": "base",
+  "city_id": "chiang_mai"
+ },
+ {
+  "phrase": "рестораны на Пхукете",
+  "lang": "ru",
+  "intent": "рестораны {city}",
+  "score": 33,
+  "page": "ru/guide/phuket.html",
+  "source": "base",
+  "city_id": "phuket"
+ },
+ {
+  "phrase": "рестораны на Фукуоке",
+  "lang": "ru",
+  "intent": "рестораны {city}",
+  "score": 33,
+  "page": "ru/guide/phu_quoc.html",
+  "source": "base",
+  "city_id": "phu_quoc"
+ },
+ {
   "phrase": "кафе в Ханое",
   "lang": "ru",
-  "intent": "кафе в {city}",
+  "intent": "кафе {city}",
   "score": 32,
   "page": "ru/guide/hanoi.html",
   "source": "base",
   "city_id": "hanoi"
+ },
+ {
+  "phrase": "кафе в Хюэ",
+  "lang": "ru",
+  "intent": "кафе {city}",
+  "score": 32,
+  "page": "ru/guide/hue.html",
+  "source": "base",
+  "city_id": "hue"
+ },
+ {
+  "phrase": "национальная кухня в Хойане",
+  "lang": "ru",
+  "intent": "национальная кухня {city}",
+  "score": 32,
+  "page": "ru/guide/hoi_an.html",
+  "source": "base",
+  "city_id": "hoi_an"
+ },
+ {
+  "phrase": "национальная кухня на Ко Самуи",
+  "lang": "ru",
+  "intent": "национальная кухня {city}",
+  "score": 31,
+  "page": "ru/guide/koh_samui.html",
+  "source": "base",
+  "city_id": "koh_samui"
  },
  {
   "phrase": "найти кафе рядом с мной",
@@ -884,7 +1847,7 @@
  {
   "phrase": "национальная кухня в Бангкоке",
   "lang": "ru",
-  "intent": "национальная кухня в {city}",
+  "intent": "национальная кухня {city}",
   "score": 30,
   "page": "ru/guide/bangkok.html",
   "source": "base",
@@ -893,7 +1856,7 @@
  {
   "phrase": "национальная кухня в Далате",
   "lang": "ru",
-  "intent": "национальная кухня в {city}",
+  "intent": "национальная кухня {city}",
   "score": 30,
   "page": "ru/guide/da_lat.html",
   "source": "base",
@@ -902,7 +1865,7 @@
  {
   "phrase": "национальная кухня в Дананге",
   "lang": "ru",
-  "intent": "национальная кухня в {city}",
+  "intent": "национальная кухня {city}",
   "score": 30,
   "page": "ru/guide/da_nang.html",
   "source": "base",
@@ -911,25 +1874,43 @@
  {
   "phrase": "национальная кухня в Нячанге",
   "lang": "ru",
-  "intent": "национальная кухня в {city}",
+  "intent": "национальная кухня {city}",
   "score": 30,
   "page": "ru/guide/nha_trang.html",
   "source": "base",
   "city_id": "nha_trang"
  },
  {
+  "phrase": "национальная кухня в Паттайе",
+  "lang": "ru",
+  "intent": "национальная кухня {city}",
+  "score": 30,
+  "page": "ru/guide/pattaya.html",
+  "source": "base",
+  "city_id": "pattaya"
+ },
+ {
   "phrase": "национальная кухня в Фанранге",
   "lang": "ru",
-  "intent": "национальная кухня в {city}",
+  "intent": "национальная кухня {city}",
   "score": 30,
   "page": "ru/guide/phan_rang.html",
   "source": "base",
   "city_id": "phan_rang"
  },
  {
+  "phrase": "национальная кухня в Фантьете",
+  "lang": "ru",
+  "intent": "национальная кухня {city}",
+  "score": 30,
+  "page": "ru/guide/phan_thiet.html",
+  "source": "base",
+  "city_id": "phan_thiet"
+ },
+ {
   "phrase": "национальная кухня в Ханое",
   "lang": "ru",
-  "intent": "национальная кухня в {city}",
+  "intent": "национальная кухня {city}",
   "score": 30,
   "page": "ru/guide/hanoi.html",
   "source": "base",
@@ -938,10 +1919,46 @@
  {
   "phrase": "национальная кухня в Хошимине",
   "lang": "ru",
-  "intent": "национальная кухня в {city}",
+  "intent": "национальная кухня {city}",
   "score": 30,
   "page": "ru/guide/ho_chi_minh.html",
   "source": "base",
   "city_id": "ho_chi_minh"
+ },
+ {
+  "phrase": "национальная кухня в Хюэ",
+  "lang": "ru",
+  "intent": "национальная кухня {city}",
+  "score": 30,
+  "page": "ru/guide/hue.html",
+  "source": "base",
+  "city_id": "hue"
+ },
+ {
+  "phrase": "национальная кухня в Чиангмае",
+  "lang": "ru",
+  "intent": "национальная кухня {city}",
+  "score": 30,
+  "page": "ru/guide/chiang_mai.html",
+  "source": "base",
+  "city_id": "chiang_mai"
+ },
+ {
+  "phrase": "национальная кухня на Пхукете",
+  "lang": "ru",
+  "intent": "национальная кухня {city}",
+  "score": 30,
+  "page": "ru/guide/phuket.html",
+  "source": "base",
+  "city_id": "phuket"
+ },
+ {
+  "phrase": "национальная кухня на Фукуоке",
+  "lang": "ru",
+  "intent": "национальная кухня {city}",
+  "score": 30,
+  "page": "ru/guide/phu_quoc.html",
+  "source": "base",
+  "city_id": "phu_quoc"
  }
 ]

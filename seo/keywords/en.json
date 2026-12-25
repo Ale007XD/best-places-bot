@@ -9,7 +9,7 @@
   "city_id": "ho_chi_minh"
  },
  {
-  "phrase": "best food in ho chi minh city district 1",
+  "phrase": "best food in district 1 ho chi minh city",
   "lang": "en",
   "intent": "suggest",
   "score": 58,
@@ -27,6 +27,15 @@
   "city_id": "ho_chi_minh"
  },
  {
+  "phrase": "best places to eat in hoi an old town",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 58,
+  "page": "en/guide/hoi_an.html",
+  "source": "suggest",
+  "city_id": "hoi_an"
+ },
+ {
   "phrase": "where to eat in da nang near dragon bridge",
   "lang": "en",
   "intent": "suggest",
@@ -34,6 +43,24 @@
   "page": "en/guide/da_nang.html",
   "source": "suggest",
   "city_id": "da_nang"
+ },
+ {
+  "phrase": "where to eat in pattaya near sanctuary of truth",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 58,
+  "page": "en/guide/pattaya.html",
+  "source": "suggest",
+  "city_id": "pattaya"
+ },
+ {
+  "phrase": "best authentic thai food in cape panwa phuket",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 57,
+  "page": "en/guide/phuket.html",
+  "source": "suggest",
+  "city_id": "phuket"
  },
  {
   "phrase": "best food in ho chi minh city airport",
@@ -52,6 +79,33 @@
   "page": "en/guide/ho_chi_minh.html",
   "source": "suggest",
   "city_id": "ho_chi_minh"
+ },
+ {
+  "phrase": "best hotels in phu quoc with indian food",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 57,
+  "page": "en/guide/phu_quoc.html",
+  "source": "suggest",
+  "city_id": "phu_quoc"
+ },
+ {
+  "phrase": "best places to eat ho chi minh city",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 57,
+  "page": "en/guide/ho_chi_minh.html",
+  "source": "suggest",
+  "city_id": "ho_chi_minh"
+ },
+ {
+  "phrase": "best places to eat in da lat vietnam",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 57,
+  "page": "en/guide/da_lat.html",
+  "source": "suggest",
+  "city_id": "da_lat"
  },
  {
   "phrase": "best places to eat in nha trang reddit",
@@ -90,6 +144,15 @@
   "city_id": "nha_trang"
  },
  {
+  "phrase": "best restaurants in phan thiet bình thuận vietnam",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 57,
+  "page": "en/guide/phan_thiet.html",
+  "source": "suggest",
+  "city_id": "phan_thiet"
+ },
+ {
   "phrase": "best street food in ho chi minh city",
   "lang": "en",
   "intent": "suggest",
@@ -97,6 +160,15 @@
   "page": "en/guide/ho_chi_minh.html",
   "source": "suggest",
   "city_id": "ho_chi_minh"
+ },
+ {
+  "phrase": "places to eat dinner in chiang mai thailand",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 57,
+  "page": "en/guide/chiang_mai.html",
+  "source": "suggest",
+  "city_id": "chiang_mai"
  },
  {
   "phrase": "places to eat in ho chi minh city",
@@ -108,6 +180,42 @@
   "city_id": "ho_chi_minh"
  },
  {
+  "phrase": "where to eat in chiang mai night bazaar",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 57,
+  "page": "en/guide/chiang_mai.html",
+  "source": "suggest",
+  "city_id": "chiang_mai"
+ },
+ {
+  "phrase": "where to eat in chiang mai night market",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 57,
+  "page": "en/guide/chiang_mai.html",
+  "source": "suggest",
+  "city_id": "chiang_mai"
+ },
+ {
+  "phrase": "where to eat in chiang mai old city",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 57,
+  "page": "en/guide/chiang_mai.html",
+  "source": "suggest",
+  "city_id": "chiang_mai"
+ },
+ {
+  "phrase": "where to eat in chiang mai old town",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 57,
+  "page": "en/guide/chiang_mai.html",
+  "source": "suggest",
+  "city_id": "chiang_mai"
+ },
+ {
   "phrase": "where to eat in da nang international airport",
   "lang": "en",
   "intent": "suggest",
@@ -115,6 +223,33 @@
   "page": "en/guide/da_nang.html",
   "source": "suggest",
   "city_id": "da_nang"
+ },
+ {
+  "phrase": "where to eat in hoi an ancient town",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 57,
+  "page": "en/guide/hoi_an.html",
+  "source": "suggest",
+  "city_id": "hoi_an"
+ },
+ {
+  "phrase": "where to eat in nguyen hue walking street",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 57,
+  "page": "en/guide/hue.html",
+  "source": "suggest",
+  "city_id": "hue"
+ },
+ {
+  "phrase": "where to eat in phuket old town reddit",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 57,
+  "page": "en/guide/phuket.html",
+  "source": "suggest",
+  "city_id": "phuket"
  },
  {
   "phrase": "where to eat in the latin quarter galway",
@@ -144,6 +279,60 @@
   "city_id": "ho_chi_minh"
  },
  {
+  "phrase": "best food chiang mai old town reddit",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 56,
+  "page": "en/guide/chiang_mai.html",
+  "source": "suggest",
+  "city_id": "chiang_mai"
+ },
+ {
+  "phrase": "best food in chiang mai night bazaar",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 56,
+  "page": "en/guide/chiang_mai.html",
+  "source": "suggest",
+  "city_id": "chiang_mai"
+ },
+ {
+  "phrase": "best food in chiang mai night market",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 56,
+  "page": "en/guide/chiang_mai.html",
+  "source": "suggest",
+  "city_id": "chiang_mai"
+ },
+ {
+  "phrase": "best food in chiang mai old city",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 56,
+  "page": "en/guide/chiang_mai.html",
+  "source": "suggest",
+  "city_id": "chiang_mai"
+ },
+ {
+  "phrase": "best food in chiang mai old town",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 56,
+  "page": "en/guide/chiang_mai.html",
+  "source": "suggest",
+  "city_id": "chiang_mai"
+ },
+ {
+  "phrase": "best food in chiang mai open now",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 56,
+  "page": "en/guide/chiang_mai.html",
+  "source": "suggest",
+  "city_id": "chiang_mai"
+ },
+ {
   "phrase": "best food in hanoi old quarter reddit",
   "lang": "en",
   "intent": "suggest",
@@ -151,6 +340,42 @@
   "page": "en/guide/hanoi.html",
   "source": "suggest",
   "city_id": "hanoi"
+ },
+ {
+  "phrase": "best food in hoi an night market",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 56,
+  "page": "en/guide/hoi_an.html",
+  "source": "suggest",
+  "city_id": "hoi_an"
+ },
+ {
+  "phrase": "best food in koh samui fisherman's village",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 56,
+  "page": "en/guide/koh_samui.html",
+  "source": "suggest",
+  "city_id": "koh_samui"
+ },
+ {
+  "phrase": "best food in phu quoc night market",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 56,
+  "page": "en/guide/phu_quoc.html",
+  "source": "suggest",
+  "city_id": "phu_quoc"
+ },
+ {
+  "phrase": "best food in phuket old town reddit",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 56,
+  "page": "en/guide/phuket.html",
+  "source": "suggest",
+  "city_id": "phuket"
  },
  {
   "phrase": "best food in the latin quarter paris",
@@ -162,6 +387,33 @@
   "city_id": "da_lat"
  },
  {
+  "phrase": "best places to eat in chiang mai",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 56,
+  "page": "en/guide/chiang_mai.html",
+  "source": "suggest",
+  "city_id": "chiang_mai"
+ },
+ {
+  "phrase": "best places to eat in hanoi vietnam",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 56,
+  "page": "en/guide/hanoi.html",
+  "source": "suggest",
+  "city_id": "hanoi"
+ },
+ {
+  "phrase": "best places to eat in koh samui",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 56,
+  "page": "en/guide/koh_samui.html",
+  "source": "suggest",
+  "city_id": "koh_samui"
+ },
+ {
   "phrase": "best places to eat in nha trang",
   "lang": "en",
   "intent": "suggest",
@@ -171,13 +423,22 @@
   "city_id": "nha_trang"
  },
  {
-  "phrase": "best restaurant in ho chi minh city",
+  "phrase": "best places to eat in phuket thailand",
   "lang": "en",
   "intent": "suggest",
   "score": 56,
-  "page": "en/guide/ho_chi_minh.html",
+  "page": "en/guide/phuket.html",
   "source": "suggest",
-  "city_id": "ho_chi_minh"
+  "city_id": "phuket"
+ },
+ {
+  "phrase": "best restaurant in phu quoc night market",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 56,
+  "page": "en/guide/phu_quoc.html",
+  "source": "suggest",
+  "city_id": "phu_quoc"
  },
  {
   "phrase": "best restaurants in da nang near me",
@@ -198,6 +459,24 @@
   "city_id": "ho_chi_minh"
  },
  {
+  "phrase": "best restaurants in hoi an old town",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 56,
+  "page": "en/guide/hoi_an.html",
+  "source": "suggest",
+  "city_id": "hoi_an"
+ },
+ {
+  "phrase": "best restaurants in pattaya with a view",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 56,
+  "page": "en/guide/pattaya.html",
+  "source": "suggest",
+  "city_id": "pattaya"
+ },
+ {
   "phrase": "best street food in hanoi old quarter",
   "lang": "en",
   "intent": "suggest",
@@ -207,6 +486,15 @@
   "city_id": "hanoi"
  },
  {
+  "phrase": "best thai food chiang mai old town",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 56,
+  "page": "en/guide/chiang_mai.html",
+  "source": "suggest",
+  "city_id": "chiang_mai"
+ },
+ {
   "phrase": "famous food in ho chi minh city",
   "lang": "en",
   "intent": "suggest",
@@ -214,6 +502,15 @@
   "page": "en/guide/ho_chi_minh.html",
   "source": "suggest",
   "city_id": "ho_chi_minh"
+ },
+ {
+  "phrase": "is there gourmet food in koh samui",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 56,
+  "page": "en/guide/koh_samui.html",
+  "source": "suggest",
+  "city_id": "koh_samui"
  },
  {
   "phrase": "local food you must try in bangkok",
@@ -252,6 +549,60 @@
   "city_id": "phan_rang"
  },
  {
+  "phrase": "where is mango restaurant in phu quoc",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 56,
+  "page": "en/guide/phu_quoc.html",
+  "source": "suggest",
+  "city_id": "phu_quoc"
+ },
+ {
+  "phrase": "where to eat breakfast in da lat",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 56,
+  "page": "en/guide/da_lat.html",
+  "source": "suggest",
+  "city_id": "da_lat"
+ },
+ {
+  "phrase": "where to eat breakfast in da nang",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 56,
+  "page": "en/guide/da_nang.html",
+  "source": "suggest",
+  "city_id": "da_nang"
+ },
+ {
+  "phrase": "where to eat breakfast in hoi an",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 56,
+  "page": "en/guide/hoi_an.html",
+  "source": "suggest",
+  "city_id": "hoi_an"
+ },
+ {
+  "phrase": "where to eat breakfast in koh samui",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 56,
+  "page": "en/guide/koh_samui.html",
+  "source": "suggest",
+  "city_id": "koh_samui"
+ },
+ {
+  "phrase": "where to eat dinner in koh samui",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 56,
+  "page": "en/guide/koh_samui.html",
+  "source": "suggest",
+  "city_id": "koh_samui"
+ },
+ {
   "phrase": "where to eat in bangkok at night",
   "lang": "en",
   "intent": "suggest",
@@ -277,6 +628,60 @@
   "page": "en/guide/bangkok.html",
   "source": "suggest",
   "city_id": "bangkok"
+ },
+ {
+  "phrase": "where to eat in bophut koh samui",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 56,
+  "page": "en/guide/koh_samui.html",
+  "source": "suggest",
+  "city_id": "koh_samui"
+ },
+ {
+  "phrase": "where to eat in chaweng koh samui",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 56,
+  "page": "en/guide/koh_samui.html",
+  "source": "suggest",
+  "city_id": "koh_samui"
+ },
+ {
+  "phrase": "where to eat in chiang mai airport",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 56,
+  "page": "en/guide/chiang_mai.html",
+  "source": "suggest",
+  "city_id": "chiang_mai"
+ },
+ {
+  "phrase": "where to eat in chiang mai nimman",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 56,
+  "page": "en/guide/chiang_mai.html",
+  "source": "suggest",
+  "city_id": "chiang_mai"
+ },
+ {
+  "phrase": "where to eat in chiang mai reddit",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 56,
+  "page": "en/guide/chiang_mai.html",
+  "source": "suggest",
+  "city_id": "chiang_mai"
+ },
+ {
+  "phrase": "where to eat in chiang mai thailand",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 56,
+  "page": "en/guide/chiang_mai.html",
+  "source": "suggest",
+  "city_id": "chiang_mai"
  },
  {
   "phrase": "where to eat in da nang vietnam",
@@ -315,6 +720,42 @@
   "city_id": "hanoi"
  },
  {
+  "phrase": "where to eat in hoi an michelin",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 56,
+  "page": "en/guide/hoi_an.html",
+  "source": "suggest",
+  "city_id": "hoi_an"
+ },
+ {
+  "phrase": "where to eat in pattaya walking street",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 56,
+  "page": "en/guide/pattaya.html",
+  "source": "suggest",
+  "city_id": "pattaya"
+ },
+ {
+  "phrase": "where to eat in phuket for vegetarians",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 56,
+  "page": "en/guide/phuket.html",
+  "source": "suggest",
+  "city_id": "phuket"
+ },
+ {
+  "phrase": "where to eat in phuket old town",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 56,
+  "page": "en/guide/phuket.html",
+  "source": "suggest",
+  "city_id": "phuket"
+ },
+ {
   "phrase": "where to eat in the latin quarter",
   "lang": "en",
   "intent": "suggest",
@@ -324,13 +765,31 @@
   "city_id": "da_lat"
  },
  {
-  "phrase": "where to eat seafood in da nang",
+  "phrase": "where to eat koh samui chaweng beach",
   "lang": "en",
   "intent": "suggest",
   "score": 56,
-  "page": "en/guide/da_nang.html",
+  "page": "en/guide/koh_samui.html",
   "source": "suggest",
-  "city_id": "da_nang"
+  "city_id": "koh_samui"
+ },
+ {
+  "phrase": "where to eat lobster in koh samui",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 56,
+  "page": "en/guide/koh_samui.html",
+  "source": "suggest",
+  "city_id": "koh_samui"
+ },
+ {
+  "phrase": "best food in chiang mai airport",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 55,
+  "page": "en/guide/chiang_mai.html",
+  "source": "suggest",
+  "city_id": "chiang_mai"
  },
  {
   "phrase": "best food in hanoi french quarter",
@@ -340,6 +799,33 @@
   "page": "en/guide/hanoi.html",
   "source": "suggest",
   "city_id": "hanoi"
+ },
+ {
+  "phrase": "best food in hanoi train street",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 55,
+  "page": "en/guide/hanoi.html",
+  "source": "suggest",
+  "city_id": "hanoi"
+ },
+ {
+  "phrase": "best food in pattaya walking street",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 55,
+  "page": "en/guide/pattaya.html",
+  "source": "suggest",
+  "city_id": "pattaya"
+ },
+ {
+  "phrase": "best restaurants in chiang mai thailand",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 55,
+  "page": "en/guide/chiang_mai.html",
+  "source": "suggest",
+  "city_id": "chiang_mai"
  },
  {
   "phrase": "best restaurants in da lat vietnam",
@@ -360,6 +846,24 @@
   "city_id": "da_nang"
  },
  {
+  "phrase": "best restaurants in hoi an vietnam",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 55,
+  "page": "en/guide/hoi_an.html",
+  "source": "suggest",
+  "city_id": "hoi_an"
+ },
+ {
+  "phrase": "best restaurants in koh samui thailand",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 55,
+  "page": "en/guide/koh_samui.html",
+  "source": "suggest",
+  "city_id": "koh_samui"
+ },
+ {
   "phrase": "best restaurants in nha trang vietnam",
   "lang": "en",
   "intent": "suggest",
@@ -367,6 +871,15 @@
   "page": "en/guide/nha_trang.html",
   "source": "suggest",
   "city_id": "nha_trang"
+ },
+ {
+  "phrase": "best restaurants in phu quoc island",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 55,
+  "page": "en/guide/phu_quoc.html",
+  "source": "suggest",
+  "city_id": "phu_quoc"
  },
  {
   "phrase": "best seafood restaurant in nha trang",
@@ -394,6 +907,15 @@
   "page": "en/guide/ho_chi_minh.html",
   "source": "base",
   "city_id": "ho_chi_minh"
+ },
+ {
+  "phrase": "where to eat breakfast in pattaya",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 55,
+  "page": "en/guide/pattaya.html",
+  "source": "suggest",
+  "city_id": "pattaya"
  },
  {
   "phrase": "where to eat in bangkok airport",
@@ -432,6 +954,24 @@
   "city_id": "bangkok"
  },
  {
+  "phrase": "where to eat in chinatown bangkok",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 55,
+  "page": "en/guide/bangkok.html",
+  "source": "suggest",
+  "city_id": "bangkok"
+ },
+ {
+  "phrase": "where to eat in phuket thailand",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 55,
+  "page": "en/guide/phuket.html",
+  "source": "suggest",
+  "city_id": "phuket"
+ },
+ {
   "phrase": "where to eat in sukhumvit bangkok",
   "lang": "en",
   "intent": "suggest",
@@ -439,6 +979,33 @@
   "page": "en/guide/bangkok.html",
   "source": "suggest",
   "city_id": "bangkok"
+ },
+ {
+  "phrase": "where to eat lobster in pattaya",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 55,
+  "page": "en/guide/pattaya.html",
+  "source": "suggest",
+  "city_id": "pattaya"
+ },
+ {
+  "phrase": "where to eat seafood in pattaya",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 55,
+  "page": "en/guide/pattaya.html",
+  "source": "suggest",
+  "city_id": "pattaya"
+ },
+ {
+  "phrase": "best indian restaurant in pattaya",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 54,
+  "page": "en/guide/pattaya.html",
+  "source": "suggest",
+  "city_id": "pattaya"
  },
  {
   "phrase": "best places to eat in da lat",
@@ -459,22 +1026,58 @@
   "city_id": "da_nang"
  },
  {
-  "phrase": "best restaurants in hanoi vietnam",
+  "phrase": "best places to eat in hoi an",
   "lang": "en",
   "intent": "suggest",
   "score": 54,
-  "page": "en/guide/hanoi.html",
+  "page": "en/guide/hoi_an.html",
   "source": "suggest",
-  "city_id": "hanoi"
+  "city_id": "hoi_an"
  },
  {
-  "phrase": "best vietnamese restaurant in hanoi",
+  "phrase": "best places to eat in phu quoc",
   "lang": "en",
   "intent": "suggest",
   "score": 54,
-  "page": "en/guide/hanoi.html",
+  "page": "en/guide/phu_quoc.html",
   "source": "suggest",
-  "city_id": "hanoi"
+  "city_id": "phu_quoc"
+ },
+ {
+  "phrase": "best restaurants in hue vietnam",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 54,
+  "page": "en/guide/hue.html",
+  "source": "suggest",
+  "city_id": "hue"
+ },
+ {
+  "phrase": "best restaurants in pattaya thailand",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 54,
+  "page": "en/guide/pattaya.html",
+  "source": "suggest",
+  "city_id": "pattaya"
+ },
+ {
+  "phrase": "koh samui best seafood restaurant",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 54,
+  "page": "en/guide/koh_samui.html",
+  "source": "suggest",
+  "city_id": "koh_samui"
+ },
+ {
+  "phrase": "koh samui restaurants with view",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 54,
+  "page": "en/guide/koh_samui.html",
+  "source": "suggest",
+  "city_id": "koh_samui"
  },
  {
   "phrase": "local food you must try in da lat",
@@ -486,22 +1089,49 @@
   "city_id": "da_lat"
  },
  {
-  "phrase": "restaurants near theater latte da",
+  "phrase": "local food you must try in hoi an",
   "lang": "en",
   "intent": "suggest",
   "score": 54,
-  "page": "en/guide/da_lat.html",
+  "page": "en/guide/hoi_an.html",
   "source": "suggest",
-  "city_id": "da_lat"
+  "city_id": "hoi_an"
  },
  {
-  "phrase": "restaurants near theatre latte da",
+  "phrase": "local food you must try in phu quoc",
   "lang": "en",
   "intent": "suggest",
   "score": 54,
-  "page": "en/guide/da_lat.html",
+  "page": "en/guide/phu_quoc.html",
   "source": "suggest",
-  "city_id": "da_lat"
+  "city_id": "phu_quoc"
+ },
+ {
+  "phrase": "nha trang restaurant menu prices",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 54,
+  "page": "en/guide/nha_trang.html",
+  "source": "suggest",
+  "city_id": "nha_trang"
+ },
+ {
+  "phrase": "nha trang restaurant menu reviews",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 54,
+  "page": "en/guide/nha_trang.html",
+  "source": "suggest",
+  "city_id": "nha_trang"
+ },
+ {
+  "phrase": "top rated restaurants chiang mai",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 54,
+  "page": "en/guide/chiang_mai.html",
+  "source": "suggest",
+  "city_id": "chiang_mai"
  },
  {
   "phrase": "what to eat in da lat vietnam",
@@ -531,13 +1161,31 @@
   "city_id": "ho_chi_minh"
  },
  {
-  "phrase": "where to eat at night in da nang",
+  "phrase": "what to try in Chiang Mai",
+  "lang": "en",
+  "intent": "what to try in {city}",
+  "score": 54,
+  "page": "en/guide/chiang_mai.html",
+  "source": "base",
+  "city_id": "chiang_mai"
+ },
+ {
+  "phrase": "where to eat dinner in hoi an",
   "lang": "en",
   "intent": "suggest",
   "score": 54,
-  "page": "en/guide/da_nang.html",
+  "page": "en/guide/hoi_an.html",
   "source": "suggest",
-  "city_id": "da_nang"
+  "city_id": "hoi_an"
+ },
+ {
+  "phrase": "where to eat in da lat reddit",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 54,
+  "page": "en/guide/da_lat.html",
+  "source": "suggest",
+  "city_id": "da_lat"
  },
  {
   "phrase": "where to eat in da lat vietnam",
@@ -547,6 +1195,15 @@
   "page": "en/guide/da_lat.html",
   "source": "suggest",
   "city_id": "da_lat"
+ },
+ {
+  "phrase": "where to eat in da nang at night",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 54,
+  "page": "en/guide/da_nang.html",
+  "source": "suggest",
+  "city_id": "da_nang"
  },
  {
   "phrase": "where to eat in da nang near me",
@@ -567,6 +1224,33 @@
   "city_id": "da_nang"
  },
  {
+  "phrase": "where to eat in hoi an old town",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 54,
+  "page": "en/guide/hoi_an.html",
+  "source": "suggest",
+  "city_id": "hoi_an"
+ },
+ {
+  "phrase": "where to eat in hoi an reddit",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 54,
+  "page": "en/guide/hoi_an.html",
+  "source": "suggest",
+  "city_id": "hoi_an"
+ },
+ {
+  "phrase": "where to eat in hoi an vietnam",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 54,
+  "page": "en/guide/hoi_an.html",
+  "source": "suggest",
+  "city_id": "hoi_an"
+ },
+ {
   "phrase": "best food in bangkok near me",
   "lang": "en",
   "intent": "suggest",
@@ -574,15 +1258,6 @@
   "page": "en/guide/bangkok.html",
   "source": "suggest",
   "city_id": "bangkok"
- },
- {
-  "phrase": "best food in da lat reddit",
-  "lang": "en",
-  "intent": "suggest",
-  "score": 53,
-  "page": "en/guide/da_lat.html",
-  "source": "suggest",
-  "city_id": "da_lat"
  },
  {
   "phrase": "best food in da lat vietnam",
@@ -621,13 +1296,49 @@
   "city_id": "hanoi"
  },
  {
-  "phrase": "best food in hanoi within 400m",
+  "phrase": "best food in hoi an reddit",
   "lang": "en",
   "intent": "suggest",
   "score": 53,
-  "page": "en/guide/hanoi.html",
+  "page": "en/guide/hoi_an.html",
   "source": "suggest",
-  "city_id": "hanoi"
+  "city_id": "hoi_an"
+ },
+ {
+  "phrase": "best food in hoi an vietnam",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 53,
+  "page": "en/guide/hoi_an.html",
+  "source": "suggest",
+  "city_id": "hoi_an"
+ },
+ {
+  "phrase": "best food in koh samui airport",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 53,
+  "page": "en/guide/koh_samui.html",
+  "source": "suggest",
+  "city_id": "koh_samui"
+ },
+ {
+  "phrase": "best food in koh samui chaweng",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 53,
+  "page": "en/guide/koh_samui.html",
+  "source": "suggest",
+  "city_id": "koh_samui"
+ },
+ {
+  "phrase": "best food in koh samui reddit",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 53,
+  "page": "en/guide/koh_samui.html",
+  "source": "suggest",
+  "city_id": "koh_samui"
  },
  {
   "phrase": "best food in nha trang reddit",
@@ -648,6 +1359,42 @@
   "city_id": "nha_trang"
  },
  {
+  "phrase": "best food in phu quoc reddit",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 53,
+  "page": "en/guide/phu_quoc.html",
+  "source": "suggest",
+  "city_id": "phu_quoc"
+ },
+ {
+  "phrase": "best food in phu quoc vietnam",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 53,
+  "page": "en/guide/phu_quoc.html",
+  "source": "suggest",
+  "city_id": "phu_quoc"
+ },
+ {
+  "phrase": "best food in phuket old town",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 53,
+  "page": "en/guide/phuket.html",
+  "source": "suggest",
+  "city_id": "phuket"
+ },
+ {
+  "phrase": "best food in phuket open now",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 53,
+  "page": "en/guide/phuket.html",
+  "source": "suggest",
+  "city_id": "phuket"
+ },
+ {
   "phrase": "best food in the latin quarter",
   "lang": "en",
   "intent": "suggest",
@@ -666,6 +1413,15 @@
   "city_id": "da_nang"
  },
  {
+  "phrase": "best places to eat chiang mai",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 53,
+  "page": "en/guide/chiang_mai.html",
+  "source": "suggest",
+  "city_id": "chiang_mai"
+ },
+ {
   "phrase": "best places to eat in bangkok",
   "lang": "en",
   "intent": "suggest",
@@ -673,6 +1429,42 @@
   "page": "en/guide/bangkok.html",
   "source": "suggest",
   "city_id": "bangkok"
+ },
+ {
+  "phrase": "best places to eat in hue",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 53,
+  "page": "en/guide/hue.html",
+  "source": "suggest",
+  "city_id": "hue"
+ },
+ {
+  "phrase": "best places to eat in pattaya",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 53,
+  "page": "en/guide/pattaya.html",
+  "source": "suggest",
+  "city_id": "pattaya"
+ },
+ {
+  "phrase": "best places to eat phu quoc",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 53,
+  "page": "en/guide/phu_quoc.html",
+  "source": "suggest",
+  "city_id": "phu_quoc"
+ },
+ {
+  "phrase": "places to eat in chiang mai",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 53,
+  "page": "en/guide/chiang_mai.html",
+  "source": "suggest",
+  "city_id": "chiang_mai"
  },
  {
   "phrase": "places to eat in da nang",
@@ -684,13 +1476,31 @@
   "city_id": "da_nang"
  },
  {
-  "phrase": "what food is nha trang known for",
+  "phrase": "places to eat in phu quoc",
   "lang": "en",
   "intent": "suggest",
   "score": 53,
-  "page": "en/guide/nha_trang.html",
+  "page": "en/guide/phu_quoc.html",
   "source": "suggest",
-  "city_id": "nha_trang"
+  "city_id": "phu_quoc"
+ },
+ {
+  "phrase": "restaurants in pattaya thailand",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 53,
+  "page": "en/guide/pattaya.html",
+  "source": "suggest",
+  "city_id": "pattaya"
+ },
+ {
+  "phrase": "what to eat in chiang mai",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 53,
+  "page": "en/guide/chiang_mai.html",
+  "source": "suggest",
+  "city_id": "chiang_mai"
  },
  {
   "phrase": "what to try in Bangkok",
@@ -702,6 +1512,33 @@
   "city_id": "bangkok"
  },
  {
+  "phrase": "what to try in Hoi An",
+  "lang": "en",
+  "intent": "what to try in {city}",
+  "score": 53,
+  "page": "en/guide/hoi_an.html",
+  "source": "base",
+  "city_id": "hoi_an"
+ },
+ {
+  "phrase": "what to try in Pattaya",
+  "lang": "en",
+  "intent": "what to try in {city}",
+  "score": 53,
+  "page": "en/guide/pattaya.html",
+  "source": "base",
+  "city_id": "pattaya"
+ },
+ {
+  "phrase": "what to try in Phuket",
+  "lang": "en",
+  "intent": "what to try in {city}",
+  "score": 53,
+  "page": "en/guide/phuket.html",
+  "source": "base",
+  "city_id": "phuket"
+ },
+ {
   "phrase": "what to try in bangkok food",
   "lang": "en",
   "intent": "suggest",
@@ -711,6 +1548,24 @@
   "city_id": "bangkok"
  },
  {
+  "phrase": "where to dinner in chiang mai",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 53,
+  "page": "en/guide/chiang_mai.html",
+  "source": "suggest",
+  "city_id": "chiang_mai"
+ },
+ {
+  "phrase": "where to eat cheap in koh samui",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 53,
+  "page": "en/guide/koh_samui.html",
+  "source": "suggest",
+  "city_id": "koh_samui"
+ },
+ {
   "phrase": "where to eat dinner in bangkok",
   "lang": "en",
   "intent": "suggest",
@@ -718,6 +1573,24 @@
   "page": "en/guide/bangkok.html",
   "source": "suggest",
   "city_id": "bangkok"
+ },
+ {
+  "phrase": "where to eat dinner in hue",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 53,
+  "page": "en/guide/hue.html",
+  "source": "suggest",
+  "city_id": "hue"
+ },
+ {
+  "phrase": "where to eat dinner in pattaya",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 53,
+  "page": "en/guide/pattaya.html",
+  "source": "suggest",
+  "city_id": "pattaya"
  },
  {
   "phrase": "where to eat in bangkok halal",
@@ -783,6 +1656,150 @@
   "city_id": "hanoi"
  },
  {
+  "phrase": "where to eat in hue reddit",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 53,
+  "page": "en/guide/hue.html",
+  "source": "suggest",
+  "city_id": "hue"
+ },
+ {
+  "phrase": "where to eat in hue vietnam",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 53,
+  "page": "en/guide/hue.html",
+  "source": "suggest",
+  "city_id": "hue"
+ },
+ {
+  "phrase": "where to eat in huelva spain",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 53,
+  "page": "en/guide/hue.html",
+  "source": "suggest",
+  "city_id": "hue"
+ },
+ {
+  "phrase": "where to eat in huesca spain",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 53,
+  "page": "en/guide/hue.html",
+  "source": "suggest",
+  "city_id": "hue"
+ },
+ {
+  "phrase": "where to eat in lamai koh samui",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 53,
+  "page": "en/guide/koh_samui.html",
+  "source": "suggest",
+  "city_id": "koh_samui"
+ },
+ {
+  "phrase": "where to eat in nguyen hue",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 53,
+  "page": "en/guide/hue.html",
+  "source": "suggest",
+  "city_id": "hue"
+ },
+ {
+  "phrase": "where to eat in pattaya beach",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 53,
+  "page": "en/guide/pattaya.html",
+  "source": "suggest",
+  "city_id": "pattaya"
+ },
+ {
+  "phrase": "where to eat in pattaya reddit",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 53,
+  "page": "en/guide/pattaya.html",
+  "source": "suggest",
+  "city_id": "pattaya"
+ },
+ {
+  "phrase": "where to eat in phuket airport",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 53,
+  "page": "en/guide/phuket.html",
+  "source": "suggest",
+  "city_id": "phuket"
+ },
+ {
+  "phrase": "where to eat in phuket city",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 53,
+  "page": "en/guide/phuket.html",
+  "source": "suggest",
+  "city_id": "phuket"
+ },
+ {
+  "phrase": "where to eat in phuket patong",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 53,
+  "page": "en/guide/phuket.html",
+  "source": "suggest",
+  "city_id": "phuket"
+ },
+ {
+  "phrase": "where to eat in phuket reddit",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 53,
+  "page": "en/guide/phuket.html",
+  "source": "suggest",
+  "city_id": "phuket"
+ },
+ {
+  "phrase": "where to eat in phuket town",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 53,
+  "page": "en/guide/phuket.html",
+  "source": "suggest",
+  "city_id": "phuket"
+ },
+ {
+  "phrase": "where to eat in port hueneme",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 53,
+  "page": "en/guide/hue.html",
+  "source": "suggest",
+  "city_id": "hue"
+ },
+ {
+  "phrase": "where to eat lunch in pattaya",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 53,
+  "page": "en/guide/pattaya.html",
+  "source": "suggest",
+  "city_id": "pattaya"
+ },
+ {
+  "phrase": "where to eat seafood in phuket",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 53,
+  "page": "en/guide/phuket.html",
+  "source": "suggest",
+  "city_id": "phuket"
+ },
+ {
   "phrase": "best cheap food in bangkok",
   "lang": "en",
   "intent": "suggest",
@@ -801,7 +1818,34 @@
   "city_id": "da_lat"
  },
  {
+  "phrase": "best dinner in koh samui",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 52,
+  "page": "en/guide/koh_samui.html",
+  "source": "suggest",
+  "city_id": "koh_samui"
+ },
+ {
+  "phrase": "best dinner places in phuket",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 52,
+  "page": "en/guide/phuket.html",
+  "source": "suggest",
+  "city_id": "phuket"
+ },
+ {
   "phrase": "best food in bangkok 2025",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 52,
+  "page": "en/guide/bangkok.html",
+  "source": "suggest",
+  "city_id": "bangkok"
+ },
+ {
+  "phrase": "best food in bangkok 2026",
   "lang": "en",
   "intent": "suggest",
   "score": 52,
@@ -820,15 +1864,6 @@
  },
  {
   "phrase": "best food in bangkok chinatown",
-  "lang": "en",
-  "intent": "suggest",
-  "score": 52,
-  "page": "en/guide/bangkok.html",
-  "source": "suggest",
-  "city_id": "bangkok"
- },
- {
-  "phrase": "best food in bangkok halal",
   "lang": "en",
   "intent": "suggest",
   "score": 52,
@@ -900,6 +1935,96 @@
   "city_id": "hanoi"
  },
  {
+  "phrase": "best food in hue reddit",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 52,
+  "page": "en/guide/hue.html",
+  "source": "suggest",
+  "city_id": "hue"
+ },
+ {
+  "phrase": "best food in hue vietnam",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 52,
+  "page": "en/guide/hue.html",
+  "source": "suggest",
+  "city_id": "hue"
+ },
+ {
+  "phrase": "best food in hueytown al",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 52,
+  "page": "en/guide/hue.html",
+  "source": "suggest",
+  "city_id": "hue"
+ },
+ {
+  "phrase": "best food in pattaya reddit",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 52,
+  "page": "en/guide/pattaya.html",
+  "source": "suggest",
+  "city_id": "pattaya"
+ },
+ {
+  "phrase": "best food in pattaya thailand",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 52,
+  "page": "en/guide/pattaya.html",
+  "source": "suggest",
+  "city_id": "pattaya"
+ },
+ {
+  "phrase": "best food in phuket airport",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 52,
+  "page": "en/guide/phuket.html",
+  "source": "suggest",
+  "city_id": "phuket"
+ },
+ {
+  "phrase": "best food in phuket patong",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 52,
+  "page": "en/guide/phuket.html",
+  "source": "suggest",
+  "city_id": "phuket"
+ },
+ {
+  "phrase": "best food in phuket reddit",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 52,
+  "page": "en/guide/phuket.html",
+  "source": "suggest",
+  "city_id": "phuket"
+ },
+ {
+  "phrase": "best food in phuket thailand",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 52,
+  "page": "en/guide/phuket.html",
+  "source": "suggest",
+  "city_id": "phuket"
+ },
+ {
+  "phrase": "best food in phuket town",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 52,
+  "page": "en/guide/phuket.html",
+  "source": "suggest",
+  "city_id": "phuket"
+ },
+ {
   "phrase": "best food markets in bangkok",
   "lang": "en",
   "intent": "suggest",
@@ -916,6 +2041,33 @@
   "page": "en/guide/bangkok.html",
   "source": "suggest",
   "city_id": "bangkok"
+ },
+ {
+  "phrase": "best restaurant in da nang",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 52,
+  "page": "en/guide/da_nang.html",
+  "source": "suggest",
+  "city_id": "da_nang"
+ },
+ {
+  "phrase": "best restaurant in phu quoc",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 52,
+  "page": "en/guide/phu_quoc.html",
+  "source": "suggest",
+  "city_id": "phu_quoc"
+ },
+ {
+  "phrase": "best restaurants in chiang mai",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 52,
+  "page": "en/guide/chiang_mai.html",
+  "source": "suggest",
+  "city_id": "chiang_mai"
  },
  {
   "phrase": "best restaurants in da lat",
@@ -936,6 +2088,24 @@
   "city_id": "da_nang"
  },
  {
+  "phrase": "best restaurants in hoi an",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 52,
+  "page": "en/guide/hoi_an.html",
+  "source": "suggest",
+  "city_id": "hoi_an"
+ },
+ {
+  "phrase": "best restaurants in koh samui",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 52,
+  "page": "en/guide/koh_samui.html",
+  "source": "suggest",
+  "city_id": "koh_samui"
+ },
+ {
   "phrase": "best restaurants in nha trang",
   "lang": "en",
   "intent": "suggest",
@@ -943,6 +2113,33 @@
   "page": "en/guide/nha_trang.html",
   "source": "suggest",
   "city_id": "nha_trang"
+ },
+ {
+  "phrase": "best restaurants in phan thiet",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 52,
+  "page": "en/guide/phan_thiet.html",
+  "source": "suggest",
+  "city_id": "phan_thiet"
+ },
+ {
+  "phrase": "best restaurants in phu quoc",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 52,
+  "page": "en/guide/phu_quoc.html",
+  "source": "suggest",
+  "city_id": "phu_quoc"
+ },
+ {
+  "phrase": "best seafood in koh samui",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 52,
+  "page": "en/guide/koh_samui.html",
+  "source": "suggest",
+  "city_id": "koh_samui"
  },
  {
   "phrase": "best street food in bangkok",
@@ -963,6 +2160,15 @@
   "city_id": "hanoi"
  },
  {
+  "phrase": "best street food in phuket",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 52,
+  "page": "en/guide/phuket.html",
+  "source": "suggest",
+  "city_id": "phuket"
+ },
+ {
   "phrase": "best thai food in bangkok",
   "lang": "en",
   "intent": "suggest",
@@ -970,6 +2176,51 @@
   "page": "en/guide/bangkok.html",
   "source": "suggest",
   "city_id": "bangkok"
+ },
+ {
+  "phrase": "best thai food in pattaya",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 52,
+  "page": "en/guide/pattaya.html",
+  "source": "suggest",
+  "city_id": "pattaya"
+ },
+ {
+  "phrase": "best thai food in phuket",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 52,
+  "page": "en/guide/phuket.html",
+  "source": "suggest",
+  "city_id": "phuket"
+ },
+ {
+  "phrase": "best veg food in phuket",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 52,
+  "page": "en/guide/phuket.html",
+  "source": "suggest",
+  "city_id": "phuket"
+ },
+ {
+  "phrase": "chiang mai food and shopping",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 52,
+  "page": "en/guide/chiang_mai.html",
+  "source": "suggest",
+  "city_id": "chiang_mai"
+ },
+ {
+  "phrase": "chiang mai places to eat",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 52,
+  "page": "en/guide/chiang_mai.html",
+  "source": "suggest",
+  "city_id": "chiang_mai"
  },
  {
   "phrase": "da nang must try restaurant",
@@ -981,6 +2232,15 @@
   "city_id": "da_nang"
  },
  {
+  "phrase": "eating out in koh samui",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 52,
+  "page": "en/guide/koh_samui.html",
+  "source": "suggest",
+  "city_id": "koh_samui"
+ },
+ {
   "phrase": "famous food in da lat",
   "lang": "en",
   "intent": "suggest",
@@ -988,15 +2248,6 @@
   "page": "en/guide/da_lat.html",
   "source": "suggest",
   "city_id": "da_lat"
- },
- {
-  "phrase": "famous food in da nang",
-  "lang": "en",
-  "intent": "suggest",
-  "score": 52,
-  "page": "en/guide/da_nang.html",
-  "source": "suggest",
-  "city_id": "da_nang"
  },
  {
   "phrase": "famous food in nha trang",
@@ -1008,6 +2259,96 @@
   "city_id": "nha_trang"
  },
  {
+  "phrase": "famous food in phu quoc",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 52,
+  "page": "en/guide/phu_quoc.html",
+  "source": "suggest",
+  "city_id": "phu_quoc"
+ },
+ {
+  "phrase": "hoi an places to eat",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 52,
+  "page": "en/guide/hoi_an.html",
+  "source": "suggest",
+  "city_id": "hoi_an"
+ },
+ {
+  "phrase": "indian food in phu quoc",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 52,
+  "page": "en/guide/phu_quoc.html",
+  "source": "suggest",
+  "city_id": "phu_quoc"
+ },
+ {
+  "phrase": "places to eat koh samui",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 52,
+  "page": "en/guide/koh_samui.html",
+  "source": "suggest",
+  "city_id": "koh_samui"
+ },
+ {
+  "phrase": "popular food dishes in hanoi",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 52,
+  "page": "en/guide/hanoi.html",
+  "source": "suggest",
+  "city_id": "hanoi"
+ },
+ {
+  "phrase": "the best restaurant in pattaya",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 52,
+  "page": "en/guide/pattaya.html",
+  "source": "suggest",
+  "city_id": "pattaya"
+ },
+ {
+  "phrase": "the best restaurant in phuket",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 52,
+  "page": "en/guide/phuket.html",
+  "source": "suggest",
+  "city_id": "phuket"
+ },
+ {
+  "phrase": "top 10 restaurants in phuket",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 52,
+  "page": "en/guide/phuket.html",
+  "source": "suggest",
+  "city_id": "phuket"
+ },
+ {
+  "phrase": "top rated da nang restaurants",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 52,
+  "page": "en/guide/da_nang.html",
+  "source": "suggest",
+  "city_id": "da_nang"
+ },
+ {
+  "phrase": "veg restaurants in phu quoc",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 52,
+  "page": "en/guide/phu_quoc.html",
+  "source": "suggest",
+  "city_id": "phu_quoc"
+ },
+ {
   "phrase": "what to eat in bangkok",
   "lang": "en",
   "intent": "suggest",
@@ -1015,6 +2356,24 @@
   "page": "en/guide/bangkok.html",
   "source": "suggest",
   "city_id": "bangkok"
+ },
+ {
+  "phrase": "what to eat in pattaya",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 52,
+  "page": "en/guide/pattaya.html",
+  "source": "suggest",
+  "city_id": "pattaya"
+ },
+ {
+  "phrase": "what to eat in phuket",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 52,
+  "page": "en/guide/phuket.html",
+  "source": "suggest",
+  "city_id": "phuket"
  },
  {
   "phrase": "what to eat with latuda",
@@ -1035,6 +2394,24 @@
   "city_id": "phan_rang"
  },
  {
+  "phrase": "where to eat in hoi an near me",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 52,
+  "page": "en/guide/hoi_an.html",
+  "source": "suggest",
+  "city_id": "hoi_an"
+ },
+ {
+  "phrase": "where to eat in huesca",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 52,
+  "page": "en/guide/hue.html",
+  "source": "suggest",
+  "city_id": "hue"
+ },
+ {
   "phrase": "bangkok food must try",
   "lang": "en",
   "intent": "suggest",
@@ -1042,6 +2419,51 @@
   "page": "en/guide/bangkok.html",
   "source": "suggest",
   "city_id": "bangkok"
+ },
+ {
+  "phrase": "best cafe in pattaya",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 51,
+  "page": "en/guide/pattaya.html",
+  "source": "suggest",
+  "city_id": "pattaya"
+ },
+ {
+  "phrase": "best food in da nang near me",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 51,
+  "page": "en/guide/da_nang.html",
+  "source": "suggest",
+  "city_id": "da_nang"
+ },
+ {
+  "phrase": "best food in hoi an old town",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 51,
+  "page": "en/guide/hoi_an.html",
+  "source": "suggest",
+  "city_id": "hoi_an"
+ },
+ {
+  "phrase": "best food in huelva",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 51,
+  "page": "en/guide/hue.html",
+  "source": "suggest",
+  "city_id": "hue"
+ },
+ {
+  "phrase": "best food in hueytown",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 51,
+  "page": "en/guide/hue.html",
+  "source": "suggest",
+  "city_id": "hue"
  },
  {
   "phrase": "best pho in ho chi minh city",
@@ -1053,6 +2475,51 @@
   "city_id": "ho_chi_minh"
  },
  {
+  "phrase": "best restaurant chiang mai",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 51,
+  "page": "en/guide/chiang_mai.html",
+  "source": "suggest",
+  "city_id": "chiang_mai"
+ },
+ {
+  "phrase": "best restaurants chiang mai",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 51,
+  "page": "en/guide/chiang_mai.html",
+  "source": "suggest",
+  "city_id": "chiang_mai"
+ },
+ {
+  "phrase": "best restaurants in hue",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 51,
+  "page": "en/guide/hue.html",
+  "source": "suggest",
+  "city_id": "hue"
+ },
+ {
+  "phrase": "best restaurants in pattaya",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 51,
+  "page": "en/guide/pattaya.html",
+  "source": "suggest",
+  "city_id": "pattaya"
+ },
+ {
+  "phrase": "best restaurants in phuket",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 51,
+  "page": "en/guide/phuket.html",
+  "source": "suggest",
+  "city_id": "phuket"
+ },
+ {
   "phrase": "best seafood da nang",
   "lang": "en",
   "intent": "suggest",
@@ -1062,13 +2529,76 @@
   "city_id": "da_nang"
  },
  {
-  "phrase": "da lat new restaurant",
+  "phrase": "beste restaurants koh samui",
   "lang": "en",
   "intent": "suggest",
   "score": 51,
-  "page": "en/guide/da_lat.html",
+  "page": "en/guide/koh_samui.html",
   "source": "suggest",
-  "city_id": "da_lat"
+  "city_id": "koh_samui"
+ },
+ {
+  "phrase": "chiang mai must eat",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 51,
+  "page": "en/guide/chiang_mai.html",
+  "source": "suggest",
+  "city_id": "chiang_mai"
+ },
+ {
+  "phrase": "dinner in chiang mai",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 51,
+  "page": "en/guide/chiang_mai.html",
+  "source": "suggest",
+  "city_id": "chiang_mai"
+ },
+ {
+  "phrase": "famous food in pattaya",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 51,
+  "page": "en/guide/pattaya.html",
+  "source": "suggest",
+  "city_id": "pattaya"
+ },
+ {
+  "phrase": "famous restaurant in pattaya",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 51,
+  "page": "en/guide/pattaya.html",
+  "source": "suggest",
+  "city_id": "pattaya"
+ },
+ {
+  "phrase": "good food in pattaya",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 51,
+  "page": "en/guide/pattaya.html",
+  "source": "suggest",
+  "city_id": "pattaya"
+ },
+ {
+  "phrase": "indian restaurants in pattaya",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 51,
+  "page": "en/guide/pattaya.html",
+  "source": "suggest",
+  "city_id": "pattaya"
+ },
+ {
+  "phrase": "koh samui indian food",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 51,
+  "page": "en/guide/koh_samui.html",
+  "source": "suggest",
+  "city_id": "koh_samui"
  },
  {
   "phrase": "latuda eat with food",
@@ -1080,6 +2610,15 @@
   "city_id": "da_lat"
  },
  {
+  "phrase": "local food you must try in hue",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 51,
+  "page": "en/guide/hue.html",
+  "source": "suggest",
+  "city_id": "hue"
+ },
+ {
   "phrase": "nha trang restaurant menu",
   "lang": "en",
   "intent": "suggest",
@@ -1089,13 +2628,76 @@
   "city_id": "nha_trang"
  },
  {
-  "phrase": "nha trang vietnam food",
+  "phrase": "nha trang seafood restaurant",
   "lang": "en",
   "intent": "suggest",
   "score": 51,
   "page": "en/guide/nha_trang.html",
   "source": "suggest",
   "city_id": "nha_trang"
+ },
+ {
+  "phrase": "nha trang vietnamese cuisine",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 51,
+  "page": "en/guide/nha_trang.html",
+  "source": "suggest",
+  "city_id": "nha_trang"
+ },
+ {
+  "phrase": "pattaya restaurant near me",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 51,
+  "page": "en/guide/pattaya.html",
+  "source": "suggest",
+  "city_id": "pattaya"
+ },
+ {
+  "phrase": "phu quoc best restaurants",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 51,
+  "page": "en/guide/phu_quoc.html",
+  "source": "suggest",
+  "city_id": "phu_quoc"
+ },
+ {
+  "phrase": "top restaurants chiang mai",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 51,
+  "page": "en/guide/chiang_mai.html",
+  "source": "suggest",
+  "city_id": "chiang_mai"
+ },
+ {
+  "phrase": "top restaurants koh samui",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 51,
+  "page": "en/guide/koh_samui.html",
+  "source": "suggest",
+  "city_id": "koh_samui"
+ },
+ {
+  "phrase": "unique restaurants in pattaya",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 51,
+  "page": "en/guide/pattaya.html",
+  "source": "suggest",
+  "city_id": "pattaya"
+ },
+ {
+  "phrase": "what is pattaya food",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 51,
+  "page": "en/guide/pattaya.html",
+  "source": "suggest",
+  "city_id": "pattaya"
  },
  {
   "phrase": "what to try in Da Lat",
@@ -1116,6 +2718,15 @@
   "city_id": "da_nang"
  },
  {
+  "phrase": "what to try in Koh Samui",
+  "lang": "en",
+  "intent": "what to try in {city}",
+  "score": 51,
+  "page": "en/guide/koh_samui.html",
+  "source": "base",
+  "city_id": "koh_samui"
+ },
+ {
   "phrase": "what to try in Nha Trang",
   "lang": "en",
   "intent": "what to try in {city}",
@@ -1123,6 +2734,24 @@
   "page": "en/guide/nha_trang.html",
   "source": "base",
   "city_id": "nha_trang"
+ },
+ {
+  "phrase": "what to try in Phan Thiet",
+  "lang": "en",
+  "intent": "what to try in {city}",
+  "score": 51,
+  "page": "en/guide/phan_thiet.html",
+  "source": "base",
+  "city_id": "phan_thiet"
+ },
+ {
+  "phrase": "what to try in Phu Quoc",
+  "lang": "en",
+  "intent": "what to try in {city}",
+  "score": 51,
+  "page": "en/guide/phu_quoc.html",
+  "source": "base",
+  "city_id": "phu_quoc"
  },
  {
   "phrase": "where to eat in Ho Chi Minh City",
@@ -1161,6 +2790,15 @@
   "city_id": "hanoi"
  },
  {
+  "phrase": "where to eat lunch in hoi an",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 51,
+  "page": "en/guide/hoi_an.html",
+  "source": "suggest",
+  "city_id": "hoi_an"
+ },
+ {
   "phrase": "best food in da nang city",
   "lang": "en",
   "intent": "suggest",
@@ -1188,13 +2826,40 @@
   "city_id": "hanoi"
  },
  {
-  "phrase": "eat in bangkok",
+  "phrase": "best food to eat in hanoi",
   "lang": "en",
   "intent": "suggest",
   "score": 50,
-  "page": "en/guide/bangkok.html",
+  "page": "en/guide/hanoi.html",
   "source": "suggest",
-  "city_id": "bangkok"
+  "city_id": "hanoi"
+ },
+ {
+  "phrase": "best food tour in hoi an",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 50,
+  "page": "en/guide/hoi_an.html",
+  "source": "suggest",
+  "city_id": "hoi_an"
+ },
+ {
+  "phrase": "best local food in phu quoc",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 50,
+  "page": "en/guide/phu_quoc.html",
+  "source": "suggest",
+  "city_id": "phu_quoc"
+ },
+ {
+  "phrase": "da nang best place to eat",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 50,
+  "page": "en/guide/da_nang.html",
+  "source": "suggest",
+  "city_id": "da_nang"
  },
  {
   "phrase": "foods to try in da nang",
@@ -1204,6 +2869,15 @@
   "page": "en/guide/da_nang.html",
   "source": "suggest",
   "city_id": "da_nang"
+ },
+ {
+  "phrase": "must try food in hoi an",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 50,
+  "page": "en/guide/hoi_an.html",
+  "source": "suggest",
+  "city_id": "hoi_an"
  },
  {
   "phrase": "what to eat in da lat",
@@ -1224,6 +2898,24 @@
   "city_id": "da_nang"
  },
  {
+  "phrase": "what to eat in hoi an",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 50,
+  "page": "en/guide/hoi_an.html",
+  "source": "suggest",
+  "city_id": "hoi_an"
+ },
+ {
+  "phrase": "what to eat in koh samui",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 50,
+  "page": "en/guide/koh_samui.html",
+  "source": "suggest",
+  "city_id": "koh_samui"
+ },
+ {
   "phrase": "what to eat in nha trang",
   "lang": "en",
   "intent": "suggest",
@@ -1233,6 +2925,24 @@
   "city_id": "nha_trang"
  },
  {
+  "phrase": "what to eat in phan thiet",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 50,
+  "page": "en/guide/phan_thiet.html",
+  "source": "suggest",
+  "city_id": "phan_thiet"
+ },
+ {
+  "phrase": "what to eat in phu quoc",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 50,
+  "page": "en/guide/phu_quoc.html",
+  "source": "suggest",
+  "city_id": "phu_quoc"
+ },
+ {
   "phrase": "what to try in Hanoi",
   "lang": "en",
   "intent": "what to try in {city}",
@@ -1240,6 +2950,33 @@
   "page": "en/guide/hanoi.html",
   "source": "base",
   "city_id": "hanoi"
+ },
+ {
+  "phrase": "what to try in Hue",
+  "lang": "en",
+  "intent": "what to try in {city}",
+  "score": 50,
+  "page": "en/guide/hue.html",
+  "source": "base",
+  "city_id": "hue"
+ },
+ {
+  "phrase": "where to eat in Chiang Mai",
+  "lang": "en",
+  "intent": "where to eat in {city}",
+  "score": 50,
+  "page": "en/guide/chiang_mai.html",
+  "source": "base",
+  "city_id": "chiang_mai"
+ },
+ {
+  "phrase": "best cafe in hoi an",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 49,
+  "page": "en/guide/hoi_an.html",
+  "source": "suggest",
+  "city_id": "hoi_an"
  },
  {
   "phrase": "best cheap eats da nang",
@@ -1260,6 +2997,15 @@
   "city_id": "phan_rang"
  },
  {
+  "phrase": "best food in hue city",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 49,
+  "page": "en/guide/hue.html",
+  "source": "suggest",
+  "city_id": "hue"
+ },
+ {
   "phrase": "best food tour in hanoi",
   "lang": "en",
   "intent": "suggest",
@@ -1278,13 +3024,22 @@
   "city_id": "da_nang"
  },
  {
-  "phrase": "food to try in hanoi",
+  "phrase": "da nang what to eat",
   "lang": "en",
   "intent": "suggest",
   "score": 49,
-  "page": "en/guide/hanoi.html",
+  "page": "en/guide/da_nang.html",
   "source": "suggest",
-  "city_id": "hanoi"
+  "city_id": "da_nang"
+ },
+ {
+  "phrase": "eat phuket",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 49,
+  "page": "en/guide/phuket.html",
+  "source": "suggest",
+  "city_id": "phuket"
  },
  {
   "phrase": "good food in nha trang",
@@ -1296,13 +3051,13 @@
   "city_id": "nha_trang"
  },
  {
-  "phrase": "ho chi minh city food",
+  "phrase": "good food in phu quoc",
   "lang": "en",
   "intent": "suggest",
   "score": 49,
-  "page": "en/guide/ho_chi_minh.html",
+  "page": "en/guide/phu_quoc.html",
   "source": "suggest",
-  "city_id": "ho_chi_minh"
+  "city_id": "phu_quoc"
  },
  {
   "phrase": "must eat in nha trang",
@@ -1312,6 +3067,24 @@
   "page": "en/guide/nha_trang.html",
   "source": "suggest",
   "city_id": "nha_trang"
+ },
+ {
+  "phrase": "must eat in phu quoc",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 49,
+  "page": "en/guide/phu_quoc.html",
+  "source": "suggest",
+  "city_id": "phu_quoc"
+ },
+ {
+  "phrase": "phu quoc food to eat",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 49,
+  "page": "en/guide/phu_quoc.html",
+  "source": "suggest",
+  "city_id": "phu_quoc"
  },
  {
   "phrase": "what to eat in hanoi",
@@ -1332,6 +3105,33 @@
   "city_id": "bangkok"
  },
  {
+  "phrase": "where to eat in Hoi An",
+  "lang": "en",
+  "intent": "where to eat in {city}",
+  "score": 49,
+  "page": "en/guide/hoi_an.html",
+  "source": "base",
+  "city_id": "hoi_an"
+ },
+ {
+  "phrase": "where to eat in Pattaya",
+  "lang": "en",
+  "intent": "where to eat in {city}",
+  "score": 49,
+  "page": "en/guide/pattaya.html",
+  "source": "base",
+  "city_id": "pattaya"
+ },
+ {
+  "phrase": "where to eat in Phuket",
+  "lang": "en",
+  "intent": "where to eat in {city}",
+  "score": 49,
+  "page": "en/guide/phuket.html",
+  "source": "base",
+  "city_id": "phuket"
+ },
+ {
   "phrase": "best food in dalat",
   "lang": "en",
   "intent": "suggest",
@@ -1339,6 +3139,15 @@
   "page": "en/guide/da_lat.html",
   "source": "suggest",
   "city_id": "da_lat"
+ },
+ {
+  "phrase": "best food koh samui",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 48,
+  "page": "en/guide/koh_samui.html",
+  "source": "suggest",
+  "city_id": "koh_samui"
  },
  {
   "phrase": "best food nha trang",
@@ -1359,7 +3168,7 @@
   "city_id": "da_nang"
  },
  {
-  "phrase": "where to eat in da nang airport",
+  "phrase": "where to eat in dallas with kids",
   "lang": "en",
   "intent": "suggest",
   "score": 48,
@@ -1368,13 +3177,13 @@
   "city_id": "da_lat"
  },
  {
-  "phrase": "best restaurants in ho chi minh",
+  "phrase": "best food in Chiang Mai",
   "lang": "en",
-  "intent": "suggest",
+  "intent": "best food in {city}",
   "score": 47,
-  "page": "en/guide/ho_chi_minh.html",
-  "source": "suggest",
-  "city_id": "ho_chi_minh"
+  "page": "en/guide/chiang_mai.html",
+  "source": "base",
+  "city_id": "chiang_mai"
  },
  {
   "phrase": "where to eat in Da Lat",
@@ -1395,6 +3204,15 @@
   "city_id": "da_nang"
  },
  {
+  "phrase": "where to eat in Koh Samui",
+  "lang": "en",
+  "intent": "where to eat in {city}",
+  "score": 47,
+  "page": "en/guide/koh_samui.html",
+  "source": "base",
+  "city_id": "koh_samui"
+ },
+ {
   "phrase": "where to eat in Nha Trang",
   "lang": "en",
   "intent": "where to eat in {city}",
@@ -1402,6 +3220,33 @@
   "page": "en/guide/nha_trang.html",
   "source": "base",
   "city_id": "nha_trang"
+ },
+ {
+  "phrase": "where to eat in Phan Thiet",
+  "lang": "en",
+  "intent": "where to eat in {city}",
+  "score": 47,
+  "page": "en/guide/phan_thiet.html",
+  "source": "base",
+  "city_id": "phan_thiet"
+ },
+ {
+  "phrase": "where to eat in Phu Quoc",
+  "lang": "en",
+  "intent": "where to eat in {city}",
+  "score": 47,
+  "page": "en/guide/phu_quoc.html",
+  "source": "base",
+  "city_id": "phu_quoc"
+ },
+ {
+  "phrase": "where to eat in huntsville ontario",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 47,
+  "page": "en/guide/hue.html",
+  "source": "suggest",
+  "city_id": "hue"
  },
  {
   "phrase": "best food in Bangkok",
@@ -1422,13 +3267,31 @@
   "city_id": "ho_chi_minh"
  },
  {
-  "phrase": "best places to eat ho chi minh",
+  "phrase": "best food in Hoi An",
   "lang": "en",
-  "intent": "suggest",
+  "intent": "best food in {city}",
   "score": 46,
-  "page": "en/guide/ho_chi_minh.html",
-  "source": "suggest",
-  "city_id": "ho_chi_minh"
+  "page": "en/guide/hoi_an.html",
+  "source": "base",
+  "city_id": "hoi_an"
+ },
+ {
+  "phrase": "best food in Pattaya",
+  "lang": "en",
+  "intent": "best food in {city}",
+  "score": 46,
+  "page": "en/guide/pattaya.html",
+  "source": "base",
+  "city_id": "pattaya"
+ },
+ {
+  "phrase": "best food in Phuket",
+  "lang": "en",
+  "intent": "best food in {city}",
+  "score": 46,
+  "page": "en/guide/phuket.html",
+  "source": "base",
+  "city_id": "phuket"
  },
  {
   "phrase": "street food in Phan Rang - Thap Cham",
@@ -1447,6 +3310,15 @@
   "page": "en/guide/hanoi.html",
   "source": "base",
   "city_id": "hanoi"
+ },
+ {
+  "phrase": "where to eat in Hue",
+  "lang": "en",
+  "intent": "where to eat in {city}",
+  "score": 46,
+  "page": "en/guide/hue.html",
+  "source": "base",
+  "city_id": "hue"
  },
  {
   "phrase": "best restaurant in ho chi minh",
@@ -1476,6 +3348,24 @@
   "city_id": "ho_chi_minh"
  },
  {
+  "phrase": "what to eat in phuket patong",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 45,
+  "page": "en/guide/phan_thiet.html",
+  "source": "suggest",
+  "city_id": "phan_thiet"
+ },
+ {
+  "phrase": "where to eat in dallas texas",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 45,
+  "page": "en/guide/da_lat.html",
+  "source": "suggest",
+  "city_id": "da_lat"
+ },
+ {
   "phrase": "where to eat in dalton ga",
   "lang": "en",
   "intent": "suggest",
@@ -1494,22 +3384,31 @@
   "city_id": "da_lat"
  },
  {
-  "phrase": "where to eat in hanover nh",
+  "phrase": "where to eat in honiton devon",
   "lang": "en",
   "intent": "suggest",
   "score": 45,
-  "page": "en/guide/hanoi.html",
+  "page": "en/guide/hoi_an.html",
   "source": "suggest",
-  "city_id": "hanoi"
+  "city_id": "hoi_an"
  },
  {
-  "phrase": "where to eat in hanover pa",
+  "phrase": "where to eat in hudson ny",
   "lang": "en",
   "intent": "suggest",
   "score": 45,
-  "page": "en/guide/hanoi.html",
+  "page": "en/guide/hue.html",
   "source": "suggest",
-  "city_id": "hanoi"
+  "city_id": "hue"
+ },
+ {
+  "phrase": "where to eat in hutchinson mn",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 45,
+  "page": "en/guide/hue.html",
+  "source": "suggest",
+  "city_id": "hue"
  },
  {
   "phrase": "best food in Da Lat",
@@ -1530,6 +3429,15 @@
   "city_id": "da_nang"
  },
  {
+  "phrase": "best food in Koh Samui",
+  "lang": "en",
+  "intent": "best food in {city}",
+  "score": 44,
+  "page": "en/guide/koh_samui.html",
+  "source": "base",
+  "city_id": "koh_samui"
+ },
+ {
   "phrase": "best food in Nha Trang",
   "lang": "en",
   "intent": "best food in {city}",
@@ -1539,13 +3447,193 @@
   "city_id": "nha_trang"
  },
  {
-  "phrase": "best food in hanover pa",
+  "phrase": "best food in Phan Thiet",
+  "lang": "en",
+  "intent": "best food in {city}",
+  "score": 44,
+  "page": "en/guide/phan_thiet.html",
+  "source": "base",
+  "city_id": "phan_thiet"
+ },
+ {
+  "phrase": "best food in Phu Quoc",
+  "lang": "en",
+  "intent": "best food in {city}",
+  "score": 44,
+  "page": "en/guide/phu_quoc.html",
+  "source": "base",
+  "city_id": "phu_quoc"
+ },
+ {
+  "phrase": "best food in hudson wi",
   "lang": "en",
   "intent": "suggest",
   "score": 44,
-  "page": "en/guide/hanoi.html",
+  "page": "en/guide/hue.html",
   "source": "suggest",
-  "city_id": "hanoi"
+  "city_id": "hue"
+ },
+ {
+  "phrase": "best food in huntington wv",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 44,
+  "page": "en/guide/hue.html",
+  "source": "suggest",
+  "city_id": "hue"
+ },
+ {
+  "phrase": "best food in huntsville al",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 44,
+  "page": "en/guide/hue.html",
+  "source": "suggest",
+  "city_id": "hue"
+ },
+ {
+  "phrase": "best food in hutchinson ks",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 44,
+  "page": "en/guide/hue.html",
+  "source": "suggest",
+  "city_id": "hue"
+ },
+ {
+  "phrase": "famous food in phuket thailand",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 44,
+  "page": "en/guide/phan_thiet.html",
+  "source": "suggest",
+  "city_id": "phan_thiet"
+ },
+ {
+  "phrase": "food to eat in thailand",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 44,
+  "page": "en/guide/phan_thiet.html",
+  "source": "suggest",
+  "city_id": "phan_thiet"
+ },
+ {
+  "phrase": "places to eat in phuket",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 44,
+  "page": "en/guide/phan_thiet.html",
+  "source": "suggest",
+  "city_id": "phan_thiet"
+ },
+ {
+  "phrase": "thailand best food to eat",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 44,
+  "page": "en/guide/phan_thiet.html",
+  "source": "suggest",
+  "city_id": "phan_thiet"
+ },
+ {
+  "phrase": "where to eat in dalkeith",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 44,
+  "page": "en/guide/da_lat.html",
+  "source": "suggest",
+  "city_id": "da_lat"
+ },
+ {
+  "phrase": "where to eat in dalkey",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 44,
+  "page": "en/guide/da_lat.html",
+  "source": "suggest",
+  "city_id": "da_lat"
+ },
+ {
+  "phrase": "where to eat in dallas",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 44,
+  "page": "en/guide/da_lat.html",
+  "source": "suggest",
+  "city_id": "da_lat"
+ },
+ {
+  "phrase": "where to eat in danang",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 44,
+  "page": "en/guide/da_lat.html",
+  "source": "suggest",
+  "city_id": "da_lat"
+ },
+ {
+  "phrase": "where to eat in honesdale",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 44,
+  "page": "en/guide/hoi_an.html",
+  "source": "suggest",
+  "city_id": "hoi_an"
+ },
+ {
+  "phrase": "where to eat in honfleur",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 44,
+  "page": "en/guide/hoi_an.html",
+  "source": "suggest",
+  "city_id": "hoi_an"
+ },
+ {
+  "phrase": "where to eat in hongdae",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 44,
+  "page": "en/guide/hoi_an.html",
+  "source": "suggest",
+  "city_id": "hoi_an"
+ },
+ {
+  "phrase": "where to eat in honiton",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 44,
+  "page": "en/guide/hoi_an.html",
+  "source": "suggest",
+  "city_id": "hoi_an"
+ },
+ {
+  "phrase": "where to eat in honolulu",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 44,
+  "page": "en/guide/hoi_an.html",
+  "source": "suggest",
+  "city_id": "hoi_an"
+ },
+ {
+  "phrase": "where to eat in huddersfield",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 44,
+  "page": "en/guide/hue.html",
+  "source": "suggest",
+  "city_id": "hue"
+ },
+ {
+  "phrase": "where to eat in hunstanton",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 44,
+  "page": "en/guide/hue.html",
+  "source": "suggest",
+  "city_id": "hue"
  },
  {
   "phrase": "where to eat in topsham",
@@ -1566,13 +3654,58 @@
   "city_id": "hanoi"
  },
  {
-  "phrase": "best food in hanover",
+  "phrase": "best food in Hue",
+  "lang": "en",
+  "intent": "best food in {city}",
+  "score": 43,
+  "page": "en/guide/hue.html",
+  "source": "base",
+  "city_id": "hue"
+ },
+ {
+  "phrase": "best food in hudson",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 43,
+  "page": "en/guide/hue.html",
+  "source": "suggest",
+  "city_id": "hue"
+ },
+ {
+  "phrase": "best food in huntsville",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 43,
+  "page": "en/guide/hue.html",
+  "source": "suggest",
+  "city_id": "hue"
+ },
+ {
+  "phrase": "eat in haste meaning",
   "lang": "en",
   "intent": "suggest",
   "score": 43,
   "page": "en/guide/hanoi.html",
   "source": "suggest",
   "city_id": "hanoi"
+ },
+ {
+  "phrase": "phat restaurant near me",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 43,
+  "page": "en/guide/phan_thiet.html",
+  "source": "suggest",
+  "city_id": "phan_thiet"
+ },
+ {
+  "phrase": "street food in Hoi An",
+  "lang": "en",
+  "intent": "street food in {city}",
+  "score": 43,
+  "page": "en/guide/hoi_an.html",
+  "source": "base",
+  "city_id": "hoi_an"
  },
  {
   "phrase": "telegram bot food order",
@@ -1602,6 +3735,60 @@
   "city_id": ""
  },
  {
+  "phrase": "thien phat restaurant seattle",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 43,
+  "page": "en/guide/phan_thiet.html",
+  "source": "suggest",
+  "city_id": "phan_thiet"
+ },
+ {
+  "phrase": "what to eat in ho chi minh",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 43,
+  "page": "en/guide/ho_chi_minh.html",
+  "source": "suggest",
+  "city_id": "ho_chi_minh"
+ },
+ {
+  "phrase": "where to eat in hong kong 2026",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 43,
+  "page": "en/guide/hoi_an.html",
+  "source": "suggest",
+  "city_id": "hoi_an"
+ },
+ {
+  "phrase": "best food in ho chi minh",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 42,
+  "page": "en/guide/ho_chi_minh.html",
+  "source": "suggest",
+  "city_id": "ho_chi_minh"
+ },
+ {
+  "phrase": "eat in hawaiian",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 42,
+  "page": "en/guide/hanoi.html",
+  "source": "suggest",
+  "city_id": "hanoi"
+ },
+ {
+  "phrase": "eat in hiragana",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 42,
+  "page": "en/guide/hanoi.html",
+  "source": "suggest",
+  "city_id": "hanoi"
+ },
+ {
   "phrase": "telegram food bot",
   "lang": "en",
   "intent": "suggest",
@@ -1609,6 +3796,51 @@
   "page": "en/index.html",
   "source": "suggest",
   "city_id": ""
+ },
+ {
+  "phrase": "telegram food stand",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 42,
+  "page": "en/index.html",
+  "source": "suggest",
+  "city_id": ""
+ },
+ {
+  "phrase": "where to eat in hong kong",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 42,
+  "page": "en/guide/hoi_an.html",
+  "source": "suggest",
+  "city_id": "hoi_an"
+ },
+ {
+  "phrase": "where to eat in koh tao",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 42,
+  "page": "en/guide/koh_samui.html",
+  "source": "suggest",
+  "city_id": "koh_samui"
+ },
+ {
+  "phrase": "best food in phnom penh",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 41,
+  "page": "en/guide/phan_thiet.html",
+  "source": "suggest",
+  "city_id": "phan_thiet"
+ },
+ {
+  "phrase": "street food in Chiang Mai",
+  "lang": "en",
+  "intent": "street food in {city}",
+  "score": 41,
+  "page": "en/guide/chiang_mai.html",
+  "source": "base",
+  "city_id": "chiang_mai"
  },
  {
   "phrase": "street food in Da Lat",
@@ -1629,6 +3861,15 @@
   "city_id": "da_nang"
  },
  {
+  "phrase": "street food in Koh Samui",
+  "lang": "en",
+  "intent": "street food in {city}",
+  "score": 41,
+  "page": "en/guide/koh_samui.html",
+  "source": "base",
+  "city_id": "koh_samui"
+ },
+ {
   "phrase": "street food in Nha Trang",
   "lang": "en",
   "intent": "street food in {city}",
@@ -1638,6 +3879,42 @@
   "city_id": "nha_trang"
  },
  {
+  "phrase": "street food in Phan Thiet",
+  "lang": "en",
+  "intent": "street food in {city}",
+  "score": 41,
+  "page": "en/guide/phan_thiet.html",
+  "source": "base",
+  "city_id": "phan_thiet"
+ },
+ {
+  "phrase": "street food in Phu Quoc",
+  "lang": "en",
+  "intent": "street food in {city}",
+  "score": 41,
+  "page": "en/guide/phu_quoc.html",
+  "source": "base",
+  "city_id": "phu_quoc"
+ },
+ {
+  "phrase": "thien phuc food to go",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 41,
+  "page": "en/guide/phan_thiet.html",
+  "source": "suggest",
+  "city_id": "phan_thiet"
+ },
+ {
+  "phrase": "where to eat in hull",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 41,
+  "page": "en/guide/hue.html",
+  "source": "suggest",
+  "city_id": "hue"
+ },
+ {
   "phrase": "best food in dtla",
   "lang": "en",
   "intent": "suggest",
@@ -1645,6 +3922,15 @@
   "page": "en/guide/da_lat.html",
   "source": "suggest",
   "city_id": "da_lat"
+ },
+ {
+  "phrase": "best food in hull",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 40,
+  "page": "en/guide/hue.html",
+  "source": "suggest",
+  "city_id": "hue"
  },
  {
   "phrase": "ho chi minh food",
@@ -1671,6 +3957,42 @@
   "score": 40,
   "page": "en/guide/hanoi.html",
   "source": "base",
+  "city_id": "hanoi"
+ },
+ {
+  "phrase": "street food in Hue",
+  "lang": "en",
+  "intent": "street food in {city}",
+  "score": 40,
+  "page": "en/guide/hue.html",
+  "source": "base",
+  "city_id": "hue"
+ },
+ {
+  "phrase": "street food in Pattaya",
+  "lang": "en",
+  "intent": "street food in {city}",
+  "score": 40,
+  "page": "en/guide/pattaya.html",
+  "source": "base",
+  "city_id": "pattaya"
+ },
+ {
+  "phrase": "street food in Phuket",
+  "lang": "en",
+  "intent": "street food in {city}",
+  "score": 40,
+  "page": "en/guide/phuket.html",
+  "source": "base",
+  "city_id": "phuket"
+ },
+ {
+  "phrase": "eat in hindi",
+  "lang": "en",
+  "intent": "suggest",
+  "score": 39,
+  "page": "en/guide/hanoi.html",
+  "source": "suggest",
   "city_id": "hanoi"
  },
  {
@@ -1701,6 +4023,15 @@
   "city_id": ""
  },
  {
+  "phrase": "cafes in Chiang Mai",
+  "lang": "en",
+  "intent": "cafes in {city}",
+  "score": 36,
+  "page": "en/guide/chiang_mai.html",
+  "source": "base",
+  "city_id": "chiang_mai"
+ },
+ {
   "phrase": "cafes in Phan Rang - Thap Cham",
   "lang": "en",
   "intent": "cafes in {city}",
@@ -1708,6 +4039,15 @@
   "page": "en/guide/phan_rang.html",
   "source": "base",
   "city_id": "phan_rang"
+ },
+ {
+  "phrase": "restaurants in Hoi An",
+  "lang": "en",
+  "intent": "restaurants in {city}",
+  "score": 36,
+  "page": "en/guide/hoi_an.html",
+  "source": "base",
+  "city_id": "hoi_an"
  },
  {
   "phrase": "cafes in Bangkok",
@@ -1728,6 +4068,42 @@
   "city_id": "ho_chi_minh"
  },
  {
+  "phrase": "cafes in Hoi An",
+  "lang": "en",
+  "intent": "cafes in {city}",
+  "score": 35,
+  "page": "en/guide/hoi_an.html",
+  "source": "base",
+  "city_id": "hoi_an"
+ },
+ {
+  "phrase": "cafes in Pattaya",
+  "lang": "en",
+  "intent": "cafes in {city}",
+  "score": 35,
+  "page": "en/guide/pattaya.html",
+  "source": "base",
+  "city_id": "pattaya"
+ },
+ {
+  "phrase": "cafes in Phuket",
+  "lang": "en",
+  "intent": "cafes in {city}",
+  "score": 35,
+  "page": "en/guide/phuket.html",
+  "source": "base",
+  "city_id": "phuket"
+ },
+ {
+  "phrase": "restaurants in Chiang Mai",
+  "lang": "en",
+  "intent": "restaurants in {city}",
+  "score": 34,
+  "page": "en/guide/chiang_mai.html",
+  "source": "base",
+  "city_id": "chiang_mai"
+ },
+ {
   "phrase": "restaurants in Da Lat",
   "lang": "en",
   "intent": "restaurants in {city}",
@@ -1746,6 +4122,15 @@
   "city_id": "da_nang"
  },
  {
+  "phrase": "restaurants in Koh Samui",
+  "lang": "en",
+  "intent": "restaurants in {city}",
+  "score": 34,
+  "page": "en/guide/koh_samui.html",
+  "source": "base",
+  "city_id": "koh_samui"
+ },
+ {
   "phrase": "restaurants in Nha Trang",
   "lang": "en",
   "intent": "restaurants in {city}",
@@ -1753,6 +4138,24 @@
   "page": "en/guide/nha_trang.html",
   "source": "base",
   "city_id": "nha_trang"
+ },
+ {
+  "phrase": "restaurants in Phan Thiet",
+  "lang": "en",
+  "intent": "restaurants in {city}",
+  "score": 34,
+  "page": "en/guide/phan_thiet.html",
+  "source": "base",
+  "city_id": "phan_thiet"
+ },
+ {
+  "phrase": "restaurants in Phu Quoc",
+  "lang": "en",
+  "intent": "restaurants in {city}",
+  "score": 34,
+  "page": "en/guide/phu_quoc.html",
+  "source": "base",
+  "city_id": "phu_quoc"
  },
  {
   "phrase": "cafes in Da Lat",
@@ -1773,6 +4176,15 @@
   "city_id": "da_nang"
  },
  {
+  "phrase": "cafes in Koh Samui",
+  "lang": "en",
+  "intent": "cafes in {city}",
+  "score": 33,
+  "page": "en/guide/koh_samui.html",
+  "source": "base",
+  "city_id": "koh_samui"
+ },
+ {
   "phrase": "cafes in Nha Trang",
   "lang": "en",
   "intent": "cafes in {city}",
@@ -1780,6 +4192,24 @@
   "page": "en/guide/nha_trang.html",
   "source": "base",
   "city_id": "nha_trang"
+ },
+ {
+  "phrase": "cafes in Phan Thiet",
+  "lang": "en",
+  "intent": "cafes in {city}",
+  "score": 33,
+  "page": "en/guide/phan_thiet.html",
+  "source": "base",
+  "city_id": "phan_thiet"
+ },
+ {
+  "phrase": "cafes in Phu Quoc",
+  "lang": "en",
+  "intent": "cafes in {city}",
+  "score": 33,
+  "page": "en/guide/phu_quoc.html",
+  "source": "base",
+  "city_id": "phu_quoc"
  },
  {
   "phrase": "local food in Phan Rang - Thap Cham",
@@ -1809,6 +4239,33 @@
   "city_id": "hanoi"
  },
  {
+  "phrase": "restaurants in Hue",
+  "lang": "en",
+  "intent": "restaurants in {city}",
+  "score": 33,
+  "page": "en/guide/hue.html",
+  "source": "base",
+  "city_id": "hue"
+ },
+ {
+  "phrase": "restaurants in Pattaya",
+  "lang": "en",
+  "intent": "restaurants in {city}",
+  "score": 33,
+  "page": "en/guide/pattaya.html",
+  "source": "base",
+  "city_id": "pattaya"
+ },
+ {
+  "phrase": "restaurants in Phuket",
+  "lang": "en",
+  "intent": "restaurants in {city}",
+  "score": 33,
+  "page": "en/guide/phuket.html",
+  "source": "base",
+  "city_id": "phuket"
+ },
+ {
   "phrase": "cafes in Hanoi",
   "lang": "en",
   "intent": "cafes in {city}",
@@ -1816,6 +4273,15 @@
   "page": "en/guide/hanoi.html",
   "source": "base",
   "city_id": "hanoi"
+ },
+ {
+  "phrase": "cafes in Hue",
+  "lang": "en",
+  "intent": "cafes in {city}",
+  "score": 32,
+  "page": "en/guide/hue.html",
+  "source": "base",
+  "city_id": "hue"
  },
  {
   "phrase": "local food in Ho Chi Minh City",
@@ -1827,6 +4293,15 @@
   "city_id": "ho_chi_minh"
  },
  {
+  "phrase": "local food in Chiang Mai",
+  "lang": "en",
+  "intent": "local food in {city}",
+  "score": 31,
+  "page": "en/guide/chiang_mai.html",
+  "source": "base",
+  "city_id": "chiang_mai"
+ },
+ {
   "phrase": "local food in Bangkok",
   "lang": "en",
   "intent": "local food in {city}",
@@ -1834,5 +4309,32 @@
   "page": "en/guide/bangkok.html",
   "source": "base",
   "city_id": "bangkok"
+ },
+ {
+  "phrase": "local food in Hoi An",
+  "lang": "en",
+  "intent": "local food in {city}",
+  "score": 30,
+  "page": "en/guide/hoi_an.html",
+  "source": "base",
+  "city_id": "hoi_an"
+ },
+ {
+  "phrase": "local food in Pattaya",
+  "lang": "en",
+  "intent": "local food in {city}",
+  "score": 30,
+  "page": "en/guide/pattaya.html",
+  "source": "base",
+  "city_id": "pattaya"
+ },
+ {
+  "phrase": "local food in Phuket",
+  "lang": "en",
+  "intent": "local food in {city}",
+  "score": 30,
+  "page": "en/guide/phuket.html",
+  "source": "base",
+  "city_id": "phuket"
  }
 ]

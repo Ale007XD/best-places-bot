@@ -522,6 +522,19 @@ article p {
   height: 16px;
 }
 
+.guide-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin: 1rem 0 0;
+}
+
+.pain-link {
+  display: inline-block;
+  margin-top: 0.35rem;
+  font-weight: 500;
+}
+
 /* Dish entries on city page */
 .dish {
   padding: 1.5rem 0;
