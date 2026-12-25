@@ -470,6 +470,8 @@ def _dishes_html(view: dict[str, Any]) -> str:
         ad_body = f"<blockquote>{'<br>'.join(lines)}<cite>{_x(_('ad_label'))}</cite></blockquote>"
         ad_body += _partner_buttons(sp_ad["id"], view["lang"])
         parts.append(ad_body)
+    _ = _tr(view["lang"])
+    parts.append(_row([_btn(_("try_here_btn"), data="try_here")]))
     return f"<details><summary>{_x(d['summary'])}</summary>{''.join(parts)}</details>"
 
 
@@ -564,12 +566,12 @@ def _footer_html(view: dict[str, Any]) -> str:
 
 
 def render_free_rich_card(view: dict[str, Any]) -> str:
-    """Базовая выдача: шапка → (спонсор) → 3 места → специалитеты → партнёр → CPA → CTA → подвал."""
+    """Базовая выдача: шапка → специалитеты → (спонсор) → 3 места → партнёр → CPA → CTA → подвал."""
     return (
         _head(view)
+        + _dishes_html(view)
         + _sponsored_html(view)
         + _places_html(view)
-        + _dishes_html(view)
         + _partner_html(view)
         + _cpa_html(view)
         + _nav_html(view)
@@ -695,10 +697,11 @@ def render_text_fallback(view: dict[str, Any]) -> tuple[str, InlineKeyboardMarku
         if _fits("vu", vp["pid"]):
             row.insert(1, InlineKeyboardButton(text=f"{i} · 👍", callback_data=f"vu:{vp['pid']}"))
         rows.append(row)
-    parts = ["\n".join(head), "\n───\n".join(blocks)]
+    parts = ["\n".join(head)]
     if view.get("dishes"):
         parts.append(f"<blockquote expandable>{esc(view['dishes']['summary'])}</blockquote>")
-        rows.append([InlineKeyboardButton(text=_("try_here_btn"), callback_data="try_here")])
+        rows.insert(0, [InlineKeyboardButton(text=_("try_here_btn"), callback_data="try_here")])
+    parts.append("\n───\n".join(blocks))
     if view.get("partner"):
         parts.append(partner_plain_html(view["lang"], view["partner"]))
         rows.append(partner_inline_row(view["lang"], view["partner"]))

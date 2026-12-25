@@ -1028,8 +1028,6 @@ def _rich_notes(
         return notes
     if tier == "paid" and result.relaxed:
         notes.append(f"ℹ️ {html.escape(_('relaxed_note').format(rating=f'{min_rating:.1f}'), quote=False)}")
-    elif tier == "free" and not result.rating_available:
-        notes.append(f"ℹ️ {html.escape(_('no_rating_note'), quote=False)}")
     return notes
 
 

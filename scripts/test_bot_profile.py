@@ -89,7 +89,7 @@ async def main() -> None:
         ("commands", "ru"), ("short_description", "zh"),
     } <= by_code
     ru_cmds = next(p for n, p, c in bot.calls if n == "commands" and c == "ru")
-    assert ru_cmds[0].command == "start" and ru_cmds[0].description == "Найти места рядом"
+    assert ru_cmds[0].command == "start" and ru_cmds[0].description == "Местные блюда и места рядом"
 
     # 2b. с ADMIN_ID — персональное меню `/` для админа через BotCommandScopeChat
     bot_adm = FakeBot()

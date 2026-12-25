@@ -6,7 +6,7 @@
       "commands": [
         {
           "command": "start",
-          "description": "Find places nearby"
+          "description": "Local dishes & places nearby"
         },
         {
           "command": "me",
@@ -37,14 +37,14 @@
           "description": "Delete my data"
         }
       ],
-      "description": "Top-3 cafés, restaurants and bars within walking distance. Send your location, a point on the map, an address or a Google Maps link — get the best places nearby in a couple of taps. Works inline in any chat.",
-      "short_description": "Top-3 cafés, restaurants and bars nearby — in a couple of taps."
+      "description": "Verified local dishes to try across Vietnam and Thailand + top-3 cafés, restaurants and bars nearby. Send your location, address or a Google Maps link — see city specialties, how to eat them, and where to find them in a couple of taps. Works inline in any chat.",
+      "short_description": "Local dishes to try in Vietnam & Thailand + 3 places nearby."
     },
     "ru": {
       "commands": [
         {
           "command": "start",
-          "description": "Найти места рядом"
+          "description": "Местные блюда и места рядом"
         },
         {
           "command": "me",
@@ -75,14 +75,14 @@
           "description": "Удалить мои данные"
         }
       ],
-      "description": "Топ-3 кафе, ресторана или бара в пешей доступности. Отправьте геопозицию, точку на карте, адрес или ссылку Google Maps — и получите лучшие места рядом за пару нажатий. Работает и inline в любом чате.",
-      "short_description": "Топ-3 кафе, ресторана и бара рядом — за пару нажатий."
+      "description": "Местные блюда, которые стоит попробовать во Вьетнаме и Таиланде, и три ближайших кафе, ресторана или бара. Отправьте геопозицию, адрес или ссылку Google Maps — узнайте, что едят в этом городе и где найти это блюдо рядом. Работает и inline в любом чате.",
+      "short_description": "Местные блюда Вьетнама и Таиланда + 3 места рядом."
     },
     "zh": {
       "commands": [
         {
           "command": "start",
-          "description": "查找附近地点"
+          "description": "当地特色菜与附近好店"
         },
         {
           "command": "me",
@@ -113,8 +113,8 @@
           "description": "删除我的数据"
         }
       ],
-      "description": "步行范围内最佳的三家咖啡馆、餐厅或酒吧。发送位置、地图上的点、地址或 Google 地图链接，几步即可找到附近好去处。也支持在任意聊天中内联使用。",
-      "short_description": "几步找到附近最佳的咖啡馆、餐厅和酒吧。"
+      "description": "越南和泰国各城市必吃的地道美食指南，以及步行可达的三家咖啡馆、餐厅或酒吧。发送位置、地址或 Google 地图链接，查看当地特色菜、吃法并一键查找附近供应的店。支持在任意聊天中内联使用。",
+      "short_description": "越南与泰国当地特色菜 + 附近三家好店。"
     }
   }
 }

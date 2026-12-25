@@ -1,8 +1,8 @@
 {
   "lang_name": "EN",
   "meta": {
-    "title": "NearbyNinja — where to eat nearby: three places in seconds",
-    "description": "Hungry and not sure where to go? Send where you are and the Telegram bot shows three places you can walk into right now. Free, nothing to install."
+    "title": "NearbyNinja — what to eat in a new city: local dishes & three places nearby",
+    "description": "Local dishes across Vietnam and Thailand, how to eat them, and three places nearby — right in Telegram. Free, nothing to install."
   },
   "nav": {
     "how": "How it works",
@@ -11,8 +11,8 @@
     "community": "Community"
   },
   "hero": {
-    "h1": "Hungry and not sure where to go? Three places nearby — in seconds",
-    "lead": "Skip the hundreds of map pins and other people's reviews. Send where you are and the bot shows three places you can really walk into right now.",
+    "h1": "What to eat in a new city: local dishes and three places nearby",
+    "lead": "Discover what a city in Vietnam or Thailand is known for, how to eat local specialties — and get three places nearby in Telegram.",
     "cta": "Open in Telegram",
     "cta_note": "Free. Nothing to install and no sign-up — it all happens in Telegram."
   },
@@ -24,12 +24,12 @@
         "text": "Your location, a point on the map, an address or a Google Maps link — even for another city, in advance."
       },
       {
-        "title": "Say what you want",
-        "text": "A café, restaurant or bar, how far you'll walk (from 100 m to a kilometre) and the rating you need. The bot remembers your choice."
+        "title": "Pick a local dish or spot type",
+        "text": "Browse the city's local specialties or pick a café, restaurant or bar and how far you'll walk (100 m to a kilometre)."
       },
       {
-        "title": "Get three places",
-        "text": "With distance and direction, and “Map” and “Share” buttons. All that is left is to choose."
+        "title": "Get three places nearby",
+        "text": "With distance and direction, “Map” and “Share” buttons, and one-tap search for specific local dishes."
       }
     ]
   },
@@ -170,6 +170,11 @@
     "lead": "What everyone looking for a bite runs into — and how the bot handles it.",
     "items": [
       {
+        "id": "guides",
+        "pain": "New city, no idea what to try",
+        "fix": "The “What to try here” card: local dishes and how to eat them. One button and the bot finds places serving the dish nearby."
+      },
+      {
         "pain": "Hundreds of pins on the map, too much to choose from",
         "fix": "The bot shows the three nearest vetted places — no clutter or closed venues. Easy to choose."
       },
@@ -184,11 +189,6 @@
       {
         "pain": "Almost nothing nearby, and searching further is a hassle",
         "fix": "If fewer than three places are close, the bot widens the search a little by itself and tells you."
-      },
-      {
-        "id": "guides",
-        "pain": "New city, no idea what to try",
-        "fix": "The “What to try here” card: local dishes and how to eat them. One button and the bot finds places serving the dish nearby."
       },
       {
         "pain": "Want to invite friends, not forward screenshots",
