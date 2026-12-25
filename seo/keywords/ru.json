@@ -1413,6 +1413,24 @@
   "city_id": "phu_quoc"
  },
  {
+  "phrase": "что попробовать в таиланде",
+  "lang": "ru",
+  "intent": "bot",
+  "score": 42,
+  "page": "ru/index.html",
+  "source": "base",
+  "city_id": ""
+ },
+ {
+  "phrase": "что попробовать во вьетнаме",
+  "lang": "ru",
+  "intent": "bot",
+  "score": 42,
+  "page": "ru/index.html",
+  "source": "base",
+  "city_id": ""
+ },
+ {
   "phrase": "уличная еда на Ко Самуи",
   "lang": "ru",
   "intent": "уличная еда {city}",
@@ -1800,6 +1818,15 @@
   "city_id": "phu_quoc"
  },
  {
+  "phrase": "вьетнамская кухня что попробовать",
+  "lang": "ru",
+  "intent": "bot",
+  "score": 32,
+  "page": "ru/index.html",
+  "source": "base",
+  "city_id": ""
+ },
+ {
   "phrase": "кафе в Ханое",
   "lang": "ru",
   "intent": "кафе {city}",
@@ -1960,5 +1987,14 @@
   "page": "ru/guide/phu_quoc.html",
   "source": "base",
   "city_id": "phu_quoc"
+ },
+ {
+  "phrase": "тайская кухня что попробовать",
+  "lang": "ru",
+  "intent": "bot",
+  "score": 30,
+  "page": "ru/index.html",
+  "source": "base",
+  "city_id": ""
  }
 ]

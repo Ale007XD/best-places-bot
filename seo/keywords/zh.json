@@ -3978,6 +3978,24 @@
   "city_id": "hoi_an"
  },
  {
+  "phrase": "泰国必吃特色美食",
+  "lang": "zh",
+  "intent": "bot",
+  "score": 36,
+  "page": "zh/index.html",
+  "source": "base",
+  "city_id": ""
+ },
+ {
+  "phrase": "越南必吃特色美食",
+  "lang": "zh",
+  "intent": "bot",
+  "score": 36,
+  "page": "zh/index.html",
+  "source": "base",
+  "city_id": ""
+ },
+ {
   "phrase": "大叻街头小吃",
   "lang": "zh",
   "intent": "{city}街头小吃",

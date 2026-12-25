@@ -155,6 +155,23 @@ class Site:
         )
 
     # --- страницы ---
+    def featured_dishes(self) -> list[tuple[dict[str, Any], dict[str, Any]]]:
+        """Витрина специалитетов на лендинге: пары (город, блюдо) с id из site/config.json →
+        featured_dishes. Список не задан/устарел — первые блюда городов по порядку."""
+        ids = self.cfg.get("featured_dishes") or []
+        out: list[tuple[dict[str, Any], dict[str, Any]]] = []
+        for did in ids:
+            for city in self.cities:
+                dish = next((d for d in city["_dishes"] if d.get("id") == did), None)
+                if dish:
+                    out.append((city, dish))
+                    break
+        if not out:
+            for city in self.cities:
+                if city["_dishes"] and len(out) < 6:
+                    out.append((city, city["_dishes"][0]))
+        return out[:6]
+
     def landing(self, lang: str) -> None:
         c = load_content(lang)
         bot = self.cfg["bot_username"]  # в текстах стоит «@{bot}»
@@ -162,6 +179,12 @@ class Site:
         def fill(text: str) -> str:
             return text.replace("{bot}", bot)
         cta = self.bot_url(f"site_{lang}")
+        featured_pairs = self.featured_dishes()
+        cta2 = (
+            f'<a class="btn btn-secondary" href="#dishes">{esc(c["hero"]["cta_secondary"])}</a>'
+            if featured_pairs
+            else ""
+        )
         arrow_svg = (
             '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" '
             'stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
@@ -211,6 +234,42 @@ class Site:
                 f'<p class="lede">{esc(c["guides"]["popular_lead"])}</p>'
                 f'<div class="guide-links">{pills}</div></section>'
             )
+        dishes_sec = ""
+        if featured_pairs:
+            dc = c["dishes"]
+            cards = []
+            for city, d in featured_pairs:
+                guide_path = f"{lang}/guide/{city['id']}.html#{d['id'].replace('_', '-')}"
+                href = self.rel(f"{lang}/index.html", guide_path)
+                name = city["name_ru"] if lang == "ru" else city["name_en"]
+                country = dc["country_vn"] if city.get("country_code") == "VN" else dc["country_th"]
+                title = specialties.dish_title(d, lang)
+                short_title = re.sub(r"\s*\([^)]*\)\s*$", "", title).strip()
+                img = d.get("image") or {}
+                photo = ""
+                local_img = SRC / "static" / "featured" / f"{d['id']}.jpg"
+                img_src = self.rel(f"{lang}/index.html", f"static/featured/{d['id']}.jpg") if local_img.is_file() else img.get("url", "")
+                if img_src:
+                    credit = f"{img.get('author') or 'Wikimedia Commons'} · {img.get('license') or 'CC'}"
+                    if img.get("source_url"):
+                        cap = f'<a href="{esc(img["source_url"])}" rel="nofollow noopener">{esc(credit)}</a>'
+                    else:
+                        cap = esc(credit)
+                    photo = (
+                        f'<figure class="card-photo">'
+                        f'<img src="{esc(img_src)}" alt="{esc(short_title)}" loading="lazy" decoding="async">'
+                        f"<figcaption>{cap}</figcaption></figure>"
+                    )
+                cards.append(
+                    f'<div class="dish-card">{photo}'
+                    f'<div class="card-body"><h3><a href="{esc(href)}">{esc(short_title)}</a></h3>'
+                    f'<p class="card-city">{esc(name)} · {esc(country)}</p></div></div>'
+                )
+            dishes_sec = (
+                f'<section id="dishes"><h2>{esc(dc["title"])}</h2>'
+                f'<p class="lede">{esc(dc["lead"])}</p>'
+                f'<div class="dish-grid">{"".join(cards)}</div></section>'
+            )
         p = c["pricing"]
         pricing = (
             f'<div class="tier"><h3>{esc(p["free_title"])}</h3><p>{esc(p["free_text"])}</p></div>'
@@ -229,7 +288,8 @@ class Site:
         community = f'<section id="community"><h2>{esc(labels["title"])}</h2><div class="comm-links">{comm}</div></section>' if comm else ""
         body = f"""<main class="wrap">
 <section class="hero"><h1>{esc(c["hero"]["h1"])}</h1><p class="lead">{esc(c["hero"]["lead"])}</p>
-<div class="cta-row"><a class="btn" href="{esc(cta)}"><span>{esc(c["hero"]["cta"])}</span>{arrow_svg}</a></div><p class="note">{esc(c["hero"]["cta_note"])}</p></section>
+<div class="cta-row"><a class="btn" href="{esc(cta)}"><span>{esc(c["hero"]["cta"])}</span>{arrow_svg}</a>{cta2}</div><p class="note">{esc(c["hero"]["cta_note"])}</p></section>
+{dishes_sec}
 <section id="pains"><h2>{esc(c["pains"]["title"])}</h2><p class="lede">{esc(c["pains"]["lead"])}</p><div class="pain-list">{pains}</div></section>
 {guides_sec}
 <section id="how"><h2>{esc(c["how"]["title"])}</h2><ol class="steps">{steps}</ol></section>
@@ -317,8 +377,9 @@ class Site:
                     if aka_seen
                     else ""
                 )
+                anchor = d["id"].replace("_", "-")
                 blocks.append(
-                    f'<div class="dish"><h3>{esc(dish_heading)}</h3>{aka_html}{photo}<p>{esc(desc)}</p>'
+                    f'<div class="dish" id="{esc(anchor)}"><h3>{esc(dish_heading)}</h3>{aka_html}{photo}<p>{esc(desc)}</p>'
                     f'<p class="tip"><strong>{esc(g["how_to_eat"])}:</strong> {esc(tip)}</p><ul class="sources">{srcs}</ul></div>'
                 )
             cta = f'<a class="btn" href="{esc(self.bot_url(f"site_guide_{lang}"))}"><span>{esc(g["open_bot"])}</span>{arrow_svg}</a>'
@@ -372,7 +433,7 @@ def build(out: Path, config: dict[str, Any] | None = None) -> list[str]:
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_text(content, encoding="utf-8")
     shutil.copytree(SRC / "static", out / "static")
-    return sorted([*files, *(f"static/{p.name}" for p in (SRC / "static").iterdir())])
+    return sorted([*files, *(f"static/{p.relative_to(SRC / 'static').as_posix()}" for p in (SRC / "static").rglob("*") if p.is_file())])
 
 
 _HREF = re.compile(r'(?:href|src)="([^"]+)"')

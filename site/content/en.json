@@ -1,8 +1,8 @@
 {
   "lang_name": "EN",
   "meta": {
-    "title": "NearbyNinja — what to eat in a new city: local dishes & three places nearby",
-    "description": "Local dishes across Vietnam and Thailand, how to eat them, and three places nearby — right in Telegram. Free, nothing to install."
+    "title": "NearbyNinja — specialties and local food of Vietnam and Thailand",
+    "description": "What to try in a new city: hand-checked local dishes, how to eat them, and three places nearby — right in Telegram. Free, nothing to install."
   },
   "nav": {
     "guides": "Guides",
@@ -12,10 +12,17 @@
     "community": "Community"
   },
   "hero": {
-    "h1": "What to eat in a new city: local dishes and three places nearby",
-    "lead": "Discover what a city in Vietnam or Thailand is known for, how to eat local specialties — and get three places nearby in Telegram.",
+    "h1": "Specialties and local cuisine: what to try in Vietnam and Thailand",
+    "lead": "See what the city you're in is famous for: local dishes, how to eat them the right way, and the three nearest places that serve them — all in Telegram.",
     "cta": "Open in Telegram",
+    "cta_secondary": "Browse the specialties",
     "cta_note": "Free. Nothing to install and no sign-up — it all happens in Telegram."
+  },
+  "dishes": {
+    "title": "Signature local specialties",
+    "lead": "Pho bo in Hanoi, banh mi in Saigon, cao lau in Hoi An, tom yum in Bangkok — hand-checked dishes with a description, photo and sources. Full lists for every city live in the guides.",
+    "country_vn": "Vietnam",
+    "country_th": "Thailand"
   },
   "how": {
     "title": "How it works",
@@ -25,19 +32,19 @@
         "text": "Your location, a point on the map, an address or a Google Maps link — even for another city, in advance."
       },
       {
-        "title": "Pick a local dish or spot type",
-        "text": "Browse the city's local specialties or pick a café, restaurant or bar and how far you'll walk (100 m to a kilometre)."
+        "title": "Pick a local specialty or spot type",
+        "text": "Browse the city's local dishes — or pick a café, restaurant or bar and how far you'll walk (100 m to a kilometre)."
       },
       {
         "title": "Get three places nearby",
-        "text": "With distance and direction, “Map” and “Share” buttons, and one-tap search for specific local dishes."
+        "text": "With distance and direction, “Map” and “Share” buttons, and one-tap search for the dish you picked nearby."
       }
     ]
   },
   "pricing": {
     "title": "What it costs",
     "free_title": "Free",
-    "free_text": "Search, cards and search inside a chat are available without payment.",
+    "free_text": "Every local specialty, place search and in-chat search — free.",
     "paid_title": "If you want more",
     "paid_text": "Searches with ratings and real photos: bonuses for daily visits, rewards for marking places and inviting friends, plus packs and Pro access for Telegram Stars."
   },
@@ -77,6 +84,10 @@
         "a": "From open maps and partner services (the sources are listed at the bottom of the page). It can be inaccurate — that is what the “🚫 Closed” button is for."
       },
       {
+        "q": "Where do the local dishes come from?",
+        "a": "Each dish is checked against several independent sources — the links are in the site guides. In the bot, the list shows what this particular city is famous for and how to eat an unfamiliar dish."
+      },
+      {
         "q": "Payments and refunds",
         "a": "Use /paysupport in the bot, or /feedback with your payment ID. The terms are on the Terms of Use page."
       }
@@ -100,7 +111,7 @@
     "title": "What to try: city guides",
     "lead": "Hand-reviewed lists of local dishes and drinks.",
     "popular_title": "Popular city guides",
-    "popular_lead": "Verified lists of local dishes across Vietnam and Thailand — open right in your browser.",
+    "popular_lead": "Specialties and local cuisine of every city: hand-checked dish lists with photos and sources — open right in your browser.",
     "all_link": "All city guides",
     "pain_link": "Browse city guides",
     "open_bot": "Find such places nearby",

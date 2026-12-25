@@ -3753,6 +3753,24 @@
   "city_id": "ho_chi_minh"
  },
  {
+  "phrase": "what to try in thailand",
+  "lang": "en",
+  "intent": "bot",
+  "score": 43,
+  "page": "en/index.html",
+  "source": "base",
+  "city_id": ""
+ },
+ {
+  "phrase": "what to try in vietnam",
+  "lang": "en",
+  "intent": "bot",
+  "score": 43,
+  "page": "en/index.html",
+  "source": "base",
+  "city_id": ""
+ },
+ {
   "phrase": "where to eat in hong kong 2026",
   "lang": "en",
   "intent": "suggest",
@@ -4336,5 +4354,23 @@
   "page": "en/guide/phuket.html",
   "source": "base",
   "city_id": "phuket"
+ },
+ {
+  "phrase": "thai dishes to try",
+  "lang": "en",
+  "intent": "bot",
+  "score": 30,
+  "page": "en/index.html",
+  "source": "base",
+  "city_id": ""
+ },
+ {
+  "phrase": "vietnamese dishes to try",
+  "lang": "en",
+  "intent": "bot",
+  "score": 30,
+  "page": "en/index.html",
+  "source": "base",
+  "city_id": ""
  }
 ]

@@ -54,6 +54,11 @@ _BOT_KEYS = [
     ("найти кафе рядом с мной", "find cafes near me", "查找附近咖啡馆", 26),
     ("телеграм бот рестораны поблизости", "nearby restaurants telegram", "附近餐厅推荐机器人", 20),
     ("выбрать куда пойти поесть", "where should i eat", "今天吃什么", 14),
+    # фокус проекта — специалитеты и локальная кухня двух стран: цель — лендинг (страна > города)
+    ("что попробовать во вьетнаме", "what to try in vietnam", "越南必吃特色美食", 36),
+    ("что попробовать в таиланде", "what to try in thailand", "泰国必吃特色美食", 36),
+    ("вьетнамская кухня что попробовать", "vietnamese dishes to try", "越南当地特色菜", 24),
+    ("тайская кухня что попробовать", "thai dishes to try", "泰国当地特色菜", 24),
 ]
 _LANG_CODES = {"ru": "ru", "en": "en", "zh": "zh-CN"}
 _CITY_SIZE = {"": 10}  # пустой город (бот-ключи)
@@ -210,7 +215,10 @@ def suggest_ddg(http: httpx.Client, query: str) -> list[str]:
 
 
 def _seed_for_suggest(cfg: Config, lang: str) -> list[tuple[str, dict[str, Any]]]:
-    """Сиды для автоподсказок: 3 главных интента на город + 2 бот-интента (с.RequestParam)."""
+    """Сиды для автоподсказок: 3 главных интента на город + бот-интенты (с.RequestParam).
+
+    Городские сиды собирают подсказки под гайды; страна-уровневые («что попробовать во
+    Вьетнаме») — под лендинг: фокус проекта — специалитеты двух стран целиком."""
     seeds: list[tuple[str, dict[str, Any]]] = []
     for city in cfg.cities:
         name = city.name(lang)
@@ -220,7 +228,7 @@ def _seed_for_suggest(cfg: Config, lang: str) -> list[tuple[str, dict[str, Any]]
         ) if lang == "en" else ("{}必吃", "{}美食", "{}小吃"):
             seed_city = name_p
             seeds.append((tpl.format(seed_city), {"city_id": city.id, "page": f"{lang}/guide/{city.id}.html"}))
-    for phrase in ({"ru": "бот где поесть рядом", "en": "telegram food bot", "zh": "Telegram 美食机器人"}[lang],):
+    for phrase in ({"ru": ("бот где поесть рядом", "что попробовать во вьетнаме", "что попробовать в таиланде"), "en": ("telegram food bot", "what to try in vietnam", "what to try in thailand"), "zh": ("Telegram 美食机器人", "越南必吃", "泰国必吃")}[lang]):
         seeds.append((phrase, {"city_id": "", "page": f"{lang}/index.html"}))
     return seeds
 

@@ -7,6 +7,14 @@
   "chat_url": "https://t.me/NearbyNinjaBot_support_chat",
   "support_url": "https://t.me/ale007xd",
   "money_enabled": false,
+  "featured_dishes": [
+    "pho_bo_hanoi",
+    "banh_mi_saigon",
+    "cao_lau_hoi_an",
+    "bun_bo_hue",
+    "tom_yum_kung_bangkok",
+    "mee_hokkien_phuket"
+  ],
   "languages": [
     "ru",
     "en",

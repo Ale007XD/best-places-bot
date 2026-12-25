@@ -126,6 +126,16 @@ def _patch_built_pages(cfg: Config, site: Path) -> int:
                 render.schema_faqpage(lang),
                 render.schema_website(cfg),
             ]
+            featured = _featured_dishes(cfg, lang)
+            if featured:  # витрина специалитетов — ItemList со ссылками на карточки в гайдах
+                schemas.append(
+                    render.schema_itemlist(
+                        cfg,
+                        cfg.content(lang)["dishes"]["title"],
+                        [t for t, _ in featured],
+                        [u for _, u in featured],
+                    )
+                )
             text = base.read_text(encoding="utf-8")
             new = patch_head(text, cfg, lang, f"{lang}/index.html", schemas)
             if new != text:
@@ -287,6 +297,86 @@ def guide_page(cfg: Config, lang: str, city: Any, gen: dict[str, Any], page_lang
     )
 
 
+def _featured_pairs(cfg: Config) -> list[tuple[Any, dict[str, Any]]]:
+    """(город, блюдо) витрины специалитетов — те же правило и порядок, что в
+    scripts/build_site.py::Site.featured_dishes: id из site/config.json → featured_dishes,
+    фолбэк — первые блюда городов по порядку словаря."""
+    ids = json.loads((SITE_DIR / "config.json").read_text(encoding="utf-8")).get("featured_dishes") or []
+    pairs: list[tuple[Any, dict[str, Any]]] = []
+    if ids:
+        for did in ids:
+            for city in cfg.cities:
+                dish = next((d for d in city.dishes if d.get("id") == did), None)
+                if dish:
+                    pairs.append((city, dish))
+                    break
+    if not pairs:  # список не задан или устарел
+        for city in cfg.cities:
+            if city.dishes and len(pairs) < 6:
+                pairs.append((city, city.dishes[0]))
+    return pairs[:6]
+
+
+def _featured_dishes(cfg: Config, lang: str) -> list[tuple[str, str]]:
+    """Витрина специалитетов лендинга: [(название блюда, абсолютный URL карточки в гайде)]
+    — для ItemList в JSON-LD лендинга. Для zh блюдо без вычитанного текста не показывается."""
+    out: list[tuple[str, str]] = []
+    for city, dish in _featured_pairs(cfg):
+        gen = generated.load(lang, city.id) or {}
+        if lang == "zh" and not gen.get("dishes_zh", {}).get(dish["id"]):
+            continue
+        title, _, _ = _dish_texts(dish, lang, gen)
+        anchor = dish["id"].replace("_", "-")
+        out.append((title, cfg.url(f"{lang}/guide/{city.id}.html#{anchor}")))
+    return out[:6]
+
+
+def _short_card_title(title: str) -> str:
+    """Короткий заголовок для карточки витрины на лендинге (без пояснения в скобках)."""
+    return re.sub(r"\s*\([^)]*\)\s*$", "", title).strip()
+
+
+def _featured_cards_zh(cfg: Config, c: dict[str, Any]) -> str:
+    """HTML витрины специалитетов для zh-лендинга — тот же набор блюд и заголовков, что в ItemList."""
+    cards = []
+    for city, d in _featured_pairs(cfg):
+        gen = generated.load("zh", city.id) or {}
+        if not gen.get("dishes_zh", {}).get(d["id"]):
+            continue  # без вычитанного zh-текста на zh-лендинг не ставим
+        title, _, _ = _dish_texts(d, "zh", gen)
+        short_title = _short_card_title(title)
+        anchor = d["id"].replace("_", "-")
+        href = render.rel("zh/index.html", f"zh/guide/{city.id}.html#{anchor}")
+        img = d.get("image") or {}
+        photo = ""
+        local_img = SITE_DIR / "static" / "featured" / f"{d['id']}.jpg"
+        img_src = render.rel("zh/index.html", f"static/featured/{d['id']}.jpg") if local_img.is_file() else img.get("url", "")
+        if img_src:
+            credit = f"{img.get('author') or 'Wikimedia Commons'} · {img.get('license') or 'CC'}"
+            if img.get("source_url"):
+                cap = f'<a href="{render.esc(img["source_url"])}" rel="nofollow noopener">{render.esc(credit)}</a>'
+            else:
+                cap = render.esc(credit)
+            photo = (
+                f'<figure class="card-photo">'
+                f'<img src="{render.esc(img_src)}" alt="{render.esc(short_title)}" loading="lazy" decoding="async">'
+                f"<figcaption>{cap}</figcaption></figure>"
+            )
+        country = c["dishes"]["country_vn"] if city.country_code == "VN" else c["dishes"]["country_th"]
+        cards.append(
+            f'<div class="dish-card">{photo}'
+            f'<div class="card-body"><h3><a href="{render.esc(href)}">{render.esc(short_title)}</a></h3>'
+            f'<p class="card-city">{render.esc(city.name_zh)} · {render.esc(country)}</p></div></div>'
+        )
+    if not cards:
+        return ""
+    return (
+        f'<section id="dishes"><h2>{render.esc(c["dishes"]["title"])}</h2>'
+        f'<p class="lede">{render.esc(c["dishes"]["lead"])}</p>'
+        f'<div class="dish-grid">{"".join(cards)}</div></section>'
+    )
+
+
 def _build_zh_landing(cfg: Config, site: Path) -> bool:
     """zh-лендинг: структура как у базового, тексты из site/content/zh.json (структура = en.json)."""
     lang = "zh"
@@ -357,9 +447,16 @@ def _build_zh_landing(cfg: Config, site: Path) -> bool:
         if comm
         else ""
     )
+    dishes_sec = _featured_cards_zh(cfg, c)
+    cta2 = (
+        f'<a class="btn btn-secondary" href="#dishes">{render.esc(c["hero"]["cta_secondary"])}</a>'
+        if dishes_sec
+        else ""
+    )
     body = f"""<main class="wrap">
 <section class="hero"><h1>{render.esc(c["hero"]["h1"])}</h1><p class="lead">{render.esc(c["hero"]["lead"])}</p>
-<div class="cta-row"><a class="btn" href="{render.esc(cta)}"><span>{render.esc(c["hero"]["cta"])}</span>{render._ICONS["arrow"]}</a></div><p class="note">{render.esc(c["hero"]["cta_note"])}</p></section>
+<div class="cta-row"><a class="btn" href="{render.esc(cta)}"><span>{render.esc(c["hero"]["cta"])}</span>{render._ICONS["arrow"]}</a>{cta2}</div><p class="note">{render.esc(c["hero"]["cta_note"])}</p></section>
+{dishes_sec}
 <section id="pains"><h2>{render.esc(c["pains"]["title"])}</h2><p class="lede">{render.esc(c["pains"]["lead"])}</p><div class="pain-list">{pains}</div></section>
 {guides_sec}
 <section id="how"><h2>{render.esc(c["how"]["title"])}</h2><ol class="steps">{steps}</ol></section>
@@ -367,6 +464,18 @@ def _build_zh_landing(cfg: Config, site: Path) -> bool:
 <section id="faq"><h2>{render.esc(c["faq"]["title"])}</h2><div class="faq-list">{faq}</div></section>
 {community}
 </main>"""
+    zh_schemas = [
+        render.schema_software(cfg, lang),
+        render.schema_faqpage(lang),
+        render.schema_website(cfg),
+    ]
+    featured_zh = _featured_dishes(cfg, lang)
+    if featured_zh:
+        zh_schemas.append(
+            render.schema_itemlist(
+                cfg, c["dishes"]["title"], [t for t, _ in featured_zh], [u for _, u in featured_zh]
+            )
+        )
     page = render.chrome(
         cfg,
         lang,
@@ -374,11 +483,7 @@ def _build_zh_landing(cfg: Config, site: Path) -> bool:
         c["meta"]["title"],
         c["meta"]["description"],
         body,
-        head_extra=render.jsonld(
-            render.schema_software(cfg, lang),
-            render.schema_faqpage(lang),
-            render.schema_website(cfg),
-        ),
+        head_extra=render.jsonld(*zh_schemas),
     )
     (site / lang / "index.html").parent.mkdir(parents=True, exist_ok=True)
     (site / lang / "index.html").write_text(page, encoding="utf-8")

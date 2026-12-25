@@ -33,7 +33,8 @@ python -m seo audit --dir _site                   # проверка: 0 крит
 ```
 
 Что делает `enhance` (после базовой сборки, не меняя её код):
-- **JSON-LD**: лендинг — SoftwareApplication + FAQPage + WebSite; гайды — BreadcrumbList +
+- **JSON-LD**: лендинг — SoftwareApplication + FAQPage + WebSite + ItemList витрины
+  специалитетов (`featured_dishes` в `site/config.json`); гайды — BreadcrumbList +
   ItemList + Article + FAQPage; легалы — WebPage; индексы — CollectionPage;
 - **hreflang**: пара ru/en → полный набор ru/en/zh + **x-default** (его не было);
 - **zh-страницы**: лендинг, terms, privacy, гайды — с переводом контента и карточек блюд;
