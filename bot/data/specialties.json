@@ -2914,7 +2914,7 @@
             "coconut",
             "curry"
           ],
-          "verified": false,
+          "verified": true,
           "title_en": "Wai Khua (Samui octopus in coconut milk)",
           "short_desc_en": "Samui's signature dish: small local 'wai' octopus simmered in fresh coconut milk with shrimp paste, lemongrass, shallots, kaffir lime leaves, tamarind and palm sugar.",
           "how_to_eat_en": "Eat with steamed or sticky rice, spooning the creamy-savory sauce over it. Mild rather than fiery; not every cafe serves it, so ask first.",
@@ -2956,7 +2956,7 @@
             "coconut",
             "souvenir"
           ],
-          "verified": false,
+          "verified": true,
           "title_en": "Kalamae Koh Samui (coconut toffee)",
           "short_desc_en": "Chewy dark caramel sweets made from glutinous rice (whole grain or flour), fresh coconut milk and palm sugar slow-stirred for hours. Koh Samui's flagship OTOP souvenir.",
           "how_to_eat_en": "Enjoy small chewy pieces with unsweetened tea or pack as a gift. Look for fresh batches near Hin Ta – Hin Yai rocks and Na Thon pier.",
@@ -2998,7 +2998,7 @@
             "pork",
             "regional"
           ],
-          "verified": false,
+          "verified": true,
           "title_en": "Moo Kho (Southern crispy braised pork belly)",
           "short_desc_en": "Pork belly slow-cooked until its fat renders, then fried golden-crisp. A southern Thai staple with a strong Koh Samui tradition, seasoned with salt or soy sauce.",
           "how_to_eat_en": "Eat with hot steamed rice and a spicy nam prik chili relish to cut through the richness of the pork.",
@@ -3039,7 +3039,7 @@
             "seafood",
             "raw"
           ],
-          "verified": false,
+          "verified": true,
           "title_en": "Surat Thani Oysters (GI)",
           "short_desc_en": "Plump GI-registered oysters from Surat Thani's Ban Don Bay (since 2006), widely served on Koh Samui. Firm, sweet, clean meat, classically raw with lime, nam prik pao, fried shallots and krathin shoots.",
           "how_to_eat_en": "Squeeze lime over the raw oyster, top with a dab of nam prik pao, fried shallots and young krathin shoots, and slurp whole.",
@@ -3082,7 +3082,7 @@
             "seafood",
             "spicy"
           ],
-          "verified": false,
+          "verified": true,
           "title_en": "Gaeng Som Tai (Southern sour yellow curry)",
           "short_desc_en": "Fiery, tangy southern Thai fish curry colored yellow with fresh turmeric, with no coconut milk and usually no sugar. On Samui it is often cooked with sea bass and crisp young coconut shoots.",
           "how_to_eat_en": "Spoon a little sour broth over hot rice at a time with the fish and shoots. For the Samui-style twist, ask for yot maphrao (coconut shoots).",
@@ -3124,7 +3124,7 @@
             "curry",
             "spicy"
           ],
-          "verified": false,
+          "verified": true,
           "title_en": "Khua Kling (Southern dry-fried curry mince)",
           "short_desc_en": "Dry southern Thai curry: minced meat (pork, chicken or beef) or fish stir-fried dry with fiery curry paste, turmeric, lemongrass and kaffir lime leaves until crumbly, with no coconut milk.",
           "how_to_eat_en": "Take small spoonfuls with hot rice and plenty of fresh raw vegetables to tame the intense southern heat.",
@@ -3164,7 +3164,7 @@
             "rice",
             "salad"
           ],
-          "verified": false,
+          "verified": true,
           "title_en": "Khao Yam (Southern Thai herb rice salad)",
           "short_desc_en": "Southern Thai rice salad with Malay roots: rice (sometimes dyed blue with butterfly-pea flower) tossed with fresh herbs, pomelo, toasted coconut, dried shrimp and savory-sweet fermented nam budu sauce.",
           "how_to_eat_en": "Add nam budu sauce a little at a time, squeeze lime and chili to taste, and toss everything well. Traditionally eaten for breakfast or lunch.",
