@@ -69,8 +69,7 @@
           "sources": [
             "https://tuoitre.vn/dulichtphcm/nem-nuong-ninh-hoa-mon-ngon-nuc-tieng-chau-a-10764971.htm",
             "https://ngoisao.vnexpress.net/quan-nem-nuong-ninh-hoa-nam-duoi-khu-tap-the-cu-4702913.html",
-            "https://vietnamnet.vn/nhung-mon-an-via-he-nghe-ten-da-thay-them-o-nha-trang-343370.html",
-            "https://mia.vn/cam-nang-du-lich/nem-ninh-hoa-quen-sao-dang-huong-vi-beo-bui-cua-chiec-nem-thit-nac-noi-xu-bien-mien-trung-hien-hoa-583"
+            "https://vietnamnet.vn/nhung-mon-an-via-he-nghe-ten-da-thay-them-o-nha-trang-343370.html"
           ],
           "venue_tokens": [
             "nem nuong"
@@ -216,8 +215,7 @@
           "sources": [
             "https://vietnamnet.vn/mon-bun-giai-nhiet-dai-gion-san-sat-khach-moi-rang-thuong-thuc-o-nha-trang-802144.html",
             "https://tuoitre.vn/am-thuc/bun-sua-nha-trang-mon-qua-tu-bien-ca-736997.htm",
-            "https://www.24h.com.vn/am-thuc/ghien-bun-ca-sua-nha-trang-c460a1544509.html",
-            "https://mia.vn/cam-nang-du-lich/truy-lung-top-10-quan-bun-sua-nha-trang-thu-hut-hang-ngan-du-khach-828"
+            "https://www.24h.com.vn/am-thuc/ghien-bun-ca-sua-nha-trang-c460a1544509.html"
           ],
           "venue_tokens": [
             "bun ca sua",
@@ -263,8 +261,7 @@
           "sources": [
             "https://en.wikipedia.org/wiki/Bun_cha",
             "https://www.tasteatlas.com/bun-cha",
-            "https://e.vnexpress.net/news/food-recipes/hanois-10-most-iconic-dishes-4579290.html",
-            "https://vietnamplays.com/hanoi-food-guide-pho-bun-cha-egg-coffee/"
+            "https://e.vnexpress.net/news/food-recipes/hanois-10-most-iconic-dishes-4579290.html"
           ],
           "venue_tokens": [
             "bun cha"
@@ -302,8 +299,7 @@
           "sources": [
             "https://en.wikipedia.org/wiki/Pho",
             "https://www.tasteatlas.com/pho",
-            "https://e.vnexpress.net/news/food-recipes/hanois-10-most-iconic-dishes-4579290.html",
-            "https://vietnamplays.com/hanoi-food-guide-pho-bun-cha-egg-coffee/"
+            "https://e.vnexpress.net/news/food-recipes/hanois-10-most-iconic-dishes-4579290.html"
           ],
           "venue_tokens": [
             "pho"
@@ -380,8 +376,7 @@
           "sources": [
             "https://en.wikipedia.org/wiki/B%C3%A1nh_cu%E1%BB%91n",
             "https://e.vnexpress.net/news/food-recipes/hanois-10-most-iconic-dishes-4579290.html",
-            "https://www.tasteatlas.com/banh-cuon",
-            "https://vietnamplays.com/hanoi-food-guide-pho-bun-cha-egg-coffee/"
+            "https://www.tasteatlas.com/banh-cuon"
           ],
           "venue_tokens": [
             "banh cuon"
@@ -419,8 +414,7 @@
             "https://en.wikipedia.org/wiki/Egg_coffee",
             "https://www.atlasobscura.com/foods/vietnamese-egg-coffee",
             "https://e.vnexpress.net/news/travel/food-recipes/hanoi-among-world-s-best-places-for-coffee-cnn-3992027.html",
-            "https://vietnamnet.vn/en/wake-up-and-smell-the-egg-coffee-647728.html",
-            "https://vietnamplays.com/hanoi-food-guide-pho-bun-cha-egg-coffee/"
+            "https://vietnamnet.vn/en/wake-up-and-smell-the-egg-coffee-647728.html"
           ],
           "locality_type": "city_origin",
           "venue_tokens": [
@@ -628,7 +622,6 @@
           "short_desc_en": "A wide variety of sea snails and shellfish steamed with lemongrass or stir-fried with garlic butter, chili or tamarind, at street eateries.",
           "how_to_eat_en": "Head to Vinh Khanh street in District 4 in the evening; use pieces of baguette to soak up the cooking sauces.",
           "sources": [
-            "https://e.vnexpress.net/news/food-recipes/ho-chi-minh-citys-10-best-dishes-4691798.html",
             "https://e.vnexpress.net/photo/food-recipes/ho-chi-minh-city-snail-street-one-of-worlds-coolest-draws-crowds-after-dark-5014613.html",
             "https://www.vietnamcoracle.com/snails-shell-tapas",
             "https://migrationology.com/vietnamese-food-guide-saigon"
@@ -755,8 +748,7 @@
             "https://vnexpress.net/quan-bun-cha-ca-hon-50-nam-o-da-nang-4798448.html",
             "https://www.tasteatlas.com/bun-cha-ca",
             "https://tuoitre.vn/thanh-ngot-bun-cha-ca-da-nang-553270.htm",
-            "https://thanhnien.vn/ngan-ngo-nho-vi-bun-cha-ca-da-nang-185216226.htm",
-            "https://mia.vn/cam-nang-du-lich/bun-cha-ca-da-nang-ban-se-bo-lo-dieu-gi-neu-chua-thuong-thuc-mon-dac-san-tuyet-voi-nay-1989"
+            "https://thanhnien.vn/ngan-ngo-nho-vi-bun-cha-ca-da-nang-185216226.htm"
           ],
           "venue_tokens": [
             "bun cha ca"
@@ -839,8 +831,7 @@
             "https://vnexpress.net/bun-mam-nem-mon-dac-san-gia-binh-dan-o-da-nang-3870051.html",
             "https://thanhnien.vn/ve-da-nang-an-bun-mam-nem-1851478320.htm",
             "https://kenh14.vn/bun-mam-nem-da-nang-he-xa-la-nho-he-an-la-ghien-20221011120821122.chn",
-            "https://visitdanang.travel/en/specialty-of-da-nang-bun-mam-nem-addictive-after-eating-5447",
-            "https://mia.vn/cam-nang-du-lich/bun-mam-nem-da-nang-do-guc-truoc-huong-vi-dac-sac-khong-noi-nao-sanh-bang-1998"
+            "https://visitdanang.travel/en/specialty-of-da-nang-bun-mam-nem-addictive-after-eating-5447"
           ],
           "venue_tokens": [
             "bun mam nem",
@@ -885,8 +876,7 @@
           "sources": [
             "https://dantri.com.vn/du-lich/kham-pha-mien-dat-nang-gio-ninh-thuan-1430341837.htm",
             "https://www.elle.vn/du-lich/ninh-thuan-mien-di-san-nang-gio",
-            "https://tuoitre.vn/ky-uc-ve-dia-com-ga-cua-cau-be-lan-dau-duoc-di-xa-20260316145340849.htm",
-            "https://mia.vn/cam-nang-du-lich/com-ga-chu-ngo-15426"
+            "https://tuoitre.vn/ky-uc-ve-dia-com-ga-cua-cau-be-lan-dau-duoc-di-xa-20260316145340849.htm"
           ],
           "venue_tokens": [
             "com ga"
@@ -923,8 +913,7 @@
           "sources": [
             "https://vnexpress.net/banh-canh-cha-ca-dac-san-nen-thu-khi-den-dat-phan-rang-3952420.html",
             "https://dantri.com.vn/du-lich/ve-phan-rang-thuong-thuc-mon-an-duong-pho-ngon-tru-danh-20151024111411964.htm",
-            "https://www.elle.vn/du-lich/ninh-thuan-mien-di-san-nang-gio",
-            "https://mia.vn/cam-nang-du-lich/top-6-quan-banh-canh-cha-ca-phan-rang-ngon-bo-re-tai-ninh-thuan-7527"
+            "https://www.elle.vn/du-lich/ninh-thuan-mien-di-san-nang-gio"
           ],
           "venue_tokens": [
             "banh canh"
@@ -993,8 +982,7 @@
           "sources": [
             "https://tuoitre.vn/video/thit-cuu-ninh-thuan-duoc-cap-chung-nhan-chi-dan-dia-ly-45954.htm",
             "https://thanhnien.vn/thit-cuu-ninh-thuan-duoc-gan-chi-dan-ia-ly-1851215987.htm",
-            "https://vnexpress.net/thoi-su/nuoi-165-000-con-cuu-lay-thit-o-ninh-thuan-3651313.html",
-            "https://mia.vn/cam-nang-du-lich/dac-san-thit-cuu-ninh-thuan-18883"
+            "https://vnexpress.net/thoi-su/nuoi-165-000-con-cuu-lay-thit-o-ninh-thuan-3651313.html"
           ],
           "venue_tokens": [
             "thit cuu",
@@ -1027,8 +1015,7 @@
           "sources": [
             "https://tuoitre.vn/nld/an/banh-trang-nuong-ninh-thuan-an-ngon-nhat-khi-nao-20150306220040177.htm",
             "https://dantri.com.vn/du-lich/ve-phan-rang-thuong-thuc-mon-an-duong-pho-ngon-tru-danh-20151024111411964.htm",
-            "https://vietnamnet.vn/ninh-thuan-vung-dat-dau-chi-co-nang-va-gio-673429.html",
-            "https://mia.vn/cam-nang-du-lich/banh-trang-mam-ruoc-ninh-thuan-dac-san-duong-pho-dam-chat-mien-trung-7528"
+            "https://vietnamnet.vn/ninh-thuan-vung-dat-dau-chi-co-nang-va-gio-673429.html"
           ],
           "venue_tokens": [
             "banh trang nuong"
@@ -1789,8 +1776,7 @@
           "sources": [
             "https://www.evephuket.com/blog/best-street-food-phuket/",
             "https://guide.michelin.com/tw/en/article/travel/2-days-in-phuket-for-street-food-lovers",
-            "https://en.wikipedia.org/wiki/O-tao",
-            "https://th.wikipedia.org/wiki/%E0%B9%82%E0%B8%AD%E0%B8%95%E0%B9%89%E0%B8%B2%E0%B8%A7"
+            "https://en.wikipedia.org/wiki/O-tao"
           ],
           "venue_tokens": [
             "โอวต้าว",
@@ -2226,7 +2212,6 @@
           "short_desc_en": "Free-range chicken hotpot simmered with bamboo shoots, mushrooms, green chili, and fragrant wild lemon basil leaves; originally from Phu Yen, a Da Lat staple.",
           "how_to_eat_en": "Order to share for an evening meal, dipping the fresh lemon basil leaves briefly into the simmering broth alongside rice noodles.",
           "sources": [
-            "https://laodong.vn/du-lich/am-thuc/dieu-it-biet-ve-nguon-goc-lau-ga-la-e-noi-tieng-o-da-lat-1197500.html",
             "https://vnexpress.net/quan-lau-ban-moi-ngay-150-kg-ga-o-da-lat-3646075.html",
             "https://vietnamnet.vn/lau-dac-san-noi-tieng-da-lat-di-may-bay-ra-ha-noi-dam-bao-con-boc-khoi-751086.html",
             "https://langthangdalat.com/blog/13-dia-chi-thuong-thuc-lau-ga-la-e-da-lat-thom-ngon-dam-vi-an-la-ghien/"
@@ -2262,7 +2247,7 @@
           "how_to_eat_en": "Served chilled in a tall glass; scoop both the creamy avocado base and ice cream together with a spoon.",
           "sources": [
             "https://vietnamnet.vn/da-lat-lanh-14-do-c-khach-van-xuyt-xoa-xep-hang-o-pho-kem-bo-2080453.html",
-            "https://tuoitre.vn/nld/du-lich/5-ngay-4-dem-an-choi-da-lat-voi-gan-3-trieu-dong-20200718140404928.htm",
+            "https://tuoitre.vn/nld/mon-ngon/kem-bo-da-lat-lanh-may-cung-dong-nguoi-an-20221118123926122.htm",
             "https://langthangdalat.com/blog/kem-bo-da-lat-an-o-dau-ngon-review-10-quan-duoc-thuc-khach-san-lung"
           ],
           "venue_tokens": [
@@ -2310,8 +2295,7 @@
           "sources": [
             "https://th.wikipedia.org/wiki/ตลาดหนองมน",
             "https://thailandtourismdirectory.go.th/attraction/2499",
-            "https://thestandard.co/nongmon-market",
-            "https://parade.kyoto/en/sweetlore/khao-lam"
+            "https://thestandard.co/nongmon-market"
           ],
           "venue_tokens": [
             "ข้าวหลาม",
@@ -2354,8 +2338,6 @@
           "sources": [
             "https://thailandtourismdirectory.go.th/attraction/2499",
             "https://travel.kapook.com/view/244726",
-            "https://thaitabloid.com/archives/180949",
-            "https://mamreview.com/มิชลิน-พัทยา-2026",
             "https://www.pattayamail.com/features/pattaya-in-a-new-light-30372"
           ],
           "venue_tokens": [
@@ -3270,7 +3252,6 @@
             "https://www.khaosod.co.th/sentangsedtee/featured/article_205140",
             "https://mgronline.com/south/detail/9670000032989",
             "https://www.thairath.co.th/news/politic/1501580",
-            "https://www.mots.go.th/download/BannerLink/CruiseRouteToCommuityTourist.pdf",
             "https://so03.tci-thaijo.org/index.php/journal-peace/article/view/258237"
           ],
           "venue_tokens": [
@@ -3311,7 +3292,6 @@
           "sources": [
             "https://krua.co/food_story/local-food-koh-samui",
             "https://www.thansettakij.com/blogs/columnist/520752",
-            "https://api.tat.or.th/upload/multimedia/ebrochure/file/live/ROI-LICIOUS-1515728998.pdf",
             "https://guide.michelin.com/th/th/article/dining-out/7-must-try-dishes-in-surat-thani-and-koh-samui",
             "https://so03.tci-thaijo.org/index.php/journal-peace/article/view/258237"
           ],

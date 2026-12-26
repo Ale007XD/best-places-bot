@@ -96,7 +96,9 @@
    "sources_removed": [
     "https://hoiandaytrip.com/hoi-an-specialty-food/",
     "https://hoianheartrestaurant.com/blogs/hoi-an-specialties-top-10-must-try-dishes-in-the-ancient-town/"
-   ]
+   ],
+   "status": "confirmed",
+   "note": "Подтверждено текстовыми источниками (en.wikipedia.org, tuoitre.vn, vnexpress.net) и видео-доказательствами (2 ролика, video_confidence: HIGH); locality_type: city_origin."
   },
   "hoi_an/com_ga_hoi_an": {
    "locality_type": "city_specialty",
@@ -192,7 +194,9 @@
    "sources_removed": [
     "https://hoiandaytrip.com/hoi-an-specialty-food/",
     "https://hoianheartrestaurant.com/blogs/hoi-an-specialties-top-10-must-try-dishes-in-the-ancient-town/"
-   ]
+   ],
+   "status": "confirmed",
+   "note": "Подтверждено текстовыми источниками (vnexpress.net, tuoitre.vn, thanhnien.vn) и видео-доказательствами (2 ролика, video_confidence: HIGH); locality_type: city_specialty."
   },
   "hoi_an/banh_bao_banh_vac_hoi_an": {
    "locality_type": "city_specialty",
@@ -288,7 +292,9 @@
    ],
    "sources_removed": [
     "https://hoianheartrestaurant.com/blogs/hoi-an-specialties-top-10-must-try-dishes-in-the-ancient-town/"
-   ]
+   ],
+   "status": "confirmed",
+   "note": "Подтверждено текстовыми источниками (en.wikipedia.org, danangfantasticity.com, tuoitre.vn) и видео-доказательствами (2 ролика, video_confidence: LOW); locality_type: city_specialty."
   },
   "hoi_an/banh_mi_hoi_an": {
    "locality_type": "local_favorite",
@@ -384,7 +390,9 @@
    "sources_removed": [
     "https://hoiandaytrip.com/hoi-an-specialty-food/",
     "https://www.vietnamairlines.com/se/en/plan-book/travel/travel-guide/vietnam-food-dishes"
-   ]
+   ],
+   "status": "corrected",
+   "note": "Подтверждено текстовыми источниками (tuoitre.vn, vietnamnet.vn, vi.wikipedia.org) и видео-доказательствами; статус локальности и состав выверены при сводной проверке."
   },
   "hoi_an/banh_dap_hen_xao_hoi_an": {
    "locality_type": "city_specialty",
@@ -480,7 +488,9 @@
    "sources_removed": [
     "https://hoiandaytrip.com/hoi-an-specialty-food/",
     "https://hoianheartrestaurant.com/blogs/hoi-an-specialties-top-10-must-try-dishes-in-the-ancient-town/"
-   ]
+   ],
+   "status": "confirmed",
+   "note": "Подтверждено текстовыми источниками (vnexpress.net, vietnamcoracle.com, hoiancreativecity.com) и видео-доказательствами (2 ролика, video_confidence: LOW); locality_type: city_specialty."
   },
   "hoi_an/hoanh_thanh_chien_hoi_an": {
    "locality_type": "city_specialty",
@@ -576,7 +586,9 @@
    ],
    "sources_removed": [
     "https://hoianheartrestaurant.com/blogs/hoi-an-specialties-top-10-must-try-dishes-in-the-ancient-town/"
-   ]
+   ],
+   "status": "confirmed",
+   "note": "Подтверждено текстовыми источниками (thanhnien.vn, vnexpress.net, tuoitre.vn) и видео-доказательствами (2 ролика, video_confidence: LOW); locality_type: city_specialty."
   },
   "da_lat/banh_trang_nuong_da_lat": {
    "locality_type": "city_specialty",
@@ -671,7 +683,9 @@
    ],
    "sources_removed": [
     "https://vietnamnomad.com/eat-drink/8-must-try-foods-in-dalat/"
-   ]
+   ],
+   "status": "confirmed",
+   "note": "Подтверждено текстовыми источниками (vnexpress.net, tuoitre.vn, vi.wikipedia.org) и видео-доказательствами (2 ролика, video_confidence: HIGH); locality_type: city_specialty."
   },
   "da_lat/banh_mi_xiu_mai_da_lat": {
    "locality_type": "city_specialty",
@@ -767,7 +781,9 @@
    ],
    "sources_removed": [
     "https://vietnamnomad.com/eat-drink/8-must-try-foods-in-dalat/"
-   ]
+   ],
+   "status": "confirmed",
+   "note": "Подтверждено текстовыми источниками (vnexpress.net, vietnamnet.vn, langthangdalat.com) и видео-доказательствами (2 ролика, video_confidence: LOW); locality_type: city_specialty."
   },
   "da_lat/banh_can_da_lat": {
    "locality_type": "regional",
@@ -862,7 +878,9 @@
    ],
    "sources_removed": [
     "https://vietnamnomad.com/eat-drink/8-must-try-foods-in-dalat/"
-   ]
+   ],
+   "status": "corrected",
+   "note": "Региональное блюдо (regional), широко распространённое в Далате; подтверждено текстовыми источниками (vnexpress.net, tuoitre.vn, mia.vn) и видео-доказательствами."
   },
   "da_lat/banh_uot_long_ga_da_lat": {
    "locality_type": "city_specialty",
@@ -917,7 +935,9 @@
    ],
    "sources_removed": [
     "https://vietnamnomad.com/eat-drink/8-must-try-foods-in-dalat/"
-   ]
+   ],
+   "status": "confirmed",
+   "note": "Подтверждено текстовыми источниками (vnexpress.net, znews.vn, eva.vn, langthangdalat.com) и видео-доказательствами (1 ролик, video_confidence: MEDIUM); locality_type: city_specialty."
   },
   "da_lat/lau_ga_la_e_da_lat": {
    "locality_type": "city_specialty",
@@ -972,7 +992,9 @@
    ],
    "sources_removed": [
     "https://vietnamnomad.com/eat-drink/8-must-try-foods-in-dalat/"
-   ]
+   ],
+   "status": "confirmed",
+   "note": "Подтверждено текстовыми источниками (vnexpress.net, vietnamnet.vn, langthangdalat.com) и видео-доказательствами (1 ролик, video_confidence: MEDIUM); locality_type: city_specialty."
   },
   "da_lat/kem_bo_da_lat": {
    "locality_type": "city_specialty",
@@ -1027,7 +1049,9 @@
    ],
    "sources_removed": [
     "https://vietnamnomad.com/eat-drink/8-must-try-foods-in-dalat/"
-   ]
+   ],
+   "status": "confirmed",
+   "note": "Подтверждено текстовыми источниками (vietnamnet.vn, tuoitre.vn, langthangdalat.com) и видео-доказательствами (1 ролик, video_confidence: MEDIUM); locality_type: city_specialty."
   },
   "nha_trang/bun_ca_nha_trang": {
    "status": "confirmed",
@@ -2354,7 +2378,7 @@
   },
   "ho_chi_minh/hu_tieu_nam_vang_hcmc": {
    "status": "corrected",
-   "note": "Блюдо подтверждено: видео с уличной точкой (60K) и круглосуточной лапшичной в квартале 1. Заменён недоступный источник saigonvibes на vinpearl (проверен). Название «Нам Ванг» = Пномпень; блюдо популярно в Сайгоне как часть китайско-кхмерской традиции (не изобретено в городе — это отражено в описании).",
+   "note": "Блюдо подтверждено: видео с уличной точкой (60K) и круглосуточной лапшичной в квартале 1. Текущие проверенные источники: vnexpress.net, tasteatlas.com, en.wikipedia.org, migrationology.com, legalnomads.com. Название «Нам Ванг» = Пномпень; блюдо популярно в Сайгоне как часть китайско-кхмерской традиции (не изобретено в городе — это отражено в описании).",
    "locality_type": "local_favorite",
    "verification": {
     "identity_confidence": "HIGH",
@@ -5121,7 +5145,7 @@
   },
   "phuket/gaeng_som_pla_phuket": {
    "status": "corrected",
-   "note": "Блюдо подтверждено текстом (phuket101, phuketsouth). Видеоподтверждение слабое: найденные ролики — домашние рецепты (Pailin's Kitchen, тайский домашний канал с гаенг люанг/гаенг сом с ананасом и рыбой); уличной продажи не видно — video_confidence: LOW. По правилу 15 сохранено. how_to_eat из черновика нейтральное — подтверждается.",
+   "note": "Блюдо подтверждено текстом (phuket101.net, thethaiger.com, en.wikipedia.org). Видеоподтверждение слабое: найденные ролики — домашние рецепты (Pailin's Kitchen, тайский домашний канал с гаенг люанг/гаенг сом с ананасом и рыбой); уличной продажи не видно — video_confidence: LOW. По правилу 15 сохранено. how_to_eat из черновика нейтральное — подтверждается.",
    "locality_type": "regional",
    "verification": {
     "identity_confidence": "HIGH",
@@ -5311,7 +5335,7 @@
   },
   "phuket/o_tao_phuket": {
    "status": "confirmed",
-   "note": "Подтверждено: GOGO FOOD (уличная точка с вывеской «โอตาว 50», готовка на гриле в кадре) и Where To Phuket (4 заведения Пхукет-тауна) + текст (evephuket, phuketsouth).",
+   "note": "Подтверждено: GOGO FOOD (уличная точка с вывеской «โอตาว 50», готовка на гриле в кадре) и Where To Phuket (4 заведения Пхукет-тауна) + текст (guide.michelin.com, en.wikipedia.org, evephuket.com).",
    "locality_type": "city_specialty",
    "verification": {
     "identity_confidence": "HIGH",
@@ -5589,7 +5613,7 @@
   },
   "koh_samui/kalamae_koh_samui": {
    "status": "audited",
-   "note": "Сводный независимый аудит 4 отчётов (2026-12-24): city_specialty — фирменный OTOP-сувенир Самуи (GI не подтверждён), тягучие конфеты из клейкого риса, свежего кокосового молока и пальмового сахара; торговые хабы у Хин Та–Хин Яй и Натона. 5 проверенных независимых доменов (Khaosod/Sentangsedtee, MGR Online, Thairath, MOTS, TCI).",
+   "note": "Сводный независимый аудит 4 отчётов (2026-12-24): city_specialty — фирменный OTOP-сувенир Самуи (GI не подтверждён), тягучие конфеты из клейкого риса, свежего кокосового молока и пальмового сахара; торговые хабы у Хин Та–Хин Яй и Натона. 4 проверенных независимых веб-домена (Khaosod/Sentangsedtee, MGR Online, Thairath, TCI; PDF MOTS убран).",
    "locality_type": "city_specialty",
    "verification": {
     "decision": "confirmed"
@@ -5597,7 +5621,7 @@
   },
   "koh_samui/moo_kho_samui": {
    "status": "audited",
-   "note": "Сводный независимый аудит 4 отчётов (2026-12-24): regional (осторожная классификация: Michelin относит к общеюжным, хотя TCI ставит в топ-3 местных блюд Самуи, а Krua/Thansettakij описывают самуйскую технику с солью без соевого соуса). 5 проверенных независимых доменов (Krua.co, Thansettakij, TAT, MICHELIN Guide, TCI).",
+   "note": "Сводный независимый аудит 4 отчётов (2026-12-24): regional (осторожная классификация: Michelin относит к общеюжным, хотя TCI ставит в топ-3 местных блюд Самуи, а Krua/Thansettakij описывают самуйскую технику с солью без соевого соуса). 4 проверенных независимых веб-домена (Krua.co, Thansettakij, MICHELIN Guide, TCI; PDF TAT убран).",
    "locality_type": "regional",
    "verification": {
     "decision": "confirmed"
