@@ -18,7 +18,8 @@ from scripts.merge_specialties import evidence, merge
 
 ROOT = Path(__file__).resolve().parent.parent
 EVIDENCE = ROOT / "docs" / "specialties-evidence" / "v1_2a.json"
-IMAGE_DICT_LIMIT = 250_000  # байт: словарь едет в образ Docker (~160 КБ на 14 городов), доказательства — нет
+MAX_BYTES_PER_DISH = 4_500  # ~2.4 КБ/блюдо: ловит утечку evidence в образ, не падает при росте числа городов
+MAX_DICT_BYTES = 1_500_000  # общий страховочный потолок для файла, едущего в Docker-образ
 # Пары «токен блюда A попадает в название блюда B того же города» — осознанные, не ошибка словаря.
 KNOWN_OVERLAP = {("nha_trang", "bun_ca_nha_trang", "bun_ca_sua_nha_trang")}
 
@@ -104,11 +105,13 @@ def main() -> None:
     assert [d["id"] for d in sp.visible_dishes({"specialties": [_dish(1, None, verified=False)]}, show_unverified=False)] == []
 
     # 3. боевой словарь: в образе только словарь, доказательства — в docs/
-    assert sp.DATA_PATH.stat().st_size < IMAGE_DICT_LIMIT, sp.DATA_PATH.stat().st_size
     text = sp.DATA_PATH.read_text(encoding="utf-8")
     assert "youtube_evidence" not in text and '"verification"' not in text
     assert not any(ROOT.joinpath("bot").rglob("*evidence*"))
     dishes = [(cid, d) for cid, c in base["cities"].items() for d in c["specialties"]]
+    dict_size = sp.DATA_PATH.stat().st_size
+    assert dict_size < MAX_DICT_BYTES, dict_size
+    assert dict_size / len(dishes) <= MAX_BYTES_PER_DISH, (dict_size, len(dishes), dict_size / len(dishes))
     assert len(dishes) >= 56 and all(d["verified"] is False or d.get("sources") for _cid, d in dishes)
     for cid, c in base["cities"].items():  # по умолчанию (SPECIALTIES_SHOW_UNVERIFIED=false) видны только вычитанные
         assert {d["id"] for d in sp.visible_dishes(c, show_unverified=False)} == {

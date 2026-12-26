@@ -34,7 +34,7 @@ def main() -> None:
     assert sp.detect_city(13.75, 100.50)["id"] == "bangkok"
     assert sp.detect_city(15.88, 108.33)["id"] == "hoi_an"  # Хойан теперь в таблице
     assert sp.detect_city(11.94, 108.46)["id"] == "da_lat"
-    assert sp.detect_city(14.707, 107.692) is None  # Кон Тум: города нет в таблице
+    assert sp.detect_city(0.0, 0.0) is None  # океан: точки гарантированно нет в таблице городов
     assert "id" not in data["cities"]["phan_rang"]  # исходный словарь не изменяется
 
     # 2. непроверенные блюда скрыты по умолчанию
@@ -158,7 +158,7 @@ def main() -> None:
     assert sp.resolve_dish("Nguyen Hue street", 21.03, 105.85, show_unverified=True) is None
     assert (sp.resolve_dish("pho bo", 21.03, 105.85, show_unverified=False) is not None) is bool(pho["verified"])
     assert sp.visible_dishes({"specialties": [{**pho, "verified": False}]}, False) == []  # не вычитано — скрыто
-    assert sp.resolve_dish("pho bo", 14.7, 107.7, show_unverified=True) is None  # города в таблице нет
+    assert sp.resolve_dish("pho bo", 0.0, 0.0, show_unverified=True) is None  # океан: города в таблице нет
     assert sp.venue_needles(pho) == ("pho",)  # слова из названий заведений, а не фраза «pho bo»
     no_vt = {k: v for k, v in pho.items() if k != "venue_tokens"}
     assert sp.venue_needles(no_vt) == sp.dish_needles(pho)  # поля нет → написания блюда

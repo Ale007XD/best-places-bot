@@ -12,6 +12,7 @@ python -m scripts.city_audit --live da_nang  # живой замер Overpass п
 - [ ] В `bot/data/specialties.json` есть ≥ 3 верифицированных блюда (`"verified": true` + рабочие `sources`).
 - [ ] Город добавлен в `bot/data/cpa.json` (проверить `country`, `gyg_query`, `klook_slug`, `tripster_slug` и при наличии `short_url`).
 - [ ] В `bot/data/expansion_cities.json` зафиксирован `bbox` и `tier` (1 или 2).
+- [ ] Прогнать локальные проверки перед пушем (правила — в `docs/testing-rules.md`): `test_offers`, `test_dictionary`, `test_specialties`, `test_ai`, `test_site`.
 
 ## 3. Первые партнёры и 2-недельный пилот
 - [ ] Ручная проверка 5–10 точек (обменники: проверить курс и отсутствие скрытых комиссий; кафе/прокат: проверить актуальность и контакт в Telegram).

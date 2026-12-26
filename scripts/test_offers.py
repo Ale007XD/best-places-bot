@@ -408,27 +408,27 @@ def test_cpa_thailand_and_specialties_autofallback():
             assert u_ai and "thailand-esim" in u_ai, (cid, u_ai)
             assert u_kl and f"city%2F{slug}" in u_kl, (cid, u_kl)
 
-        # 2. Автофолбэк из specialties.json для города, которого нет в cpa.json
+        # 2. Автофолбэк из specialties.json для синтетического города (никогда не пересекается с cpa.json)
         real_sp_load = specialties.load
         try:
             specialties.load = lambda: {
                 "cities": {
-                    "koh_samui": {
-                        "name_ru": "Самуи",
-                        "name_en": "Koh Samui",
+                    "test_autofallback_th": {
+                        "name_ru": "Тест-Остров",
+                        "name_en": "Test Island",
                         "country_code": "TH",
-                        "center": {"lat": 9.512, "lon": 100.013},
+                        "center": {"lat": 0.1, "lon": 0.1},
                         "radius_km": 20.0,
                         "specialties": [],
                     }
                 }
             }
-            u_ai = cpa.build_url("koh_samui", "airalo")
-            u_gyg = cpa.build_url("koh_samui", "gyg")
-            assert u_ai and "thailand-esim" in u_ai and "sub_id=koh_samui_airalo" in u_ai, u_ai
-            assert u_gyg and "q=Koh+Samui" in u_gyg and "utm_campaign=cpa_koh_samui" in u_gyg, u_gyg
-            res = cpa.links_for_point(9.512, 100.013, "ru")
-            assert res is not None and res["city_id"] == "koh_samui" and res["city_name"] == "Самуи", res
+            u_ai = cpa.build_url("test_autofallback_th", "airalo")
+            u_gyg = cpa.build_url("test_autofallback_th", "gyg")
+            assert u_ai and "thailand-esim" in u_ai and "sub_id=test_autofallback_th_airalo" in u_ai, u_ai
+            assert u_gyg and "q=Test+Island" in u_gyg and "utm_campaign=cpa_test_autofallback_th" in u_gyg, u_gyg
+            res = cpa.links_for_point(0.1, 0.1, "ru")
+            assert res is not None and res["city_id"] == "test_autofallback_th" and res["city_name"] == "Тест-Остров", res
         finally:
             specialties.load = real_sp_load
     finally:
