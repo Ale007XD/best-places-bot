@@ -242,7 +242,7 @@ class Site:
                 guide_path = f"{lang}/guide/{city['id']}.html#{d['id'].replace('_', '-')}"
                 href = self.rel(f"{lang}/index.html", guide_path)
                 name = city["name_ru"] if lang == "ru" else city["name_en"]
-                country = dc["country_vn"] if city.get("country_code") == "VN" else dc["country_th"]
+                country = dc.get(f"country_{(city.get('country_code') or '').lower()}", city.get("country_code") or "")
                 title = specialties.dish_title(d, lang)
                 short_title = re.sub(r"\s*\([^)]*\)\s*$", "", title).strip()
                 img = d.get("image") or {}

@@ -201,10 +201,45 @@
       "tripster_slug": "krabi",
       "gyg_query": "Krabi",
       "klook_slug": "krabi"
+    },
+    "bali": {
+      "name_ru": "Бали",
+      "name_en": "Bali",
+      "country": "indonesia",
+      "tripster_slug": "bali",
+      "gyg_query": "Bali",
+      "klook_slug": "bali"
+    },
+    "singapore": {
+      "name_ru": "Сингапур",
+      "name_en": "Singapore",
+      "country": "singapore",
+      "tripster_slug": "singapore",
+      "gyg_query": "Singapore",
+      "klook_slug": "singapore"
+    },
+    "kuala_lumpur": {
+      "name_ru": "Куала-Лумпур",
+      "name_en": "Kuala Lumpur",
+      "country": "malaysia",
+      "tripster_slug": "kuala_lumpur",
+      "gyg_query": "Kuala Lumpur",
+      "klook_slug": "kuala-lumpur"
+    },
+    "penang": {
+      "name_ru": "Пенанг",
+      "name_en": "Penang",
+      "country": "malaysia",
+      "tripster_slug": "penang",
+      "gyg_query": "Penang",
+      "klook_slug": "penang"
     }
   },
   "country_slugs": {
     "VN": "vietnam",
-    "TH": "thailand"
+    "TH": "thailand",
+    "ID": "indonesia",
+    "SG": "singapore",
+    "MY": "malaysia"
   }
 }

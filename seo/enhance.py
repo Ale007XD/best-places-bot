@@ -362,7 +362,7 @@ def _featured_cards_zh(cfg: Config, c: dict[str, Any]) -> str:
                 f'<img src="{render.esc(img_src)}" alt="{render.esc(short_title)}" loading="lazy" decoding="async">'
                 f"<figcaption>{cap}</figcaption></figure>"
             )
-        country = c["dishes"]["country_vn"] if city.country_code == "VN" else c["dishes"]["country_th"]
+        country = c["dishes"].get(f"country_{city.country_code.lower()}", city.country_code)
         cards.append(
             f'<div class="dish-card">{photo}'
             f'<div class="card-body"><h3><a href="{render.esc(href)}">{render.esc(short_title)}</a></h3>'

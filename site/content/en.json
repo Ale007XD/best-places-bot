@@ -22,7 +22,10 @@
     "title": "Signature local specialties",
     "lead": "Pho bo in Hanoi, banh mi in Saigon, cao lau in Hoi An, tom yum in Bangkok — hand-checked dishes with a description, photo and sources. Full lists for every city live in the guides.",
     "country_vn": "Vietnam",
-    "country_th": "Thailand"
+    "country_th": "Thailand",
+    "country_id": "Indonesia",
+    "country_sg": "Singapore",
+    "country_my": "Malaysia"
   },
   "how": {
     "title": "How it works",
