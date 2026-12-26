@@ -42,9 +42,9 @@ NON_FOOD_TOKENS: frozenset[str] = frozenset({
     "pharmacy", "drugstore", "optician", "optical", "tattoo", "piercing",
     "спа", "салон",
     # Жильё
-    "hotel", "hostel", "homestay", "resort", "villa", "motel",
+    "hotel", "hostel", "homestay", "guesthouse", "resort", "villa", "motel",
     "apartment", "apartments", "condotel", "residence",
-    "отель", "отеля",
+    "отель", "отеля", "гестхаус",
     # Ритейл и сервисы
     "mart", "minimart", "supermarket", "grocery", "laundry", "tailor",
     "tour", "tours", "travel", "visa", "agency", "bank", "atm", "exchange",
@@ -91,6 +91,7 @@ NON_FOOD_PHRASES: tuple[str, ...] = (
     "bat dong san",
     "khach san",
     "nha nghi",
+    "guest house",
     "tham my",
     "cat toc",
     "lam dep",

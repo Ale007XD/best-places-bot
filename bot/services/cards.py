@@ -363,11 +363,14 @@ def _title(view: dict[str, Any]) -> str:
 
 def _head(view: dict[str, Any]) -> str:
     _ = _tr(view["lang"])
-    sub = _("rich_sub_paid") if view["tier"] == "paid" else _("rich_sub_free")
-    lines = [f"<i>{_x(sub)}</i>"]
+    lines: list[str] = []
+    if view["tier"] == "paid":
+        lines.append(f"<i>{_x(_('rich_sub_paid'))}</i>")
     if view.get("label"):
         lines.append(f"📍 {_x(view['label'])}")
-    out = f"<h3>{_x(_title(view))}</h3><p>{'<br>'.join(lines)}</p>"
+    out = f"<h3>{_x(_title(view))}</h3>"
+    if lines:
+        out += f"<p>{'<br>'.join(lines)}</p>"
     if view.get("notes"):  # уже экранированы (внутри возможна inline-разметка)
         out += f"<p><i>{'<br>'.join(view['notes'])}</i></p>"
     return out
@@ -413,8 +416,6 @@ def _place_buttons(vp: dict[str, Any], view: dict[str, Any]) -> str:
             ]
         )
     row = [_btn(_("btn_map"), url=vp["map"], style="primary" if paid else None)]
-    if not paid:
-        row.append(_btn("📤", url=vp["share"]))
     if _fits("vu", pid):
         mine = view.get("mine", {}).get(pid)
         # Подтверждение «Точно закрыто?» требует перерисовки — только для сохранённого вида.
@@ -630,7 +631,7 @@ def dishes_block(
     summary += "…" if len(names) > 3 else ""
     items = []
     by_id: dict[str, dict[str, Any]] = {d["id"]: d for d in dishes}
-    for d in dishes[:5]:
+    for d in dishes[:3]:
         cb = f"{specialties.DISH_PREFIX}{city['id']}:{d['id']}"
         local = truncate(clean(d["title_local"]), 28)
         alt = clean(d["title_ru"] if ru else d.get("title_en") or d["title_ru"])
@@ -690,8 +691,9 @@ def partner_inline_row(lang: str, partner: dict[str, Any]) -> list[InlineKeyboar
 def render_text_fallback(view: dict[str, Any]) -> tuple[str, InlineKeyboardMarkup]:
     """Для клиентов/ошибок без Rich: те же 3 блока HTML-текстом с «───» + сетка 3×3 кнопок."""
     _ = _tr(view["lang"])
-    sub = _("rich_sub_paid") if view["tier"] == "paid" else _("rich_sub_free")
-    head = [f"<b>{esc(_title(view))}</b>", f"<i>{esc(sub)}</i>"]
+    head = [f"<b>{esc(_title(view))}</b>"]
+    if view["tier"] == "paid":
+        head.append(f"<i>{esc(_('rich_sub_paid'))}</i>")
     if view.get("label"):
         head.append(f"📍 {esc(view['label'])}")
     head += [f"<i>{n}</i>" for n in view.get("notes", [])]

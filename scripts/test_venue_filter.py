@@ -99,6 +99,11 @@ def main() -> None:
         {"name": "", "unnamed": True, "osm_tags": {"amenity": "cafe"}},
     ])
     assert [p["name"] for p in kept] == ["Cà Phê Sữa Đá", ""]
+    gh_kept = drop_non_food([
+        {"name": "Mimosa Guest House", "primary_type": "Restaurant"},
+        {"name": "Mimosa Guest House Restaurant", "primary_type": "Restaurant"},
+    ])
+    assert [p["name"] for p in gh_kept] == ["Mimosa Guest House Restaurant"]
     print("OK: venue_filter")
 
 

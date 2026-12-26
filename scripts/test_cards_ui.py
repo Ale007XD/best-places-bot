@@ -116,7 +116,7 @@ def test_free_rich_card():
 
     html_code = cards.render_free_rich_card(view)
     assert "<h3>Кафе, рестораны и бары · до 200 м</h3>" in html_code
-    assert "Базовый поиск · без рейтингов и фото" in html_code
+    assert "Базовый поиск · без рейтингов и фото" not in html_code
     assert "Quán Cơm Tấm Bà Năm" in html_code
     assert "👍 18" in html_code
     assert "👍 0" not in html_code and "👎 0" not in html_code
@@ -354,13 +354,14 @@ def test_ux_invariants():
     import re
     from datetime import datetime
 
+    from bot.keyboards import inline_keyboards as kb
     from bot.keyboards.inline_keyboards import RADII
     from bot.services import specialties
     from bot.services.translator import get_string
     from bot.utils import places_service
-    from bot.utils.textfmt import clean, truncate
+    from bot.utils.textfmt import _DANGLING_WORDS, clean, truncate
 
-    # 1. Word-boundary & bracket-safe truncation on tricky phrases and all specialties
+    # 1. Word-boundary, bracket-safe & dangling-word-free truncation
     def _assert_clean_trunc(raw: str, cut: str, limit: int) -> None:
         if not cut.endswith("…"):
             assert cut == raw, (raw, cut)
@@ -373,12 +374,16 @@ def test_ux_invariants():
         if " " in body and len(body) < len(raw) and raw[len(body)] != " ":
             # Verify we did not cut mid-word (allow single-token strings without spaces)
             assert raw[len(body)] in " ,.;:!?)]}»\"—–-", f"mid-word cut: {cut!r} vs {raw!r}"
+        if " " in body:
+            last_word = body.rsplit(" ", 1)[1].casefold()
+            assert last_word not in _DANGLING_WORDS, f"dangling word {last_word!r} in {cut!r} (from {raw!r})"
 
     samples = [
         "Пряный суп из Хюэ: рисовая лапша, говядина и свиная рулька в бульоне с лемонграссом, процеженной пастой mắm ruốc и маслом аннато; часто добавляют крабовые котлетки chả cua.",
         "Хюэская классика (исторически с островка Cồn Hến): остывший рис с мелкими пресноводными моллюсками, шкварками, хрустящей лапшой и арахисом.",
         "Нежные паровые рисовые лепёшки в маленьких керамических чашечках (bánh bèo chén). Сверху — сушёная креветка tôm chấy, шкварки и зелёный лук.",
         "Прозрачные упругие пельмени из тапиоки с маленькой креветкой и свининой. Хюэская классика — на пару в банановом листе (bánh bột lọc gói).",
+        "Историческая родина блюда (наследие тямов): плотные хрустящие рисовые лепёшки из глиняных форм — без топпинга или с яйцом и морепродуктами.",
     ]
     for s in samples:
         _assert_clean_trunc(s, truncate(s, 120), 120)
@@ -389,6 +394,7 @@ def test_ux_invariants():
         for lang in ("ru", "en"):
             block = cards.dishes_block(lang, lat, lon, show_unverified=True)
             assert block is not None, f"{cid} missing dishes_block"
+            assert len(block["items"]) <= 3, f"{cid}/{lang}: too many inline dishes ({len(block['items'])})"
             for it in block["items"]:
                 desc = it.get("desc") or ""
                 if desc.endswith("…"):
@@ -396,6 +402,9 @@ def test_ux_invariants():
                     assert body.count("(") <= body.count(")"), f"{cid}/{lang}: {desc!r}"
                     assert body.count("[") <= body.count("]"), f"{cid}/{lang}: {desc!r}"
                     assert body[-1] not in " ,;:—–-([{«„“", f"{cid}/{lang}: {desc!r}"
+                    if " " in body:
+                        last_word = body.rsplit(" ", 1)[1].casefold()
+                        assert last_word not in _DANGLING_WORDS, f"{cid}/{lang}: dangling {last_word!r} in {desc!r}"
 
     # Check exact truncation invariant against raw cleaned descriptions for every dish
     for _cid, city in data["cities"].items():
@@ -447,10 +456,23 @@ def test_ux_invariants():
         ref_link="", kind="all", radius=200,
     )
     h_ru = cards.render_free_rich_card(v_ru)
+    assert "<p></p>" not in h_ru, h_ru
+    assert get_string("rich_sub_free", lang="ru") not in h_ru, h_ru
     assert "Бар ·" in h_ru and "Ресторан ·" in h_ru and "Кафе ·" in h_ru, h_ru
     assert "Bar ·" not in h_ru and "Restaurant ·" not in h_ru and "Café ·" not in h_ru, h_ru
     assert "Ср-Вс" in h_ru and "Пн-Сб" in h_ru and "выходной" in h_ru, h_ru
     assert "We-Su" not in h_ru and "Mo-Sa" not in h_ru and "Su off" not in h_ru, h_ru
+    assert ">📤<" not in h_ru, h_ru
+    # Every place button row has at most 4 buttons
+    place_rows = re.findall(r"<tg-button-row>(.*?)</tg-button-row>", cards._places_html(v_ru))
+    assert len(place_rows) == len(osm_places), place_rows
+    for row_html in place_rows:
+        n_btns = row_html.count("<tg-button ")
+        assert n_btns <= 4, f"too many buttons ({n_btns}) in row: {row_html}"
+
+    # Text fallback omits redundant free subtitle too
+    fb_txt, _fb_mk = cards.render_text_fallback(v_ru)
+    assert get_string("rich_sub_free", lang="ru") not in fb_txt
 
     v_zh = rv.build_view(
         lang="zh", tier="free", places=osm_places, user_lat=LAT, user_lon=LON,
@@ -512,6 +534,7 @@ def test_ux_invariants():
 
     # 6. Header conciseness & <details> button clarity
     dishes = cards.dishes_block("ru", LAT, LON, show_unverified=True)
+    assert dishes is not None and len(dishes["items"]) <= 3
     v_full = rv.build_view(
         lang="ru", tier="free", places=osm_places, user_lat=LAT, user_lon=LON,
         ref_link="", kind="all", radius=200, dishes=dishes,
@@ -524,6 +547,17 @@ def test_ux_invariants():
     more_btn = get_string("rich_try_here_more", lang="ru")
     assert more_btn in details_body and more_btn != summary_text, (summary_text, details_body)
     assert get_string("try_here_btn", lang="ru") not in details_body
+
+    # 7. Compact kind buttons in params keyboard (single emoji prefix, short labels)
+    for lang, max_len in (("ru", 10), ("en", 10), ("zh", 6)):
+        for kind in kb.KINDS:
+            mk = kb.get_params_keyboard(lambda k, _lang=lang: get_string(k, lang=_lang), 100, 0.0, kind=kind)
+            kind_row = mk.inline_keyboard[1]
+            for btn in kind_row:
+                parts = btn.text.split(" ")
+                assert len(parts) == 2, f"{lang}/{kind}: unexpected kind button {btn.text!r}"
+                assert len(btn.text) <= max_len, f"{lang}/{kind}: too wide {btn.text!r}"
+                assert not btn.text.startswith(("✅ 🍽", "✅ ☕", "✅ 🍝", "✅ 🍸")), btn.text
 
 
 def main():

@@ -17,6 +17,13 @@ _STRIP = dict.fromkeys(
 _WS = re.compile(r"\s+")
 _TAIL = "\u200d\ufe0e\ufe0f"  # «хвосты» эмодзи, которые не должны оставаться после обрезки
 _DANGLING_TAIL = ",;:—–-([{«„“"
+_DANGLING_WORDS: frozenset[str] = frozenset({
+    "и", "а", "но", "или", "да", "в", "во", "на", "с", "со", "к", "ко", "у",
+    "о", "об", "обо", "от", "до", "из", "изо", "за", "по", "под", "над",
+    "при", "про", "без", "для", "через", "между", "как", "не", "ни",
+    "a", "an", "the", "and", "or", "but", "of", "in", "on", "at", "to",
+    "for", "with", "from", "by", "as", "into", "over", "under", "without",
+})
 
 
 def clean(value: object) -> str:
@@ -45,8 +52,13 @@ def truncate(s: str, limit: int) -> str:
                 cut = cut[:idx]
             else:
                 break
+    min_keep = max(1, (limit - 1) // 2)
     while True:
         trimmed = cut.rstrip().rstrip(_TAIL).rstrip(_DANGLING_TAIL).rstrip()
+        if " " in trimmed:
+            head, _, last = trimmed.rpartition(" ")
+            if last.casefold() in _DANGLING_WORDS and len(head) >= min_keep:
+                trimmed = head
         if trimmed == cut:
             break
         cut = trimmed

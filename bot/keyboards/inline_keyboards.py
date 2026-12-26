@@ -36,6 +36,13 @@ def _mark(text: str, selected: bool) -> str:
     return f"✅ {text}" if selected else text
 
 
+def _mark_kind(text: str, selected: bool) -> str:
+    if not selected:
+        return text
+    body = text.split(" ", 1)[1] if " " in text else text
+    return f"✅ {body}"
+
+
 def get_params_keyboard(
     _,
     radius: int,
@@ -53,7 +60,7 @@ def get_params_keyboard(
     ]
     kind_labels = {k: _(key) for k, key in KIND_KEYS.items()}
     kind_row = [
-        InlineKeyboardButton(text=_mark(kind_labels[k], k == kind), callback_data=f"kind_{k}")
+        InlineKeyboardButton(text=_mark_kind(kind_labels[k], k == kind), callback_data=f"kind_{k}")
         for k in KINDS
     ]
     rating_row = [
