@@ -268,6 +268,9 @@ async def handle_start(
     if analytics and re.fullmatch(r"site_[a-z0-9_]{1,30}", args):  # переход с сайта: site_ru, site_guide_en…
         await analytics.track_feature_use("site", args)
 
+    if analytics and re.fullmatch(r"soc_[a-z0-9_]{1,40}", args):  # переход из соцсетей: soc_ig_hanoi, soc_th_hanoi, soc_vk_hanoi…
+        await analytics.track_feature_use("social", args)
+
     if analytics:  # партнёрская ссылка Telegram (_tgr_…) или заглушка Mini App
         if args.startswith("_tgr_"):
             await analytics.track_feature_use("source", "tg_affiliate")

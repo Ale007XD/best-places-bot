@@ -74,7 +74,7 @@ jobs:
 
       - name: Inline, categories and dedup tests
         run: |
-          pip install fakeredis==2.40.0
+          pip install fakeredis==2.40.0 pillow
           python -m scripts.test_inline
           python -m scripts.test_providers
           python -m scripts.test_dedup
@@ -93,6 +93,7 @@ jobs:
           python -m scripts.test_admin_help
           python -m scripts.test_venue_tokens_audit
           python -m scripts.test_overture
+          python -m scripts.test_social
 
   docker:
     runs-on: ubuntu-latest

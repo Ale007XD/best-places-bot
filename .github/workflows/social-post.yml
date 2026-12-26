@@ -1,0 +1,107 @@
+name: social-post
+
+# Автопостинг волны 1 ($0 COGS): 3-слайдовая JPEG-карусель (1080×1350) по блюдам из specialties.json.
+# Площадки: Telegram, ВКонтакте, Threads, Instagram.
+# Безопасный старт: по расписанию работает в режиме vars.SOCIAL_POST_MODE || 'preview'
+# (шлёт превью слайдов и текстов только админу в Telegram). В публичный режим переключается
+# заданием переменной репозитория SOCIAL_POST_MODE=auto или ручным запуском с mode=auto.
+on:
+  schedule:
+    - cron: "0 6 * * 1,4"   # пн и чт, 06:00 UTC (13:00 по Хошимину)
+  workflow_dispatch:
+    inputs:
+      dish:
+        description: "Явное блюдо city_id:dish_id (пусто — ротация по дате)"
+        required: false
+        default: ""
+      city:
+        description: "Фильтр по id города для ротации (необязательно)"
+        required: false
+        default: ""
+      lang:
+        description: "Язык поста"
+        type: choice
+        options: [ru, en]
+        default: ru
+      targets:
+        description: "Площадки через запятую"
+        required: false
+        default: "telegram,vk,threads,instagram"
+      mode:
+        description: "preview (только админу в Telegram) или auto (публикация)"
+        type: choice
+        options: [preview, auto]
+        default: preview
+      dry_run:
+        description: "Только собрать слайды и проверить конфиг, ничего не отправлять"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    env:
+      LANG_CODE: ${{ inputs.lang || 'ru' }}
+      TARGETS: ${{ inputs.targets || 'telegram,vk,threads,instagram' }}
+      DISH: ${{ inputs.dish || '' }}
+      CITY: ${{ inputs.city || '' }}
+      MODE: ${{ github.event_name == 'schedule' && (vars.SOCIAL_POST_MODE || 'preview') || (inputs.mode || 'preview') }}
+      DRY_RUN: ${{ inputs.dry_run && 'true' || 'false' }}
+      SOCIAL_MEDIA_BASE_URL: ${{ vars.SOCIAL_MEDIA_BASE_URL || '' }}
+      HAS_META_TOKEN: ${{ (secrets.IG_ACCESS_TOKEN != '' || secrets.THREADS_ACCESS_TOKEN != '') && 'true' || 'false' }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.11"
+      - name: Install Pillow
+        run: pip install pillow
+      - name: Render carousel slides
+        run: |
+          args=(render --out _social --lang "$LANG_CODE")
+          [ -n "$DISH" ] && args+=(--dish "$DISH")
+          [ -n "$CITY" ] && args+=(--city "$CITY")
+          [ -n "$SOCIAL_MEDIA_BASE_URL" ] && args+=(--media-base-url "$SOCIAL_MEDIA_BASE_URL")
+          python -m scripts.social "${args[@]}"
+      - name: Upload slides artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: social-carousel-${{ github.run_number }}
+          path: _social
+          retention-days: 7
+      - name: Publish media to social-media orphan branch ($0 HTTPS host for Meta)
+        if: env.MODE == 'auto' && env.DRY_RUN != 'true' && env.SOCIAL_MEDIA_BASE_URL == '' && env.HAS_META_TOKEN == 'true'
+        run: |
+          set -euo pipefail
+          tmp="$(mktemp -d)"
+          cp -r _social/. "$tmp/"
+          git -C "$tmp" init -q
+          git -C "$tmp" config user.name "github-actions[bot]"
+          git -C "$tmp" config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git -C "$tmp" add -A
+          git -C "$tmp" commit -q -m "social media run ${{ github.run_number }}"
+          remote_url="$(git config --get remote.origin.url)"
+          git -C "$tmp" push --force "$remote_url" HEAD:refs/heads/social-media
+          rm -rf "$tmp"
+          echo "SOCIAL_MEDIA_BASE_URL=https://raw.githubusercontent.com/${{ github.repository }}/social-media" >> "$GITHUB_ENV"
+          sleep 5
+      - name: Publish carousel
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.BOT_TOKEN }}
+          ADMIN_ID: ${{ secrets.ADMIN_ID || vars.ADMIN_ID }}
+          CHANNEL_ID: ${{ secrets.CHANNEL_ID || vars.CHANNEL_ID }}
+          VK_GROUP_ID: ${{ secrets.VK_GROUP_ID || vars.VK_GROUP_ID }}
+          VK_ACCESS_TOKEN: ${{ secrets.VK_ACCESS_TOKEN }}
+          THREADS_USER_ID: ${{ secrets.THREADS_USER_ID || vars.THREADS_USER_ID }}
+          THREADS_ACCESS_TOKEN: ${{ secrets.THREADS_ACCESS_TOKEN }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID || vars.IG_USER_ID }}
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          IG_GRAPH_VERSION: ${{ vars.IG_GRAPH_VERSION || 'v22.0' }}
+        run: |
+          args=(publish --manifest _social/manifest.json --targets "$TARGETS" --mode "$MODE")
+          [ -n "$SOCIAL_MEDIA_BASE_URL" ] && args+=(--media-base-url "$SOCIAL_MEDIA_BASE_URL")
+          [ "$DRY_RUN" = "true" ] && args+=(--dry-run)
+          python -m scripts.social "${args[@]}"
