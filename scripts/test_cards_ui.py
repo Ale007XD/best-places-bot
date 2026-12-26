@@ -151,14 +151,37 @@ def test_free_rich_card():
     assert '<img src="https://upload.wikimedia.org/a.jpg"/>' in cards.render_free_rich_card(dish_view, True)
     assert '<img src="https://upload.wikimedia.org/a.jpg"/>' not in cards.render_free_rich_card(dish_view, False)
 
-    # Rich-карточка «Что попробовать здесь» со слайдшоу фото блюд
+    # Rich-карточка «Что попробовать здесь»: аккордеон по блюдам (1-е открыто, фото + кнопка внутри)
+    import re
+
     city_obj = {"id": "nha_trang", "name_ru": "Нячанг", "name_en": "Nha Trang"}
     sample_dishes = [
-        {"id": "d1", "title_ru": "Блюдо 1", "title_local": "Món 1", "short_desc": "Описание 1", "how_to_eat": "Есть так", "verified": True, "image": {"url": "https://upload.wikimedia.org/1.jpg"}},
-        {"id": "d2", "title_ru": "Блюдо 2", "title_local": "Món 2", "short_desc": "Описание 2", "how_to_eat": "Есть сяк", "verified": True, "image": {"url": "https://upload.wikimedia.org/2.jpg"}},
+        {"id": "d1", "title_ru": "Блюдо 1", "title_en": "Dish 1", "title_local": "Món 1", "short_desc": "Описание 1", "how_to_eat": "Есть так", "verified": True, "image": {"url": "https://upload.wikimedia.org/1.jpg"}},
+        {"id": "d2", "title_ru": "Блюдо 2", "title_en": "Dish 2", "title_local": "Món 2", "short_desc": "Описание 2", "how_to_eat": "Есть сяк", "verified": True, "image": {"url": "https://upload.wikimedia.org/2.jpg"}},
+        {"id": "d3", "title_ru": "Блюдо 3", "title_en": "Dish 3", "title_local": "Món 3", "short_desc": "Описание 3", "how_to_eat": "Есть ещё", "verified": False},
     ]
     th_html = cards.render_try_here_rich("ru", city_obj, sample_dishes)
-    assert "<tg-slideshow>" in th_html and "Wikimedia Commons" in th_html and 'data="dish:nha_trang:d1"' in th_html
+    assert "<tg-slideshow>" not in th_html and "Wikimedia Commons" in th_html
+    assert th_html.count("<details open>") == 1
+    open_blocks = re.findall(r"<details open><summary>(.*?)</summary>(.*?)</details>", th_html)
+    assert len(open_blocks) == 1
+    assert "<b>Món 1</b> — Блюдо 1" in open_blocks[0][0]
+    assert '<img src="https://upload.wikimedia.org/1.jpg"/>' in open_blocks[0][1]
+    assert 'data="dish:nha_trang:d1"' in open_blocks[0][1]
+    assert "🔎 Найти рядом" in open_blocks[0][1]
+    closed_blocks = re.findall(r"<details><summary>(.*?)</summary>(.*?)</details>", th_html)
+    assert len(closed_blocks) == 2
+    assert "<b>Món 2</b> — Блюдо 2" in closed_blocks[0][0]
+    assert '<img src="https://upload.wikimedia.org/2.jpg"/>' in closed_blocks[0][1]
+    assert 'data="dish:nha_trang:d2"' in closed_blocks[0][1]
+    assert "⏳ не подтверждено" in closed_blocks[1][0]
+    assert "<img " not in closed_blocks[1][1] and 'data="dish:nha_trang:d3"' in closed_blocks[1][1]
+    # Без фото (фолбэк при битом URL) — нет <img> и подвала Wikimedia
+    th_no_photo = cards.render_try_here_rich("ru", city_obj, sample_dishes, with_photos=False)
+    assert "<img " not in th_no_photo and "Wikimedia Commons" not in th_no_photo
+    # Локализация кнопки поиска блюда в en/zh
+    assert "🔎 Find nearby" in cards.render_try_here_rich("en", city_obj, sample_dishes)
+    assert "🔎 查找附近" in cards.render_try_here_rich("zh", city_obj, sample_dishes)
 
     # Фолбэк на обычный HTML-текст + сетка
     text, markup = cards.render_text_fallback(view)

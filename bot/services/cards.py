@@ -918,34 +918,42 @@ async def edit_rich(bot: Bot, chat_id: int, message_id: int, html_code: str) -> 
 def render_try_here_rich(
     lang: str, city: dict[str, Any], dishes: list[dict[str, Any]], with_photos: bool = True
 ) -> str:
-    """Rich-карточка «Что попробовать здесь»: слайдшоу фото блюд + описания + кнопки поиска."""
+    """Rich-карточка «Что попробовать здесь»: аккордеон <details> по блюдам (1-е открыто)."""
     ru = lang == "ru"
     city_name = clean(city["name_ru"] if ru else city["name_en"])
     header = get_string("rich_try_here", lang=lang)
-    out = f"<h3>🍜 {_x(header)}: {_x(city_name)}</h3>"
-    photos = [
-        (d.get("image") or {}).get("url")
-        for d in dishes
-        if (d.get("image") or {}).get("url")
-    ] if with_photos else []
-    if len(photos) == 1:
-        out += f'<img src="{_xa(photos[0])}"/>'
-    elif photos:
-        out += "<tg-slideshow>" + "".join(f'<img src="{_xa(u)}"/>' for u in photos[:8]) + "</tg-slideshow>"
     unverified_tag = get_string("rich_unverified", lang=lang)
-    btns: list[str] = []
-    for d in dishes:
-        title = specialties.dish_title(d, lang)
+    find_label = get_string("rich_find_dish_nearby", lang=lang)
+    out = f"<h3>🍜 {_x(header)}: {_x(city_name)}</h3>"
+    has_photos = False
+    for i, d in enumerate(dishes):
+        local = clean(d["title_local"])
+        alt = clean(d["title_ru"] if ru else d.get("title_en") or d["title_ru"])
+        summary = f"<b>{_x(local)}</b>"
+        if alt and alt.casefold() != local.casefold():
+            summary += f" — {_x(alt)}"
+        if not d.get("verified"):
+            summary += f" · <i>⏳ {_x(unverified_tag)}</i>"
+        parts: list[str] = []
+        img_url = ((d.get("image") or {}).get("url") or "") if with_photos else ""
+        if img_url:
+            has_photos = True
+            parts.append(f'<img src="{_xa(img_url)}"/>')
         desc = clean(d["short_desc"] if ru else d.get("short_desc_en") or d["short_desc"])
         tip = clean(d["how_to_eat"] if ru else d.get("how_to_eat_en") or d["how_to_eat"])
-        badge = "" if d.get("verified") else f" · <i>⏳ {_x(unverified_tag)}</i>"
-        out += f"<p><b>{_x(title)}</b>{badge}<br>{_x(desc)}<br><i>💡 {_x(tip)}</i></p>"
+        text_lines: list[str] = []
+        if desc:
+            text_lines.append(_x(desc))
+        if tip:
+            text_lines.append(f"<i>💡 {_x(tip)}</i>")
+        if text_lines:
+            parts.append(f"<p>{'<br>'.join(text_lines)}</p>")
         cb = f"{specialties.DISH_PREFIX}{city['id']}:{d['id']}"
         if len(cb.encode()) <= 64:
-            btns.append(_btn(f"🔎 {truncate(clean(d['title_local']), 24)}", data=cb))
-    for i in range(0, len(btns), 2):
-        out += _row(btns[i : i + 2])
-    if photos:
+            parts.append(_row([_btn(find_label, data=cb, style="primary")]))
+        open_attr = " open" if i == 0 else ""
+        out += f"<details{open_attr}><summary>{summary}</summary>{''.join(parts)}</details>"
+    if has_photos:
         out += "<footer>📷 Wikimedia Commons (CC BY / CC BY-SA / PD)</footer>"
     return out
 

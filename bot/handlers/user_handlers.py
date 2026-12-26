@@ -655,12 +655,20 @@ async def try_here(
     text, city, dishes = card
     await callback.answer()
     layout = await cards.get_layout(redis_conn)
-    if layout in ("rich", "smart") and any((d.get("image") or {}).get("url") for d in dishes):
-        try:
-            await cards.send_rich(bot, msg.chat.id, cards.render_try_here_rich(lang_code, city, dishes))
-            return
-        except TelegramAPIError as e:
-            logger.warning("try_here rich failed, falling back to text: %s", e)
+    if layout in ("rich", "smart"):
+        has_photos = any((d.get("image") or {}).get("url") for d in dishes)
+        attempts = [cards.render_try_here_rich(lang_code, city, dishes, with_photos=True)]
+        if has_photos:
+            attempts.append(cards.render_try_here_rich(lang_code, city, dishes, with_photos=False))
+        for code in attempts:
+            try:
+                await cards.send_rich(bot, msg.chat.id, code)
+                return
+            except TelegramBadRequest as e:
+                logger.warning("try_here rich failed: %s", e)
+            except TelegramAPIError as e:
+                logger.warning("try_here rich API error, falling back to text: %s", e)
+                break
     await msg.answer(
         text,
         parse_mode="HTML",
