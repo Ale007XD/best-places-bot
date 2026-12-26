@@ -143,6 +143,13 @@ def test_opening_hours_parser():
     assert hours.format_hours("07:00-22:00", "ru", mon_day) == "07:00-22:00 (открыто)"
     assert hours.format_hours("07:00-22:00", "ru", mon_late) == "07:00-22:00 (закрыто)"
     assert hours.format_hours("07:00-22:00", "en", mon_day) == "07:00-22:00 (open)"
+    assert hours.format_hours("We-Su 18:00-23:00", "ru", mon_day) == "Ср-Вс 18:00-23:00 (закрыто)"
+    assert (
+        hours.format_hours("Mo-Sa 09:00-22:00; Su off", "ru", sun_noon)
+        == "Пн-Сб 09:00-22:00; Вс выходной (закрыто)"
+    )
+    assert hours.format_hours("We-Su 18:00-23:00", "zh", mon_day) == "周三-周日 18:00-23:00 (已打烊)"
+    assert hours.format_hours("sunrise-sunset", "ru", mon_day) == "sunrise-sunset"
     assert hours.format_hours("", "ru", mon_day) == ""
 
     # Часовой пояс города: _local_now уважает tz_offset и specialties.tz_offset_for_point

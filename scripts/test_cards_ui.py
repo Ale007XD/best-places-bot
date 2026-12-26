@@ -350,10 +350,187 @@ async def test_sprint1_free_stack():
     assert p95 == 450, p95
 
 
+def test_ux_invariants():
+    import re
+    from datetime import datetime
+
+    from bot.keyboards.inline_keyboards import RADII
+    from bot.services import specialties
+    from bot.services.translator import get_string
+    from bot.utils import places_service
+    from bot.utils.textfmt import clean, truncate
+
+    # 1. Word-boundary & bracket-safe truncation on tricky phrases and all specialties
+    def _assert_clean_trunc(raw: str, cut: str, limit: int) -> None:
+        if not cut.endswith("…"):
+            assert cut == raw, (raw, cut)
+            return
+        body = cut[:-1]
+        assert body and len(cut) <= limit, (raw, cut, limit)
+        assert body.count("(") <= body.count(")"), f"unclosed '(' in {cut!r} (from {raw!r})"
+        assert body.count("[") <= body.count("]"), f"unclosed '[' in {cut!r} (from {raw!r})"
+        assert body[-1] not in " ,;:—–-([{«„“", f"dangling tail in {cut!r} (from {raw!r})"
+        if " " in body and len(body) < len(raw) and raw[len(body)] != " ":
+            # Verify we did not cut mid-word (allow single-token strings without spaces)
+            assert raw[len(body)] in " ,.;:!?)]}»\"—–-", f"mid-word cut: {cut!r} vs {raw!r}"
+
+    samples = [
+        "Пряный суп из Хюэ: рисовая лапша, говядина и свиная рулька в бульоне с лемонграссом, процеженной пастой mắm ruốc и маслом аннато; часто добавляют крабовые котлетки chả cua.",
+        "Хюэская классика (исторически с островка Cồn Hến): остывший рис с мелкими пресноводными моллюсками, шкварками, хрустящей лапшой и арахисом.",
+        "Нежные паровые рисовые лепёшки в маленьких керамических чашечках (bánh bèo chén). Сверху — сушёная креветка tôm chấy, шкварки и зелёный лук.",
+        "Прозрачные упругие пельмени из тапиоки с маленькой креветкой и свининой. Хюэская классика — на пару в банановом листе (bánh bột lọc gói).",
+    ]
+    for s in samples:
+        _assert_clean_trunc(s, truncate(s, 120), 120)
+
+    data = specialties.load()
+    for cid, city in data["cities"].items():
+        lat, lon = city["center"]["lat"], city["center"]["lon"]
+        for lang in ("ru", "en"):
+            block = cards.dishes_block(lang, lat, lon, show_unverified=True)
+            assert block is not None, f"{cid} missing dishes_block"
+            for it in block["items"]:
+                desc = it.get("desc") or ""
+                if desc.endswith("…"):
+                    body = desc[:-1]
+                    assert body.count("(") <= body.count(")"), f"{cid}/{lang}: {desc!r}"
+                    assert body.count("[") <= body.count("]"), f"{cid}/{lang}: {desc!r}"
+                    assert body[-1] not in " ,;:—–-([{«„“", f"{cid}/{lang}: {desc!r}"
+
+    # Check exact truncation invariant against raw cleaned descriptions for every dish
+    for _cid, city in data["cities"].items():
+        for d in city["specialties"]:
+            for lang, field in (("ru", "short_desc"), ("en", "short_desc_en")):
+                raw = clean(d[field] if lang == "ru" else d.get(field) or d["short_desc"])
+                _assert_clean_trunc(raw, truncate(raw, 120), 120)
+
+    # 2. Uniform directional arrows (all 8 compass points use emoji presentation U+FE0F)
+    for bearing in range(0, 360, 45):
+        arr = rv.arrow(bearing)
+        assert arr.endswith("\ufe0f"), f"non-emoji arrow {arr!r} at bearing {bearing}"
+        assert arr not in ("↑", "→", "↓", "←"), f"bare text arrow {arr!r}"
+
+    # 3. No raw OSM English categories or day tokens in ru / zh cards
+    osm_places = [
+        {
+            "place_id": "osm:n1",
+            "name": "Test Bar",
+            "primary_type": "Bar",
+            "vicinity": "1 Test St",
+            "lat": LAT + 0.0005,
+            "lon": LON,
+            "opening_hours": "We-Su 18:00-23:00",
+            "source": "osm",
+        },
+        {
+            "place_id": "osm:n2",
+            "name": "Test Rest",
+            "primary_type": "Restaurant",
+            "vicinity": "2 Test St",
+            "lat": LAT + 0.0008,
+            "lon": LON,
+            "opening_hours": "Mo-Sa 09:00-22:00; Su off",
+            "source": "osm",
+        },
+        {
+            "place_id": "osm:n3",
+            "name": "Test Cafe",
+            "primary_type": "Café",
+            "vicinity": "3 Test St",
+            "lat": LAT + 0.0010,
+            "lon": LON,
+            "source": "osm",
+        },
+    ]
+    v_ru = rv.build_view(
+        lang="ru", tier="free", places=osm_places, user_lat=LAT, user_lon=LON,
+        ref_link="", kind="all", radius=200,
+    )
+    h_ru = cards.render_free_rich_card(v_ru)
+    assert "Бар ·" in h_ru and "Ресторан ·" in h_ru and "Кафе ·" in h_ru, h_ru
+    assert "Bar ·" not in h_ru and "Restaurant ·" not in h_ru and "Café ·" not in h_ru, h_ru
+    assert "Ср-Вс" in h_ru and "Пн-Сб" in h_ru and "выходной" in h_ru, h_ru
+    assert "We-Su" not in h_ru and "Mo-Sa" not in h_ru and "Su off" not in h_ru, h_ru
+
+    v_zh = rv.build_view(
+        lang="zh", tier="free", places=osm_places, user_lat=LAT, user_lon=LON,
+        ref_link="", kind="all", radius=200,
+    )
+    h_zh = cards.render_free_rich_card(v_zh)
+    assert "酒吧 ·" in h_zh and "餐厅 ·" in h_zh and "咖啡馆 ·" in h_zh, h_zh
+    assert "周三-周日" in h_zh and "We-Su" not in h_zh, h_zh
+
+    assert cards.placeholder_name("Кафе") == "cafe"
+    assert cards.placeholder_name("Мороженое") == "cafe"
+    assert cards.placeholder_name("Бар") == "bar"
+    assert cards.placeholder_name("咖啡馆") == "cafe"
+    assert cards.placeholder_name("酒吧") == "bar"
+
+    # 4. Radius parity: every EXPAND_STEPS value is represented in RADII and highlighted
+    assert set(places_service.EXPAND_STEPS) <= set(RADII), (places_service.EXPAND_STEPS, RADII)
+    for r_step in places_service.EXPAND_STEPS:
+        vr = rv.build_view(
+            lang="ru", tier="free", places=osm_places, user_lat=LAT, user_lon=LON,
+            ref_link="", kind="all", radius=r_step,
+        )
+        hr = cards.render_free_rich_card(vr)
+        assert f'type="disabled">✓ {r_step} м</tg-button>' in hr, f"radius {r_step} not active"
+
+    # 5. Closed places by opening_hours are demoted below open/unknown places
+    now_fri = datetime(2026, 12, 25, 14, 40)
+    timed_places = [
+        {
+            "place_id": "test_closed",
+            "name": "Closed Bar",
+            "primary_type": "Bar",
+            "lat": LAT + 0.00045,  # ~50m
+            "lon": LON,
+            "opening_hours": "We-Su 18:00-23:00",
+        },
+        {
+            "place_id": "test_open",
+            "name": "Open Rest",
+            "primary_type": "Restaurant",
+            "lat": LAT + 0.0015,  # ~167m
+            "lon": LON,
+            "opening_hours": "07:00-22:00",
+        },
+        {
+            "place_id": "test_unknown",
+            "name": "Unknown Cafe",
+            "primary_type": "Café",
+            "lat": LAT + 0.0018,  # ~200m
+            "lon": LON,
+        },
+    ]
+    sel = places_service.select_places(timed_places, LAT, LON, 500, 0.0, now=now_fri)
+    assert [p["place_id"] for p in sel.places] == ["test_open", "test_unknown", "test_closed"], sel.places
+    # When all places are closed, they are still returned (never empty)
+    only_closed = [timed_places[0]]
+    sel_closed = places_service.select_places(only_closed, LAT, LON, 500, 0.0, now=now_fri)
+    assert [p["place_id"] for p in sel_closed.places] == ["test_closed"], sel_closed.places
+
+    # 6. Header conciseness & <details> button clarity
+    dishes = cards.dishes_block("ru", LAT, LON, show_unverified=True)
+    v_full = rv.build_view(
+        lang="ru", tier="free", places=osm_places, user_lat=LAT, user_lon=LON,
+        ref_link="", kind="all", radius=200, dishes=dishes,
+    )
+    h_full = cards.render_free_rich_card(v_full)
+    assert get_string("no_rating_note", lang="ru") not in h_full
+    m = re.search(r"<details><summary>(.*?)</summary>(.*?)</details>", h_full)
+    assert m is not None, h_full
+    summary_text, details_body = m.group(1), m.group(2)
+    more_btn = get_string("rich_try_here_more", lang="ru")
+    assert more_btn in details_body and more_btn != summary_text, (summary_text, details_body)
+    assert get_string("try_here_btn", lang="ru") not in details_body
+
+
 def main():
     test_free_rich_card()
     test_paid_widget_and_rich_fallback()
     test_inline_rich()
+    test_ux_invariants()
     asyncio.run(test_microstates_and_widget_queries())
     asyncio.run(test_sprint1_free_stack())
     print("test_cards_ui: ALL PASSED")

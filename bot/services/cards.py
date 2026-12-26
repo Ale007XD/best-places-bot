@@ -42,7 +42,7 @@ from aiogram.types import (
 from bot.config import settings
 from bot.keyboards.inline_keyboards import RADII
 from bot.services import community, specialties
-from bot.services.results_view import view_place
+from bot.services.results_view import localize_category, view_place
 from bot.services.translator import get_string
 from bot.utils import links
 from bot.utils.geospatial import (
@@ -62,8 +62,14 @@ FULLNAME_MAX = 200
 CAPTION_LIMIT = 1024
 
 _ASSETS = Path(__file__).resolve().parent.parent / "assets"
-_CAFE = re.compile(r"caf[eé]|coffee|tea\b|bakery|dessert|juice|ice cream|кофе|чай|кондитер", re.IGNORECASE)
-_BAR = re.compile(r"\bbar\b|pub\b|cocktail|brewery|wine|lounge|nightclub|бар\b|паб", re.IGNORECASE)
+_CAFE = re.compile(
+    r"caf[eé]|coffee|tea\b|bakery|dessert|juice|ice cream|кафе|кофе|чай|кондитер|морожен|咖啡|茶|甜品|冰淇淋",
+    re.IGNORECASE,
+)
+_BAR = re.compile(
+    r"\bbar\b|pub\b|cocktail|brewery|wine|lounge|nightclub|бар\b|паб|пивн|酒吧|酒馆|啤酒",
+    re.IGNORECASE,
+)
 
 
 def placeholder_name(primary_type: str | None) -> str:
@@ -123,7 +129,7 @@ def build_caption(
     if meta:
         lines.append(" · ".join(meta))
 
-    category = truncate(clean(place.get("primary_type")), CATEGORY_MAX)
+    category = truncate(localize_category(place.get("primary_type"), lang_code), CATEGORY_MAX)
     if category:
         lines.append(f"🍴 {esc(category)}")
 
@@ -471,7 +477,7 @@ def _dishes_html(view: dict[str, Any]) -> str:
         ad_body += _partner_buttons(sp_ad["id"], view["lang"])
         parts.append(ad_body)
     _ = _tr(view["lang"])
-    parts.append(_row([_btn(_("try_here_btn"), data="try_here")]))
+    parts.append(_row([_btn(_("rich_try_here_more"), data="try_here")]))
     return f"<details><summary>{_x(d['summary'])}</summary>{''.join(parts)}</details>"
 
 

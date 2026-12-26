@@ -150,6 +150,40 @@ def parse_opening_hours(
     return HoursStatus(state or "closed", text)
 
 
+_DAY_LABELS: dict[str, dict[str, str]] = {
+    "ru": {
+        "mo": "Пн",
+        "tu": "Вт",
+        "we": "Ср",
+        "th": "Чт",
+        "fr": "Пт",
+        "sa": "Сб",
+        "su": "Вс",
+        "ph": "Праздн.",
+        "off": "выходной",
+    },
+    "zh": {
+        "mo": "周一",
+        "tu": "周二",
+        "we": "周三",
+        "th": "周四",
+        "fr": "周五",
+        "sa": "周六",
+        "su": "周日",
+        "ph": "节假日",
+        "off": "休息",
+    },
+}
+_DAY_WORD_RE = re.compile(r"\b(mo|tu|we|th|fr|sa|su|ph|off)\b", re.IGNORECASE)
+
+
+def _localize_raw(raw: str, lang: str) -> str:
+    labels = _DAY_LABELS.get(lang)
+    if not labels:
+        return raw
+    return _DAY_WORD_RE.sub(lambda m: labels[m.group(1).lower()], raw)
+
+
 def format_hours(
     raw: object,
     lang: str,
@@ -172,7 +206,8 @@ def format_hours(
     st = parse_opening_hours(raw, now=now, tz_offset=eff_tz)
     if not st.raw:
         return ""
-    short = truncate(st.raw, max_len)
+    display = _localize_raw(st.raw, lang) if st.state != "unknown" else st.raw
+    short = truncate(display, max_len)
     if st.state == "open":
         return f"{short} ({get_string('hours_open', lang=lang)})"
     if st.state == "closed":

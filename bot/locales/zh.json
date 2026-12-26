@@ -207,5 +207,14 @@
   "pay_thanks_tip": "感谢支持！{badge} 徽章已添加到你的 /me 资料中。",
   "me_supporter_badge": "项目支持者",
   "hours_open": "营业中",
-  "hours_closed": "已打烊"
+  "hours_closed": "已打烊",
+  "cat_restaurant": "餐厅",
+  "cat_cafe": "咖啡馆",
+  "cat_bar": "酒吧",
+  "cat_pub": "酒馆",
+  "cat_fast_food": "快餐",
+  "cat_food_court": "美食广场",
+  "cat_ice_cream": "冰淇淋",
+  "cat_beer_garden": "啤酒花园",
+  "rich_try_here_more": "📸 查看全部美食照片与攻略"
 }

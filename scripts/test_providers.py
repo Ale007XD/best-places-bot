@@ -467,7 +467,7 @@ async def main() -> None:
     assert await redis.exists("place:meta:4b5a1d2ef964a5207bb528e3") == 0
     assert await community.purge_foreign_meta(redis) == (2, 0)
 
-    # 23. авто-расширение радиуса в памяти: 100 → 200 → 300 → 500, один запрос к провайдеру
+    # 23. авто-расширение радиуса в памяти: 100 → 200 → 500, один запрос к провайдеру
     from bot.utils.geospatial import fmt_distance
 
     await redis.flushall()
@@ -610,8 +610,8 @@ async def main() -> None:
     r = await ps.search_places(LAT, LON, 200, 0, "en", redis, with_ratings=False, dish_tokens=("com ga",))
     assert [p["place_id"] for p in r.places] == ["fsq10"] and r.provider == "fsq" and not r.rated, r
     r = await ps.search_places(LAT, LON, 200, 0, "en", redis, with_ratings=False)  # без блюда — как раньше
-    assert [p["place_id"] for p in r.places] == ["osm2", "osm1", "osm3", "osm6"], r.places
-    assert r.radius_used == 300  # три именованных нашлись на 300 м; безымянное — после них
+    assert [p["place_id"] for p in r.places] == ["osm2", "osm1", "osm3", "osm4", "osm5", "osm6"], r.places
+    assert r.radius_used == 500  # в 200 м только два именованных → расширились до 500 м; безымянное — после них
 
     # 32. diag dish: совпадения по радиусам и написаниям на наборе провайдера
     from bot import diag

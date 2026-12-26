@@ -32,6 +32,7 @@ import logging
 import math
 import re
 import unicodedata
+from datetime import datetime
 from typing import Any, NamedTuple
 
 from redis.exceptions import RedisError
@@ -39,6 +40,7 @@ from redis.exceptions import RedisError
 from bot.config import settings
 from bot.services import community
 from bot.services.translator import get_string
+from bot.utils import hours
 from bot.utils.foursquare_api import FoursquareError, ratings_available
 from bot.utils.foursquare_api import fetch_places as fsq_fetch
 from bot.utils.geoapify_api import DEFAULT_LIMIT as GEOAPIFY_BASE_LIMIT
@@ -75,7 +77,7 @@ DEDUP_FUZZY_DISTANCE_M = 45  # «Тосты» / «Тосты, винное би�
 # из мест; разные улицы — разные заведения. Ядро имени должно быть длиннее 3 символов.
 DEDUP_FAR_DISTANCE_M = 120
 FSQ_FETCH_RADIUS = 1000  # FSQ — живой запрос на максимум; расширение радиуса идёт в памяти
-EXPAND_STEPS = (100, 200, 300, 500, 1000)  # шаги авто-расширения, если мест меньше TOP_N
+EXPAND_STEPS = (100, 200, 500, 1000)  # шаги авто-расширения, если мест меньше TOP_N
 DISTANCE_PENALTY_PER_100M = 0.03  # штраф в score за каждые 100 м (шкала рейтинга 0–0.7)
 _GENERIC_WORDS = frozenset({
     "бар", "бистро", "кафе", "ресторан", "паб", "пиццерия", "кофейня", "столовая",
@@ -485,6 +487,14 @@ def _has_dish(p: dict[str, Any], needles: tuple[str, ...], spellings: tuple[str,
     return text_matches(f"{p.get('name') or ''} {p.get('primary_type') or ''}", needles, spellings)
 
 
+def _is_hours_closed(
+    place: dict[str, Any], *, now: datetime | None, tz_offset: float | None
+) -> bool:
+    if not place.get("opening_hours"):
+        return False
+    return hours.parse_opening_hours(place["opening_hours"], now=now, tz_offset=tz_offset).state == "closed"
+
+
 def select_places(
     raw: list[dict[str, Any]],
     lat: float,
@@ -494,28 +504,38 @@ def select_places(
     kind: str = "all",
     needles: tuple[str, ...] = (),
     spellings: tuple[str, ...] = (),
+    *,
+    now: datetime | None = None,
 ) -> SearchResult:
     """Чистая функция: дедуп → радиус → категория → блюдо → фильтр по рейтингу → ранжирование.
 
     needles — написания блюда: остаются только места, в названии или категории которых оно есть
     (меню мы не знаем, поэтому «блюдо» — обязательный гейт, остальное лишь ранжирует).
 
-    Места с foreign_region (адрес в другом регионе, чем точка пользователя) идут строго
-    после остальных и только добирают выдачу.
+    Закрытые сейчас по opening_hours места идут после открытых/неизвестных; места с
+    foreign_region / likely_closed / неверифицированные FSQ — строго в самом конце.
     """
-    local = [
-        p
-        for p in raw
-        if not p.get("foreign_region") and not _is_unverified_fsq(p) and not p.get("likely_closed")
-    ]
-    demoted = [
-        p
-        for p in raw
-        if p.get("foreign_region") or _is_unverified_fsq(p) or p.get("likely_closed")
-    ]
-    res = _select(local, lat, lon, radius, min_rating, kind, needles, spellings)
-    if demoted and len(res.places) < RESULT_LIMIT:
-        extra = _select(demoted, lat, lon, radius, 0.0, kind, needles, spellings)
+    tz_offset: float | None = None
+    if now is None and any(p.get("opening_hours") for p in raw):
+        from bot.services import specialties
+
+        tz_offset = specialties.tz_offset_for_point(lat, lon)
+
+    local: list[dict[str, Any]] = []
+    closed_now: list[dict[str, Any]] = []
+    demoted: list[dict[str, Any]] = []
+    for p in raw:
+        if p.get("foreign_region") or _is_unverified_fsq(p) or p.get("likely_closed"):
+            demoted.append(p)
+        elif _is_hours_closed(p, now=now, tz_offset=tz_offset):
+            closed_now.append(p)
+        else:
+            local.append(p)
+
+    def _append_tier(res: SearchResult, tier: list[dict[str, Any]]) -> SearchResult:
+        if not tier or len(res.places) >= RESULT_LIMIT:
+            return res
+        extra = _select(tier, lat, lon, radius, 0.0, kind, needles, spellings)
         room = RESULT_LIMIT - len(res.places)
         added = extra.places[:room]
         rating_avail = res.rating_available or extra.rating_available
@@ -528,11 +548,15 @@ def select_places(
                 for p in added[: TOP_N - len(res.places)]
             )
         )
-        res = res._replace(
+        return res._replace(
             places=res.places + added,
             relaxed=res.relaxed or fill_relaxed,
             rating_available=rating_avail,
         )
+
+    res = _select(local, lat, lon, radius, min_rating, kind, needles, spellings)
+    res = _append_tier(res, closed_now)
+    res = _append_tier(res, demoted)
     return res
 
 
@@ -808,14 +832,14 @@ async def search_places(
     kind — фильтр категории (all/cafe/restaurant/bar): на стороне провайдера для
     Geoapify/Overpass (категория входит в ключ кэша), локально для остальных.
 
-    Радиус: если мест меньше TOP_N, он расширяется шагами (100→200→300→500→1000) без нового
+    Радиус: если мест меньше TOP_N, он расширяется шагами (100→200→500→1000) без нового
     запроса — по уже загруженным данным (OSM-«ведро» 600 м покрывает до 500 м, FSQ — 1000 м).
     accuracy_m — точность геопозиции: радиус меньше неё бессмыслен, старт поднимается.
     dish_tokens/dish_spellings — поиск блюда: набор грузится «глубоко» (Geoapify — выше лимит),
     а слово названия с чужой диакритикой («Phố») блюдом не считается.
     """
     # Поиск блюда: сразу грузим «ведро» до 1000 м (1100 м), чтобы авто-расширение
-    # (100→200→300→500→1000) не упиралось в 500 м в небольших городах.
+    # (100→200→500→1000) не упиралось в 500 м в небольших городах.
     fetch_r = max(radius, 1000) if dish_tokens else radius
 
     async def _run_once(skip: frozenset[str] = frozenset(), *, allow_emergency: bool = True):

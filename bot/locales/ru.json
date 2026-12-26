@@ -207,5 +207,14 @@
   "pay_thanks_tip": "Спасибо за поддержку! {badge} Бейдж добавлен в ваш профиль /me.",
   "me_supporter_badge": "Друг бота",
   "hours_open": "открыто",
-  "hours_closed": "закрыто"
+  "hours_closed": "закрыто",
+  "cat_restaurant": "Ресторан",
+  "cat_cafe": "Кафе",
+  "cat_bar": "Бар",
+  "cat_pub": "Паб",
+  "cat_fast_food": "Фастфуд",
+  "cat_food_court": "Фудкорт",
+  "cat_ice_cream": "Мороженое",
+  "cat_beer_garden": "Пивной сад",
+  "rich_try_here_more": "📸 Все блюда с фото и советами"
 }

@@ -36,11 +36,36 @@ NAME_MAX = 40
 CATEGORY_MAX = 28
 STREET_MAX = 40
 
-_ARROWS = "↑↗→↘↓↙←↖"
+_ARROWS = ("⬆️", "↗️", "➡️", "↘️", "⬇️", "↙️", "⬅️", "↖️")
+
+_CATEGORY_KEYS: dict[str, str] = {
+    "restaurant": "cat_restaurant",
+    "cafe": "cat_cafe",
+    "café": "cat_cafe",
+    "bar": "cat_bar",
+    "pub": "cat_pub",
+    "fast food": "cat_fast_food",
+    "fast_food": "cat_fast_food",
+    "food court": "cat_food_court",
+    "food_court": "cat_food_court",
+    "ice cream": "cat_ice_cream",
+    "ice_cream": "cat_ice_cream",
+    "beer garden": "cat_beer_garden",
+    "biergarten": "cat_beer_garden",
+}
+
+
+def localize_category(raw: object, lang: str) -> str:
+    """Локализует стандартные метки типа OSM/Geoapify/Overture только для отображения."""
+    cleaned = clean(raw)
+    if not cleaned:
+        return ""
+    key = _CATEGORY_KEYS.get(cleaned.casefold())
+    return get_string(key, lang=lang) if key else cleaned
 
 
 def arrow(bearing: float) -> str:
-    """Азимут → стрелка (8 румбов): 140 м ↗."""
+    """Азимут → стрелка (8 румбов): 140 м ↗️."""
     return _ARROWS[int(bearing / 45 + 0.5) % 8]
 
 
@@ -57,7 +82,7 @@ def view_place(
     vp: dict[str, Any] = {
         "pid": place.get("place_id") or "",
         "name": truncate(clean(place.get("name")) or "—", NAME_MAX),
-        "cat": truncate(clean(place.get("primary_type")), CATEGORY_MAX),
+        "cat": truncate(localize_category(place.get("primary_type"), lang), CATEGORY_MAX),
         "street": street_of(place.get("vicinity")),
         "map": links.map_url(place),
         "share": links.share_url(place, ref_link, lang),

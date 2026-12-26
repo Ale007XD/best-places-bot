@@ -207,5 +207,14 @@
   "pay_thanks_tip": "Thank you for supporting the project! {badge} Badge added to your /me profile.",
   "me_supporter_badge": "Bot Supporter",
   "hours_open": "open",
-  "hours_closed": "closed"
+  "hours_closed": "closed",
+  "cat_restaurant": "Restaurant",
+  "cat_cafe": "Café",
+  "cat_bar": "Bar",
+  "cat_pub": "Pub",
+  "cat_fast_food": "Fast food",
+  "cat_food_court": "Food court",
+  "cat_ice_cream": "Ice cream",
+  "cat_beer_garden": "Beer garden",
+  "rich_try_here_more": "📸 All dishes with photos & tips"
 }

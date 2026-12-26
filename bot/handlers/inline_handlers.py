@@ -40,6 +40,7 @@ from redis.exceptions import RedisError
 from bot.config import settings
 from bot.handlers import account_handlers as acc
 from bot.services import cards, offers, specialties
+from bot.services.results_view import localize_category
 from bot.services.translator import get_string
 from bot.utils import geocoder, links
 from bot.utils.attribution import attribution
@@ -93,7 +94,7 @@ def _result_for(
         d = calculate_distance(lat, lon, float(place["lat"]), float(place["lon"]))
         meta.append(f"🚶 {fmt_distance(d)} {_('unit_m')}")
     if place.get("primary_type"):
-        meta.append(truncate(clean(place["primary_type"]), 28))
+        meta.append(truncate(localize_category(place["primary_type"], lang), 28))
 
     photo = place.get("photo_url")
     key = str(place.get("place_id") or name)
