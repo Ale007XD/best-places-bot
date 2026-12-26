@@ -6,3 +6,5 @@
 
 ## Тесты и данные
 - Соблюдать правила изоляции тестов из `docs/testing-rules.md`.
+- **Перед выдачей `.patch`, затрагивающего `bot/data/*.json` или `docs/specialties-evidence/*.json`:** обязательно прочитать соответствующие `scripts/test_*.py` из матрицы в `docs/testing-rules.md` целиком и проверить **каждый** их `assert` (напрямую, а если в среде не установлены `aiogram`/`redis`/`fakeredis` — воспроизвести каждый `assert` из файла теста в Python, не пропуская ни одной проверки).
+- **Схема новых записей в `docs/specialties-evidence/v1_2a.json`:** каждая запись обязана содержать `status`, `note`, `locality_type` и непустой объект `verification` (например, `{"decision": "confirmed"}`), иначе падает `scripts/test_dictionary.py`.

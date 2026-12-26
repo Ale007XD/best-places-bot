@@ -5668,7 +5668,10 @@
     "https://th.wikipedia.org/wiki/%E0%B8%AB%E0%B8%AD%E0%B8%A2%E0%B8%8A%E0%B8%B1%E0%B8%81%E0%B8%95%E0%B8%B5%E0%B8%99",
     "https://mgronline.com/travel/detail/9570000013095",
     "https://www.thaipbs.or.th/program/Foodwork/episodes/72297"
-   ]
+   ],
+   "verification": {
+    "decision": "confirmed"
+   }
   },
   "krabi/khanom_chin_nam_ya_pu_krabi": {
    "status": "confirmed",
@@ -5679,7 +5682,10 @@
     "https://th.wikipedia.org/wiki/%E0%B8%82%E0%B8%99%E0%B8%A1%E0%B8%88%E0%B8%B5%E0%B8%99",
     "https://mgronline.com/travel/detail/9580000048463",
     "https://www.naewna.com/columnonline/50704"
-   ]
+   ],
+   "verification": {
+    "decision": "confirmed"
+   }
   },
   "krabi/kaeng_tai_pla_krabi": {
    "status": "confirmed",
@@ -5690,7 +5696,10 @@
     "https://th.wikipedia.org/wiki/%E0%B9%84%E0%B8%95%E0%B8%9B%E0%B8%A5%E0%B8%B2",
     "https://www.bkmagazine.com/travel/here-are-best-spots-local-bites-krabi/",
     "https://mgronline.com/south/detail/9670000030070"
-   ]
+   ],
+   "verification": {
+    "decision": "confirmed"
+   }
   },
   "krabi/nam_prik_kung_siap_krabi": {
    "status": "confirmed",
@@ -5701,7 +5710,10 @@
     "https://www.eatingthaifood.com/restaurants/nong-joke-best-restaurants-in-krabi/",
     "https://readthecloud.com/business/nextgen/jeeor-krabi/",
     "https://commercenewsagency.com/report/5395"
-   ]
+   ],
+   "verification": {
+    "decision": "confirmed"
+   }
   },
   "krabi/roti_krabi": {
    "status": "confirmed",
@@ -5712,7 +5724,10 @@
     "https://www.wongnai.com/news/roti-na-wok-krabi",
     "https://www.bkmagazine.com/travel/here-are-best-spots-local-bites-krabi/",
     "https://th.wikipedia.org/wiki/%E0%B9%82%E0%B8%A3%E0%B8%95%E0%B8%B5"
-   ]
+   ],
+   "verification": {
+    "decision": "confirmed"
+   }
   },
   "krabi/kopi_krabi": {
    "status": "confirmed",
@@ -5723,7 +5738,10 @@
     "https://www.seabridge.space/content/krabi-coffee-town",
     "https://explorersclub.baanlaesuan.com/trip/kopi-krabi",
     "https://mgronline.com/south/detail/9660000051447"
-   ]
+   ],
+   "verification": {
+    "decision": "confirmed"
+   }
   }
  }
 }
