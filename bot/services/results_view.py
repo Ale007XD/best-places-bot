@@ -9,7 +9,7 @@
 
 Хранение (Redis):
   ui:r:{chat}:{msg} — вид Rich-выдачи, VIEW_TTL. Пишется ТОЛЬКО если все места из открытых
-                      источников (OSM/Geoapify, см. community.is_storable_place_id): данные
+                      источников (OSM/Geoapify/Overture, см. community.is_storable_place_id): данные
                       Foursquare/Mapbox на сервере не храним. Без сохранённого вида кнопки
                       работают как раньше (запись голоса + всплывающее уведомление).
   ui:w:{chat}:{msg} — для виджета: ТОЛЬКО place_id трёх мест (id хранить разрешено, как и в
@@ -197,7 +197,7 @@ def _wkey(chat_id: int, message_id: int) -> str:
 
 
 async def save_view(r, chat_id: int, message_id: int, view: dict[str, Any]) -> bool:
-    """Сохраняет вид, если это разрешено (только OSM/Geoapify). True — сохранён."""
+    """Сохраняет вид, если это разрешено (только OSM/Geoapify/Overture). True — сохранён."""
     if not view.get("storable"):
         return False
     try:

@@ -79,6 +79,10 @@ DEDUP_FAR_DISTANCE_M = 120
 FSQ_FETCH_RADIUS = 1000  # FSQ — живой запрос на максимум; расширение радиуса идёт в памяти
 EXPAND_STEPS = (100, 200, 500, 1000)  # шаги авто-расширения, если мест меньше TOP_N
 DISTANCE_PENALTY_PER_100M = 0.03  # штраф в score за каждые 100 м (шкала рейтинга 0–0.7)
+# Порог «плохого» рейтинга (середина 5-балльной шкалы и априорное среднее сглаживания Лапласа
+# в community_rating): оценки ниже этого порога (и народный рейтинг ≤ 2.5, где 👎 ≥ 👍)
+# не должны всплывать выше неоценённых мест.
+LOW_RATING_THRESHOLD = 2.5
 _GENERIC_WORDS = frozenset({
     "бар", "бистро", "кафе", "ресторан", "паб", "пиццерия", "кофейня", "столовая",
     "винный", "винное", "винотека", "cafe", "bar", "pub", "restaurant", "bistro",
@@ -560,6 +564,17 @@ def select_places(
     return res
 
 
+def _is_low_rated(p: dict[str, Any]) -> bool:
+    """Низкий/отрицательный рейтинг, который не должен идти выше неоценённых мест."""
+    r = p.get("rating")
+    if r is None:
+        return False
+    val = float(r)
+    if p.get("rating_src") == "community":
+        return val <= LOW_RATING_THRESHOLD
+    return val < LOW_RATING_THRESHOLD
+
+
 def _select(
     raw: list[dict[str, Any]],
     lat: float,
@@ -590,23 +605,32 @@ def _select(
     if not rated:
         return SearchResult(rank(places)[:RESULT_LIMIT], False, False)
 
+    good_rated = [p for p in rated if not _is_low_rated(p)]
+    low_rated = [p for p in rated if _is_low_rated(p)]
+    unrated = [p for p in places if p.get("rating") is None]
+
     if min_rating <= 0:
-        unrated = [p for p in places if p.get("rating") is None]
         return SearchResult(
-            (rank(rated) + rank(unrated))[:RESULT_LIMIT], False, True
+            (rank(good_rated) + rank(unrated) + rank(low_rated))[:RESULT_LIMIT],
+            False,
+            True,
         )
 
-    strict = rank([p for p in rated if p["rating"] >= min_rating])
+    strict = rank([p for p in good_rated if p["rating"] >= min_rating])
     relaxed = False
     if len(strict) < TOP_N:
-        rest = rank([p for p in rated if p["rating"] < min_rating])
+        rest = rank([p for p in good_rated if p["rating"] < min_rating])
         extra = rest[: TOP_N - len(strict)]
         relaxed = bool(extra)
         strict = strict + extra
     if len(strict) < TOP_N:
-        # Мест с рейтингом мало (редкий район / часть данных из OSM) — добираем ближайшими.
-        unrated = rank([p for p in places if p.get("rating") is None])
-        extra = unrated[: TOP_N - len(strict)]
+        # Мест с хорошим рейтингом мало — добираем ближайшими без рейтинга (выше «заминусованных»).
+        extra = rank(unrated)[: TOP_N - len(strict)]
+        relaxed = relaxed or bool(extra)
+        strict = strict + extra
+    if len(strict) < TOP_N:
+        # Совсем мало мест — в последнюю очередь добираем места с низким/отрицательным рейтингом.
+        extra = rank(low_rated)[: TOP_N - len(strict)]
         relaxed = relaxed or bool(extra)
         strict = strict + extra
     return SearchResult(strict[:RESULT_LIMIT], relaxed, True)

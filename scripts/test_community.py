@@ -231,8 +231,75 @@ async def test_watch_retry_exhaustion_no_phantom_reward():
         r.pipeline = orig_pipeline
 
 
+def test_low_rating_ranks_below_unrated():
+    """Низкий/отрицательный рейтинг (народный ≤ 2.5 и провайдерский < 2.5) не всплывает выше unrated."""
+    def _pl(pid: str, dlat: float, rating: float | None = None, src: str | None = None) -> dict:
+        p = {
+            "place_id": pid,
+            "name": pid,
+            "lat": LAT + dlat,
+            "lon": LON,
+            "primary_type": "Café",
+        }
+        if rating is not None:
+            p["rating"] = rating
+        if src is not None:
+            p["rating_src"] = src
+        return p
+
+    # 1. Народные оценки: 1👍0👎 (3.33) выше unrated; 1👍1👎 (2.50) и 0👍1👎 (1.67) ниже unrated
+    c_up = community.community_rating(1, 0)
+    c_tie = community.community_rating(1, 1)
+    c_down = community.community_rating(0, 1)
+    assert c_up > 2.5 and c_tie == 2.5 and c_down < 2.5, (c_up, c_tie, c_down)
+
+    items = [
+        _pl("test_osm:down", 0.0001, c_down, "community"),
+        _pl("test_osm:tie", 0.0002, c_tie, "community"),
+        _pl("test_osm:u1", 0.0005),
+        _pl("test_osm:u2", 0.0006),
+        _pl("test_osm:u3", 0.0007),
+        _pl("test_osm:up", 0.0008, c_up, "community"),
+    ]
+    for min_r in (0.0, 4.0):
+        sel = places_service.select_places(items, LAT, LON, radius=500, min_rating=min_r)
+        ids = [p["place_id"] for p in sel.places]
+        expected_tail = ["test_osm:tie", "test_osm:down"]
+        if min_r == 0.0:
+            assert ids == ["test_osm:up", "test_osm:u1", "test_osm:u2", "test_osm:u3", *expected_tail], ids
+        else:
+            # TOP_N=3: 1👍0👎 + два ближайших unrated (без low_rated в топе)
+            assert ids == ["test_osm:up", "test_osm:u1", "test_osm:u2"], ids
+            assert sel.relaxed is True
+
+    # 2. Провайдерский низкий рейтинг (< 2.5) ниже unrated; хороший (3.5) — выше unrated
+    prov_items = [
+        _pl("test_fsq:low", 0.0001, 1.8),
+        _pl("test_fsq:u1", 0.0004),
+        _pl("test_fsq:u2", 0.0005),
+        _pl("test_fsq:mid", 0.0008, 3.5),
+    ]
+    for min_r in (0.0, 4.0):
+        sel = places_service.select_places(prov_items, LAT, LON, radius=500, min_rating=min_r)
+        ids = [p["place_id"] for p in sel.places]
+        if min_r == 0.0:
+            assert ids == ["test_fsq:mid", "test_fsq:u1", "test_fsq:u2", "test_fsq:low"], ids
+        else:
+            assert ids == ["test_fsq:mid", "test_fsq:u1", "test_fsq:u2"], ids
+
+    # 3. Если unrated меньше TOP_N, low_rated добирает оставшиеся слоты в самом конце
+    sparse = [
+        _pl("test_osm:down", 0.0001, c_down, "community"),
+        _pl("test_osm:u1", 0.0004),
+    ]
+    sel = places_service.select_places(sparse, LAT, LON, radius=500, min_rating=4.0)
+    assert [p["place_id"] for p in sel.places] == ["test_osm:u1", "test_osm:down"], sel.places
+    assert sel.relaxed is True
+
+
 def main():
     test_opening_hours_parser()
+    test_low_rating_ranks_below_unrated()
     asyncio.run(test_community_rating_likely_closed_and_flush())
     asyncio.run(test_concurrent_vote_and_closed_atomicity())
     asyncio.run(test_watch_retry_exhaustion_no_phantom_reward())

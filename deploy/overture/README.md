@@ -7,13 +7,34 @@
 
 ## Первая сборка и обновление
 
+### Вариант 1 (рекомендуемый для VPS): скачать готовую базу из релиза `overture-latest` (без DuckDB)
+
+Workflow `.github/workflows/overture-sync.yml` ежемесячно (19-го числа в `04:00 UTC`) собирает и публикует готовый архив `overture_places.db.gz` и `overture_report.json` в rolling-релиз `overture-latest`. На сервере достаточно скачать его скриптом `deploy/overture/pull.sh` — он проверяет целостность SQLite (`PRAGMA quick_check`, наличие таблиц `places`/`meta`, порог строк `OVERTURE_MIN_ROWS`) и атомарно заменяет `bot/data/overture_places.db`:
+
+```bash
+chmod +x deploy/overture/pull.sh
+./deploy/overture/pull.sh                # скачать, проверить и атомарно заменить БД
+docker compose restart telegram-bot      # необязательно, но безопасно для проверки
+```
+
+Cron на хосте (на час позже сборки в CI):
+
+```cron
+# 19-го числа в 05:00 UTC: скачать свежий релиз overture-latest
+0 5 19 * * cd /opt/best-places-bot && ./deploy/overture/pull.sh >> /var/log/overture_pull.log 2>&1
+```
+
+Поддерживаемые переменные: `OVERTURE_REPO`, `OVERTURE_TAG`, `OVERTURE_DATA_DIR`, `OVERTURE_MIN_ROWS`, `OVERTURE_URL`, `OVERTURE_REPORT_URL`, `GITHUB_TOKEN`; флаг `--no-report` пропускает загрузку `overture_report.json`.
+
+### Вариант 2: собрать базу локально через DuckDB
+
 ```bash
 pip install duckdb                       # единственная зависимость (httpfs ставится сам)
 python -m scripts.overture_sync          # ~10 мин, ~14 ГБ трафика из S3 us-west-2
 docker compose restart telegram-bot      # бот подхватит базу (провайдер включён по умолчанию)
 ```
 
-Проверка после сборки:
+Проверка после сборки или загрузки:
 
 ```bash
 python -m scripts.test_overture         # тесты адаптера (без сети)
@@ -28,7 +49,7 @@ python -m scripts.overture_sync --report-only   # таблица полноты 
 30 4 17 * * cd /opt/best-places-bot && .venv/bin/python -m scripts.overture_sync --min-confidence 0.7 >> /var/log/overture_sync.log 2>&1
 ```
 
-База заменяется атомарно (`os.replace` tmp-файла), бот открывает соединение на каждый
+База заменяется атомарно (`os.replace` tmp-файла / `mv -f` в той же ФС), бот открывает соединение на каждый
 запрос — рестарт не обязателен, но безопасен.
 
 ## Требования при сборке (раз в месяц, ~10 минут)

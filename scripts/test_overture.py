@@ -203,8 +203,37 @@ async def main() -> None:
     r5 = await ps.search_places(LAT, LON, 100, 0, "en", redis, with_ratings=False)
     assert r5.provider == "overpass" and r5.radius_used == 100 and r5.used_osm, r5
 
+    # 15. overture:* разрешено хранить (CDLA Permissive 2.0): meta и storable-вид не вычищаются
+    from bot.services import community
+    from bot.services import results_view as rv
+
+    assert community.is_storable_place_id("overture:ovr:1") is True
+    assert community.is_storable_place_id("4b5a1d2ef964a5207bb528e3") is False
+    assert community.is_storable_place_id("poi.123") is False
+    await redis.flushdb()
+    await community.remember_places(redis, [
+        {"place_id": "overture:ovr:1", "name": "Café A", "lat": LAT, "lon": LON},
+        {"place_id": "4b5a1d2ef964a5207bb528e3", "name": "FSQ", "lat": LAT, "lon": LON},
+    ])
+    metas = sorted([k async for k in redis.scan_iter("place:meta:*")])
+    assert metas == ["place:meta:overture:ovr:1"], metas
+    assert await community.purge_foreign_meta(redis) == (1, 0)
+    await redis.hset("place:meta:4b5a1d2ef964a5207bb528e3", mapping={"name": "FSQ"})
+    assert await community.purge_foreign_meta(redis) == (2, 1)
+    view = rv.build_view(
+        lang="en",
+        tier="free",
+        places=r1.places,
+        user_lat=LAT,
+        user_lon=LON,
+        ref_link="",
+        kind="all",
+        radius=200,
+    )
+    assert view["storable"] is True, "Overture view (CDLA 2.0) should be storable"
+
     settings.BASE_PROVIDERS = "overture,geoapify,fsq"
-    print("OK: провайдер Overture — радиус, категории, формат, кэш, изоляция, атрибуция, умный радиус")
+    print("OK: провайдер Overture — радиус, категории, формат, кэш, изоляция, атрибуция, умный радиус, хранение")
 
 
 if __name__ == "__main__":

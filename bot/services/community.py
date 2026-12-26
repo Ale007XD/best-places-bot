@@ -233,9 +233,10 @@ async def _maybe_reward(r, uid: int) -> bool:
     return True
 
 
-# Данные мест сохраняем только из открытых источников (OSM/Geoapify). Foursquare (и аварийные
-# Mapbox) запрещают хранить свои ответы — у них остаётся лишь id для отметок.
-_STORABLE_PREFIXES = ("osm:", "gp:")
+# Данные мест сохраняем только из открытых источников (OSM/Geoapify/Overture — ODbL и
+# CDLA Permissive 2.0). Foursquare (и аварийные Mapbox) запрещают хранить свои ответы —
+# у них остаётся лишь id для отметок.
+_STORABLE_PREFIXES = ("osm:", "gp:", "overture:")
 
 
 def is_storable_place_id(pid: str | None) -> bool:
@@ -243,7 +244,7 @@ def is_storable_place_id(pid: str | None) -> bool:
 
 
 async def purge_foreign_meta(r, apply: bool = False) -> tuple[int, int]:
-    """Находит (и при apply=True удаляет) place:meta:* мест не из OSM/Geoapify.
+    """Находит (и при apply=True удаляет) place:meta:* мест не из OSM/Geoapify/Overture.
 
     Возвращает (всего записей, из них чужих)."""
     total = foreign = 0
@@ -259,7 +260,7 @@ async def purge_foreign_meta(r, apply: bool = False) -> tuple[int, int]:
 
 
 async def remember_places(r, places: list[dict[str, Any]]) -> None:
-    """Сохраняет данные показанных мест (только OSM/Geoapify) — для топов района по голосам."""
+    """Сохраняет данные показанных мест (только OSM/Geoapify/Overture) — для топов района по голосам."""
     async with r.pipeline(transaction=False) as pipe:
         n = 0
         for p in places:
