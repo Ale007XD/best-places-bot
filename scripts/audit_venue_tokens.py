@@ -31,9 +31,9 @@ UA = "best-places-bot/1.0 (venue-tokens-audit)"
 
 
 def _textnorm():
-    from bot.utils.textnorm import fold, matches
+    from bot.utils.textnorm import fold, matches, place_dish_text
 
-    return fold, matches
+    return fold, matches, place_dish_text
 
 
 def build_overpass_names_query(lat: float, lon: float, radius_m: int, timeout: int = 25) -> str:
@@ -44,32 +44,62 @@ def build_overpass_names_query(lat: float, lon: float, radius_m: int, timeout: i
     )
 
 
+def _merge_cuisine(existing: str, incoming: str) -> str:
+    seen: list[str] = []
+    for raw in (existing, incoming):
+        for part in raw.split(";"):
+            val = part.strip()
+            if val and val.casefold() not in {x.casefold() for x in seen}:
+                seen.append(val)
+    return ";".join(seen)
+
+
 def fetch_city_venue_names(
     http: httpx.Client, overpass_url: str, lat: float, lon: float, radius_m: int
-) -> list[str]:
-    """Забирает список уникальных названий food-POI в радиусе города одним запросом Overpass."""
+) -> list[str | dict[str, str]]:
+    """Забирает список уникальных заведений (название + опционально OSM cuisine) одним запросом Overpass."""
     query = build_overpass_names_query(lat, lon, radius_m)
     resp = http.post(overpass_url, data={"data": query}, headers={"User-Agent": UA}, timeout=35.0)
     resp.raise_for_status()
-    names: list[str] = []
-    seen: set[str] = set()
+    venues: list[str | dict[str, str]] = []
+    seen_idx: dict[str, int] = {}
     for el in resp.json().get("elements") or []:
-        name = str((el.get("tags") or {}).get("name") or "").strip()
+        tags = el.get("tags") or {}
+        name = str(tags.get("name") or "").strip()
         if not name:
             continue
+        cuisine = str(tags.get("cuisine") or "").strip()
         key = name.casefold()
-        if key not in seen:
-            seen.add(key)
-            names.append(name)
-    return names
+        if key not in seen_idx:
+            seen_idx[key] = len(venues)
+            venues.append({"name": name, "cuisine": cuisine} if cuisine else name)
+        elif cuisine:
+            idx = seen_idx[key]
+            cur = venues[idx]
+            if isinstance(cur, dict):
+                cur["cuisine"] = _merge_cuisine(cur["cuisine"], cuisine)
+            else:
+                venues[idx] = {"name": cur, "cuisine": cuisine}
+    return venues
 
 
 def audit_city_venues(
-    city_id: str, city_cfg: dict[str, Any], venue_names: list[str]
+    city_id: str, city_cfg: dict[str, Any], venue_names: list[str | dict[str, Any]]
 ) -> dict[str, Any]:
-    """Чистый анализ совпадений venue_tokens по списку реальных названий заведений города."""
-    fold, matches = _textnorm()
-    clean_venues = [name.strip() for name in venue_names if name and name.strip()]
+    """Чистый анализ совпадений venue_tokens по списку заведений (строки или {name, cuisine/osm_tags})."""
+    fold, matches, place_dish_text = _textnorm()
+    clean_venues: list[tuple[str, str]] = []
+    for item in venue_names:
+        if isinstance(item, dict):
+            name = str(item.get("name") or "").strip()
+            if not name:
+                continue
+            clean_venues.append((name, place_dish_text(item)))
+        elif isinstance(item, str):
+            name = item.strip()
+            if not name:
+                continue
+            clean_venues.append((name, name))
     total_venues = len(clean_venues)
 
     rows: list[dict[str, Any]] = []
@@ -87,8 +117,8 @@ def audit_city_venues(
 
         for tok in tokens:
             cnt = 0
-            for raw_name in clean_venues:
-                if matches(raw_name, [tok], spellings):
+            for raw_name, haystack in clean_venues:
+                if matches(haystack, [tok], spellings):
                     cnt += 1
                     if raw_name not in matched_set:
                         matched_set.add(raw_name)
@@ -122,7 +152,7 @@ def audit_city_venues(
                 if len(c) >= 3 and fold(c) not in existing_folded and c not in candidates:
                     candidates.append(c)
             for cand in candidates:
-                hits = sum(1 for raw_name in clean_venues if matches(raw_name, [cand], spellings))
+                hits = sum(1 for _raw_name, haystack in clean_venues if matches(haystack, [cand], spellings))
                 if hits > 0:
                     suggestions.append({"token": cand, "hits": hits})
             suggestions.sort(key=lambda x: x["hits"], reverse=True)
@@ -219,13 +249,13 @@ def main(argv: list[str] | None = None, http: httpx.Client | None = None) -> int
         print("Нет подходящих городов для аудита.", file=sys.stderr)
         return 1
 
-    dump_data: dict[str, list[str]] = {}
+    dump_data: dict[str, list[Any]] = {}
     if args.dump:
         dump_data = json.loads(Path(args.dump).read_text(encoding="utf-8"))
 
     owned_http = http is None
     client = http or httpx.Client(timeout=35.0)
-    saved_dump: dict[str, list[str]] = {}
+    saved_dump: dict[str, list[Any]] = {}
     reports: list[dict[str, Any]] = []
     try:
         for cid, cfg in selected:

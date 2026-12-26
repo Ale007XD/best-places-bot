@@ -77,3 +77,30 @@ def _marks_ok(need: list[str], words: list[str], folded: list[str], allowed: set
         if all(w == f or w in allowed for w, f in zip(words[i : i + n], folded[i : i + n], strict=True)):
             return True
     return False
+
+
+_META_SEP = re.compile(r"[_.;/,|]+")
+
+
+def place_dish_text(place: dict[str, Any]) -> str:
+    """Текст заведения для поиска блюда: имя, тип, OSM cuisine и raw_categories.
+
+    Разделители тегов/категорий (`pho_restaurant`, `noodle;pho`, `catering.fast_food.sandwich`)
+    заменяются пробелами, чтобы `_spelled()` разбивал их на отдельные слова (в Python `\\w`
+    включает `_`, иначе `pho_restaurant` не проходит проверку диакритики с spellings).
+    """
+    parts: list[str] = []
+    if place.get("name"):
+        parts.append(str(place["name"]))
+    if place.get("primary_type"):
+        parts.append(str(place["primary_type"]))
+    osm_tags = place.get("osm_tags")
+    cuisine = (osm_tags.get("cuisine") if isinstance(osm_tags, dict) else None) or place.get("cuisine")
+    if cuisine:
+        parts.append(_META_SEP.sub(" ", str(cuisine)))
+    raw_cats = place.get("raw_categories")
+    if isinstance(raw_cats, (list, tuple)):
+        for cat in raw_cats:
+            if cat:
+                parts.append(_META_SEP.sub(" ", str(cat)))
+    return " ".join(parts)

@@ -43,6 +43,7 @@ from bot.utils.geoapify_api import find_places_geoapify
 from bot.utils.geospatial import calculate_distance
 from bot.utils.http import close_client, get_client
 from bot.utils.textnorm import matches as text_matches
+from bot.utils.textnorm import place_dish_text
 
 HCMC = (10.7769, 106.7009)  # центр Хошимина: заведомо плотная точка
 _UA = {"User-Agent": "best-places-bot/1.0 (diag)"}
@@ -219,7 +220,7 @@ async def dish_probe(
         lines.append(f"  ≤ {r:>4} м: {len(sel.places)} совпад. {names}")
     for needle in needles:
         hits = sum(
-            1 for p in raw if text_matches(f"{p.get('name') or ''} {p.get('primary_type') or ''}", (needle,), spellings)
+            1 for p in raw if text_matches(place_dish_text(p), (needle,), spellings)
         )
         lines.append(f"  написание {needle!r}: {hits} из {len(raw)}")
     return lines

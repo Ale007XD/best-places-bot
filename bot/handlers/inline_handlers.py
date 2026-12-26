@@ -49,6 +49,7 @@ from bot.utils.places_service import SearchUnavailable, search_places
 from bot.utils.querytools import parse_query, snap_radius
 from bot.utils.textfmt import clean, esc, truncate
 from bot.utils.textnorm import matches as text_matches
+from bot.utils.textnorm import place_dish_text
 
 logger = logging.getLogger(__name__)
 
@@ -179,10 +180,10 @@ async def _search_with_budget(
 
 
 def _matches(place: dict, needles: tuple[str, ...], spellings: tuple[str, ...] = ()) -> bool:
-    """Название или категория содержит одно из написаний (без диакритики: «Phở» = «pho»).
+    """Название, категория или OSM cuisine содержит одно из написаний (без диакритики: «Phở» = «pho»).
 
     spellings — написания блюда с диакритикой: «Phố» (улица) блюдом не считается."""
-    return text_matches(f"{clean(place.get('name'))} {clean(place.get('primary_type'))}", needles, spellings)
+    return text_matches(place_dish_text(place), needles, spellings)
 
 
 def _result_for_offer(

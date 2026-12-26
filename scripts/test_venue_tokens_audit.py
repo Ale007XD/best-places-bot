@@ -125,9 +125,65 @@ def test_cli_overpass_and_dump() -> None:
         assert rc2 == 0
 
 
+def test_audit_matches_osm_cuisine() -> None:
+    city_cfg = {
+        "name_ru": "Тестград",
+        "country_code": "VN",
+        "center": {"lat": 10.0, "lon": 106.0},
+        "radius_km": 5.0,
+        "specialties": [
+            {
+                "id": "pho_test",
+                "title_local": "Phở bò",
+                "title_ascii": "pho bo",
+                "search_tokens": ["pho bo", "pho"],
+                "venue_tokens": ["pho"],
+                "verified": True,
+            },
+            {
+                "id": "banh_mi_test",
+                "title_local": "Bánh mì",
+                "title_ascii": "banh mi",
+                "search_tokens": ["banh mi"],
+                "venue_tokens": ["banh mi"],
+                "verified": True,
+            },
+        ],
+    }
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        return httpx.Response(
+            200,
+            json={
+                "elements": [
+                    {"tags": {"name": "Quán Ăn Gia Đình", "cuisine": "noodle;pho"}},
+                    {"tags": {"name": "Quán Ăn Gia Đình", "cuisine": "pho;banh_mi"}},
+                    {"tags": {"name": "Plain Cafe"}},
+                    {"tags": {"name": "Cửa Hàng Bánh Mì Phố", "cuisine": "vietnamese"}},
+                ]
+            },
+        )
+
+    http = httpx.Client(transport=httpx.MockTransport(handler))
+    venues = avt.fetch_city_venue_names(http, "http://overpass.local/api/interpreter", 10.0, 106.0, 5000)
+    assert venues == [
+        {"name": "Quán Ăn Gia Đình", "cuisine": "noodle;pho;banh_mi"},
+        "Plain Cafe",
+        {"name": "Cửa Hàng Bánh Mì Phố", "cuisine": "vietnamese"},
+    ], venues
+
+    rep = avt.audit_city_venues("test_city_vn", city_cfg, venues)
+    by_id = {d["dish_id"]: d for d in rep["dishes"]}
+    assert by_id["pho_test"]["matched_total"] == 1
+    assert by_id["pho_test"]["samples"] == ["Quán Ăn Gia Đình"]
+    assert by_id["banh_mi_test"]["matched_total"] == 2
+    assert by_id["banh_mi_test"]["samples"] == ["Quán Ăn Gia Đình", "Cửa Hàng Bánh Mì Phố"]
+
+
 def main() -> None:
     test_audit_city_venues()
     test_cli_overpass_and_dump()
+    test_audit_matches_osm_cuisine()
     print("venue_tokens_audit ok")
 
 

@@ -147,6 +147,28 @@ async def main() -> None:
     run_src = inspect.getsource(user_handlers._run_search)
     assert "dish_spellings=spellings" in run_src and "venue_spellings" in run_src
 
+    # 7. OSM cuisine и raw_categories (Overture/Geoapify) работают через place_dish_text,
+    # с сохранением защиты по диакритике и запретом безымянных мест.
+    meta_places = [
+        {**_place(101, "Quán Ăn Gia Đình", 0.0005), "osm_tags": {"cuisine": "noodle;pho"}},
+        {**_place(102, "Bà Ba Kitchen", 0.0006), "raw_categories": ["pho_restaurant", "Restaurant"]},
+        {
+            **_place(103, "Cửa Hàng Bánh Mì Phố", 0.0007),
+            "osm_tags": {"cuisine": "vietnamese;sandwich"},
+            "raw_categories": ["vietnamese_restaurant", "Restaurant"],
+        },
+        {**_place(104, "", 0.0008), "unnamed": True, "osm_tags": {"cuisine": "pho"}},
+    ]
+    sel_meta = ps.select_places(meta_places, LAT, LON, 500, 0.0, "all", needles, spellings)
+    assert _names(sel_meta) == {"Quán Ăn Gia Đình", "Bà Ba Kitchen"}, _names(sel_meta)
+    assert inline_handlers._matches(meta_places[0], needles, spellings)
+    assert inline_handlers._matches(meta_places[1], needles, spellings)
+    assert not inline_handlers._matches(meta_places[2], needles, spellings)
+    # многословное блюдо из тега с подчёркиванием: banh_mi → "banh mi"
+    banh_mi = {**_place(105, "Corner Eatery", 0.0009), "osm_tags": {"cuisine": "vietnamese;banh_mi"}}
+    assert ps._has_dish(banh_mi, ("banh mi",), ("Bánh mì", "banh mi"))
+    assert not ps._has_dish(meta_places[3], needles, spellings)  # безымянное по-прежнему отсекается
+
     print("dish_matching ok")
 
 

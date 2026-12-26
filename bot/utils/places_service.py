@@ -53,6 +53,7 @@ from bot.utils.overture_api import DEFAULT_LIMIT as OVERTURE_LIMIT
 from bot.utils.overture_api import find_places_overture, overture_available
 from bot.utils.querytools import classify_kind, matches_kind
 from bot.utils.textnorm import matches as text_matches
+from bot.utils.textnorm import place_dish_text
 from bot.utils.venue_filter import drop_non_food
 
 logger = logging.getLogger(__name__)
@@ -481,14 +482,14 @@ def _within_radius(p: dict[str, Any], lat: float, lon: float, radius: int) -> bo
 
 
 def _has_dish(p: dict[str, Any], needles: tuple[str, ...], spellings: tuple[str, ...] = ()) -> bool:
-    """Гейт «блюдо»: имя или категория заведения содержит одно из написаний (без диакритики).
+    """Гейт «блюдо»: имя, категория или OSM cuisine заведения содержит одно из написаний.
 
     spellings — написания блюда с диакритикой: слово с чужой диакритикой («Phố») не совпадает."""
     if not needles:
         return True
     if p.get("unnamed"):
         return False
-    return text_matches(f"{p.get('name') or ''} {p.get('primary_type') or ''}", needles, spellings)
+    return text_matches(place_dish_text(p), needles, spellings)
 
 
 def _is_hours_closed(
