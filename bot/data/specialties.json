@@ -36,7 +36,7 @@
           "sources": [
             "https://vietnamnet.vn/nhung-mon-an-via-he-nghe-ten-da-thay-them-o-nha-trang-343370.html",
             "https://vnexpress.net/quan-bun-cha-ca-nha-trang-chi-dan-dia-phuong-moi-biet-3575427.html",
-            "https://mia.vn/cam-nang-du-lich/bun-cha-ca-dac-san-nha-trang-dam-da-huong-vi-mien-bien-800"
+            "https://tuoitre.vn/nho-nha-trang-quan-bun-ca-thon-thuc-noi-xa-que-cua-nhung-nguoi-con-mien-bien-20251128162745419.htm"
           ],
           "venue_tokens": [
             "bun ca"
@@ -106,7 +106,7 @@
           "sources": [
             "https://vnexpress.net/banh-can-muc-nha-trang-an-mot-lan-nho-mai-4342863.html",
             "https://vietnamnet.vn/dac-san-nha-trang-an-ca-chuc-cai-moi-no-chu-quan-ban-hon-1000-caingay-732428.html",
-            "https://mia.vn/cam-nang-du-lich/bo-tui-10-quan-banh-can-nha-trang-ngon-nuc-long-thuc-khach-686"
+            "https://tuoitre.vn/banh-can-trung-tom-muc-thit-bo-kieu-phan-thiet-da-lat-nha-trang-ban-da-thu-chua-2025011417383599.htm"
           ],
           "venue_tokens": [
             "banh can"
@@ -145,7 +145,7 @@
           "sources": [
             "https://vnexpress.net/ba-mon-ngon-cho-cuoi-tuan-o-bien-nha-trang-3379756.html",
             "https://thanhnien.vn/360-do-ngon-binh-dan-banh-xeo-muc-nha-trang-1851216725.htm",
-            "https://mia.vn/cam-nang-du-lich/top-10-quan-banh-xeo-muc-nha-trang-thom-ngon-hap-dan-680"
+            "https://tuoitre.vn/nld/du-lich-xanh/ngon-kho-cuong-voi-banh-xeo-muc-nha-trang-20230120110624192.htm"
           ],
           "venue_tokens": [
             "banh xeo"
@@ -181,7 +181,7 @@
           "sources": [
             "https://vietnamnet.vn/dac-san-nha-trang-thom-ngon-hap-dan-du-khach-gan-xa-2139981.html",
             "https://tuoitre.vn/dulichtphcm/nho-quay-quat-mon-goi-ca-mai-che-trai-cay-nha-trang-10730901.htm",
-            "https://mia.vn/cam-nang-du-lich/quan-goi-ca-mai-nha-trang-21154"
+            "https://vnexpress.net/goi-ca-mai-mon-ngon-cua-nha-trang-3145551.html"
           ],
           "venue_tokens": [
             "goi ca mai"
@@ -336,7 +336,7 @@
           "sources": [
             "https://en.wikipedia.org/wiki/Cha_Ca_La_Vong",
             "https://e.vnexpress.net/news/food-recipes/hanois-10-most-iconic-dishes-4579290.html",
-            "https://vietnamplays.com/hanoi-food-guide-pho-bun-cha-egg-coffee/"
+            "https://tuoitre.vn/bao-uc-noi-cha-ca-la-vong-la-mon-khong-the-khong-an-khi-den-viet-nam-20240821173801411.htm"
           ],
           "venue_tokens": [
             "cha ca",
@@ -670,7 +670,7 @@
           "sources": [
             "https://vnexpress.net/mi-quang-mon-400-nam-mang-dam-tinh-que-4915556.html",
             "https://tuoitre.vn/nld/michelin-guide-mi-quang-la-mon-ngon-phai-thu-da-nang-la-noi-phai-den-196250117112959198.htm",
-            "https://mia.vn/cam-nang-du-lich/mi-quang-da-nang-mon-an-tru-danh-chua-thu-xem-nhu-chua-den-da-nang-1976"
+            "https://en.wikipedia.org/wiki/M%C3%AC_Qu%E1%BA%A3ng"
           ],
           "venue_tokens": [
             "mi quang",
@@ -790,7 +790,7 @@
           "sources": [
             "https://vietnamnet.vn/ghe-khu-cho-lon-bac-nhat-da-nang-khach-an-no-cang-het-hon-100-000-dong-2428560.html",
             "https://vnexpress.net/banh-beo-tra-sua-cho-buoi-chieu-vi-vu-da-nang-3248109.html",
-            "https://mia.vn/cam-nang-du-lich/san-lung-cac-quan-ban-banh-nam-banh-loc-banh-beo-da-nang-gia-re-sieu-ngon-2010"
+            "https://baodanang.vn/12-quan-an-trua-da-nang-ngon-quen-loi-ve-cho-tin-do-am-thuc-mien-trung-3265236.html"
           ],
           "venue_tokens": [
             "banh beo",
@@ -1574,7 +1574,7 @@
           "short_desc_en": "Thick yellow egg noodles stir-fried in a savory gravy with pork, prawns, squid and greens, often topped with a soft-cooked egg.",
           "how_to_eat_en": "Break the soft yolk into the noodles to enrich the sauce; common in Phuket Town shophouses and markets.",
           "sources": [
-            "https://www.evephuket.com/blog/best-street-food-phuket/",
+            "https://www.eatingthaifood.com/restaurants/phuket-noodles-mee-ao-gea/",
             "https://www.phuket101.net/best-local-thai-restaurants-in-phuket-town/",
             "https://guide.michelin.com/tw/en/article/travel/2-days-in-phuket-for-street-food-lovers"
           ],
@@ -1614,7 +1614,7 @@
           "short_desc_en": "Cubes of pork belly slow-braised until tender with black pepper, garlic, soy sauce and warm spices — a Peranakan specialty of Phuket.",
           "how_to_eat_en": "Enjoy the tender pork with plain steamed rice to soak up the savory sauce.",
           "sources": [
-            "https://www.evephuket.com/blog/best-street-food-phuket/",
+            "https://en.wikipedia.org/wiki/Phuket_cuisine",
             "https://www.phuket101.net/best-local-thai-restaurants-in-phuket-town/",
             "https://hot-thai-kitchen.com/moo-hong"
           ],
@@ -1651,7 +1651,7 @@
           "sources": [
             "https://www.phuket101.net/best-local-thai-restaurants-in-phuket-town/",
             "https://www.phuketemagazine.com/eat-kanom-jeen-phuket-style/?lang=en",
-            "https://www.evephuket.com/blog/best-street-food-phuket/"
+            "https://en.wikipedia.org/wiki/Phuket_cuisine"
           ],
           "venue_tokens": [
             "ขนมจีน",
@@ -1735,7 +1735,7 @@
           "sources": [
             "https://www.phuket101.net/best-local-thai-restaurants-in-phuket-town/",
             "https://rootsandplants.food/dishes/oh-aew",
-            "https://www.evephuket.com/blog/best-street-food-phuket/"
+            "https://en.wikipedia.org/wiki/O-aew"
           ],
           "venue_tokens": [
             "โอ้เอ๋ว",
@@ -1774,7 +1774,7 @@
           "short_desc_en": "A savory pan-fried Phuket specialty of taro, starch batter, small oysters, egg and crispy pork cracklings.",
           "how_to_eat_en": "Served hot with a side of bean sprouts and sweet-spicy sauce at street stalls and food courts in Phuket Town.",
           "sources": [
-            "https://www.evephuket.com/blog/best-street-food-phuket/",
+            "https://www.eatingthaifood.com/restaurants/o-tao-bang-niao/o-tao-phuket/",
             "https://guide.michelin.com/tw/en/article/travel/2-days-in-phuket-for-street-food-lovers",
             "https://en.wikipedia.org/wiki/O-tao"
           ],
@@ -2140,7 +2140,7 @@
           "sources": [
             "https://vnexpress.net/banh-can-dung-di-o-xu-lanh-da-lat-3347062.html",
             "https://tuoitre.vn/am-thuc/dau-dong-len-da-lat-thuong-thuc-banh-can-nong-hoi-1026091.htm",
-            "https://mia.vn/cam-nang-du-lich/banh-can-da-lat-top-nhung-quan-ngon-nhat-tai-thanh-pho-suong-mu-1343"
+            "https://thanhnien.vn/ve-da-lat-an-banh-can-co-ro-185525613.htm"
           ],
           "venue_tokens": [
             "banh can"

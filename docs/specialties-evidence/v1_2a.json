@@ -880,7 +880,7 @@
     "https://vietnamnomad.com/eat-drink/8-must-try-foods-in-dalat/"
    ],
    "status": "corrected",
-   "note": "Региональное блюдо (regional), широко распространённое в Далате; подтверждено текстовыми источниками (vnexpress.net, tuoitre.vn, mia.vn) и видео-доказательствами."
+   "note": "Региональное блюдо (regional), широко распространённое в Далате; подтверждено текстовыми источниками (vnexpress.net, tuoitre.vn, thanhnien.vn) и видео-доказательствами."
   },
   "da_lat/banh_uot_long_ga_da_lat": {
    "locality_type": "city_specialty",
@@ -1466,7 +1466,7 @@
   },
   "nha_trang/banh_xeo_muc_nha_trang": {
    "status": "corrected",
-   "note": "Блюдо существует (маленькие хрустящие блинчики с кальмаром — фишка Нячанга, в отличие от больших бань сео юга). Исправлено how_to_eat: убраны неподтверждённые листья горчицы/мяты; оставлены зелень и кисло-сладкий соус. Внимание: черновик указывал источник mia.vn — он открывается, но лучше добавить vinpearl. Один из видеороликов снят в Сайгоне (блюдо «в стиле Нячанга»), это отмечено.",
+   "note": "Блюдо существует (маленькие хрустящие блинчики с кальмаром — фишка Нячанга, в отличие от больших бань сео юга). Исправлено how_to_eat: убраны неподтверждённые листья горчицы/мяты; оставлены зелень и кисло-сладкий соус. Источник mia.vn заменён на tuoitre.vn (сейчас vnexpress.net, thanhnien.vn, tuoitre.vn). Один из видеороликов снят в Сайгоне (блюдо «в стиле Нячанга»), это отмечено.",
    "locality_type": "city_specialty",
    "verification": {
     "identity_confidence": "HIGH",
@@ -3665,7 +3665,7 @@
   },
   "phan_rang/banh_trang_nuong_mam_ruoc_phan_rang": {
    "status": "confirmed",
-   "note": "Подтверждено: видео с уличными жаровнями Ниньтхуан (Cảnh Sát Nhí TV, Tysu Chu du — лепёшка с мамырк, яйцом и зелёным луком на углях); источники mia.vn подтверждают время работы с ~15:00.",
+   "note": "Подтверждено: видео с уличными жаровнями Ниньтхуан (Cảnh Sát Nhí TV, Tysu Chu du — лепёшка с мамырк, яйцом и зелёным луком на углях); текстовые источники (tuoitre.vn, dantri.com.vn, vietnamnet.vn) подтверждают локальность блюда и вечерний формат подачи.",
    "locality_type": "city_specialty",
    "verification": {
     "identity_confidence": "HIGH",
@@ -4862,7 +4862,7 @@
   },
   "phuket/mee_hokkien_phuket": {
    "status": "confirmed",
-   "note": "Подтверждено текстом (evephuket, phuket101, phuketsouth — все открываются и упоминают блюдо). Видеоподтверждение: местный канал «จี้เพ็ก / Neophuket» показывает фоукетский рецепт; дополнительные ролики — неубедительные студийные демо. video_confidence: LOW (готовка в кадре есть, уличной продажи нет).",
+   "note": "Подтверждено текстом (eatingthaifood.com, phuket101.net, guide.michelin.com — все упоминают блюдо). Видеоподтверждение: местный канал «จี้เพ็ก / Neophuket» показывает фоукетский рецепт; дополнительные ролики — неубедительные студийные демо. video_confidence: LOW (готовка в кадре есть, уличной продажи нет).",
    "locality_type": "city_specialty",
    "verification": {
     "identity_confidence": "HIGH",
@@ -4917,7 +4917,7 @@
   },
   "phuket/moo_hong_phuket": {
    "status": "confirmed",
-   "note": "Подтверждено: видео с реальными заведениями Пхукета (Tu Kab Khao, локальный фуд-корт) + текст (evephuket, phuket101, phuketsouth). Перанаканское происхождение подтверждают источники.",
+   "note": "Подтверждено: видео с реальными заведениями Пхукета (Tu Kab Khao, локальный фуд-корт) + текст (en.wikipedia.org, phuket101.net, hot-thai-kitchen.com). Перанаканское происхождение подтверждают источники.",
    "locality_type": "city_specialty",
    "verification": {
     "identity_confidence": "HIGH",
@@ -5335,7 +5335,7 @@
   },
   "phuket/o_tao_phuket": {
    "status": "confirmed",
-   "note": "Подтверждено: GOGO FOOD (уличная точка с вывеской «โอตาว 50», готовка на гриле в кадре) и Where To Phuket (4 заведения Пхукет-тауна) + текст (guide.michelin.com, en.wikipedia.org, evephuket.com).",
+   "note": "Подтверждено: GOGO FOOD (уличная точка с вывеской «โอตาว 50», готовка на гриле в кадре) и Where To Phuket (4 заведения Пхукет-тауна) + текст (eatingthaifood.com, guide.michelin.com, en.wikipedia.org).",
    "locality_type": "city_specialty",
    "verification": {
     "identity_confidence": "HIGH",
