@@ -1,4 +1,65 @@
 {
   "version": 1,
-  "cities": []
+  "cities": [
+    {
+      "id": "krabi",
+      "name_ru": "Краби",
+      "name_en": "Krabi",
+      "country_code": "TH",
+      "center": {
+        "lat": 8.0863,
+        "lon": 98.9063
+      },
+      "radius_km": 22.0,
+      "hint": "Реальные специалитеты провинции Краби (Краби-Таун, Ао-Нанг, Рейли, южный Таиланд): например, หอยชักตีน (hoy chak teen — местный морской моллюск с соусом), ขนมจีนน้ำยาปู (khanom chin nam ya pu), แกงไตปลา (gaeng tai pla), ห่อหมกทะเล (hor mok talay), โรตีกรอบ/โรตีหน้าห้าง (знаменитый крабийский роти), южнотайские карри и прибрежные морепродукты. Не предлагай общенациональные туристические штампы (Pad Thai, Tom Yum Goong, Mango Sticky Rice); честно указывай locality_type (city_origin / city_specialty / regional / local_favorite)."
+    },
+    {
+      "id": "singapore",
+      "name_ru": "Сингапур",
+      "name_en": "Singapore",
+      "country_code": "SG",
+      "center": {
+        "lat": 1.3521,
+        "lon": 103.8198
+      },
+      "radius_km": 20.0,
+      "hint": "Классика сингапурских хокер-центров и локальной кухни: например, Hainanese chicken rice, Katong laksa, chilli crab, kaya toast with soft-boiled eggs, char kway teow, Teochew-style bak kut teh (перечный бульон), Hokkien prawn mee. Не превращай карточки в рекламу одного мишленовского лотка; честно указывай locality_type (city_origin / city_specialty / regional / local_favorite)."
+    },
+    {
+      "id": "kuala_lumpur",
+      "name_ru": "Куала-Лумпур",
+      "name_en": "Kuala Lumpur",
+      "country_code": "MY",
+      "center": {
+        "lat": 3.139,
+        "lon": 101.6869
+      },
+      "radius_km": 22.0,
+      "hint": "Локальные блюда Куала-Лумпура и долины Кланг (малайская, китайская и индийская кухни): например, KL Hokkien mee (толстая лапша в тёмном соевом соусе со шкварками), nasi lemak, Klang-style bak kut teh (травяной бульон), roti canai, ikan bakar, ban mee / chilli pan mee. Не путай KL Hokkien mee с пенангским (креветочный суп) и сингапурским; честно указывай locality_type."
+    },
+    {
+      "id": "penang",
+      "name_ru": "Пенанг",
+      "name_en": "Penang",
+      "country_code": "MY",
+      "center": {
+        "lat": 5.4141,
+        "lon": 100.3288
+      },
+      "radius_km": 18.0,
+      "hint": "Гастрономические специалитеты Пенанга и Джорджтауна: например, Penang assam laksa, Penang char kway teow, Penang hokkien mee (суп на креветочно-свином бульоне), nasi kandar, Penang cendol, oh chien (устричный омлет). Чётко отличайте пенангские версии от версий KL и Сингапура; честно указывай locality_type."
+    },
+    {
+      "id": "bali",
+      "name_ru": "Бали",
+      "name_en": "Bali",
+      "country_code": "ID",
+      "center": {
+        "lat": -8.65,
+        "lon": 115.2167
+      },
+      "radius_km": 50.0,
+      "hint": "Реальные балийские специалитеты (Денпасар, Убуд, Чангу, Семиньяк, Улувату): например, babi guling, bebek betutu / ayam betutu, nasi campur Bali, sate lilit, lawar, tipat cantok. Не предлагай общеиндонезийские штампы без балийской специфики (базовые nasi goreng, mie goreng); честно указывай locality_type (city_origin / city_specialty / regional / local_favorite)."
+    }
+  ]
 }

@@ -177,6 +177,30 @@
       "tripster_slug": "pattaya",
       "gyg_query": "Pattaya",
       "klook_slug": "pattaya"
+    },
+    "hue": {
+      "name_ru": "Хюэ",
+      "name_en": "Hue",
+      "country": "vietnam",
+      "tripster_slug": "hue",
+      "gyg_query": "Hue",
+      "klook_slug": "hue"
+    },
+    "koh_samui": {
+      "name_ru": "Ко Самуи",
+      "name_en": "Koh Samui",
+      "country": "thailand",
+      "tripster_slug": "koh_samui",
+      "gyg_query": "Koh Samui",
+      "klook_slug": "koh-samui"
+    },
+    "krabi": {
+      "name_ru": "Краби",
+      "name_en": "Krabi",
+      "country": "thailand",
+      "tripster_slug": "krabi",
+      "gyg_query": "Krabi",
+      "klook_slug": "krabi"
     }
   },
   "country_slugs": {
