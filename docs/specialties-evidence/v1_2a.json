@@ -5658,6 +5658,72 @@
    "verification": {
     "decision": "confirmed"
    }
+  },
+  "krabi/hoy_chak_teen_krabi": {
+   "status": "confirmed",
+   "note": "Консенсус 4 независимых исследований (2026-12-26). Официальное водное животное провинции Краби (สัตว์น้ำประจำจังหวัดกระบี่), но ареал шире одной провинции → city_specialty, не city_origin. Подтверждено 4 живыми 200 OK источниками (krua.co, th.wikipedia.org, mgronline.com, thaipbs.or.th); GI не заявляется.",
+   "locality_type": "city_specialty",
+   "sources_checked": [
+    "https://krua.co/cooking_post/kintamkan_wingshell",
+    "https://th.wikipedia.org/wiki/%E0%B8%AB%E0%B8%AD%E0%B8%A2%E0%B8%8A%E0%B8%B1%E0%B8%81%E0%B8%95%E0%B8%B5%E0%B8%99",
+    "https://mgronline.com/travel/detail/9570000013095",
+    "https://www.thaipbs.or.th/program/Foodwork/episodes/72297"
+   ]
+  },
+  "krabi/khanom_chin_nam_ya_pu_krabi": {
+   "status": "confirmed",
+   "note": "Консенсус 4 независимых исследований (2026-12-26). Общеюжный утренний завтрак, массово представленный в локальных точках Краби (Ko Joi, Pa Tom и др.) → regional. Подтверждено 4 живыми 200 OK источниками (krua.co, th.wikipedia.org, mgronline.com, naewna.com).",
+   "locality_type": "regional",
+   "sources_checked": [
+    "https://krua.co/recipe/Khanomchin-Namya-pu-Phuket-style",
+    "https://th.wikipedia.org/wiki/%E0%B8%82%E0%B8%99%E0%B8%A1%E0%B8%88%E0%B8%B5%E0%B8%99",
+    "https://mgronline.com/travel/detail/9580000048463",
+    "https://www.naewna.com/columnonline/50704"
+   ]
+  },
+  "krabi/kaeng_tai_pla_krabi": {
+   "status": "confirmed",
+   "note": "Консенсус 4 независимых исследований (2026-12-26). Южнотайский карри на ферментированных рыбьих желудках (базовая версия без кокосового молока), стандартный соус в кханом-чинных и кафе Краби → regional. Подтверждено 4 живыми 200 OK источниками (krua.co, th.wikipedia.org, bkmagazine.com, mgronline.com).",
+   "locality_type": "regional",
+   "sources_checked": [
+    "https://www.krua.co/recipe/kaeng-tai-pla",
+    "https://th.wikipedia.org/wiki/%E0%B9%84%E0%B8%95%E0%B8%9B%E0%B8%A5%E0%B8%B2",
+    "https://www.bkmagazine.com/travel/here-are-best-spots-local-bites-krabi/",
+    "https://mgronline.com/south/detail/9670000030070"
+   ]
+  },
+  "krabi/nam_prik_kung_siap_krabi": {
+   "status": "confirmed",
+   "note": "Подтверждено в 3 из 4 независимых исследований (2026-12-26). Андаманский дип из сушёно-копчёных креветок без кокосового молока, широко представленный в ресторанах и OTOP-линейке Краби → regional. Подтверждено 4 живыми 200 OK источниками (krua.co, eatingthaifood.com, readthecloud.com, commercenewsagency.com).",
+   "locality_type": "regional",
+   "sources_checked": [
+    "https://krua.co/recipe/nam-prik-kung-siab",
+    "https://www.eatingthaifood.com/restaurants/nong-joke-best-restaurants-in-krabi/",
+    "https://readthecloud.com/business/nextgen/jeeor-krabi/",
+    "https://commercenewsagency.com/report/5395"
+   ]
+  },
+  "krabi/roti_krabi": {
+   "status": "confirmed",
+   "note": "Подтверждено независимыми исследованиями (2026-12-26): утренний мягкий роти с карри (Roti Bangnara) и вечерний хрустящий роти кроп со сгущёнкой (Roti Na Vogue и др.) в Краби-Тауне → local_favorite. Подтверждено 4 живыми 200 OK источниками (mgronline.com, wongnai.com, bkmagazine.com, th.wikipedia.org); заблокированный thaitabloid.com не использован.",
+   "locality_type": "local_favorite",
+   "sources_checked": [
+    "https://mgronline.com/travel/detail/9580000028392",
+    "https://www.wongnai.com/news/roti-na-wok-krabi",
+    "https://www.bkmagazine.com/travel/here-are-best-spots-local-bites-krabi/",
+    "https://th.wikipedia.org/wiki/%E0%B9%82%E0%B8%A3%E0%B8%95%E0%B8%B5"
+   ]
+  },
+  "krabi/kopi_krabi": {
+   "status": "confirmed",
+   "note": "Официальное GI «กาแฟเมืองกระบี่» (Muang Krabi Coffee, рег. № สช 62100127, выращивается во всех 8 районах провинции), подаётся в южном стиле ко-пи в Краби-Тауне и деревне Бан Ра Мат (Ко Кланг) → city_specialty. Подтверждено 4 живыми 200 OK HTML-источниками без PDF (thansettakij.com, seabridge.space, explorersclub.baanlaesuan.com, mgronline.com).",
+   "locality_type": "city_specialty",
+   "sources_checked": [
+    "https://www.thansettakij.com/economy/trade-agriculture/648812",
+    "https://www.seabridge.space/content/krabi-coffee-town",
+    "https://explorersclub.baanlaesuan.com/trip/kopi-krabi",
+    "https://mgronline.com/south/detail/9660000051447"
+   ]
   }
  }
 }

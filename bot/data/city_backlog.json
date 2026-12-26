@@ -2,18 +2,6 @@
   "version": 1,
   "cities": [
     {
-      "id": "krabi",
-      "name_ru": "Краби",
-      "name_en": "Krabi",
-      "country_code": "TH",
-      "center": {
-        "lat": 8.0863,
-        "lon": 98.9063
-      },
-      "radius_km": 22.0,
-      "hint": "Реальные специалитеты провинции Краби (Краби-Таун, Ао-Нанг, Рейли, южный Таиланд): например, หอยชักตีน (hoy chak teen — местный морской моллюск с соусом), ขนมจีนน้ำยาปู (khanom chin nam ya pu), แกงไตปลา (gaeng tai pla), ห่อหมกทะเล (hor mok talay), โรตีกรอบ/โรตีหน้าห้าง (знаменитый крабийский роти), южнотайские карри и прибрежные морепродукты. Не предлагай общенациональные туристические штампы (Pad Thai, Tom Yum Goong, Mango Sticky Rice); честно указывай locality_type (city_origin / city_specialty / regional / local_favorite)."
-    },
-    {
       "id": "singapore",
       "name_ru": "Сингапур",
       "name_en": "Singapore",

@@ -3488,6 +3488,265 @@
           }
         }
       ]
+    },
+    "krabi": {
+      "name_ru": "Краби",
+      "name_en": "Krabi",
+      "country_code": "TH",
+      "center": {
+        "lat": 8.0863,
+        "lon": 98.9063
+      },
+      "radius_km": 22.0,
+      "tz_offset": 7,
+      "specialties": [
+        {
+          "id": "hoy_chak_teen_krabi",
+          "title_ru": "Хой чак тин (морской моллюск Краби)",
+          "title_local": "หอยชักตีน",
+          "title_ascii": "hoy chak teen",
+          "short_desc": "Визитка и официальный водный символ провинции Краби: местный морской моллюск дог-конх (Laevistrombus canarium), который отваривают прямо в раковине до упругости и подают с острым лаймово-чесночным соусом seafood. Наличие сезонное и зависит от улова.",
+          "how_to_eat": "Вытяните мясо из раковины за выступающую «ножку» (жёсткий коричневый коготок на кончике не едят), обмакните в острый соус нам чим сифуд. Заказывают на вес в рыбацких кафе Краби-Тауна и Ао-Нанга.",
+          "search_tokens": [
+            "hoy chak teen",
+            "hoi chak tin",
+            "หอยชักตีน",
+            "หอยสังข์กระโดด",
+            "dog conch krabi",
+            "wing shell krabi",
+            "хой чак тин"
+          ],
+          "cuisine_tags": [
+            "thai",
+            "southern_thai",
+            "seafood",
+            "shellfish"
+          ],
+          "verified": true,
+          "title_en": "Hoy Chak Teen (Krabi boiled dog conch)",
+          "short_desc_en": "Krabi's culinary signature and official provincial marine animal: dog conch (Laevistrombus canarium) blanched whole in the shell and served with fiery lime-garlic-chili seafood dipping sauce. Availability is seasonal.",
+          "how_to_eat_en": "Pull the meat out of the shell by its protruding foot, discard the hard dark operculum claw, and dip into spicy nam chim seafood sauce. Ordered by weight at local seafood spots in Krabi Town and Ao Nang.",
+          "sources": [
+            "https://krua.co/cooking_post/kintamkan_wingshell",
+            "https://th.wikipedia.org/wiki/%E0%B8%AB%E0%B8%AD%E0%B8%A2%E0%B8%8A%E0%B8%B1%E0%B8%81%E0%B8%95%E0%B8%B5%E0%B8%99",
+            "https://mgronline.com/travel/detail/9570000013095",
+            "https://www.thaipbs.or.th/program/Foodwork/episodes/72297"
+          ],
+          "venue_tokens": [
+            "หอยชักตีน",
+            "หอยสังข์กระโดด",
+            "hoy chak teen",
+            "hoi chak tin"
+          ],
+          "locality_type": "city_specialty"
+        },
+        {
+          "id": "khanom_chin_nam_ya_pu_krabi",
+          "title_ru": "Кханом чин нам я пу (рисовая лапша с крабовым карри)",
+          "title_local": "ขนมจีนน้ำยาปู",
+          "title_ascii": "khanom chin nam ya pu",
+          "short_desc": "Тонкая рисовая вермишель (свежая или ферментированная) с южным крабовым карри на кокосовом молоке, куркуме и острой пасте. Главный утренний завтрак в локальных лавках Краби.",
+          "how_to_eat": "Полейте холодную лапшу горячим крабовым соусом, добавьте свежих и маринованных овощей со стола (пхак но) и закажите рядом кусочек хрустящей жареной курицы или варёное яйцо. Приходите утром — многие лавки открыты с 06:00.",
+          "search_tokens": [
+            "khanom chin nam ya pu",
+            "kanom jeen nam ya poo",
+            "ขนมจีนน้ำยาปู",
+            "ขนมจีนกระบี่",
+            "crab curry noodles krabi",
+            "кханом чин нам я пу"
+          ],
+          "cuisine_tags": [
+            "thai",
+            "southern_thai",
+            "noodles",
+            "curry",
+            "seafood"
+          ],
+          "verified": true,
+          "title_en": "Khanom Chin Nam Ya Pu (rice noodles with crab curry)",
+          "short_desc_en": "Delicate fresh or fermented rice noodles topped with southern Thai crab curry simmered in coconut milk, turmeric and chili paste. A staple morning meal at local noodle shops across Krabi.",
+          "how_to_eat_en": "Ladle the hot crab curry over the rice noodles, pile on free fresh herbs and pickled vegetables from the table, and pair with crispy fried chicken or a boiled egg. Best eaten in the morning.",
+          "sources": [
+            "https://krua.co/recipe/Khanomchin-Namya-pu-Phuket-style",
+            "https://th.wikipedia.org/wiki/%E0%B8%82%E0%B8%99%E0%B8%A1%E0%B8%88%E0%B8%B5%E0%B8%99",
+            "https://mgronline.com/travel/detail/9580000048463",
+            "https://www.naewna.com/columnonline/50704"
+          ],
+          "venue_tokens": [
+            "ขนมจีนน้ำยาปู",
+            "ขนมจีน",
+            "น้ำยาปู",
+            "khanom chin",
+            "kanom jeen"
+          ],
+          "locality_type": "regional"
+        },
+        {
+          "id": "kaeng_tai_pla_krabi",
+          "title_ru": "Кэнг тай пла (острый южный карри на ферментированной рыбе)",
+          "title_local": "แกงไตปลา",
+          "title_ascii": "kaeng tai pla",
+          "short_desc": "Очень острый, солёный и насыщенный южнотайский карри без кокосового молока на настое ферментированных рыбьих желудков (тай пла) с рыбой, тыквой, побегами бамбука и баклажанами.",
+          "how_to_eat": "В Краби его чаще всего берут как соус к рисовой лапше кханом чин или едят с горячим белым рисом. Обязательно закусывайте свежими овощами (огурец, фасоль, сато) — вкус максимально яркий и острый.",
+          "search_tokens": [
+            "kaeng tai pla",
+            "gaeng tai pla",
+            "แกงไตปลา",
+            "แกงพุงปลา",
+            "tai pla curry",
+            "кэнг тай пла"
+          ],
+          "cuisine_tags": [
+            "thai",
+            "southern_thai",
+            "curry",
+            "spicy",
+            "seafood"
+          ],
+          "verified": true,
+          "title_en": "Kaeng Tai Pla (southern fermented fish-innards curry)",
+          "short_desc_en": "A fiercely spicy, salty, coconut-free southern Thai curry built on fermented fish stomach brine (tai pla), simmered with grilled fish, pumpkin, bamboo shoots, yardlong beans and Thai eggplant.",
+          "how_to_eat_en": "In Krabi it is commonly spooned over khanom chin rice noodles or eaten with steamed rice. Balance the intense heat and umami with plenty of crisp raw vegetables and herbs on the side.",
+          "sources": [
+            "https://www.krua.co/recipe/kaeng-tai-pla",
+            "https://th.wikipedia.org/wiki/%E0%B9%84%E0%B8%95%E0%B8%9B%E0%B8%A5%E0%B8%B2",
+            "https://www.bkmagazine.com/travel/here-are-best-spots-local-bites-krabi/",
+            "https://mgronline.com/south/detail/9670000030070"
+          ],
+          "venue_tokens": [
+            "แกงไตปลา",
+            "ไตปลา",
+            "แกงพุงปลา",
+            "kaeng tai pla",
+            "gaeng tai pla"
+          ],
+          "locality_type": "regional"
+        },
+        {
+          "id": "nam_prik_kung_siap_krabi",
+          "title_ru": "Нам прик кунг сиап (острый дип с сушёными креветками)",
+          "title_local": "น้ำพริกกุ้งเสียบ",
+          "title_ascii": "nam prik kung siap",
+          "short_desc": "Густой острый южный соус-дип без кокосового молока: подсушенные копчёные креветки (кунг сиап) толкут в ступке с чили, шалотом, креветочной пастой капи, лаймом и пальмовым сахаром.",
+          "how_to_eat": "Подают с большой тарелкой сырых и бланшированных местных овощей и трав (огурец, сато, папоротник) и белым рисом. Не путайте с отдельным дипом из свежих креветок (нам прик кунг сот).",
+          "search_tokens": [
+            "nam prik kung siap",
+            "nam phrik kung siap",
+            "น้ำพริกกุ้งเสียบ",
+            "กุ้งเสียบ",
+            "dried shrimp chili dip",
+            "нам прик кунг сиап"
+          ],
+          "cuisine_tags": [
+            "thai",
+            "southern_thai",
+            "dip",
+            "seafood",
+            "spicy"
+          ],
+          "verified": true,
+          "title_en": "Nam Prik Kung Siap (smoked dried shrimp chili dip)",
+          "short_desc_en": "A bold Andaman coast chili relish made by pounding crisp smoked-dried shrimp with bird's-eye chilies, shallots, shrimp paste, lime juice and palm sugar — no coconut milk.",
+          "how_to_eat_en": "Scoop with fresh and blanched southern vegetables (cucumber, stink beans, local greens) and eat alongside steamed rice. Distinct from nam prik kung sot, which uses fresh shrimp.",
+          "sources": [
+            "https://krua.co/recipe/nam-prik-kung-siab",
+            "https://www.eatingthaifood.com/restaurants/nong-joke-best-restaurants-in-krabi/",
+            "https://readthecloud.com/business/nextgen/jeeor-krabi/",
+            "https://commercenewsagency.com/report/5395"
+          ],
+          "venue_tokens": [
+            "น้ำพริกกุ้งเสียบ",
+            "กุ้งเสียบ",
+            "nam prik kung siap",
+            "kung siap"
+          ],
+          "locality_type": "regional"
+        },
+        {
+          "id": "roti_krabi",
+          "title_ru": "Крабийский роти (хрустящий и с карри)",
+          "title_local": "โรตีกรอบ / โรตีแกง",
+          "title_ascii": "roti krop / roti kaeng",
+          "short_desc": "Городская привычка Краби-Тауна с южнотайско-мусульманскими корнями: утром жарят мягкие слоёные лепёшки к говяжьему или куриному карри, а вечером — тончайшие хрустящие роти кроп со сгущёнкой.",
+          "how_to_eat": "Утром рвите мягкий роти руками, макайте в горячее карри и запивайте тянутым чаем ча-чак. Вечером у рынка и ТЦ Vogue берите хрустящий роти кроп со сгущённым молоком как сладкий перекус.",
+          "search_tokens": [
+            "roti krop",
+            "roti kaeng",
+            "roti krabi",
+            "โรตีกรอบ",
+            "โรตีแกง",
+            "โรตีหน้าโวค",
+            "роти краби"
+          ],
+          "cuisine_tags": [
+            "thai",
+            "southern_thai",
+            "street_food",
+            "flatbread",
+            "dessert"
+          ],
+          "verified": true,
+          "title_en": "Krabi Roti (crispy sweet roti & curry roti)",
+          "short_desc_en": "A Krabi Town staple rooted in southern Muslim culinary culture: flaky soft flatbread served with beef or chicken curry in the morning, and paper-thin crispy roti drizzled with condensed milk at night.",
+          "how_to_eat_en": "In the morning, tear soft roti by hand to dip into rich curry alongside pulled tea (cha chak). After dusk near Vogue Department Store, order crispy roti krop with condensed milk as a sweet snack.",
+          "sources": [
+            "https://mgronline.com/travel/detail/9580000028392",
+            "https://www.wongnai.com/news/roti-na-wok-krabi",
+            "https://www.bkmagazine.com/travel/here-are-best-spots-local-bites-krabi/",
+            "https://th.wikipedia.org/wiki/%E0%B9%82%E0%B8%A3%E0%B8%95%E0%B8%B5"
+          ],
+          "venue_tokens": [
+            "โรตีกรอบ",
+            "โรตีแกง",
+            "โรตี",
+            "มะตะบะ",
+            "roti",
+            "mataba"
+          ],
+          "locality_type": "local_favorite"
+        },
+        {
+          "id": "kopi_krabi",
+          "title_ru": "Крабийский кофе (ко-пи из местной робусты GI)",
+          "title_local": "กาแฟเมืองกระบี่ / โกปี๊",
+          "title_ascii": "kafae muang krabi / kopi",
+          "short_desc": "Местная тёмнообжаренная робуста с защищённым географическим указанием GI «Muang Krabi Coffee» (выращивается во всех 8 районах провинции): плотный, крепкий, с лёгкой карамельной горчинкой.",
+          "how_to_eat": "Пейте утром в традиционном южном стиле ко-пи — горячим со сгущёнкой и парой пышек патонко или с утренним димсамом. В деревне Бан Ра Мат на Ко Кланг его до сих пор жарят на дровах; в городе ищите местную робусту в локальных обжарнях.",
+          "search_tokens": [
+            "kafae muang krabi",
+            "kopi krabi",
+            "krabi robusta",
+            "กาแฟเมืองกระบี่",
+            "โกปี๊กระบี่",
+            "кофе краби"
+          ],
+          "cuisine_tags": [
+            "thai",
+            "southern_thai",
+            "coffee",
+            "drink",
+            "breakfast"
+          ],
+          "verified": true,
+          "title_en": "Muang Krabi Coffee / Kopi (GI local robusta)",
+          "short_desc_en": "Geographical Indication (GI) robusta grown across all eight districts of Krabi Province — bold, full-bodied and slightly bitter-sweet, traditionally roasted dark and brewed southern kopi-style.",
+          "how_to_eat_en": "Drink hot with condensed milk in the morning alongside patongko fried dough or southern dim sum, or try single-origin Krabi fine robusta at local roasteries in Krabi Town.",
+          "sources": [
+            "https://www.thansettakij.com/economy/trade-agriculture/648812",
+            "https://www.seabridge.space/content/krabi-coffee-town",
+            "https://explorersclub.baanlaesuan.com/trip/kopi-krabi",
+            "https://mgronline.com/south/detail/9660000051447"
+          ],
+          "venue_tokens": [
+            "โกปี๊",
+            "กาแฟเมืองกระบี่",
+            "โรงคั่ว",
+            "kopi",
+            "robusta"
+          ],
+          "locality_type": "city_specialty"
+        }
+      ]
     }
   }
 }
