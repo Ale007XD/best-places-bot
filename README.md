@@ -97,12 +97,18 @@ bot/
 │   ├── links.py            # ссылки «на карту» и «поделиться»
 │   ├── geospatial.py       # расстояние / азимут / округление для показа
 │   └── analytics.py        # Redis-метрики (TTL 90 дней) и p95 задержек провайдеров
+├── web_api/                # публичный read-only HTTP API (FastAPI, /v1/*, OpenAPI 3.1)
+│   ├── app.py              # create_app(redis_conn=None), маршруты и CORS
+│   ├── schemas.py          # Pydantic v2 модели ответов и событий
+│   ├── security.py         # доверенные прокси, IP, трёхрежимный rate limit, safe_https_url
+│   ├── coverage.py         # динамическая зона покрытия по specialties.json
+│   └── __main__.py         # запуск uvicorn без сырых query-логов (lat/lon не пишутся)
 └── locales/{ru,en,zh}.json
 deploy/
 ├── overpass/               # своё зеркало Overpass: docker-compose, blue-green reinit.sh, bench.py
 └── overture/               # скрипт pull.sh (overture-latest) и инструкция развёртывания Overture Places
 docs/sales/                 # прайс-лист B2B-слотов и шаблон отчёта партнёру
-site/                       # лендинг RU/EN/ZH, AI-гайды по городам, Mini App лаунчер (GitHub Pages)
+site/                       # лендинг RU/EN/ZH, AI-гайды с виджетом finder.{css,js}, llms.txt, Mini App лаунчер (GitHub Pages)
 seo/                        # SEO-движок: generate, enhance, keywords, audit, rank (GSC/Яндекс API), report, indexnow (см. seo/README.md)
 scripts/                    # smoke, test_*, overture_sync, merge_specialties, build_site, guide_post, audit_venue_tokens, city_audit
 scripts/ai/                 # ИИ-конвейеры (Gemini API + OpenRouter): объявления, словарь, переводы
@@ -509,18 +515,31 @@ Telegram-интерфейса без «скрепки» возможен тол�
 
 ---
 
+## Публичный Web API (`bot/web_api/`) и виджет Finder
+
+На страницах городских гайдов (`/{lang}/guide/<city>.html`) работает интерактивный поиск блюд и заведений без регистрации и зависимости от Telegram (`site/static/finder.css` и `site/static/finder.js`): список до 3 заведений загружается сразу (List-First), а интерактивная карта MapLibre GL подгружается лениво только по запросу пользователя.
+
+- **Сервис Compose (`web-api`):** запускается командой `python -m bot.web_api` (OpenAPI 3.1 доступен на `/openapi.json`), монтирует `./bot/data:/app/bot/data:ro`, использует **только внутренний `expose: ["8080"]`** (без публикации `ports:` наружу — подключайте `cloudflared` или локальный reverse-proxy).
+- **Эндпоинты:** `GET /v1/health`, `GET /v1/cities?lang=`, `GET /v1/specialties`, `GET /v1/search`, `POST /v1/events`.
+- **Изоляция провайдеров и Redis:** по умолчанию `WEB_API_PROVIDERS=overpass,overture`, `WEB_API_DEGRADED_PROVIDERS=overture,overpass` (`fsq` и `mapbox` заблокированы жёстко; `geoapify` исключается при отказе Redis). Счётчики и rate limit пишутся строго в отдельные ключи `web:rl:*`, `web:ad:served:*`, `web:cpa:served:*`, `web:ad:views:*`, `web:ad:clicks:*`, `web:cpa:views:*`, `web:cpa:clicks:*` (ключи бота не затрагиваются).
+- **Настройки (`bot/config.py`):** `WEB_API_HOST`, `WEB_API_PORT`, `WEB_API_CORS_ORIGINS`, `WEB_API_PROVIDERS`, `WEB_API_DEGRADED_PROVIDERS`, `WEB_API_RATE_LIMIT_PER_MIN`, `WEB_API_TRUSTED_PROXIES`, `WEB_API_REAL_IP_HEADER`, `WEB_API_COVERAGE_FACTOR`, `WEB_API_MIN_COVERAGE_KM`, `WEB_API_BOT_USERNAME`.
+- **Приватность логов:** `uvicorn` работает с `access_log=False`, свой middleware логирует только метод, путь (без query string и координат), статус и длительность.
+- **Обнаружение ИИ-краулерами:** при сборке сайта генерируется компактный `llms.txt` со ссылками на гайды, Telegram-бота и `{web_endpoint}/openapi.json`.
+
+---
+
 ## Проверки
 
 ```bash
 pip install -r requirements-dev.txt fakeredis==2.40.0
-ruff check bot/ scripts/ seo/gsc.py seo/ywm.py
+ruff check bot/ scripts/ seo/gsc.py seo/ywm.py seo/config.py seo/enhance.py
 export BOT_TOKEN=1:x ADMIN_ID=1 FSQ_API_KEY=x
 python -m scripts.smoke                    # нужен Redis на localhost:6379
 python -m scripts.test_inline              # inline, радиусы, настройки (на fakeredis)
 python -m scripts.test_providers           # провайдеры, кэш, чистка данных, расширение радиуса, жалобы
 python -m scripts.test_dedup               # дедупликация
 python -m scripts.test_specialties         # словарь и карточка «Что попробовать здесь»
-python -m scripts.test_site                # сборка сайта
+python -m scripts.test_site                # сборка сайта, llms.txt, виджет Finder и идемпотентность seo enhance
 python -m scripts.test_venue_filter        # отсев нецелевых заведений
 python -m scripts.test_bot_profile         # профиль бота, ссылки в /terms и /paysupport
 python -m scripts.test_ai                  # ИИ-конвейеры (без сети: заглушки)
@@ -534,6 +553,7 @@ python -m scripts.test_sprint6             # Stars-косметика без pay
 python -m scripts.test_admin_help          # реестр админ-команд и персональное меню /admin
 python -m scripts.test_venue_tokens_audit  # сверка venue_tokens по вывескам и OSM cuisine Overpass
 python -m scripts.test_overture            # локальная SQLite-база Overture, умный выбор радиуса и хранение
+python -m scripts.test_web_api             # публичный Web API, изоляция провайдеров, доверенные прокси, rate limit
 python -m scripts.city_audit               # чек-лист готовности городов (--live — живой Overpass)
 ```
 

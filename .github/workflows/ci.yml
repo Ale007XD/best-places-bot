@@ -23,7 +23,7 @@ jobs:
         run: pip install -r requirements-dev.txt
 
       - name: ruff check
-        run: ruff check bot/ scripts/ seo/gsc.py seo/ywm.py
+        run: ruff check bot/ scripts/ seo/gsc.py seo/ywm.py seo/config.py seo/enhance.py
 
       - name: Bytecode check
         run: python -m compileall -q bot/ scripts/
@@ -94,6 +94,7 @@ jobs:
           python -m scripts.test_venue_tokens_audit
           python -m scripts.test_overture
           python -m scripts.test_social
+          python -m scripts.test_web_api
 
   docker:
     runs-on: ubuntu-latest

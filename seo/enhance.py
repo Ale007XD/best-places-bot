@@ -227,6 +227,10 @@ def guide_page(cfg: Config, lang: str, city: Any, gen: dict[str, Any], page_lang
     blocks: list[str] = [f'<p class="lede">{render.esc(gen.get("intro", ""))}</p>']
     titles: list[str] = []
     dish_urls: list[str] = []
+    city_btn_label = {"ru": "🗺 Карта города", "en": "🗺 City map", "zh": "🗺 城市地图"}[lang]
+    dish_btn_label = {"ru": "🔎 Найти рядом", "en": "🔎 Find nearby", "zh": "🔎 附近查找"}[lang]
+    finder_css = render.rel(path, "static/finder.css")
+    finder_js = render.rel(path, "static/finder.js")
     for d in city.dishes:
         title, desc, tip = _dish_texts(d, lang, gen)
         titles.append(title)
@@ -250,10 +254,17 @@ def guide_page(cfg: Config, lang: str, city: Any, gen: dict[str, Any], page_lang
                 f'<img src="{render.esc(img["url"])}" alt="{render.esc(title)}" loading="lazy" decoding="async">'
                 f"<figcaption>{cap}</figcaption></figure>"
             )
+        find_btn = (
+            f'<div class="dish-actions">'
+            f'<button type="button" class="btn btn-secondary dish-find" '
+            f'data-city="{render.esc(city.id)}" data-dish="{render.esc(d["id"])}" '
+            f'data-dish-title="{render.esc(title)}">{render.esc(dish_btn_label)}</button>'
+            f"</div>"
+        )
         blocks.append(
             f'<div class="dish" id="{anchor}"><h2>{render.esc(title)}</h2>{aka_html}{photo}<p>{render.esc(desc)}</p>'
             f'<p class="tip"><strong>{render.esc(g["how_to_eat"])}:</strong> {render.esc(tip)}</p>'
-            f'<ul class="sources">{srcs}</ul></div>'
+            f'{find_btn}<ul class="sources">{srcs}</ul></div>'
         )
     others = [c2 for c2 in cfg.cities if c2.id != city.id]
     if lang == "zh":  # не у всех городов есть zh-страница: перелинковка только на существующие
@@ -270,10 +281,23 @@ def guide_page(cfg: Config, lang: str, city: Any, gen: dict[str, Any], page_lang
         blocks.append(f"<h2>{render.esc(faq_h)}</h2>{render.faq_block(gen['faq'])}")
     cta = f'<a class="btn" href="{render.esc(render.bot_url(cfg, f"site_guide_{lang}"))}"><span>{render.esc(g["open_bot"])}</span>{render._ICONS["arrow"]}</a>'  # noqa: SLF001
     back = f'<a class="back-link" href="{render.esc(render.rel(path, index_path))}">← {render.esc(g["back"])}</a>'
+    city_bar = (
+        f'<div class="guide-finder-bar">'
+        f'<button type="button" class="btn btn-secondary city-find" data-city="{render.esc(city.id)}">'
+        f"{render.esc(city_btn_label)}</button></div>"
+    )
+    article_attrs = (
+        f'data-city="{render.esc(city.id)}" '
+        f'data-city-lat="{city.center_lat}" '
+        f'data-city-lon="{city.center_lon}" '
+        f'data-endpoint="{render.esc(cfg.web_endpoint)}" '
+        f'data-bot="{render.esc(cfg.bot_username)}"'
+    )
     body = (
-        f'<main class="wrap"><article><h1>{render.esc(h1)}</h1>'
+        f'<main class="wrap"><article {article_attrs}><h1>{render.esc(h1)}</h1>{city_bar}'
         + "".join(blocks)
         + f'<div class="article-actions">{cta}{back}</div></article></main>'
+        + f'<script src="{render.esc(finder_js)}" defer></script>'
     )
     schemas = [
         render.schema_breadcrumbs(cfg, lang, name, path),
@@ -291,9 +315,10 @@ def guide_page(cfg: Config, lang: str, city: Any, gen: dict[str, Any], page_lang
                 ],
             }
         )
+    head_extra = f'<link rel="stylesheet" href="{render.esc(finder_css)}">' + render.jsonld(*schemas)
     return render.chrome(
         cfg, lang, path, meta_title, meta_description, body,
-        head_extra=render.jsonld(*schemas), page_langs=page_langs,
+        head_extra=head_extra, page_langs=page_langs,
     )
 
 

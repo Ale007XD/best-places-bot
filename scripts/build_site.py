@@ -86,7 +86,18 @@ class Site:
         return posixpath.relpath(dst, start)
 
     # --- каркас страницы ---
-    def page(self, lang: str, path: str, title: str, description: str, body: str, *, root: str | None = None) -> None:
+    def page(
+        self,
+        lang: str,
+        path: str,
+        title: str,
+        description: str,
+        body: str,
+        *,
+        root: str | None = None,
+        head_extra: str = "",
+        body_extra: str = "",
+    ) -> None:
         c = load_content(lang)
         other = "en" if lang == "ru" else "ru"
         canonical = f"{self.base}/{path}"
@@ -127,7 +138,7 @@ class Site:
 <meta property="og:description" content="{esc(description)}"><meta property="og:url" content="{canonical}">
 <link rel="icon" href="{icon}" type="image/svg+xml">
 <link rel="stylesheet" href="{css}">
-</head>
+{head_extra}</head>
 <body>
 <header class="top"><div class="wrap">
 <a class="brand" href="{self.rel(path, f"{lang}/index.html")}">{pin_svg}<span>{esc(self.cfg["brand"])}</span></a>
@@ -135,7 +146,7 @@ class Site:
 </div></header>
 {body}
 {self.footer(lang, path)}
-</body>
+{body_extra}</body>
 </html>
 """
 
@@ -337,9 +348,15 @@ class Site:
         )
         body = f'<main class="wrap"><article><h1>{esc(g["title"])}</h1><p class="lede">{esc(g["lead"])}</p><div class="city-list">{rows}</div></article></main>'
         self.page(lang, index_path, g["title"], g["lead"], body)
+        city_btn_label = "🗺 Карта города" if ru else "🗺 City map"
+        dish_btn_label = "🔎 Найти рядом" if ru else "🔎 Find nearby"
+        endpoint = str(self.cfg.get("web_endpoint") or "").rstrip("/")
         for city in self.cities:
             name = city["name_ru"] if ru else city["name_en"]
             path = f"{lang}/guide/{city['id']}.html"
+            finder_css = self.rel(path, "static/finder.css")
+            finder_js = self.rel(path, "static/finder.js")
+            center = city.get("center") or {}
             blocks = []
             for d in city["_dishes"]:
                 desc = d["short_desc"] if ru else d.get("short_desc_en") or d["short_desc"]
@@ -377,16 +394,77 @@ class Site:
                     if aka_seen
                     else ""
                 )
+                find_btn = (
+                    f'<div class="dish-actions">'
+                    f'<button type="button" class="btn btn-secondary dish-find" '
+                    f'data-city="{esc(city["id"])}" data-dish="{esc(d["id"])}" '
+                    f'data-dish-title="{esc(dish_heading)}">{esc(dish_btn_label)}</button>'
+                    f"</div>"
+                )
                 anchor = d["id"].replace("_", "-")
                 blocks.append(
                     f'<div class="dish" id="{esc(anchor)}"><h3>{esc(dish_heading)}</h3>{aka_html}{photo}<p>{esc(desc)}</p>'
-                    f'<p class="tip"><strong>{esc(g["how_to_eat"])}:</strong> {esc(tip)}</p><ul class="sources">{srcs}</ul></div>'
+                    f'<p class="tip"><strong>{esc(g["how_to_eat"])}:</strong> {esc(tip)}</p>{find_btn}<ul class="sources">{srcs}</ul></div>'
                 )
+            city_bar = (
+                f'<div class="guide-finder-bar">'
+                f'<button type="button" class="btn btn-secondary city-find" data-city="{esc(city["id"])}">'
+                f"{esc(city_btn_label)}</button></div>"
+            )
+            article_attrs = (
+                f'data-city="{esc(city["id"])}" '
+                f'data-city-lat="{center.get("lat", 0.0)}" '
+                f'data-city-lon="{center.get("lon", 0.0)}" '
+                f'data-endpoint="{esc(endpoint)}" '
+                f'data-bot="{esc(self.cfg["bot_username"])}"'
+            )
             cta = f'<a class="btn" href="{esc(self.bot_url(f"site_guide_{lang}"))}"><span>{esc(g["open_bot"])}</span>{arrow_svg}</a>'
             back = f'<a class="back-link" href="{self.rel(path, index_path)}">← {esc(g["back"])}</a>'
             title = f"{name} — {g['title']}"
-            body = f'<main class="wrap"><article><h1>{esc(name)}</h1>{"".join(blocks)}<div class="article-actions">{cta}{back}</div></article></main>'
-            self.page(lang, path, title, f"{name}: {g['lead']}", body)
+            body = (
+                f'<main class="wrap"><article {article_attrs}><h1>{esc(name)}</h1>{city_bar}'
+                f'{"".join(blocks)}<div class="article-actions">{cta}{back}</div></article></main>'
+            )
+            self.page(
+                lang,
+                path,
+                title,
+                f"{name}: {g['lead']}",
+                body,
+                head_extra=f'<link rel="stylesheet" href="{esc(finder_css)}">\n',
+                body_extra=f'<script src="{esc(finder_js)}" defer></script>\n',
+            )
+
+    def llms_txt(self) -> str:
+        """Компактный llms.txt со ссылками на гайды, бота и OpenAPI-схему Web API."""
+        en_desc = load_content("en")["meta"]["description"]
+        langs = tuple(self.cfg.get("languages") or LANGS)
+        endpoint = str(self.cfg.get("web_endpoint") or "").rstrip("/")
+        lines = [
+            f"# {self.cfg['brand']}",
+            "",
+            f"> {en_desc}",
+            "",
+            "## Links",
+            f"- Telegram bot: https://t.me/{self.cfg['bot_username']}",
+            f"- Website: {self.base}/",
+        ]
+        if endpoint:
+            lines.append(f"- Public Read-Only Web API (OpenAPI 3.1): {endpoint}/openapi.json")
+        lines += ["", "## City Guides Index"]
+        for lg in langs:
+            lines.append(f"- [{lg}] {self.base}/{lg}/guide/index.html")
+        if self.cities:
+            lines += ["", "## Cities"]
+            for city in self.cities:
+                cid = city["id"]
+                name_en = city.get("name_en") or cid
+                cc = city.get("country_code") or ""
+                count = len(city.get("_dishes") or ())
+                guide_urls = " · ".join(f"{self.base}/{lg}/guide/{cid}.html" for lg in langs)
+                lines.append(f"- {name_en} (`{cid}`, {cc}, {count} dishes): {guide_urls}")
+        lines.append("")
+        return "\n".join(lines)
 
     def extras(self) -> dict[str, str]:
         urls = "".join(f"<url><loc>{self.base}/{p}</loc></url>" for p in sorted(self.pages))
@@ -411,7 +489,14 @@ class Site:
 <html lang="en"><head><meta charset="utf-8"><title>404</title><meta name="viewport" content="width=device-width,initial-scale=1"></head>
 <body><p>404 · {" · ".join(not_found_links)}</p></body></html>
 """
-        return {"sitemap.xml": sitemap, "robots.txt": robots, "index.html": redirect, "404.html": not_found, ".nojekyll": ""}
+        return {
+            "sitemap.xml": sitemap,
+            "robots.txt": robots,
+            "llms.txt": self.llms_txt(),
+            "index.html": redirect,
+            "404.html": not_found,
+            ".nojekyll": "",
+        }
 
 
 def build(out: Path, config: dict[str, Any] | None = None) -> list[str]:

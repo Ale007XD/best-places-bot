@@ -130,6 +130,21 @@ class Settings(BaseSettings):
     DEFAULT_RADIUS: int = 200
     DEFAULT_MIN_RATING: float = 4.0
 
+    # --- Публичный read-only HTTP API (bot/web_api) ---
+    WEB_API_HOST: str = "0.0.0.0"
+    WEB_API_PORT: int = 8080
+    WEB_API_CORS_ORIGINS: str = (
+        "https://nearbyninja.top,http://localhost:8000,http://127.0.0.1:8000"
+    )
+    WEB_API_PROVIDERS: str = "overpass,overture"
+    WEB_API_DEGRADED_PROVIDERS: str = "overture,overpass"
+    WEB_API_RATE_LIMIT_PER_MIN: int = 30
+    WEB_API_TRUSTED_PROXIES: str = ""
+    WEB_API_REAL_IP_HEADER: str = "CF-Connecting-IP"
+    WEB_API_COVERAGE_FACTOR: float = 1.5
+    WEB_API_MIN_COVERAGE_KM: float = 30.0
+    WEB_API_BOT_USERNAME: str = ""  # пусто — из site/config.json (если есть) или NearbyNinjaBot
+
 
 # Единый экземпляр настроек для всего приложения.
 settings = Settings()  # type: ignore[call-arg]  # обязательные поля приходят из окружения

@@ -56,6 +56,9 @@ class City:
     name_en: str
     country_code: str
     dishes: list[dict[str, Any]] = field(default_factory=list)
+    center_lat: float = 0.0
+    center_lon: float = 0.0
+    radius_km: float = 15.0
 
     @property
     def name_zh(self) -> str:
@@ -81,6 +84,7 @@ class Config:
     channel_url: str = ""
     chat_url: str = ""
     support_url: str = ""
+    web_endpoint: str = ""
     langs: tuple[str, ...] = BASE_LANGS
     cities: tuple[City, ...] = ()
 
@@ -152,6 +156,7 @@ def load_cities() -> tuple[City, ...]:
         dishes = visible_dishes(c)
         if not dishes:
             continue
+        center = c.get("center") or {}
         out.append(
             City(
                 id=cid,
@@ -159,6 +164,9 @@ def load_cities() -> tuple[City, ...]:
                 name_en=str(c.get("name_en", cid)),
                 country_code=str(c.get("country_code", "")),
                 dishes=dishes,
+                center_lat=float(center.get("lat", 0.0)),
+                center_lon=float(center.get("lon", 0.0)),
+                radius_km=float(c.get("radius_km", 15.0)),
             )
         )
     return tuple(out)
@@ -183,6 +191,7 @@ def load() -> Config:
         channel_url=str(cfg.get("channel_url", "")),
         chat_url=str(cfg.get("chat_url", "")),
         support_url=str(cfg.get("support_url", "")),
+        web_endpoint=str(cfg.get("web_endpoint", "")).rstrip("/"),
         langs=tuple(langs),
         cities=load_cities(),
     )

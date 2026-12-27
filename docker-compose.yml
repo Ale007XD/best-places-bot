@@ -43,5 +43,31 @@ services:
         max-size: "10m"
         max-file: "3"
 
+  web-api:
+    build: .
+    container_name: best_places_web_api
+    restart: always
+    command: ["python", "-m", "bot.web_api"]
+    env_file:
+      - .env
+    depends_on:
+      redis:
+        condition: service_healthy
+    expose:
+      - "8080"
+    volumes:
+      - ./bot/data:/app/bot/data:ro
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8080/v1/health', timeout=4)"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 15s
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
 volumes:
   redis_data:

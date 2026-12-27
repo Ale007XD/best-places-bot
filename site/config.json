@@ -2,6 +2,7 @@
   "brand": "NearbyNinja",
   "bot_username": "NearbyNinjaBot",
   "site_url": "https://nearbyninja.top",
+  "web_endpoint": "https://api.nearbyninja.top",
   "repo_url": "https://github.com/Ale007XD/best-places-bot",
   "channel_url": "https://t.me/NearbyNinjaBot_Support",
   "chat_url": "https://t.me/NearbyNinjaBot_support_chat",

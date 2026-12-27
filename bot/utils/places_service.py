@@ -658,11 +658,18 @@ async def _write_cache(redis_conn, key: str, raw: list[dict[str, Any]]) -> None:
         logger.warning("Cache write failed: %s", e)
 
 
-def _base_providers(skip: frozenset[str] = frozenset()) -> list[str]:
+def _base_providers(
+    skip: frozenset[str] = frozenset(),
+    allowed: frozenset[str] | None = None,
+) -> list[str]:
     """Провайдеры базового поиска по BASE_PROVIDERS — только доступные (ключ / включён)."""
+    if allowed is not None and not allowed:
+        return []
     out: list[str] = []
     for name in (x.strip().lower() for x in settings.BASE_PROVIDERS.split(",")):
         if name in skip or name in out:
+            continue
+        if allowed is not None and name not in allowed:
             continue
         if (
             (name == "geoapify" and settings.GEOAPIFY_API_KEY)
@@ -769,10 +776,12 @@ async def _load_raw(
     deep: bool = False,
     skip: frozenset[str] = frozenset(),
     allow_emergency: bool = True,
+    allowed_providers: frozenset[str] | None = None,
 ) -> LoadInfo:
     """Выбирает ОДНОГО провайдера (см. docstring модуля) и возвращает его места как есть."""
     # Если Premium-поля сейчас недоступны (нет кредитов) — это обычный базовый запрос.
-    want_rated = with_ratings and bool(settings.FSQ_API_KEY) and ratings_available()
+    can_fsq = allowed_providers is None or "fsq" in allowed_providers
+    want_rated = can_fsq and with_ratings and bool(settings.FSQ_API_KEY) and ratings_available()
 
     best: LoadInfo | None = None
     attempted = 0
@@ -793,7 +802,10 @@ async def _load_raw(
             best = info
         return info if _named(info.raw) >= TOP_N else None
 
-    order = _base_providers(skip=skip | (frozenset({"fsq"}) if want_rated else frozenset()))
+    order = _base_providers(
+        skip=skip | (frozenset({"fsq"}) if want_rated else frozenset()),
+        allowed=allowed_providers,
+    )
     if want_rated and "fsq" not in skip:
         order.insert(0, "fsq")  # платный поиск начинается с Foursquare (рейтинги, фото)
 
@@ -851,6 +863,9 @@ async def search_places(
     accuracy_m: float | None = None,
     dish_tokens: tuple[str, ...] = (),
     dish_spellings: tuple[str, ...] = (),
+    *,
+    allowed_providers: frozenset[str] | None = None,
+    allow_emergency: bool = True,
 ) -> SearchResult:
     """with_ratings=False — базовая выдача без платных рейтингов/фото (бесплатный уровень).
 
@@ -867,10 +882,15 @@ async def search_places(
     # (100→200→500→1000) не упиралось в 500 м в небольших городах.
     fetch_r = max(radius, 1000) if dish_tokens else radius
 
-    async def _run_once(skip: frozenset[str] = frozenset(), *, allow_emergency: bool = True):
+    async def _run_once(
+        skip: frozenset[str] = frozenset(),
+        *,
+        allow_emergency: bool = allow_emergency,
+    ):
         info = await _load_raw(
             lat, lon, fetch_r, lang_code, redis_conn, with_ratings, kind,
             deep=bool(dish_tokens), skip=skip, allow_emergency=allow_emergency,
+            allowed_providers=allowed_providers,
         )
         # Отметки пользователей меняются постоянно — к кэшу провайдера не относятся.
         try:
@@ -901,9 +921,12 @@ async def search_places(
         and not info.rated
         and info.provider != "overture"
         and (_named(selected.places) < TOP_N or used > start)
-        and "overture" in _base_providers(skip=frozenset({info.provider}))
+        and "overture" in _base_providers(skip=frozenset({info.provider}), allowed=allowed_providers)
     ):
-        alt_skip = frozenset(p for p in _base_providers() if p != "overture") | frozenset({"fsq"})
+        alt_skip = (
+            frozenset(p for p in _base_providers(allowed=allowed_providers) if p != "overture")
+            | frozenset({"fsq"})
+        )
         try:
             alt_info, alt_places, alt_sel, alt_used, alt_start = await _run_once(
                 skip=alt_skip, allow_emergency=False
@@ -931,9 +954,11 @@ async def search_places(
         # с названием блюда — пробуем остальных базовых провайдеров (например, FSQ без Premium),
         # не смешивая источники.
         tried = frozenset({info.provider}) if info.provider else frozenset()
-        while _base_providers(skip=tried):
+        while _base_providers(skip=tried, allowed=allowed_providers):
             try:
-                alt_info, alt_places, alt_sel, alt_used, alt_start = await _run_once(skip=tried)
+                alt_info, alt_places, alt_sel, alt_used, alt_start = await _run_once(
+                    skip=tried, allow_emergency=allow_emergency
+                )
             except SearchUnavailable:
                 break
             if not alt_info.provider or alt_info.provider in tried:
