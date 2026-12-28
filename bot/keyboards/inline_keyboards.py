@@ -50,6 +50,7 @@ def get_params_keyboard(
     show_home: bool = False,
     rating_locked: bool = False,
     kind: str = "all",
+    show_rating: bool = True,
 ) -> InlineKeyboardMarkup:
     unit = _("unit_m")
     radius_row = [
@@ -63,34 +64,31 @@ def get_params_keyboard(
         InlineKeyboardButton(text=_mark_kind(kind_labels[k], k == kind), callback_data=f"kind_{k}")
         for k in KINDS
     ]
-    rating_row = [
-        InlineKeyboardButton(
-            text=_mark(
-                _("rating_any_btn") if m == 0 else f"⭐️ {m:.1f}+",
-                m == min_rating,
-            ),
-            callback_data=f"minrating_{m}",
-        )
-        for m in MIN_RATINGS
-    ]
-    if rating_locked:  # тизер использован: фильтр рейтинга недоступен — вместо него «открыть»
+    rows = [radius_row, kind_row]
+    if show_rating:
         rating_row = [
             InlineKeyboardButton(
-                text=_("rating_locked_btn"), callback_data="unlock", style="primary"
+                text=_mark(
+                    _("rating_any_btn") if m == 0 else f"⭐️ {m:.1f}+",
+                    m == min_rating,
+                ),
+                callback_data=f"minrating_{m}",
             )
+            for m in MIN_RATINGS
         ]
+        if rating_locked:  # тизер использован: фильтр рейтинга недоступен — вместо него «открыть»
+            rating_row = [
+                InlineKeyboardButton(
+                    text=_("rating_locked_btn"), callback_data="unlock", style="primary"
+                )
+            ]
+        rows.append(rating_row)
     point_row = [InlineKeyboardButton(text=_("btn_other_point"), callback_data="pick_point")]
     if show_home:  # поиск идёт в выбранной точке — даём вернуться «рядом со мной»
         point_row.append(InlineKeyboardButton(text=_("btn_home"), callback_data="use_home"))
-    return InlineKeyboardMarkup(
-        inline_keyboard=[
-            radius_row,
-            kind_row,
-            rating_row,
-            point_row,
-            [InlineKeyboardButton(text=_("search_btn"), callback_data="search_go", style="primary")],
-        ]
-    )
+    rows.append(point_row)
+    rows.append([InlineKeyboardButton(text=_("search_btn"), callback_data="search_go", style="primary")])
+    return InlineKeyboardMarkup(inline_keyboard=rows)
 
 
 def get_dish_keyboard(city_id: str, dishes: list[dict]) -> InlineKeyboardMarkup:

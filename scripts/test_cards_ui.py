@@ -615,6 +615,49 @@ def test_ux_invariants():
                 assert len(btn.text) <= max_len, f"{lang}/{kind}: too wide {btn.text!r}"
                 assert not btn.text.startswith(("✅ 🍽", "✅ ☕", "✅ 🍝", "✅ 🍸")), btn.text
 
+    # 8. Rating filter row & summary hidden when ratings are disabled (free stack)
+    from bot.config import settings
+    from bot.handlers import user_handlers as uh
+
+    def _ru(k: str) -> str:
+        return get_string(k, lang="ru")
+
+    mk_hidden = kb.get_params_keyboard(_ru, 100, 4.5, rating_locked=True, show_rating=False)
+    assert len(mk_hidden.inline_keyboard) == 4
+    cbs_hidden = [b.callback_data or "" for row in mk_hidden.inline_keyboard for b in row]
+    assert not any(c.startswith("minrating_") or c == "unlock" for c in cbs_hidden), cbs_hidden
+
+    mk_shown = kb.get_params_keyboard(_ru, 100, 4.5, rating_locked=False, show_rating=True)
+    assert len(mk_shown.inline_keyboard) == 5
+    assert any(b.callback_data == "minrating_4.5" for b in mk_shown.inline_keyboard[2])
+    mk_locked = kb.get_params_keyboard(_ru, 100, 4.5, rating_locked=True, show_rating=True)
+    assert len(mk_locked.inline_keyboard) == 5
+    assert [b.callback_data for b in mk_locked.inline_keyboard[2]] == ["unlock"]
+
+    old_prem, old_key = settings.FSQ_PREMIUM_ENABLED, settings.FSQ_API_KEY
+    sample_data = {"radius": 100, "min_rating": 4.5, "kind": "all", "rating_locked": False}
+    try:
+        settings.FSQ_PREMIUM_ENABLED = False
+        settings.FSQ_API_KEY = "test-key"
+        txt_off = uh._params_text("ru", 100, 4.5, None, False, "all", show_rating=uh._ratings_on())
+        mk_off = uh._params_markup("ru", sample_data)
+        assert "⭐️" not in txt_off, txt_off
+        assert len(mk_off.inline_keyboard) == 4
+        assert not any((b.callback_data or "").startswith("minrating_") or b.callback_data == "unlock"
+                       for row in mk_off.inline_keyboard for b in row)
+
+        settings.FSQ_PREMIUM_ENABLED = True
+        txt_on = uh._params_text("ru", 100, 4.5, None, False, "all", show_rating=uh._ratings_on())
+        mk_on = uh._params_markup("ru", sample_data)
+        assert "⭐️ 4.5+" in txt_on, txt_on
+        assert len(mk_on.inline_keyboard) == 5
+        assert any(b.callback_data == "minrating_4.5" for b in mk_on.inline_keyboard[2])
+        mk_on_locked = uh._params_markup("ru", {**sample_data, "rating_locked": True})
+        assert [b.callback_data for b in mk_on_locked.inline_keyboard[2]] == ["unlock"]
+    finally:
+        settings.FSQ_PREMIUM_ENABLED = old_prem
+        settings.FSQ_API_KEY = old_key
+
 
 def main():
     test_free_rich_card()

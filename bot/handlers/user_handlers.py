@@ -37,6 +37,7 @@ from bot.services import results_view as rv
 from bot.services.translator import SUPPORTED_LANGUAGES, get_string
 from bot.utils import geocoder, links
 from bot.utils.attribution import attribution
+from bot.utils.foursquare_api import ratings_available
 from bot.utils.places_service import TOP_N, SearchResult, search_places
 from bot.utils.querytools import KINDS as _KINDS
 
@@ -103,6 +104,11 @@ async def _save_prefs(redis_conn, user_id: int, radius: int, min_rating: float, 
         logger.warning("prefs save failed: %s", e)
 
 
+def _ratings_on() -> bool:
+    """Доступны ли рейтинги в текущем режиме (ключ FSQ + включённый незаблокированный Premium)."""
+    return bool(settings.FSQ_API_KEY) and ratings_available()
+
+
 def _params_text(
     lang_code: str,
     radius: int,
@@ -110,13 +116,14 @@ def _params_text(
     label: str | None,
     locked: bool = False,
     kind: str = "all",
+    show_rating: bool = True,
 ) -> str:
     _ = _t(lang_code)
     where = _("where_point").format(label=label) if label else _("where_me")
     summary = f"📏 {radius} {_('unit_m')}"
     if kind != "all":
         summary += f"  ·  {_(kb.KIND_KEYS[kind])}"
-    if not locked:  # фильтр рейтинга недоступен — не показываем его в сводке
+    if show_rating and not locked:  # фильтр рейтинга недоступен — не показываем его в сводке
         rating = _("rating_any_btn") if min_rating == 0 else f"{min_rating:.1f}+"
         summary += f"  ·  ⭐️ {rating}"
     return f"{_('params_prompt')}\n\n{where}\n{summary}"
@@ -126,6 +133,7 @@ def _params_markup(lang_code: str, data: dict):
     radius = _radius_of(data)
     min_rating = float(data.get("min_rating", settings.DEFAULT_MIN_RATING))
     show_home = bool(data.get("point_label")) and "home_lat" in data
+    show_rating = _ratings_on()
     return kb.get_params_keyboard(
         _t(lang_code),
         radius,
@@ -133,6 +141,7 @@ def _params_markup(lang_code: str, data: dict):
         show_home,
         bool(data.get("rating_locked")),
         data.get("kind", "all"),
+        show_rating=show_rating,
     )
 
 
@@ -169,6 +178,7 @@ async def _show_params(
             data.get("point_label"),
             bool(data.get("rating_locked")),
             data.get("kind", "all"),
+            show_rating=_ratings_on(),
         ),
         reply_markup=_params_markup(lang_code, data),
     )
@@ -603,6 +613,7 @@ async def _refresh_params(callback: CallbackQuery, lang_code: str, data: dict):
                 data.get("point_label"),
                 bool(data.get("rating_locked")),
                 data.get("kind", "all"),
+                show_rating=_ratings_on(),
             ),
             reply_markup=_params_markup(lang_code, data),
         )
@@ -887,7 +898,7 @@ async def _run_search(
             await analytics.track_feature_use("dish", specialties.dish_ref(dish_city["id"], dish["id"]))
         if kind != "all":
             await analytics.track_feature_use("kind", kind)
-        if entitled:
+        if entitled and _ratings_on():
             await analytics.track_feature_use("rating", min_rating)
 
     status = await msg.answer(_("searching"))
