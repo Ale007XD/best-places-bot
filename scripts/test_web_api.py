@@ -528,7 +528,7 @@ async def test_endpoints_and_redis_isolation() -> None:
         # Проверяем, что переданный redis_conn НЕ закрыт после остановки lifespan, и ключи бота не тронуты
         assert await fake_r.ping() is True
         all_keys = await _scan_keys(fake_r)
-        forbidden_prefixes = ("quota:", "ui:", "ad:", "cpa:views:", "cpa:clicks:", "place:")
+        forbidden_prefixes = ("stats:", "quota:", "ui:", "ad:", "cpa:views:", "cpa:clicks:", "place:")
         assert not [k for k in all_keys if k.startswith(forbidden_prefixes)], all_keys
         for expected in (
             "web:ad:served:test_offer_1",
@@ -539,6 +539,35 @@ async def test_endpoints_and_redis_isolation() -> None:
             "web:cpa:clicks:test_city_alpha:test_net",
         ):
             assert expected in all_keys, all_keys
+
+        # Отдельная статистика веб-поиска (web:stats:*, TTL 90 дней) и блок в /stats
+        from types import SimpleNamespace
+        from unittest.mock import AsyncMock
+
+        from bot.handlers.user_handlers import handle_stats
+        from bot.utils.analytics import STATS_TTL, Analytics
+
+        analytics = Analytics(fake_r)
+        today = analytics._get_today_str()
+        assert f"web:stats:searches:daily:{today}" in all_keys, all_keys
+        assert 0 < await fake_r.ttl(f"web:stats:searches:daily:{today}") <= STATS_TTL
+        ws = await analytics.get_web_today_stats()
+        assert ws["searches"] == 1 and ws["dish"] == 1 and ws["empty"] == 0, ws
+        assert ws["cities"] == {"test_city_alpha": 1} and ws["providers"] == {"overpass": 1}, ws
+        bs = await analytics.get_today_stats()
+        assert bs["searches"] == 0, bs  # веб-поиски не смешиваются со статистикой бота
+
+        saved_admin = settings.ADMIN_ID
+        settings.ADMIN_ID = 42
+        try:
+            msg = SimpleNamespace(from_user=SimpleNamespace(id=42), answer=AsyncMock())
+            await handle_stats(msg, analytics=analytics)
+            stats_text = msg.answer.await_args.args[0]
+            assert "searches: 0" in stats_text, stats_text
+            assert "🌐 Веб-поиск (сегодня, поисков: 1)" in stats_text, stats_text
+            assert "блюда: 1" in stats_text and "test_city_alpha: 1" in stats_text, stats_text
+        finally:
+            settings.ADMIN_ID = saved_admin
 
         # Проверяем нормальный rate limit (429 + Retry-After)
         settings.WEB_API_RATE_LIMIT_PER_MIN = 2

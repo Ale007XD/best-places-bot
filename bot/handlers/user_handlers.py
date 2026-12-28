@@ -331,10 +331,23 @@ async def handle_stats(message: Message, analytics=None):
         return
     s = await analytics.get_today_stats()
     q = await analytics.get_quality_stats()
+    w = await analytics.get_web_today_stats()
     n = q.get("searches")
     avg = f"{int(q.get('latency_ms_sum', 0)) / int(n):.0f} мс" if n and int(n) else "—"
     p95_val = await analytics.get_latency_p95()
     p95 = f"{p95_val} мс" if p95_val is not None else "—"
+    wn = w["searches"]
+    w_avg = f"{w['latency_ms_sum'] / wn:.0f} мс" if wn else "—"
+    w_prov = (
+        ", ".join(f"{k}: {v}" for k, v in sorted(w["providers"].items(), key=lambda kv: -kv[1]))
+        or "—"
+    )
+    w_cities = (
+        ", ".join(
+            f"{k}: {v}" for k, v in sorted(w["cities"].items(), key=lambda kv: -kv[1])[:5]
+        )
+        or "—"
+    )
     await message.answer(
         f"DAU: {s['active_users']}\nsearches: {s['searches']}\n"
         f"empty: {s['empty_results']}\nfeedback: {s['feedback']}\n"
@@ -346,7 +359,12 @@ async def handle_stats(message: Message, analytics=None):
         f"из кэша: {_pct(q.get('cache_hits'), n)} · с обращением к API: {q.get('api_searches', 0)}\n"
         f"сбои Foursquare: {q.get('fsq_failed', 0)} · OSM-фолбэк: {q.get('osm_used', 0)} · "
         f"недоступно: {q.get('unavailable', 0)}\n"
-        f"время ответа: avg {avg} · p95 {p95}"
+        f"время ответа: avg {avg} · p95 {p95}\n\n"
+        f"🌐 Веб-поиск (сегодня, поисков: {wn})\n"
+        f"блюда: {w['dish']} · пусто: {w['empty']} · "
+        f"из кэша: {_pct(w['cache_hits'], wn)} · недоступно: {w['unavailable']}\n"
+        f"время ответа: avg {w_avg} · провайдеры: {w_prov}\n"
+        f"города: {w_cities}"
     )
 
 

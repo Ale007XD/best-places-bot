@@ -142,3 +142,72 @@ class Analytics:
             "stars": int(results[7] or 0),
             "paywall": results[8],
         }
+
+    # --- Отдельная статистика публичного Web API (web:stats:*, не смешивается со stats:*) ---
+
+    async def track_web_search(
+        self,
+        *,
+        city_id: str | None,
+        dish_id: str | None,
+        n_results: int,
+        from_cache: bool,
+        provider: str,
+        latency_ms: int,
+    ) -> None:
+        """Счётчики веб-поиска за сегодня (TTL 90 дней, отдельные ключи web:stats:*)."""
+        today = self._get_today_str()
+        key = f"web:stats:searches:daily:{today}"
+        try:
+            async with self.r.pipeline(transaction=False) as pipe:
+                pipe.hincrby(key, "searches", 1)
+                pipe.hincrby(key, "latency_ms_sum", max(0, int(latency_ms)))
+                if dish_id:
+                    pipe.hincrby(key, "dish", 1)
+                if n_results == 0:
+                    pipe.hincrby(key, "empty", 1)
+                if from_cache:
+                    pipe.hincrby(key, "cache_hits", 1)
+                pipe.expire(key, STATS_TTL)
+                if city_id:
+                    ckey = f"web:stats:cities:{today}"
+                    pipe.hincrby(ckey, city_id, 1)
+                    pipe.expire(ckey, STATS_TTL)
+                if provider:
+                    pkey = f"web:stats:providers:{today}"
+                    pipe.hincrby(pkey, provider, 1)
+                    pipe.expire(pkey, STATS_TTL)
+                await pipe.execute()
+        except redis.RedisError:
+            pass
+
+    async def track_web_search_failure(self) -> None:
+        today = self._get_today_str()
+        key = f"web:stats:searches:daily:{today}"
+        try:
+            async with self.r.pipeline(transaction=False) as pipe:
+                pipe.hincrby(key, "unavailable", 1)
+                pipe.expire(key, STATS_TTL)
+                await pipe.execute()
+        except redis.RedisError:
+            pass
+
+    async def get_web_today_stats(self) -> dict[str, Any]:
+        """Сводка веб-поиска за сегодня (отдельно от статистики Telegram-бота)."""
+        today = self._get_today_str()
+        async with self.r.pipeline(transaction=False) as pipe:
+            pipe.hgetall(f"web:stats:searches:daily:{today}")
+            pipe.hgetall(f"web:stats:cities:{today}")
+            pipe.hgetall(f"web:stats:providers:{today}")
+            raw, cities, providers = await pipe.execute()
+        raw = raw or {}
+        return {
+            "searches": int(raw.get("searches", 0)),
+            "dish": int(raw.get("dish", 0)),
+            "empty": int(raw.get("empty", 0)),
+            "cache_hits": int(raw.get("cache_hits", 0)),
+            "unavailable": int(raw.get("unavailable", 0)),
+            "latency_ms_sum": int(raw.get("latency_ms_sum", 0)),
+            "cities": {str(k): int(v) for k, v in (cities or {}).items()},
+            "providers": {str(k): int(v) for k, v in (providers or {}).items()},
+        }

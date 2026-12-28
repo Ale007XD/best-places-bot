@@ -20,6 +20,7 @@ from bot.services import cpa, offers, results_view, specialties
 from bot.utils import attribution as attr_util
 from bot.utils import http as http_util
 from bot.utils import overture_api, places_service
+from bot.utils.analytics import Analytics
 from bot.utils.places_service import SearchUnavailable
 from bot.web_api import coverage, schemas, security
 
@@ -393,6 +394,7 @@ def create_app(redis_conn: Any | None = None) -> FastAPI:
             target_city_id = cov.city_id
 
         effective_providers = security.resolve_web_providers(degraded=rl.degraded)
+        search_started = time.perf_counter()
         try:
             result = await places_service.search_places(
                 lat=lat,
@@ -409,13 +411,25 @@ def create_app(redis_conn: Any | None = None) -> FastAPI:
                 allow_emergency=False,
             )
         except SearchUnavailable:
+            if not rl.degraded and r is not None:
+                await Analytics(r).track_web_search_failure()
             return JSONResponse(
                 status_code=503,
                 content={"detail": "search_unavailable"},
                 headers=_NO_STORE,
             )
 
+        latency_ms = int((time.perf_counter() - search_started) * 1000)
         top_places = result.places[:_MAX_WEB_PLACES]
+        if not rl.degraded and r is not None:
+            await Analytics(r).track_web_search(
+                city_id=target_city_id,
+                dish_id=resolved_dish_id,
+                n_results=len(top_places),
+                from_cache=result.from_cache,
+                provider=result.provider,
+                latency_ms=latency_ms,
+            )
         bot_url = f"https://t.me/{_bot_username()}?start=web_{target_city_id or 'near'}"
         place_cards = [
             _to_place_card(results_view.view_place(p, lat, lon, lang, bot_url))
