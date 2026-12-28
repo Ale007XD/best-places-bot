@@ -217,5 +217,13 @@
   "cat_ice_cream": "Мороженое",
   "cat_beer_garden": "Пивной сад",
   "rich_try_here_more": "📸 Все блюда с фото и советами",
-  "rich_find_dish_nearby": "🔎 Найти рядом"
+  "rich_find_dish_nearby": "🔎 Найти рядом",
+  "rich_order_waiter": "🗣️ Официанту",
+  "waiter_card_title": "🗣️ Покажите экран официанту",
+  "waiter_meaning_normal": "Перевод: «Мне {qty} порц. {dish}, спасибо!»",
+  "waiter_meaning_mild": "Перевод: «Мне {qty} порц. {dish}, не остро, спасибо!»",
+  "waiter_btn_qty1": "1 порция",
+  "waiter_btn_qty2": "2 порции",
+  "waiter_btn_mild": "🌶 Не остро",
+  "waiter_hint_tip": "💡 Поверните телефон экраном к официанту."
 }

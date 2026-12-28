@@ -401,10 +401,17 @@ class Site:
                     f'data-dish-title="{esc(dish_heading)}">{esc(dish_btn_label)}</button>'
                     f"</div>"
                 )
+                ord_text = specialties.order_phrase(city, d)
+                mild_text = specialties.mild_phrase(city)
+                ord_html = (
+                    f'<p class="order-phrase"><strong>{esc(g["order_phrase"])}:</strong> '
+                    f'<span class="order-local">{esc(ord_text)}</span> '
+                    f'<span class="order-mild">· {esc(g["not_spicy"])}: <em>{esc(mild_text)}</em></span></p>'
+                )
                 anchor = d["id"].replace("_", "-")
                 blocks.append(
                     f'<div class="dish" id="{esc(anchor)}"><h3>{esc(dish_heading)}</h3>{aka_html}{photo}<p>{esc(desc)}</p>'
-                    f'<p class="tip"><strong>{esc(g["how_to_eat"])}:</strong> {esc(tip)}</p>{find_btn}<ul class="sources">{srcs}</ul></div>'
+                    f'<p class="tip"><strong>{esc(g["how_to_eat"])}:</strong> {esc(tip)}</p>{ord_html}{find_btn}<ul class="sources">{srcs}</ul></div>'
                 )
             city_bar = (
                 f'<div class="guide-finder-bar">'

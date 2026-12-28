@@ -207,6 +207,47 @@ def main() -> None:
         ("khao_soi_chiang_mai", "Pad Thai Thip Samai"),
     ):
         assert not venue_hits(dish_id, name), (dish_id, name)
+
+    # 11. фраза для официанта + «не остро» + round-trip callback_data для всех блюд словаря
+    vn_city = {"country_code": "VN"}
+    th_city = {"country_code": "TH"}
+    id_city = {"country_code": "ID"}
+    my_city = {"country_code": "MY"}
+    sg_city = {"country_code": "SG"}
+    sample_pho = {"title_local": "Phở bò"}
+    sample_pad = {"title_local": "ผัดไทย"}
+    assert sp.order_phrase(vn_city, sample_pho) == "Cho tôi 1 phần Phở bò, cảm ơn!"
+    assert sp.order_phrase(vn_city, sample_pho, qty=2, mild=True) == "Cho tôi 2 phần Phở bò, không cay, cảm ơn!"
+    assert sp.mild_phrase(vn_city) == "Không cay"
+    assert sp.order_phrase(th_city, sample_pad) == "ขอ ผัดไทย 1 ที่ ขอบคุณครับ/ค่ะ"
+    assert sp.order_phrase(th_city, sample_pad, qty=2, mild=True) == "ขอ ผัดไทย 2 ที่ ไม่เผ็ด ขอบคุณครับ/ค่ะ"
+    assert sp.mild_phrase(th_city) == "ไม่เผ็ด"
+    assert sp.order_phrase(id_city, {"title_local": "Nasi Goreng"}, mild=True) == "Saya pesan 1 porsi Nasi Goreng, tidak pedas, terima kasih!"
+    assert sp.mild_phrase(id_city) == "Tidak pedas"
+    assert sp.order_phrase(my_city, {"title_local": "Laksa"}) == "Saya mahu 1 Laksa, terima kasih!"
+    assert sp.mild_phrase(my_city) == "Tidak pedas"
+    assert sp.order_phrase(sg_city, {"title_local": "Chicken Rice"}, qty=2, mild=True) == "2 Chicken Rice, not spicy, please!"
+    assert sp.mild_phrase(sg_city) == "Not spicy"
+    assert sp.order_phrase(vn_city, sample_pho, qty=0).startswith("Cho tôi 1 ")
+    assert sp.order_phrase(vn_city, sample_pho, qty=99).startswith("Cho tôi 9 ")
+    assert sp.parse_order_callback("bad") is None
+    assert sp.parse_order_callback("ord:") is None
+    assert sp.parse_order_callback("ord:30:a:b") is None
+    assert sp.parse_order_callback("ord:12:a:b") is None
+    assert sp.parse_order_callback("ord:a:b") == ("a:b", 1, False, False)
+    assert sp.parse_order_callback("ord:21:a:b") == ("a:b", 2, True, True)
+    assert sp.order_callback("x" * 40, "y" * 40) == ""
+    for cid, city_ in data["cities"].items():
+        for dish_ in city_["specialties"]:
+            open_cb = sp.order_callback(cid, dish_["id"])
+            assert open_cb and len(open_cb.encode("utf-8")) <= 64, (cid, dish_["id"], open_cb)
+            assert sp.parse_order_callback(open_cb) == (f"{cid}:{dish_['id']}", 1, False, False)
+            for qty in (1, 2):
+                for mild in (False, True):
+                    edit_cb = sp.order_callback(cid, dish_["id"], qty=qty, mild=mild)
+                    assert edit_cb and len(edit_cb.encode("utf-8")) <= 64, (cid, dish_["id"], edit_cb)
+                    assert sp.parse_order_callback(edit_cb) == (f"{cid}:{dish_['id']}", qty, mild, True)
+
     print("specialties ok")
 
 

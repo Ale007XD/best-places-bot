@@ -572,13 +572,27 @@ def _footer_html(view: dict[str, Any]) -> str:
     return f"<footer>{'<br>'.join(lines)}</footer>" if lines else ""
 
 
+def _dish_waiter_html(view: dict[str, Any]) -> str:
+    """Кнопка «Официанту» в карточке поиска конкретного блюда."""
+    ref = view.get("dish_ref") or ""
+    cid, _, did = ref.partition(":")
+    if not (cid and did):
+        return ""
+    ord_cb = specialties.order_callback(cid, did)
+    if not ord_cb:
+        return ""
+    label = get_string("rich_order_waiter", lang=view["lang"])
+    return _row([_btn(label, data=ord_cb, style="primary")])
+
+
 def render_free_rich_card(view: dict[str, Any], with_photos: bool = True) -> str:
-    """Базовая выдача: шапка → (фото блюда) → специалитеты → (спонсор) → 3 места → партнёр → CPA → CTA → подвал."""
+    """Базовая выдача: шапка → (фото блюда) → (официанту) → специалитеты → (спонсор) → 3 места → партнёр → CPA → CTA → подвал."""
     dp = (view.get("dish_photo") or {}).get("url") if with_photos else None
     photo_html = f'<img src="{_xa(dp)}"/>' if dp else ""
     return (
         _head(view)
         + photo_html
+        + _dish_waiter_html(view)
         + _dishes_html(view)
         + _sponsored_html(view)
         + _places_html(view)
@@ -924,6 +938,7 @@ def render_try_here_rich(
     header = get_string("rich_try_here", lang=lang)
     unverified_tag = get_string("rich_unverified", lang=lang)
     find_label = get_string("rich_find_dish_nearby", lang=lang)
+    waiter_label = get_string("rich_order_waiter", lang=lang)
     out = f"<h3>🍜 {_x(header)}: {_x(city_name)}</h3>"
     has_photos = False
     for i, d in enumerate(dishes):
@@ -948,14 +963,111 @@ def render_try_here_rich(
             text_lines.append(f"<i>💡 {_x(tip)}</i>")
         if text_lines:
             parts.append(f"<p>{'<br>'.join(text_lines)}</p>")
+        row_btns: list[str] = []
         cb = f"{specialties.DISH_PREFIX}{city['id']}:{d['id']}"
         if len(cb.encode()) <= 64:
-            parts.append(_row([_btn(find_label, data=cb, style="primary")]))
+            row_btns.append(_btn(find_label, data=cb, style="primary"))
+        ord_cb = specialties.order_callback(city["id"], d["id"])
+        if ord_cb:
+            row_btns.append(_btn(waiter_label, data=ord_cb))
+        if row_btns:
+            parts.append(_row(row_btns))
         open_attr = " open" if i == 0 else ""
         out += f"<details{open_attr}><summary>{summary}</summary>{''.join(parts)}</details>"
     if has_photos:
         out += "<footer>📷 Wikimedia Commons (CC BY / CC BY-SA / PD)</footer>"
     return out
+
+
+def render_waiter_rich(
+    lang: str,
+    city: dict[str, Any],
+    dish: dict[str, Any],
+    *,
+    qty: int = 1,
+    mild: bool = False,
+) -> str:
+    """Rich-карточка «Покажите экран официанту»: крупная фраза на местном языке + переключатели."""
+    _ = _tr(lang)
+    cid = str(city.get("id") or "")
+    did = str(dish.get("id") or "")
+    clamped = 2 if qty == 2 else 1
+    phrase = specialties.order_phrase(city, dish, qty=clamped, mild=mild)
+    dtitle = specialties.dish_title(dish, lang)
+    meaning_key = "waiter_meaning_mild" if mild else "waiter_meaning_normal"
+    meaning = _(meaning_key).format(qty=clamped, dish=clean(dish["title_local"]))
+
+    out = (
+        f"<p><i>{_x(_('waiter_card_title'))}</i></p>"
+        f"<h2>{_x(phrase)}</h2>"
+        f"<p><b>{_x(dtitle)}</b><br><i>{_x(meaning)}</i></p>"
+    )
+    cb_q1 = specialties.order_callback(cid, did, qty=1, mild=mild)
+    cb_q2 = specialties.order_callback(cid, did, qty=2, mild=mild)
+    cb_mild = specialties.order_callback(cid, did, qty=clamped, mild=not mild)
+    if cb_q1 and cb_q2:
+        q1_lbl = _("waiter_btn_qty1")
+        q2_lbl = _("waiter_btn_qty2")
+        out += _row(
+            [
+                _btn(f"✓ {q1_lbl}", disabled=True) if clamped == 1 else _btn(q1_lbl, data=cb_q1),
+                _btn(f"✓ {q2_lbl}", disabled=True) if clamped == 2 else _btn(q2_lbl, data=cb_q2),
+            ]
+        )
+    if cb_mild:
+        mild_lbl = _("waiter_btn_mild")
+        if mild:
+            out += _row([_btn(f"✓ {mild_lbl}", data=cb_mild, style="primary")])
+        else:
+            out += _row([_btn(mild_lbl, data=cb_mild)])
+    out += f"<footer>{_x(_('waiter_hint_tip'))}</footer>"
+    return out
+
+
+def render_waiter_text(
+    lang: str,
+    city: dict[str, Any],
+    dish: dict[str, Any],
+    *,
+    qty: int = 1,
+    mild: bool = False,
+) -> tuple[str, InlineKeyboardMarkup]:
+    """Текстовый HTML-фолбэк карточки «Покажите экран официанту»."""
+    _ = _tr(lang)
+    cid = str(city.get("id") or "")
+    did = str(dish.get("id") or "")
+    clamped = 2 if qty == 2 else 1
+    phrase = specialties.order_phrase(city, dish, qty=clamped, mild=mild)
+    dtitle = specialties.dish_title(dish, lang)
+    meaning_key = "waiter_meaning_mild" if mild else "waiter_meaning_normal"
+    meaning = _(meaning_key).format(qty=clamped, dish=clean(dish["title_local"]))
+    text = (
+        f"<i>{esc(_('waiter_card_title'))}</i>\n\n"
+        f"<blockquote><b>{esc(phrase)}</b></blockquote>\n\n"
+        f"<b>{esc(dtitle)}</b>\n"
+        f"<i>{esc(meaning)}</i>\n\n"
+        f"<i>{esc(_('waiter_hint_tip'))}</i>"
+    )
+    rows: list[list[InlineKeyboardButton]] = []
+    cb_q1 = specialties.order_callback(cid, did, qty=1, mild=mild)
+    cb_q2 = specialties.order_callback(cid, did, qty=2, mild=mild)
+    cb_mild = specialties.order_callback(cid, did, qty=clamped, mild=not mild)
+    if cb_q1 and cb_q2:
+        q1_lbl = f"✓ {_('waiter_btn_qty1')}" if clamped == 1 else _("waiter_btn_qty1")
+        q2_lbl = f"✓ {_('waiter_btn_qty2')}" if clamped == 2 else _("waiter_btn_qty2")
+        rows.append(
+            [
+                InlineKeyboardButton(text=q1_lbl, callback_data=cb_q1),
+                InlineKeyboardButton(text=q2_lbl, callback_data=cb_q2),
+            ]
+        )
+    if cb_mild:
+        mild_lbl = f"✓ {_('waiter_btn_mild')}" if mild else _("waiter_btn_mild")
+        if mild:
+            rows.append([InlineKeyboardButton(text=mild_lbl, callback_data=cb_mild, style="primary")])
+        else:
+            rows.append([InlineKeyboardButton(text=mild_lbl, callback_data=cb_mild)])
+    return text, InlineKeyboardMarkup(inline_keyboard=rows)
 
 
 def render_view(view: dict[str, Any], with_photos: bool = True) -> str:

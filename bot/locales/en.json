@@ -217,5 +217,13 @@
   "cat_ice_cream": "Ice cream",
   "cat_beer_garden": "Beer garden",
   "rich_try_here_more": "📸 All dishes with photos & tips",
-  "rich_find_dish_nearby": "🔎 Find nearby"
+  "rich_find_dish_nearby": "🔎 Find nearby",
+  "rich_order_waiter": "🗣️ Waiter phrase",
+  "waiter_card_title": "🗣️ Show this screen to the waiter",
+  "waiter_meaning_normal": "Meaning: “{qty} serving(s) of {dish}, please!”",
+  "waiter_meaning_mild": "Meaning: “{qty} serving(s) of {dish}, not spicy, please!”",
+  "waiter_btn_qty1": "1 portion",
+  "waiter_btn_qty2": "2 portions",
+  "waiter_btn_mild": "🌶 Not spicy",
+  "waiter_hint_tip": "💡 Turn your phone screen toward the waiter."
 }

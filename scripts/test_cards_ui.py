@@ -169,19 +169,52 @@ def test_free_rich_card():
     assert '<img src="https://upload.wikimedia.org/1.jpg"/>' in open_blocks[0][1]
     assert 'data="dish:nha_trang:d1"' in open_blocks[0][1]
     assert "🔎 Найти рядом" in open_blocks[0][1]
+    assert 'data="ord:nha_trang:d1"' in open_blocks[0][1]
+    assert "🗣️ Официанту" in open_blocks[0][1]
     closed_blocks = re.findall(r"<details><summary>(.*?)</summary>(.*?)</details>", th_html)
     assert len(closed_blocks) == 2
     assert "<b>Món 2</b> — Блюдо 2" in closed_blocks[0][0]
     assert '<img src="https://upload.wikimedia.org/2.jpg"/>' in closed_blocks[0][1]
     assert 'data="dish:nha_trang:d2"' in closed_blocks[0][1]
+    assert 'data="ord:nha_trang:d2"' in closed_blocks[0][1]
     assert "⏳ не подтверждено" in closed_blocks[1][0]
     assert "<img " not in closed_blocks[1][1] and 'data="dish:nha_trang:d3"' in closed_blocks[1][1]
+    assert 'data="ord:nha_trang:d3"' in closed_blocks[1][1]
     # Без фото (фолбэк при битом URL) — нет <img> и подвала Wikimedia
     th_no_photo = cards.render_try_here_rich("ru", city_obj, sample_dishes, with_photos=False)
     assert "<img " not in th_no_photo and "Wikimedia Commons" not in th_no_photo
-    # Локализация кнопки поиска блюда в en/zh
-    assert "🔎 Find nearby" in cards.render_try_here_rich("en", city_obj, sample_dishes)
-    assert "🔎 查找附近" in cards.render_try_here_rich("zh", city_obj, sample_dishes)
+    # Локализация кнопок поиска блюда и фразы официанту в en/zh
+    en_try = cards.render_try_here_rich("en", city_obj, sample_dishes)
+    zh_try = cards.render_try_here_rich("zh", city_obj, sample_dishes)
+    assert "🔎 Find nearby" in en_try and "🗣️ Waiter phrase" in en_try
+    assert "🔎 查找附近" in zh_try and "🗣️ 给服务员看" in zh_try
+
+    # Кнопка «Официанту» в выдаче поиска по конкретному блюду
+    dish_ref_view = {**dish_view, "dish_ref": "nha_trang:d1"}
+    dish_ref_html = cards.render_free_rich_card(dish_ref_view, True)
+    assert 'data="ord:nha_trang:d1"' in dish_ref_html and "🗣️ Официанту" in dish_ref_html
+    assert 'data="ord:' not in cards.render_free_rich_card({**view, "dishes": None}, True)
+
+    # Карточка «Покажите экран официанту» (Rich + текстовый фолбэк) для VN и TH
+    vn_city_obj = {"id": "hanoi", "country_code": "VN", "name_ru": "Ханой", "name_en": "Hanoi"}
+    th_city_obj = {"id": "bangkok", "country_code": "TH", "name_ru": "Бангкок", "name_en": "Bangkok"}
+    vn_dish = {"id": "pho_bo_hanoi", "title_ru": "Фо Бо", "title_en": "Pho Bo", "title_local": "Phở bò"}
+    th_dish = {"id": "pad_thai_bangkok", "title_ru": "Пад Тай", "title_en": "Pad Thai", "title_local": "ผัดไทย"}
+    w_vn = cards.render_waiter_rich("ru", vn_city_obj, vn_dish, qty=1, mild=False)
+    assert "<h2>Cho tôi 1 phần Phở bò, cảm ơn!</h2>" in w_vn
+    assert 'type="disabled">✓ 1 порция</tg-button>' in w_vn
+    assert 'data="ord:20:hanoi:pho_bo_hanoi"' in w_vn
+    assert 'data="ord:11:hanoi:pho_bo_hanoi"' in w_vn
+    w_th_mild = cards.render_waiter_rich("en", th_city_obj, th_dish, qty=2, mild=True)
+    assert "<h2>ขอ ผัดไทย 2 ที่ ไม่เผ็ด ขอบคุณครับ/ค่ะ</h2>" in w_th_mild
+    assert 'type="disabled">✓ 2 portions</tg-button>' in w_th_mild
+    assert 'data="ord:11:bangkok:pad_thai_bangkok"' in w_th_mild
+    assert 'data="ord:20:bangkok:pad_thai_bangkok"' in w_th_mild and 'style="primary"' in w_th_mild
+    wt_text, wt_mk = cards.render_waiter_text("zh", vn_city_obj, vn_dish, qty=2, mild=True)
+    assert "Cho tôi 2 phần Phở bò, không cay, cảm ơn!" in wt_text
+    assert "请把屏幕给服务员看" in wt_text and "不要辣" in wt_text
+    wt_cbs = [b.callback_data for row in wt_mk.inline_keyboard for b in row]
+    assert wt_cbs == ["ord:11:hanoi:pho_bo_hanoi", "ord:21:hanoi:pho_bo_hanoi", "ord:20:hanoi:pho_bo_hanoi"]
 
     # Фолбэк на обычный HTML-текст + сетка
     text, markup = cards.render_text_fallback(view)

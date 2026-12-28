@@ -271,6 +271,9 @@ async def handle_start(
     if analytics and re.fullmatch(r"soc_[a-z0-9_]{1,40}", args):  # переход из соцсетей: soc_ig_hanoi, soc_th_hanoi, soc_vk_hanoi…
         await analytics.track_feature_use("social", args)
 
+    if analytics and re.fullmatch(r"chat_[a-z0-9_]{1,40}", args):  # переход из чатов/посевов: chat_radar_2612, chat_nhatrang…
+        await analytics.track_feature_use("chat", args)
+
     if analytics:  # партнёрская ссылка Telegram (_tgr_…) или заглушка Mini App
         if args.startswith("_tgr_"):
             await analytics.track_feature_use("source", "tg_affiliate")
@@ -745,6 +748,75 @@ async def dish_search(
     await _run_search(msg, user_id, state, bot, lang_code, redis_conn, analytics, dish_ref=ref)
 
 
+@router.callback_query(F.data.startswith(specialties.ORDER_PREFIX))
+async def order_phrase_card(
+    callback: CallbackQuery,
+    bot: Bot,
+    lang_code: str,
+    redis_conn,
+    analytics=None,
+):
+    """Карточка «Покажите экран официанту» (отправка или переключение порций/остроты)."""
+    _ = _t(lang_code)
+    msg = _message_of(callback)
+    parsed = specialties.parse_order_callback(callback.data or "")
+    if msg is None or parsed is None:
+        await callback.answer(_("try_here_none"), show_alert=True)
+        return
+    ref, qty, mild, is_edit = parsed
+    found = specialties.get_dish(ref)
+    if found is None:
+        await callback.answer(_("try_here_none"), show_alert=True)
+        return
+    city, dish = found
+    if analytics and not is_edit:
+        await analytics.track_feature_use("waiter_phrase", ref)
+    await callback.answer()
+    if is_edit:
+        if getattr(msg, "rich_message", None) is not None:
+            try:
+                await cards.edit_rich(
+                    bot,
+                    msg.chat.id,
+                    msg.message_id,
+                    cards.render_waiter_rich(lang_code, city, dish, qty=qty, mild=mild),
+                )
+            except TelegramBadRequest as e:
+                if "message is not modified" not in str(e):
+                    logger.warning("waiter rich edit failed: %s", e)
+            except TelegramAPIError as e:
+                logger.warning("waiter rich edit API error: %s", e)
+        else:
+            text, mk = cards.render_waiter_text(lang_code, city, dish, qty=qty, mild=mild)
+            try:
+                await msg.edit_text(
+                    text,
+                    parse_mode="HTML",
+                    disable_web_page_preview=True,
+                    reply_markup=mk,
+                )
+            except TelegramBadRequest as e:
+                if "message is not modified" not in str(e):
+                    logger.warning("waiter text edit failed: %s", e)
+            except TelegramAPIError as e:
+                logger.warning("waiter text edit API error: %s", e)
+        return
+
+    layout = await cards.get_layout(redis_conn)
+    if layout in ("rich", "smart"):
+        try:
+            await cards.send_rich(
+                bot,
+                msg.chat.id,
+                cards.render_waiter_rich(lang_code, city, dish, qty=qty, mild=mild),
+            )
+            return
+        except TelegramAPIError as e:
+            logger.warning("waiter rich send failed, falling back to text: %s", e)
+    text, mk = cards.render_waiter_text(lang_code, city, dish, qty=qty, mild=mild)
+    await msg.answer(text, parse_mode="HTML", disable_web_page_preview=True, reply_markup=mk)
+
+
 async def _run_search(
     msg: Message,
     user_id: int,
@@ -953,6 +1025,7 @@ async def _run_search(
             radius=result.radius_used or radius,
             label=label,
             dish=dish_label,
+            dish_ref=dish_ref,
             dish_photo=dish_photo,
             notes=_rich_notes(lang_code, result, min_rating, tier, upsell, dish_label),
             cta=_rich_cta(lang_code, tier, upsell, dish is not None, quota_status),

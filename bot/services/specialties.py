@@ -38,6 +38,34 @@ DATA_PATH = Path(__file__).resolve().parent.parent / "data" / "specialties.json"
 
 SCHEMA_VERSION = "1.0"
 DISH_PREFIX = "dish:"  # callback_data кнопки поиска блюда: dish:{city_id}:{dish_id}
+ORDER_PREFIX = "ord:"  # callback_data фразы для официанта: ord:{cid}:{did} или ord:{qty}{mild}:{cid}:{did}
+_ORDER_TEMPLATES: dict[str, dict[str, str]] = {
+    "VN": {
+        "normal": "Cho tôi {qty} phần {local}, cảm ơn!",
+        "mild": "Cho tôi {qty} phần {local}, không cay, cảm ơn!",
+        "mild_short": "Không cay",
+    },
+    "TH": {
+        "normal": "ขอ {local} {qty} ที่ ขอบคุณครับ/ค่ะ",
+        "mild": "ขอ {local} {qty} ที่ ไม่เผ็ด ขอบคุณครับ/ค่ะ",
+        "mild_short": "ไม่เผ็ด",
+    },
+    "ID": {
+        "normal": "Saya pesan {qty} porsi {local}, terima kasih!",
+        "mild": "Saya pesan {qty} porsi {local}, tidak pedas, terima kasih!",
+        "mild_short": "Tidak pedas",
+    },
+    "MY": {
+        "normal": "Saya mahu {qty} {local}, terima kasih!",
+        "mild": "Saya mahu {qty} {local}, tidak pedas, terima kasih!",
+        "mild_short": "Tidak pedas",
+    },
+}
+_DEFAULT_ORDER_TEMPLATE: dict[str, str] = {
+    "normal": "{qty} {local}, please!",
+    "mild": "{qty} {local}, not spicy, please!",
+    "mild_short": "Not spicy",
+}
 MAX_DISHES = 8  # в одной карточке (сообщение ≤ 4096 символов)
 DESC_LIMIT = 220
 TIP_LIMIT = 160
@@ -349,3 +377,60 @@ def card_for_point(
         return None
     text = render(lang, city, show_unverified)
     return (text, city, visible_dishes(city, show_unverified)) if text else None
+
+
+# --- Фраза для заказа официанту ---
+
+
+def _order_template(city: dict[str, Any]) -> dict[str, str]:
+    cc = str(city.get("country_code") or "").upper()
+    return _ORDER_TEMPLATES.get(cc, _DEFAULT_ORDER_TEMPLATE)
+
+
+def order_phrase(
+    city: dict[str, Any], dish: dict[str, Any], *, qty: int = 1, mild: bool = False
+) -> str:
+    """Шаблонная фраза для заказа блюда на местном языке (VN/TH/ID/MY + запасной вариант)."""
+    clamped = max(1, min(int(qty), 9))
+    local = clean(dish["title_local"])
+    tpl = _order_template(city)["mild" if mild else "normal"]
+    return tpl.format(qty=clamped, local=local)
+
+
+def mild_phrase(city: dict[str, Any]) -> str:
+    """Короткая фраза «не остро» на местном языке страны города."""
+    return _order_template(city)["mild_short"]
+
+
+def order_callback(
+    city_id: str, dish_id: str, *, qty: int | None = None, mild: bool = False
+) -> str:
+    """callback_data для карточки официанта; пустая строка, если превышает лимит 64 байт."""
+    if qty is None:
+        cb = f"{ORDER_PREFIX}{city_id}:{dish_id}"
+    else:
+        cb = f"{ORDER_PREFIX}{qty}{1 if mild else 0}:{city_id}:{dish_id}"
+    return cb if len(cb.encode("utf-8")) <= 64 else ""
+
+
+def parse_order_callback(data: str) -> tuple[str, int, bool, bool] | None:
+    """Разбирает callback_data карточки официанта → (dish_ref, qty, mild, is_edit) | None."""
+    if not isinstance(data, str) or not data.startswith(ORDER_PREFIX):
+        return None
+    parts = data[len(ORDER_PREFIX) :].split(":")
+    if len(parts) == 2:
+        cid, did = parts
+        if cid and did:
+            return (f"{cid}:{did}", 1, False, False)
+        return None
+    if len(parts) == 3:
+        flags, cid, did = parts
+        if (
+            len(flags) == 2
+            and flags[0] in ("1", "2")
+            and flags[1] in ("0", "1")
+            and cid
+            and did
+        ):
+            return (f"{cid}:{did}", int(flags[0]), flags[1] == "1", True)
+    return None

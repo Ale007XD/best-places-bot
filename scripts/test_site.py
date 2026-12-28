@@ -113,10 +113,12 @@ def main() -> None:
             assert not any(f.endswith("/guide/hoi_an.html") for f in files)
             guide = (out / "ru/guide/hanoi.html").read_text(encoding="utf-8")
             assert city["specialties"][0]["title_local"] in guide and hidden_title not in guide
+            assert 'class="order-phrase"' in guide and "Cho tôi 1 phần" in guide and "Không cay" in guide
             assert "https://example.org/a" in guide and 'rel="nofollow noopener"' in guide
             assert "site_guide_ru" in guide
             en_guide = (out / "en/guide/hanoi.html").read_text(encoding="utf-8")
             assert "Beef pho" in en_guide and "Ханой" not in en_guide and "Hanoi" in en_guide
+            assert 'class="order-phrase"' in en_guide and "Cho tôi 1 phần" in en_guide and "Show to the waiter" in en_guide
             ru_index = (out / "ru/index.html").read_text(encoding="utf-8")
             assert "Что попробовать здесь" in ru_index and "guide/index.html" in ru_index  # теперь есть что рекламировать
             assert bs.check(out) == [], bs.check(out)

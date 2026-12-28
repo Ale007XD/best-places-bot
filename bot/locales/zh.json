@@ -217,5 +217,13 @@
   "cat_ice_cream": "冰淇淋",
   "cat_beer_garden": "啤酒花园",
   "rich_try_here_more": "📸 查看全部美食照片与攻略",
-  "rich_find_dish_nearby": "🔎 查找附近"
+  "rich_find_dish_nearby": "🔎 查找附近",
+  "rich_order_waiter": "🗣️ 给服务员看",
+  "waiter_card_title": "🗣️ 请把屏幕给服务员看",
+  "waiter_meaning_normal": "意思：「请给我{qty}份{dish}，谢谢！」",
+  "waiter_meaning_mild": "意思：「请给我{qty}份{dish}，不要辣，谢谢！」",
+  "waiter_btn_qty1": "1份",
+  "waiter_btn_qty2": "2份",
+  "waiter_btn_mild": "🌶 不要辣",
+  "waiter_hint_tip": "💡 把手机屏幕转向服务员即可。"
 }
