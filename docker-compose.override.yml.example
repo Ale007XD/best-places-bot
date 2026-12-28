@@ -1,0 +1,30 @@
+# Пример локального override-файла для публикации web-api через Cloudflare Tunnel.
+# Скопируйте на сервере:
+#   cp docker-compose.override.yml.example docker-compose.override.yml
+# Задайте CLOUDFLARED_TOKEN=eyJ... и WEB_API_TRUSTED_PROXIES=127.0.0.1/32,172.16.0.0/12 в .env,
+# затем выполните: docker compose up -d
+#
+# Файл docker-compose.override.yml добавлен в .gitignore и не коммитится в репозиторий.
+
+services:
+  web-api:
+    # Привязка только к localhost хоста для локальной диагностики (наружу порт не открывается).
+    ports:
+      - "127.0.0.1:8080:8080"
+
+  cloudflared:
+    image: cloudflare/cloudflared:latest
+    container_name: cloudflared-nearbyninja
+    restart: unless-stopped
+    command: tunnel --no-autoupdate run
+    environment:
+      # Передаётся через env (а не в command), чтобы токен не светился в `ps aux`.
+      TUNNEL_TOKEN: ${CLOUDFLARED_TOKEN}
+    depends_on:
+      web-api:
+        condition: service_healthy
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"

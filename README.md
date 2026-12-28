@@ -517,14 +517,39 @@ Telegram-интерфейса без «скрепки» возможен тол�
 
 ## Публичный Web API (`bot/web_api/`) и виджет Finder
 
-На страницах городских гайдов (`/{lang}/guide/<city>.html`) работает интерактивный поиск блюд и заведений без регистрации и зависимости от Telegram (`site/static/finder.css` и `site/static/finder.js`): список до 3 заведений загружается сразу (List-First), а интерактивная карта MapLibre GL подгружается лениво только по запросу пользователя.
+На страницах городских гайдов (`/{lang}/guide/<city>.html`) работает интерактивный поиск блюд и заведений без регистрации и зависимости от Telegram (`site/static/finder.css` и `site/static/finder.js`): список до 3 заведений загружается сразу (List-First), а интерактивная карта MapLibre GL (`tiles.openfreemap.org`) подгружается лениво только по запросу пользователя (`$0` COGS: без платных API-ключей и квот на просмотры карты).
 
 - **Сервис Compose (`web-api`):** запускается командой `python -m bot.web_api` (OpenAPI 3.1 доступен на `/openapi.json`), монтирует `./bot/data:/app/bot/data:ro`, использует **только внутренний `expose: ["8080"]`** (без публикации `ports:` наружу — подключайте `cloudflared` или локальный reverse-proxy).
 - **Эндпоинты:** `GET /v1/health`, `GET /v1/cities?lang=`, `GET /v1/specialties`, `GET /v1/search`, `POST /v1/events`.
 - **Изоляция провайдеров и Redis:** по умолчанию `WEB_API_PROVIDERS=overpass,overture`, `WEB_API_DEGRADED_PROVIDERS=overture,overpass` (`fsq` и `mapbox` заблокированы жёстко; `geoapify` исключается при отказе Redis). Счётчики и rate limit пишутся строго в отдельные ключи `web:rl:*`, `web:ad:served:*`, `web:cpa:served:*`, `web:ad:views:*`, `web:ad:clicks:*`, `web:cpa:views:*`, `web:cpa:clicks:*` (ключи бота не затрагиваются).
-- **Настройки (`bot/config.py`):** `WEB_API_HOST`, `WEB_API_PORT`, `WEB_API_CORS_ORIGINS`, `WEB_API_PROVIDERS`, `WEB_API_DEGRADED_PROVIDERS`, `WEB_API_RATE_LIMIT_PER_MIN`, `WEB_API_TRUSTED_PROXIES`, `WEB_API_REAL_IP_HEADER`, `WEB_API_COVERAGE_FACTOR`, `WEB_API_MIN_COVERAGE_KM`, `WEB_API_BOT_USERNAME`.
+- **Настройки (`bot/config.py`, `.env.example`):** `WEB_API_HOST`, `WEB_API_PORT`, `WEB_API_CORS_ORIGINS`, `WEB_API_PROVIDERS`, `WEB_API_DEGRADED_PROVIDERS`, `WEB_API_RATE_LIMIT_PER_MIN`, `WEB_API_TRUSTED_PROXIES`, `WEB_API_REAL_IP_HEADER`, `WEB_API_COVERAGE_FACTOR`, `WEB_API_MIN_COVERAGE_KM`, `WEB_API_BOT_USERNAME`.
 - **Приватность логов:** `uvicorn` работает с `access_log=False`, свой middleware логирует только метод, путь (без query string и координат), статус и длительность.
 - **Обнаружение ИИ-краулерами:** при сборке сайта генерируется компактный `llms.txt` со ссылками на гайды, Telegram-бота и `{web_endpoint}/openapi.json`.
+
+### Публикация `api.nearbyninja.top` через Cloudflare Tunnel (`docker-compose.override.yml`)
+
+Чтобы туннель управлялся вместе с остальными контейнерами и автоматически поднимался после перезагрузки VPS и `docker compose up -d --build`:
+
+1. Скопируйте шаблон override-файла (он уже в `.gitignore`):
+   ```bash
+   cp docker-compose.override.yml.example docker-compose.override.yml
+   ```
+2. Добавьте в `.env`:
+   ```env
+   WEB_API_TRUSTED_PROXIES=127.0.0.1/32,172.16.0.0/12
+   WEB_API_REAL_IP_HEADER=CF-Connecting-IP
+   CLOUDFLARED_TOKEN=eyJ...   # токен туннеля из Cloudflare Zero Trust (передаётся через env TUNNEL_TOKEN)
+   ```
+3. В **Cloudflare Zero Trust → Networks → Tunnels → Public Hostname** добавьте маршрут:
+   - Hostname: `api.nearbyninja.top`
+   - Service URL: `http://web-api:8080`
+   - NS-серверы зоны `nearbyninja.top` должны быть делегированы на Cloudflare: запись `api` — **Proxied** (оранжевое облако), записи GitHub Pages (`@` A/AAAA, `www` CNAME) — **DNS only** (серое облако) либо режим SSL **Full (strict)**.
+4. Примените и проверьте:
+   ```bash
+   docker compose up -d
+   docker compose ps
+   curl -i https://api.nearbyninja.top/v1/health
+   ```
 
 ---
 
