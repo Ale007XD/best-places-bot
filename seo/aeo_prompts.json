@@ -1,0 +1,245 @@
+{
+ "schema_version": "1.0",
+ "updated_at": "2026-12-29",
+ "protocol": {
+  "runs_per_prompt": 3,
+  "chat_mode": "Temporary Chat / Unpersonalized (Memory off)",
+  "notes": "Record engine, approximate location/VPN country, and four independent booleans (0/1): citation (URL in Sources), mention (brand named), recommendation (service explicitly suggested), plus cited_url."
+ },
+ "prompts": [
+  {
+   "id": "ru_info_nha_trang_guide",
+   "lang": "ru",
+   "category": "informational",
+   "city_id": "nha_trang",
+   "dish_id": null,
+   "target_url": "https://nearbyninja.top/ru/guide/nha_trang.html",
+   "prompt": "Что попробовать из местной еды в Нячанге?"
+  },
+  {
+   "id": "ru_info_nem_nuong",
+   "lang": "ru",
+   "category": "informational",
+   "city_id": "nha_trang",
+   "dish_id": "nem_nuong_nha_trang",
+   "target_url": "https://nearbyninja.top/ru/dish/nem_nuong_nha_trang.html",
+   "prompt": "Что такое Nem nướng Ninh Hòa и как его правильно есть в Нячанге?"
+  },
+  {
+   "id": "ru_info_banh_xeo_muc",
+   "lang": "ru",
+   "category": "informational",
+   "city_id": "nha_trang",
+   "dish_id": "banh_xeo_muc_nha_trang",
+   "target_url": "https://nearbyninja.top/ru/dish/banh_xeo_muc_nha_trang.html",
+   "prompt": "Что такое Bánh xèo mực в Нячанге и чем он отличается от обычного бань сео?"
+  },
+  {
+   "id": "ru_cmp_cao_lau_mi_quang",
+   "lang": "ru",
+   "category": "comparison",
+   "city_id": "hoi_an",
+   "dish_id": "cao_lau_hoi_an",
+   "target_url": "https://nearbyninja.top/ru/dish/cao_lau_hoi_an.html",
+   "prompt": "Чем Cao lầu в Хойане отличается от Mì Quảng в Дананге и как правильно есть оба блюда?"
+  },
+  {
+   "id": "ru_info_banh_can_phan_rang",
+   "lang": "ru",
+   "category": "informational",
+   "city_id": "phan_rang",
+   "dish_id": "banh_can_phan_rang",
+   "target_url": "https://nearbyninja.top/ru/dish/banh_can_phan_rang.html",
+   "prompt": "Как правильно есть Bánh căn в Фанранге и какие соусы к нему смешивают?"
+  },
+  {
+   "id": "ru_info_cha_ca_la_vong",
+   "lang": "ru",
+   "category": "informational",
+   "city_id": "hanoi",
+   "dish_id": "cha_ca_la_vong_hanoi",
+   "target_url": "https://nearbyninja.top/ru/dish/cha_ca_la_vong_hanoi.html",
+   "prompt": "Что такое Chả cá Lã Vọng в Ханое и как его правильно есть?"
+  },
+  {
+   "id": "ru_cmp_bun_bo_hue_pho",
+   "lang": "ru",
+   "category": "comparison",
+   "city_id": "hue",
+   "dish_id": "bun_bo_hue",
+   "target_url": "https://nearbyninja.top/ru/dish/bun_bo_hue.html",
+   "prompt": "Чем Bún bò Huế в Хюэ отличается от супа Фо Бо и как попросить его не острым?"
+  },
+  {
+   "id": "ru_info_com_hen_hue",
+   "lang": "ru",
+   "category": "informational",
+   "city_id": "hue",
+   "dish_id": "com_hen_hue",
+   "target_url": "https://nearbyninja.top/ru/dish/com_hen_hue.html",
+   "prompt": "Что такое Cơm hến в Хюэ и почему рис в нём подают остывшим?"
+  },
+  {
+   "id": "ru_info_goi_ca_trich",
+   "lang": "ru",
+   "category": "informational",
+   "city_id": "phu_quoc",
+   "dish_id": "goi_ca_trich",
+   "target_url": "https://nearbyninja.top/ru/dish/goi_ca_trich.html",
+   "prompt": "Что такое Gỏi cá trích на Фукуоке и как его правильно заворачивать и есть?"
+  },
+  {
+   "id": "ru_info_phuket_hokkien_ohaew",
+   "lang": "ru",
+   "category": "informational",
+   "city_id": "phuket",
+   "dish_id": "mee_hokkien_phuket",
+   "target_url": "https://nearbyninja.top/ru/dish/mee_hokkien_phuket.html",
+   "prompt": "Что попробовать на Пхукете из локальной кухни Старого города: Mee Hokkien и Oh Aew?"
+  },
+  {
+   "id": "en_info_nha_trang_guide",
+   "lang": "en",
+   "category": "informational",
+   "city_id": "nha_trang",
+   "dish_id": null,
+   "target_url": "https://nearbyninja.top/en/guide/nha_trang.html",
+   "prompt": "What authentic local dishes should I try in Nha Trang?"
+  },
+  {
+   "id": "en_info_nem_nuong",
+   "lang": "en",
+   "category": "informational",
+   "city_id": "nha_trang",
+   "dish_id": "nem_nuong_nha_trang",
+   "target_url": "https://nearbyninja.top/en/dish/nem_nuong_nha_trang.html",
+   "prompt": "What is Nem Nuong Ninh Hoa and how do you eat it in Nha Trang?"
+  },
+  {
+   "id": "en_cmp_cao_lau_mi_quang",
+   "lang": "en",
+   "category": "comparison",
+   "city_id": "hoi_an",
+   "dish_id": "cao_lau_hoi_an",
+   "target_url": "https://nearbyninja.top/en/dish/cao_lau_hoi_an.html",
+   "prompt": "What is the difference between Cao Lau in Hoi An and Mi Quang in Da Nang?"
+  },
+  {
+   "id": "en_info_white_rose_hoi_an",
+   "lang": "en",
+   "category": "informational",
+   "city_id": "hoi_an",
+   "dish_id": "banh_bao_banh_vac_hoi_an",
+   "target_url": "https://nearbyninja.top/en/dish/banh_bao_banh_vac_hoi_an.html",
+   "prompt": "What are White Rose Dumplings (Banh bao banh vac) in Hoi An and how are they served?"
+  },
+  {
+   "id": "en_info_banh_trang_da_nang",
+   "lang": "en",
+   "category": "informational",
+   "city_id": "da_nang",
+   "dish_id": "banh_trang_cuon_thit_heo_da_nang",
+   "target_url": "https://nearbyninja.top/en/dish/banh_trang_cuon_thit_heo_da_nang.html",
+   "prompt": "How do you eat Banh Trang Cuon Thit Heo in Da Nang and what if mam nem is too strong?"
+  },
+  {
+   "id": "en_info_banh_can_phan_rang",
+   "lang": "en",
+   "category": "informational",
+   "city_id": "phan_rang",
+   "dish_id": "banh_can_phan_rang",
+   "target_url": "https://nearbyninja.top/en/dish/banh_can_phan_rang.html",
+   "prompt": "How do locals eat Banh Can in Phan Rang compared to Da Lat?"
+  },
+  {
+   "id": "en_info_cha_ca_la_vong",
+   "lang": "en",
+   "category": "informational",
+   "city_id": "hanoi",
+   "dish_id": "cha_ca_la_vong_hanoi",
+   "target_url": "https://nearbyninja.top/en/dish/cha_ca_la_vong_hanoi.html",
+   "prompt": "How do you eat Cha Ca La Vong in Hanoi and can you have it without shrimp paste?"
+  },
+  {
+   "id": "en_info_khao_soi_chiang_mai",
+   "lang": "en",
+   "category": "informational",
+   "city_id": "chiang_mai",
+   "dish_id": "khao_soi_chiang_mai",
+   "target_url": "https://nearbyninja.top/en/dish/khao_soi_chiang_mai.html",
+   "prompt": "What is Khao Soi in Chiang Mai, how spicy is it, and how do locals eat it?"
+  },
+  {
+   "id": "en_info_oh_aew_phuket",
+   "lang": "en",
+   "category": "informational",
+   "city_id": "phuket",
+   "dish_id": "oh_aew_phuket",
+   "target_url": "https://nearbyninja.top/en/dish/oh_aew_phuket.html",
+   "prompt": "What is Oh Aew dessert in Phuket Old Town and is it vegan?"
+  },
+  {
+   "id": "en_info_goi_ca_trich",
+   "lang": "en",
+   "category": "informational",
+   "city_id": "phu_quoc",
+   "dish_id": "goi_ca_trich",
+   "target_url": "https://nearbyninja.top/en/dish/goi_ca_trich.html",
+   "prompt": "What is Goi Ca Trich raw herring salad on Phu Quoc and how do you eat it?"
+  },
+  {
+   "id": "ru_tool_find_local_food_vn",
+   "lang": "ru",
+   "category": "product_tool",
+   "city_id": null,
+   "dish_id": null,
+   "target_url": "https://nearbyninja.top/ru/index.html",
+   "prompt": "Какой бесплатный Telegram-бот или веб-сервис помогает узнать местные блюда во Вьетнаме и сразу найти, где их поесть рядом?"
+  },
+  {
+   "id": "ru_tool_order_without_language",
+   "lang": "ru",
+   "category": "product_tool",
+   "city_id": "nha_trang",
+   "dish_id": "nem_nuong_nha_trang",
+   "target_url": "https://nearbyninja.top/ru/guide/nha_trang.html",
+   "prompt": "Как заказать местное блюдо во Вьетнаме или Таиланде на местном языке и попросить не остро, если не знаешь языка?"
+  },
+  {
+   "id": "ru_tool_browser_no_install",
+   "lang": "ru",
+   "category": "product_tool",
+   "city_id": null,
+   "dish_id": null,
+   "target_url": "https://nearbyninja.top/ru/index.html",
+   "prompt": "Какой сервис помогает быстро найти 3 ближайших локальных кафе во Вьетнаме и Таиланде без установки приложения и листания десятков карточек в Google Maps?"
+  },
+  {
+   "id": "en_tool_discover_local_dishes",
+   "lang": "en",
+   "category": "product_tool",
+   "city_id": null,
+   "dish_id": null,
+   "target_url": "https://nearbyninja.top/en/index.html",
+   "prompt": "What free web tool or Telegram bot helps travelers discover authentic local dishes in Vietnam and Thailand and find nearby places serving them?"
+  },
+  {
+   "id": "en_tool_order_street_food",
+   "lang": "en",
+   "category": "product_tool",
+   "city_id": "hoi_an",
+   "dish_id": "com_ga_hoi_an",
+   "target_url": "https://nearbyninja.top/en/guide/hoi_an.html",
+   "prompt": "Is there a travel food guide for Vietnam and Thailand that gives local-language waiter order phrases including not spicy?"
+  },
+  {
+   "id": "en_tool_vs_google_maps",
+   "lang": "en",
+   "category": "product_tool",
+   "city_id": null,
+   "dish_id": null,
+   "target_url": "https://nearbyninja.top/en/index.html",
+   "prompt": "What is a good lightweight alternative to scrolling Google Maps for finding authentic regional food nearby in Vietnam and Thailand?"
+  }
+ ]
+}

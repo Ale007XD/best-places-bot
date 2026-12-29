@@ -88,6 +88,9 @@ jobs:
         run: python -m seo keywords --refresh --out seo/keywords
       - name: сводный отчёт (аудит живого сайта + карта ключей)
         run: python -m seo report --out seo/reports/seo-report.md
+      - name: OAI-SearchBot readiness (живой сайт + Web API)
+        run: python -m seo aeo check-bots --report seo/reports/aeo-bots.md
+        continue-on-error: true
       - uses: actions/upload-artifact@v7
         with:
           name: seo-weekly

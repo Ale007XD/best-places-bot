@@ -1,13 +1,16 @@
 # NearbyNinja
 
-Локальные блюда городов Вьетнама и Таиланда — **что попробовать, как их есть и три ближайших места рядом**: Telegram-бот [@NearbyNinjaBot](https://t.me/NearbyNinjaBot) и открытые веб-гиды на [nearbyninja.top](https://nearbyninja.top) (`RU` / `EN` / `中文`).
+Локальные блюда городов Вьетнама и Таиланда — **что попробовать, как есть, что показать официанту и три ближайших места рядом**: открытые веб-гиды с браузерным **Web Finder** на [nearbyninja.top](https://nearbyninja.top) (без установки и без Telegram) и Telegram-бот [@NearbyNinjaBot](https://t.me/NearbyNinjaBot) (`RU` / `EN` / `中文`).
 
-- **Гиды по 16 городам (90 выверенных блюд с источниками; у большинства — фото):** [Русский](https://nearbyninja.top/ru/guide/index.html) · [English](https://nearbyninja.top/en/guide/index.html) · [中文](https://nearbyninja.top/zh/guide/index.html)
+- **Гиды по 16 городам (90 выверенных блюд с источниками, фразами для заказа и «не остро»):** [Русский](https://nearbyninja.top/ru/guide/index.html) · [English](https://nearbyninja.top/en/guide/index.html) · [中文](https://nearbyninja.top/zh/guide/index.html)
+- **Отдельные гиды по 15 знаковым региональным блюдам (`RU`/`EN`/`中文`):**
+  [Nem nướng Ninh Hòa](https://nearbyninja.top/en/dish/nem_nuong_nha_trang.html) · [Bánh xèo mực](https://nearbyninja.top/en/dish/banh_xeo_muc_nha_trang.html) · [Cao lầu](https://nearbyninja.top/en/dish/cao_lau_hoi_an.html) · [Bánh bao bánh vạc](https://nearbyninja.top/en/dish/banh_bao_banh_vac_hoi_an.html) · [Cơm gà Hội An](https://nearbyninja.top/en/dish/com_ga_hoi_an.html) · [Mì Quảng](https://nearbyninja.top/en/dish/mi_quang_da_nang.html) · [Bánh tráng cuốn thịt heo](https://nearbyninja.top/en/dish/banh_trang_cuon_thit_heo_da_nang.html) · [Bánh căn Phan Rang](https://nearbyninja.top/en/dish/banh_can_phan_rang.html) · [Chả cá Lã Vọng](https://nearbyninja.top/en/dish/cha_ca_la_vong_hanoi.html) · [Cơm hến](https://nearbyninja.top/en/dish/com_hen_hue.html) · [Bún bò Huế](https://nearbyninja.top/en/dish/bun_bo_hue.html) · [Khao Soi](https://nearbyninja.top/en/dish/khao_soi_chiang_mai.html) · [Mee Hokkien](https://nearbyninja.top/en/dish/mee_hokkien_phuket.html) · [Oh Aew](https://nearbyninja.top/en/dish/oh_aew_phuket.html) · [Gỏi cá trích](https://nearbyninja.top/en/dish/goi_ca_trich.html)
+- **Для разработчиков и AI-агентов:** [`llms.txt`](https://nearbyninja.top/llms.txt) · [Public Read-Only OpenAPI 3.1](https://api.nearbyninja.top/openapi.json)
 - **Сообщество:** [канал с новостями](https://t.me/NearbyNinjaBot_Support) · [чат](https://t.me/NearbyNinjaBot_support_chat)
 
-**Как устроен диалог в боте:** геопозиция → экран параметров (радиус + категория + «Искать») → одно Rich-сообщение: сверху блок **«Что попробовать здесь»** (раскрывается в список локальных блюд с кнопками «Найти блюдо рядом»), ниже — **три ближайших заведения** со встроенными кнопками (🗺 карта · 📤 поделиться · 👍/👎 «был здесь» · 🚫 «закрыто»), партнёрские слоты и CPA-ссылки. Язык определяется автоматически (`ru` / `en` / `zh`), параметры запоминаются.
+**Как устроен диалог в боте:** геопозиция → экран параметров (радиус + категория + «Искать») → одно Rich-сообщение: сверху блок **«Что попробовать здесь»** (раскрывается в список локальных блюд с кнопками «Найти блюдо рядом» и «🗣️ Официанту»), ниже — **три ближайших заведения** со встроенными кнопками (🗺 карта · 📤 поделиться · 👍/👎 «был здесь» · 🚫 «закрыто»), партнёрские слоты и CPA-ссылки. Язык определяется автоматически (`ru` / `en` / `zh`), параметры запоминаются.
 
-Стек: Python 3.11, aiogram 3.34+ (Bot API 10.3–10.5), httpx, Redis, pydantic-settings, Docker Compose, своё зеркало Overpass (`wiktorn/overpass-api`), локальная база Overture Places (`$0` COGS базового поиска).
+Стек: Python 3.11, aiogram 3.34+ (Bot API 10.3–10.5), FastAPI (Web API), httpx, Redis, pydantic-settings, Docker Compose, своё зеркало Overpass (`wiktorn/overpass-api`), локальная база Overture Places (`$0` COGS базового поиска).
 
 ---
 

@@ -2,15 +2,16 @@
 
 import sys
 
-from seo import audit, enhance, generate, indexnow, keywords, rank, report
+from seo import aeo, audit, enhance, generate, indexnow, keywords, rank, report
 
 _USAGE = """SEO-движок NearbyNinja
 
 Команды:
-  generate   AI-генерация гайдов → site/generated/
-  enhance    пост-обработка сборки сайта (JSON-LD, hreflang, zh, sitemap)
+  generate   AI-генерация гайдов и страниц блюд → site/generated/
+  enhance    пост-обработка сборки сайта (JSON-LD, hreflang, zh, dish pages, sitemap)
   keywords   карта ключей по городам и языкам
   audit      SEO-аудит сайта или локальной сборки
+  aeo        проверка OAI-SearchBot и AEO-бенчмарк (check-bots, list, init-run, score)
   rank       позиции из Search Console / SerpAPI
   report     сводный отчёт по всем модулям
   indexnow   уведомить Яндекс и Bing об адресах сайта (IndexNow)
@@ -22,6 +23,7 @@ _COMMANDS = {
     "enhance": enhance,
     "keywords": keywords,
     "audit": audit,
+    "aeo": aeo,
     "rank": rank,
     "report": report,
     "indexnow": indexnow,

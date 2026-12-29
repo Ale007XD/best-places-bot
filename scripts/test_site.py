@@ -420,6 +420,86 @@ def main() -> None:
                 errs = seo_generated.validate_dish(json.loads(p.read_text(encoding="utf-8")))
                 assert not errs, f"{p}: {errs}"
 
+        # 10. AEO-бенчмарк и проверка OAI-SearchBot (seo/aeo.py + seo/aeo_prompts.json)
+        import csv
+        from types import SimpleNamespace
+
+        from seo import aeo as seo_aeo
+
+        real_spec = specialties.load()["cities"]
+        known_map = {cid: {d["id"] for d in c["specialties"]} for cid, c in real_spec.items()}
+        prompts_data = seo_aeo.load_prompts()
+        assert seo_aeo.validate_prompts(prompts_data, known_map) == []
+        cats = {p["category"] for p in prompts_data["prompts"]}
+        assert {"informational", "comparison", "product_tool"} <= cats, cats
+        assert len(prompts_data["prompts"]) >= 20
+
+        run1 = Path(tmp) / "aeo_run1.csv"
+        run2 = Path(tmp) / "aeo_run2.csv"
+        n_rows = seo_aeo.init_run_csv(run1, runs=2, engine="chatgpt")
+        assert n_rows == len(prompts_data["prompts"]) * 2
+        with run1.open("r", encoding="utf-8", newline="") as f:
+            r1_rows = list(csv.DictReader(f))
+        r1_rows[0].update(citation="1", mention="0", recommendation="0", cited_url="https://nearbyninja.top/ru/guide/nha_trang.html")
+        r1_rows[1].update(citation="1", mention="0", recommendation="0")
+        r1_rows[2].update(citation="0", mention="0", recommendation="0")
+        with run1.open("w", encoding="utf-8", newline="") as f:
+            w = csv.DictWriter(f, fieldnames=list(seo_aeo.CSV_FIELDS))
+            w.writeheader()
+            w.writerows(r1_rows)
+
+        seo_aeo.init_run_csv(run2, runs=1, engine="chatgpt")
+        with run2.open("r", encoding="utf-8", newline="") as f:
+            r2_rows = list(csv.DictReader(f))
+        r2_rows[0].update(citation="1", mention="1", recommendation="1")
+        r2_rows[1].update(citation="1", mention="0", recommendation="0")
+        with run2.open("w", encoding="utf-8", newline="") as f:
+            w = csv.DictWriter(f, fieldnames=list(seo_aeo.CSV_FIELDS))
+            w.writeheader()
+            w.writerows(r2_rows)
+
+        s1, md1 = seo_aeo.score_csv(run1)
+        assert s1["completed"] == 3 and len(s1["cited_no_mention"]) == 1 and len(s1["zero_visibility"]) == 1, s1
+        assert "Цитируют, но не упоминают бренд" in md1
+        s2, md2 = seo_aeo.score_csv(run2, prev_path=run1)
+        assert s2["completed"] == 2 and s2["overall"]["citation"] == 100.0 and "Динамика vs прошлый" in md2, md2
+
+        class _FakeClient:
+            def __init__(self, responses):
+                self.responses = responses
+
+            def get(self, url):
+                code, hdrs, text = self.responses[url]
+                return SimpleNamespace(status_code=code, headers=hdrs, text=text)
+
+        base = "https://example.org"
+        api = "https://api.example.org"
+        ok_client = _FakeClient(
+            {
+                f"{base}/robots.txt": (200, {}, "User-agent: OAI-SearchBot\nAllow: /\nSitemap: https://example.org/sitemap.xml"),
+                f"{base}/sitemap.xml": (200, {}, "<urlset><url><loc>https://example.org/en/dish/x.html</loc></url></urlset>"),
+                f"{base}/llms.txt": (200, {}, "Web Finder\n\n## Dish Guides\n- x"),
+                f"{base}/en/guide/nha_trang.html": (200, {}, '<p class="order-phrase"></p>"dateModified":"2026-12-29"'),
+                f"{base}/en/dish/nem_nuong_nha_trang.html": (200, {}, '<p class="order-phrase"></p>dish-find dateModified'),
+                f"{base}/ru/dish/cao_lau_hoi_an.html": (200, {}, '<p class="order-phrase"></p>dish-find FAQPage'),
+                f"{api}/openapi.json": (200, {}, '{"openapi":"3.1.0","paths":{"/v1/search":{}}}'),
+            }
+        )
+        ok_res = seo_aeo.check_bots(base, api, client=ok_client)
+        assert all(r.ok for r in ok_res), ok_res
+        assert "OAI-SearchBot Readiness" in seo_aeo.format_bot_report(ok_res, base, api)
+
+        waf_client = _FakeClient(
+            {
+                **ok_client.responses,
+                f"{api}/openapi.json": (200, {"cf-mitigated": "challenge"}, "Just a moment..."),
+                f"{base}/robots.txt": (403, {}, "Forbidden"),
+            }
+        )
+        waf_res = {r.name: r for r in seo_aeo.check_bots(base, api, client=waf_client)}
+        assert not waf_res["api_openapi"].ok and "WAF" in waf_res["api_openapi"].detail
+        assert not waf_res["robots.txt"].ok and waf_res["robots.txt"].status == 403
+
     print("site ok")
 
 
