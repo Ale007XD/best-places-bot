@@ -425,7 +425,8 @@ class Site:
                 f'data-endpoint="{esc(endpoint)}" '
                 f'data-bot="{esc(self.cfg["bot_username"])}"'
             )
-            cta = f'<a class="btn" href="{esc(self.bot_url(f"site_guide_{lang}"))}"><span>{esc(g["open_bot"])}</span>{arrow_svg}</a>'
+            cid = city["id"]
+            cta = f'<a class="btn" href="{esc(self.bot_url(f"site_guide_{lang}_{cid}"))}"><span>{esc(g["open_bot"])}</span>{arrow_svg}</a>'
             back = f'<a class="back-link" href="{self.rel(path, index_path)}">← {esc(g["back"])}</a>'
             title = f"{name} — {g['title']}"
             body = (
@@ -452,9 +453,15 @@ class Site:
             "",
             f"> {en_desc}",
             "",
+            "## What It Does",
+            "- Curated regional dish guides with verified descriptions, how-to-eat tips, and local-language waiter order phrases (including mild/not-spicy phrasing).",
+            "- Interactive browser Web Finder directly on every city guide page (no Telegram or app install required) plus Telegram bot for on-the-go discovery.",
+            f"- Available in {', '.join(langs)} across {len(self.cities)} cities.",
+            "",
             "## Links",
-            f"- Telegram bot: https://t.me/{self.cfg['bot_username']}",
             f"- Website: {self.base}/",
+            *(f"- Home ({lg}): {self.base}/{lg}/index.html" for lg in langs),
+            f"- Telegram bot: https://t.me/{self.cfg['bot_username']}",
         ]
         if endpoint:
             lines.append(f"- Public Read-Only Web API (OpenAPI 3.1): {endpoint}/openapi.json")
@@ -476,7 +483,10 @@ class Site:
     def extras(self) -> dict[str, str]:
         urls = "".join(f"<url><loc>{self.base}/{p}</loc></url>" for p in sorted(self.pages))
         sitemap = f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>\n'
-        robots = f"User-agent: *\nAllow: /\nSitemap: {self.base}/sitemap.xml\n"
+        robots = (
+            "User-agent: OAI-SearchBot\nAllow: /\n\n"
+            f"User-agent: *\nAllow: /\nSitemap: {self.base}/sitemap.xml\n"
+        )
         redirect = f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><title>{esc(self.cfg["brand"])}</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">

@@ -275,8 +275,11 @@ async def handle_start(
     if message.from_user and args.startswith("ref_") and args[4:].isdigit():
         await quota.register_referrer(redis_conn, message.from_user.id, int(args[4:]))
 
-    if analytics and re.fullmatch(r"site_[a-z0-9_]{1,30}", args):  # переход с сайта: site_ru, site_guide_en…
+    if analytics and re.fullmatch(r"site_[a-z0-9_]{1,30}", args):  # переход с сайта: site_ru, site_guide_en_hanoi…
         await analytics.track_feature_use("site", args)
+
+    if analytics and re.fullmatch(r"web_[a-z0-9_]{1,56}", args):  # переход из Web Finder: web_nha_trang, web_cg_nha_trang…
+        await analytics.track_feature_use("web", args)
 
     if analytics and re.fullmatch(r"soc_[a-z0-9_]{1,40}", args):  # переход из соцсетей: soc_ig_hanoi, soc_th_hanoi, soc_vk_hanoi…
         await analytics.track_feature_use("social", args)
@@ -358,6 +361,12 @@ async def handle_stats(message: Message, analytics=None):
         )
         or "—"
     )
+    w_dishes = (
+        ", ".join(
+            f"{k}: {v}" for k, v in sorted((w.get("dishes") or {}).items(), key=lambda kv: -kv[1])[:5]
+        )
+        or "—"
+    )
     await message.answer(
         f"DAU: {s['active_users']}\nsearches: {s['searches']}\n"
         f"empty: {s['empty_results']}\nfeedback: {s['feedback']}\n"
@@ -374,7 +383,8 @@ async def handle_stats(message: Message, analytics=None):
         f"блюда: {w['dish']} · пусто: {w['empty']} · "
         f"из кэша: {_pct(w['cache_hits'], wn)} · недоступно: {w['unavailable']}\n"
         f"время ответа: avg {w_avg} · провайдеры: {w_prov}\n"
-        f"города: {w_cities}"
+        f"города: {w_cities}\n"
+        f"топ блюд: {w_dishes}"
     )
 
 

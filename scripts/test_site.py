@@ -115,10 +115,14 @@ def main() -> None:
             assert city["specialties"][0]["title_local"] in guide and hidden_title not in guide
             assert 'class="order-phrase"' in guide and "Cho tôi 1 phần" in guide and "Không cay" in guide
             assert "https://example.org/a" in guide and 'rel="nofollow noopener"' in guide
-            assert "site_guide_ru" in guide
+            assert "site_guide_ru_hanoi" in guide
             en_guide = (out / "en/guide/hanoi.html").read_text(encoding="utf-8")
             assert "Beef pho" in en_guide and "Ханой" not in en_guide and "Hanoi" in en_guide
             assert 'class="order-phrase"' in en_guide and "Cho tôi 1 phần" in en_guide and "Show to the waiter" in en_guide
+            assert "site_guide_en_hanoi" in en_guide
+            robots = (out / "robots.txt").read_text(encoding="utf-8")
+            assert "User-agent: OAI-SearchBot\nAllow: /" in robots and "Sitemap:" in robots
+            assert bs._shape(bs.load_content("zh")) == bs._shape(bs.load_content("en"))
             ru_index = (out / "ru/index.html").read_text(encoding="utf-8")
             assert "Что попробовать здесь" in ru_index and "guide/index.html" in ru_index  # теперь есть что рекламировать
             assert bs.check(out) == [], bs.check(out)
@@ -221,6 +225,7 @@ def main() -> None:
             assert bs.check(site_out) == [], bs.check(site_out)
             llms = (site_out / "llms.txt").read_text(encoding="utf-8")
             assert "https://api.example.org/openapi.json" in llms and "test_city_xx" in llms
+            assert "Web Finder" in llms and f"{cfg['site_url'].rstrip('/')}/en/index.html" in llms
             for lg in ("ru", "en"):
                 landing_html = (site_out / f"{lg}/index.html").read_text(encoding="utf-8")
                 assert "finder.css" not in landing_html and "finder.js" not in landing_html
@@ -253,6 +258,8 @@ def main() -> None:
                     ),
                 ),
             )
+            assert seo_enhance._ORDER_TEMPLATES == specialties._ORDER_TEMPLATES
+            assert seo_enhance._DEFAULT_ORDER_TEMPLATE == specialties._DEFAULT_ORDER_TEMPLATE
             seo_enhance.run(seo_cfg, site_out, today="2026-12-27")
             first_pass = {
                 lg: (site_out / f"{lg}/guide/test_city_xx.html").read_text(encoding="utf-8")
@@ -266,6 +273,24 @@ def main() -> None:
                 assert second_html.count("static/finder.js") == 1
                 assert 'class="btn btn-secondary dish-find"' in second_html
                 assert 'data-endpoint="https://api.example.org"' in second_html
+                assert 'class="order-phrase"' in second_html and "1 Test Soup, please!" in second_html
+                assert f"site_guide_{lg}_test_city_xx" in second_html
+                ld_blocks = [
+                    json.loads(b)
+                    for b in re.findall(r'<script type="application/ld\+json">(.*?)</script>', second_html)
+                ]
+                article = next(b for b in ld_blocks if b.get("@type") == "Article")
+                assert article.get("dateModified") == "2026-12-27", article
+                assert article.get("publisher", {}).get("name") == cfg["brand"], article
+            for lg in ("ru", "en", "zh"):
+                land_html = (site_out / f"{lg}/index.html").read_text(encoding="utf-8")
+                ld_blocks = [
+                    json.loads(b)
+                    for b in re.findall(r'<script type="application/ld\+json">(.*?)</script>', land_html)
+                ]
+                sw = next(b for b in ld_blocks if b.get("@type") == "SoftwareApplication")
+                assert sw.get("operatingSystem") == ["Web", "Telegram"], sw
+                assert sw.get("url") == cfg["site_url"].rstrip("/") + "/", sw
             assert (site_out / "llms.txt").read_text(encoding="utf-8") == llms
 
             report = seo_audit.audit_dir(seo_cfg, site_out)
@@ -281,6 +306,7 @@ def main() -> None:
         finder_src = finder_js_path.read_text(encoding="utf-8")
         assert "innerHTML" not in finder_src
         assert "safeHttpsUrl" in finder_src and "AbortController" in finder_src
+        assert "withSourceTag" in finder_src and "utm_source" in finder_src
         assert "ru:" in finder_src and "en:" in finder_src and "zh:" in finder_src
         if shutil.which("node"):
             assert subprocess.run(["node", "--check", str(finder_js_path)], check=False).returncode == 0

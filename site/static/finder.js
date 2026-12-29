@@ -188,11 +188,100 @@
     }
   }
 
+  var SOURCE_KEY = "nn_ref_src";
+  var SOURCE_RULES = [
+    ["chatgpt", "cg"],
+    ["openai", "cg"],
+    ["perplexity", "px"],
+    ["claude", "cl"],
+    ["google", "gg"],
+    ["yandex", "ya"],
+    ["bing", "bg"],
+    ["reddit", "rd"]
+  ];
+
+  function normalizeSource(raw) {
+    if (typeof raw !== "string") {
+      return "";
+    }
+    var low = raw.trim().toLowerCase();
+    if (!low) {
+      return "";
+    }
+    for (var i = 0; i < SOURCE_RULES.length; i += 1) {
+      if (low.indexOf(SOURCE_RULES[i][0]) !== -1) {
+        return SOURCE_RULES[i][1];
+      }
+    }
+    return "";
+  }
+
+  function detectSourceTag() {
+    var found = "";
+    try {
+      var params = new URLSearchParams(window.location.search);
+      found = normalizeSource(params.get("utm_source") || "");
+    } catch (_err) {
+      found = "";
+    }
+    if (!found && document.referrer) {
+      try {
+        found = normalizeSource(new URL(document.referrer).hostname);
+      } catch (_err) {
+        found = "";
+      }
+    }
+    try {
+      if (found) {
+        window.sessionStorage.setItem(SOURCE_KEY, found);
+        return found;
+      }
+      var cached = window.sessionStorage.getItem(SOURCE_KEY) || "";
+      if (/^[a-z]{2}$/.test(cached)) {
+        return cached;
+      }
+    } catch (_err) {
+      // ignore storage errors
+    }
+    return found;
+  }
+
+  var sourceTag = detectSourceTag();
+
+  function withSourceTag(rawUrl) {
+    var safe = safeHttpsUrl(rawUrl);
+    if (!safe || !sourceTag) {
+      return safe;
+    }
+    try {
+      var parsed = new URL(safe);
+      if (parsed.hostname !== "t.me") {
+        return safe;
+      }
+      var startVal = parsed.searchParams.get("start") || "";
+      var nextVal = startVal;
+      if (startVal.indexOf("site_guide_") === 0) {
+        nextVal = "site_" + sourceTag + "_" + startVal.slice("site_guide_".length);
+      } else if (startVal.indexOf("web_") === 0 && startVal.indexOf("web_" + sourceTag + "_") !== 0) {
+        nextVal = "web_" + sourceTag + "_" + startVal.slice("web_".length);
+      }
+      if (nextVal !== startVal && /^[a-z0-9_]{1,64}$/.test(nextVal)) {
+        parsed.searchParams.set("start", nextVal);
+        return parsed.href;
+      }
+    } catch (_err) {
+      return safe;
+    }
+    return safe;
+  }
+
   function defaultBotUrl() {
     if (!botUsername) {
       return "";
     }
-    return safeHttpsUrl("https://t.me/" + encodeURIComponent(botUsername) + "?start=site_guide_" + encodeURIComponent(lang));
+    var cleanCity = /^[a-z0-9_]+$/.test(cityId) ? "_" + cityId : "";
+    var raw = "https://t.me/" + encodeURIComponent(botUsername) + "?start=site_guide_" + encodeURIComponent(lang) + cleanCity;
+    return withSourceTag(raw);
   }
 
   function el(tag, className, text) {
@@ -486,7 +575,7 @@
     clearNode(dom.results);
     var status = el("p", "nn-finder-status is-error", message);
     dom.results.appendChild(status);
-    var cta = externalLink(botHref || defaultBotUrl(), "btn nn-bot-cta", t.openBot);
+    var cta = externalLink(withSourceTag(botHref) || defaultBotUrl(), "btn nn-bot-cta", t.openBot);
     if (cta) {
       dom.results.appendChild(cta);
     }
@@ -494,7 +583,7 @@
 
   function renderResults(data) {
     clearNode(dom.results);
-    var botHref = safeHttpsUrl(data.bot_url) || defaultBotUrl();
+    var botHref = withSourceTag(data.bot_url) || defaultBotUrl();
     if (data.supported === false) {
       state.lastPlaces = [];
       syncMapMarkers();
@@ -910,6 +999,16 @@
       });
     }
   });
+
+  if (sourceTag) {
+    var botLinks = container.querySelectorAll('.article-actions a[href*="t.me/"]');
+    for (var j = 0; j < botLinks.length; j += 1) {
+      var tagged = withSourceTag(botLinks[j].getAttribute("href") || "");
+      if (tagged) {
+        botLinks[j].setAttribute("href", tagged);
+      }
+    }
+  }
 
   try {
     var findParam = new URLSearchParams(window.location.search).get("find");

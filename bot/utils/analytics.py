@@ -164,6 +164,9 @@ class Analytics:
                 pipe.hincrby(key, "latency_ms_sum", max(0, int(latency_ms)))
                 if dish_id:
                     pipe.hincrby(key, "dish", 1)
+                    dkey = f"web:stats:dishes:{today}"
+                    pipe.hincrby(dkey, dish_id, 1)
+                    pipe.expire(dkey, STATS_TTL)
                 if n_results == 0:
                     pipe.hincrby(key, "empty", 1)
                 if from_cache:
@@ -199,7 +202,8 @@ class Analytics:
             pipe.hgetall(f"web:stats:searches:daily:{today}")
             pipe.hgetall(f"web:stats:cities:{today}")
             pipe.hgetall(f"web:stats:providers:{today}")
-            raw, cities, providers = await pipe.execute()
+            pipe.hgetall(f"web:stats:dishes:{today}")
+            raw, cities, providers, dishes = await pipe.execute()
         raw = raw or {}
         return {
             "searches": int(raw.get("searches", 0)),
@@ -210,4 +214,5 @@ class Analytics:
             "latency_ms_sum": int(raw.get("latency_ms_sum", 0)),
             "cities": {str(k): int(v) for k, v in (cities or {}).items()},
             "providers": {str(k): int(v) for k, v in (providers or {}).items()},
+            "dishes": {str(k): int(v) for k, v in (dishes or {}).items()},
         }

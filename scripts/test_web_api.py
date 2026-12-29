@@ -550,10 +550,13 @@ async def test_endpoints_and_redis_isolation() -> None:
         analytics = Analytics(fake_r)
         today = analytics._get_today_str()
         assert f"web:stats:searches:daily:{today}" in all_keys, all_keys
+        assert f"web:stats:dishes:{today}" in all_keys, all_keys
         assert 0 < await fake_r.ttl(f"web:stats:searches:daily:{today}") <= STATS_TTL
+        assert 0 < await fake_r.ttl(f"web:stats:dishes:{today}") <= STATS_TTL
         ws = await analytics.get_web_today_stats()
         assert ws["searches"] == 1 and ws["dish"] == 1 and ws["empty"] == 0, ws
         assert ws["cities"] == {"test_city_alpha": 1} and ws["providers"] == {"overpass": 1}, ws
+        assert ws["dishes"] == {"test_dish_08": 1}, ws
         bs = await analytics.get_today_stats()
         assert bs["searches"] == 0, bs  # веб-поиски не смешиваются со статистикой бота
 
@@ -566,6 +569,7 @@ async def test_endpoints_and_redis_isolation() -> None:
             assert "searches: 0" in stats_text, stats_text
             assert "🌐 Веб-поиск (сегодня, поисков: 1)" in stats_text, stats_text
             assert "блюда: 1" in stats_text and "test_city_alpha: 1" in stats_text, stats_text
+            assert "топ блюд: test_dish_08: 1" in stats_text, stats_text
         finally:
             settings.ADMIN_ID = saved_admin
 

@@ -272,8 +272,25 @@ async def main() -> None:
 
     await start_with("site_guide_ru")
     assert stats.track_feature_use.await_args.args == ("site", "site_guide_ru")
+    await start_with("site_guide_ru_hanoi")
+    assert stats.track_feature_use.await_args.args == ("site", "site_guide_ru_hanoi")
+    await start_with("site_cg_ru_hanoi")
+    assert stats.track_feature_use.await_args.args == ("site", "site_cg_ru_hanoi")
+    await start_with("web_nha_trang")
+    assert stats.track_feature_use.await_args.args == ("web", "web_nha_trang")
+    await start_with("web_cg_nha_trang")
+    assert stats.track_feature_use.await_args.args == ("web", "web_cg_nha_trang")
     stats.track_feature_use.reset_mock()
-    for junk in ("site_" + "x" * 40, "SITE_RU", "ref_abc", "site_ru;drop", ""):
+    for junk in (
+        "site_" + "x" * 40,
+        "web_" + "x" * 60,
+        "SITE_RU",
+        "WEB_HANOI",
+        "ref_abc",
+        "site_ru;drop",
+        "web_hanoi;drop",
+        "",
+    ):
         await start_with(junk)
     assert stats.track_feature_use.await_count == 0, stats.track_feature_use.await_args_list
 

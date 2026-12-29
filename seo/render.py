@@ -91,14 +91,15 @@ def schema_website(cfg: Config) -> dict[str, Any]:
 
 
 def schema_software(cfg: Config, lang: str) -> dict[str, Any]:
-    """Лендинг — страница Telegram-бота: SoftwareApplication (бесплатный) — честнее WebApplication."""
+    """Лендинг — веб-гайды с браузерным поиском и Telegram-бот: SoftwareApplication (бесплатный)."""
     content = cfg.content(lang)
     return {
         "@context": "https://schema.org",
         "@type": "SoftwareApplication",
         "name": cfg.brand,
+        "url": cfg.base + "/",
         "applicationCategory": "FoodApplication",
-        "operatingSystem": "Telegram",
+        "operatingSystem": ["Web", "Telegram"],
         "description": content["meta"]["description"],
         "inLanguage": lang,
         "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
@@ -134,15 +135,27 @@ def cfg_content_faq(lang: str) -> list[tuple[str, str]]:
         return []
 
 
-def schema_article(cfg: Config, lang: str, title: str, description: str, path: str) -> dict[str, Any]:
-    return {
+def schema_article(
+    cfg: Config,
+    lang: str,
+    title: str,
+    description: str,
+    path: str,
+    *,
+    date_modified: str | None = None,
+) -> dict[str, Any]:
+    data: dict[str, Any] = {
         "@context": "https://schema.org",
         "@type": "Article",
         "headline": title[:110],
         "description": description,
         "inLanguage": lang,
         "mainEntityOfPage": cfg.url(path),
+        "publisher": {"@type": "Organization", "name": cfg.brand, "url": cfg.base + "/"},
     }
+    if date_modified:
+        data["dateModified"] = date_modified
+    return data
 
 
 def schema_itemlist(cfg: Config, name: str, dish_titles: list[str], urls: list[str] | None = None) -> dict[str, Any]:

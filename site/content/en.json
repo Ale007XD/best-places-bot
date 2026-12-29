@@ -2,7 +2,7 @@
   "lang_name": "EN",
   "meta": {
     "title": "NearbyNinja — specialties and local food of Vietnam and Thailand",
-    "description": "What to try in a new city: hand-checked local dishes, how to eat them, and three places nearby — right in Telegram. Free, nothing to install."
+    "description": "What to try in Vietnam and Thailand: hand-checked local dishes, waiter phrases, and nearby spots in your browser or Telegram. Free, no install."
   },
   "nav": {
     "guides": "Guides",
@@ -13,10 +13,10 @@
   },
   "hero": {
     "h1": "Specialties and local cuisine: what to try in Vietnam and Thailand",
-    "lead": "See what the city you're in is famous for: local dishes, how to eat them the right way, and the three nearest places that serve them — all in Telegram.",
+    "lead": "Explore authentic regional dishes, learn how to eat and order them in the local language, and find three nearby places right in your browser or in Telegram.",
     "cta": "Open in Telegram",
     "cta_secondary": "Browse the specialties",
-    "cta_note": "Free. Nothing to install and no sign-up — it all happens in Telegram."
+    "cta_note": "Free, no install or sign-up — find places right in your browser on city guide pages or in Telegram."
   },
   "dishes": {
     "title": "Signature local specialties",

@@ -207,7 +207,61 @@ def _dish_aka(d: dict[str, Any], title: str, lang: str) -> str:
     return f'<p class="dish-aka"><strong>{render.esc(label)}:</strong> {render.esc(", ".join(seen))}</p>'
 
 
-def guide_page(cfg: Config, lang: str, city: Any, gen: dict[str, Any], page_langs: tuple[str, ...] | None = None) -> str:
+# Шаблоны фраз официанту (синхронизированы с bot/services/specialties.py; проверяется в scripts/test_site.py,
+# чтобы seo/ оставался без зависимости от bot.config/pydantic_settings).
+_ORDER_TEMPLATES: dict[str, dict[str, str]] = {
+    "VN": {
+        "normal": "Cho tôi {qty} phần {local}, cảm ơn!",
+        "mild": "Cho tôi {qty} phần {local}, không cay, cảm ơn!",
+        "mild_short": "Không cay",
+    },
+    "TH": {
+        "normal": "ขอ {local} {qty} ที่ ขอบคุณครับ/ค่ะ",
+        "mild": "ขอ {local} {qty} ที่ ไม่เผ็ด ขอบคุณครับ/ค่ะ",
+        "mild_short": "ไม่เผ็ด",
+    },
+    "ID": {
+        "normal": "Saya pesan {qty} porsi {local}, terima kasih!",
+        "mild": "Saya pesan {qty} porsi {local}, tidak pedas, terima kasih!",
+        "mild_short": "Tidak pedas",
+    },
+    "MY": {
+        "normal": "Saya mahu {qty} {local}, terima kasih!",
+        "mild": "Saya mahu {qty} {local}, tidak pedas, terima kasih!",
+        "mild_short": "Tidak pedas",
+    },
+}
+_DEFAULT_ORDER_TEMPLATE: dict[str, str] = {
+    "normal": "{qty} {local}, please!",
+    "mild": "{qty} {local}, not spicy, please!",
+    "mild_short": "Not spicy",
+}
+
+
+def _dish_order_html(country_code: str, d: dict[str, Any], g: dict[str, Any]) -> str:
+    """Блок фразы для заказа официанту и «не остро» (как в scripts/build_site.py)."""
+    local = " ".join(str(d.get("title_local") or "").split())
+    if not local:
+        return ""
+    tpl = _ORDER_TEMPLATES.get(str(country_code or "").upper(), _DEFAULT_ORDER_TEMPLATE)
+    ord_text = tpl["normal"].format(qty=1, local=local)
+    mild_text = tpl["mild_short"]
+    return (
+        f'<p class="order-phrase"><strong>{render.esc(g["order_phrase"])}:</strong> '
+        f'<span class="order-local">{render.esc(ord_text)}</span> '
+        f'<span class="order-mild">· {render.esc(g["not_spicy"])}: <em>{render.esc(mild_text)}</em></span></p>'
+    )
+
+
+def guide_page(
+    cfg: Config,
+    lang: str,
+    city: Any,
+    gen: dict[str, Any],
+    page_langs: tuple[str, ...] | None = None,
+    *,
+    date_modified: str | None = None,
+) -> str:
     """Полная страница гайда города: h1 с ключом, интро, блюда h2, FAQ, перелинковка, CTA.
 
     page_langs — в каких языках существует ЭТОТ город (для hreflang/переключателя в chrome).
@@ -235,6 +289,7 @@ def guide_page(cfg: Config, lang: str, city: Any, gen: dict[str, Any], page_lang
         title, desc, tip = _dish_texts(d, lang, gen)
         titles.append(title)
         aka_html = _dish_aka(d, title, lang)
+        ord_html = _dish_order_html(city.country_code, d, g)
         srcs = "".join(
             f'<li><a href="{render.esc(u)}" rel="nofollow noopener">{render.esc(u)}</a></li>'
             for u in d.get("sources", [])
@@ -263,7 +318,7 @@ def guide_page(cfg: Config, lang: str, city: Any, gen: dict[str, Any], page_lang
         )
         blocks.append(
             f'<div class="dish" id="{anchor}"><h2>{render.esc(title)}</h2>{aka_html}{photo}<p>{render.esc(desc)}</p>'
-            f'<p class="tip"><strong>{render.esc(g["how_to_eat"])}:</strong> {render.esc(tip)}</p>'
+            f'<p class="tip"><strong>{render.esc(g["how_to_eat"])}:</strong> {render.esc(tip)}</p>{ord_html}'
             f'{find_btn}<ul class="sources">{srcs}</ul></div>'
         )
     others = [c2 for c2 in cfg.cities if c2.id != city.id]
@@ -279,7 +334,7 @@ def guide_page(cfg: Config, lang: str, city: Any, gen: dict[str, Any], page_lang
     if gen.get("faq"):
         faq_h = {"ru": "Частые вопросы", "en": "FAQ", "zh": "常见问题"}[lang]
         blocks.append(f"<h2>{render.esc(faq_h)}</h2>{render.faq_block(gen['faq'])}")
-    cta = f'<a class="btn" href="{render.esc(render.bot_url(cfg, f"site_guide_{lang}"))}"><span>{render.esc(g["open_bot"])}</span>{render._ICONS["arrow"]}</a>'  # noqa: SLF001
+    cta = f'<a class="btn" href="{render.esc(render.bot_url(cfg, f"site_guide_{lang}_{city.id}"))}"><span>{render.esc(g["open_bot"])}</span>{render._ICONS["arrow"]}</a>'  # noqa: SLF001
     back = f'<a class="back-link" href="{render.esc(render.rel(path, index_path))}">← {render.esc(g["back"])}</a>'
     city_bar = (
         f'<div class="guide-finder-bar">'
@@ -302,7 +357,7 @@ def guide_page(cfg: Config, lang: str, city: Any, gen: dict[str, Any], page_lang
     schemas = [
         render.schema_breadcrumbs(cfg, lang, name, path),
         render.schema_itemlist(cfg, h1, titles, dish_urls),
-        render.schema_article(cfg, lang, h1, meta_description, path),
+        render.schema_article(cfg, lang, h1, meta_description, path, date_modified=date_modified),
     ]
     if gen.get("faq"):
         schemas.append(
@@ -722,9 +777,11 @@ def run(cfg: Config, site: Path, *, today: str | None = None) -> dict[str, int]:
             if not gen or (lang == "zh" and not gen.get("dishes_zh")):
                 continue
             page_langs = tuple(lg for lg in cfg.langs if lg != "zh" or city.id in zh_ready)
-            page = guide_page(cfg, lang, city, gen, page_langs)
-            (site / f"{lang}/guide/{city.id}.html").parent.mkdir(parents=True, exist_ok=True)
-            (site / f"{lang}/guide/{city.id}.html").write_text(page, encoding="utf-8")
+            rel_guide = f"{lang}/guide/{city.id}.html"
+            mod = lastmod_for(_lastmod_source(cfg, rel_guide), today)
+            page = guide_page(cfg, lang, city, gen, page_langs, date_modified=mod)
+            (site / rel_guide).parent.mkdir(parents=True, exist_ok=True)
+            (site / rel_guide).write_text(page, encoding="utf-8")
             guides_made += 1
     stats["guides"] = guides_made
     for lang in cfg.langs:
