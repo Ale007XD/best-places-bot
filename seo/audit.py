@@ -236,18 +236,21 @@ def check_page(r: Report, page: Page, cfg: Config | None) -> None:
     if re.search(r"\b(TODO|XXX)\b", text):
         r.add("placeholders", WARN, "в тексте TODO/XXX", rel)
     wc = _word_count(html)
+    is_dish = bool(re.match(r"^[a-z]{2}/dish/[a-z0-9_]+\.html$", rel))
     if rel.endswith("guide/index.html"):
         thin = 80  # хаб-страница навигации: названия городов + сводка, не контентная страница
     elif _is_guide(rel) or rel.endswith("index.html"):
         thin = 350
+    elif is_dish:
+        thin = 250  # страница отдельного блюда: развёрнутый гид, не thin card из Telegram
     elif rel.endswith(("terms.html", "privacy.html")):
         thin = 100  # юридические страницы короткие по природе
     else:
         thin = 250
     if wc < thin:
         r.add("thin-content", WARN if thin > 100 else INFO, f"мало текста: ~{wc} слов (порог {thin})", rel)
-    # — источники в гайдах должны быть nofollow (лицензия и честность ссылок)
-    if _is_guide(rel) and 'rel="nofollow' not in html and "sources" in html:
+    # — источники в гайдах и страницах блюд должны быть nofollow (лицензия и честность ссылок)
+    if (_is_guide(rel) or is_dish) and 'rel="nofollow' not in html and "sources" in html:
         r.add("nofollow-sources", INFO, "в гайде внешние источники без rel=nofollow", rel)
     # — ld+json
     blocks = _LDJ.findall(html)
@@ -273,6 +276,13 @@ def check_page(r: Report, page: Page, cfg: Config | None) -> None:
             r.add("json-ld", INFO, "в гайде нет BreadcrumbList", rel)
         if "FAQPage" not in types:
             r.add("json-ld", INFO, "в гайде нет FAQPage (есть FAQ в контенте?)", rel)
+    if is_dish:
+        if "Article" not in types:
+            r.add("json-ld", WARN, "на странице блюда нет Article", rel)
+        if "BreadcrumbList" not in types:
+            r.add("json-ld", INFO, "на странице блюда нет BreadcrumbList", rel)
+        if "FAQPage" not in types:
+            r.add("json-ld", INFO, "на странице блюда нет FAQPage", rel)
     # — веса и скрипты
     size_kb = len(html.encode()) / 1024
     if size_kb > 120:

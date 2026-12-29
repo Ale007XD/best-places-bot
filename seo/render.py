@@ -190,6 +190,31 @@ def schema_breadcrumbs(cfg: Config, lang: str, city_name: str, path: str) -> dic
     }
 
 
+def schema_dish_breadcrumbs(
+    cfg: Config,
+    lang: str,
+    city_name: str,
+    city_path: str,
+    dish_name: str,
+    dish_path: str,
+) -> dict[str, Any]:
+    return {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": cfg.brand, "item": cfg.url(f"{lang}/index.html")},
+            {
+                "@type": "ListItem",
+                "position": 2,
+                "name": cfg.content(lang)["guides"]["title"],
+                "item": cfg.url(f"{lang}/guide/index.html"),
+            },
+            {"@type": "ListItem", "position": 3, "name": city_name, "item": cfg.url(city_path)},
+            {"@type": "ListItem", "position": 4, "name": dish_name, "item": cfg.url(dish_path)},
+        ],
+    }
+
+
 # Baidu рекомендует полный код региона zh-CN (Google/Яндекс понимают оба) — см. seo/engines.py
 _HTML_LANG = {"zh": "zh-CN"}
 

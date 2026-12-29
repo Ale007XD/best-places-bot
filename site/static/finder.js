@@ -262,6 +262,8 @@
       var nextVal = startVal;
       if (startVal.indexOf("site_guide_") === 0) {
         nextVal = "site_" + sourceTag + "_" + startVal.slice("site_guide_".length);
+      } else if (startVal.indexOf("site_dish_") === 0) {
+        nextVal = "site_" + sourceTag + "_dish_" + startVal.slice("site_dish_".length);
       } else if (startVal.indexOf("web_") === 0 && startVal.indexOf("web_" + sourceTag + "_") !== 0) {
         nextVal = "web_" + sourceTag + "_" + startVal.slice("web_".length);
       }

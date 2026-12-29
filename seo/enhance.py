@@ -112,6 +112,9 @@ def _lastmod_source(cfg: Config, rel_page: str) -> Path:
     if len(parts) >= 3 and parts[1] == "guide":  # guide/<city>.html
         gen = GENERATED_DIR / "guides" / lang / f"{Path(rel_page).stem}.json"
         return gen if gen.is_file() else SITE_DIR.parent / "bot" / "data" / "specialties.json"
+    if len(parts) >= 3 and parts[1] == "dish":  # dish/<dish_id>.html
+        gen = GENERATED_DIR / "dishes" / lang / f"{Path(rel_page).stem}.json"
+        return gen if gen.is_file() else SITE_DIR.parent / "bot" / "data" / "specialties.json"
     return SITE_DIR / "content" / f"{lang}.json"
 
 
@@ -295,7 +298,9 @@ def guide_page(
             for u in d.get("sources", [])
         )
         anchor = d["id"].replace("_", "-")
-        dish_urls.append(f"{cfg.url(path)}#{anchor}")
+        has_dish_page = generated.load_dish(lang, d["id"]) is not None
+        dish_rel = f"{lang}/dish/{d['id']}.html"
+        dish_urls.append(cfg.url(dish_rel) if has_dish_page else f"{cfg.url(path)}#{anchor}")
         img = d.get("image") or {}
         photo = ""
         if img.get("url"):
@@ -309,12 +314,19 @@ def guide_page(
                 f'<img src="{render.esc(img["url"])}" alt="{render.esc(title)}" loading="lazy" decoding="async">'
                 f"<figcaption>{cap}</figcaption></figure>"
             )
+        more_label = {"ru": "Подробнее о блюде →", "en": "Full dish guide →", "zh": "菜品详解 →"}[lang]
+        more_link = (
+            f'<a class="btn btn-secondary dish-more" href="{render.esc(render.rel(path, dish_rel))}">'
+            f"{render.esc(more_label)}</a>"
+            if has_dish_page
+            else ""
+        )
         find_btn = (
             f'<div class="dish-actions">'
             f'<button type="button" class="btn btn-secondary dish-find" '
             f'data-city="{render.esc(city.id)}" data-dish="{render.esc(d["id"])}" '
             f'data-dish-title="{render.esc(title)}">{render.esc(dish_btn_label)}</button>'
-            f"</div>"
+            f"{more_link}</div>"
         )
         blocks.append(
             f'<div class="dish" id="{anchor}"><h2>{render.esc(title)}</h2>{aka_html}{photo}<p>{render.esc(desc)}</p>'
@@ -374,6 +386,246 @@ def guide_page(
     return render.chrome(
         cfg, lang, path, meta_title, meta_description, body,
         head_extra=head_extra, page_langs=page_langs,
+    )
+
+
+_DISH_LABELS: dict[str, dict[str, str]] = {
+    "ru": {
+        "origin": "Происхождение и региональные особенности",
+        "ingredients": "Состав и подача",
+        "how_to_eat": "Как правильно есть",
+        "order": "Как заказать и найти на вывесках",
+        "signage": "Что искать в меню и на вывесках",
+        "comparison": "Чем отличается от похожих блюд",
+        "faq": "Частые вопросы",
+        "sources": "Проверенные источники",
+        "updated": "Актуальность данных",
+        "related_city": "Другие блюда этого города",
+        "related_other": "Другие региональные блюда",
+        "back_city": "Все блюда: {city}",
+        "find_dish": "🔎 Найти это блюдо рядом",
+        "city_map": "🗺 Карта города",
+        "badge_city_origin": "Историческая родина: {city}",
+        "badge_city_specialty": "Визитная карточка: {city}",
+        "badge_default": "Местное блюдо: {city}",
+    },
+    "en": {
+        "origin": "Regional origin and significance",
+        "ingredients": "Ingredients and how it is served",
+        "how_to_eat": "How to eat it like a local",
+        "order": "How to order and spot it on menus",
+        "signage": "Words to look for on menus and signs",
+        "comparison": "How it differs from similar dishes",
+        "faq": "Frequently asked questions",
+        "sources": "Verified sources",
+        "updated": "Last updated",
+        "related_city": "More dishes in this city",
+        "related_other": "More regional dishes",
+        "back_city": "Full {city} food guide",
+        "find_dish": "🔎 Find this dish nearby",
+        "city_map": "🗺 City map",
+        "badge_city_origin": "City of origin: {city}",
+        "badge_city_specialty": "Signature dish of {city}",
+        "badge_default": "Local dish of {city}",
+    },
+    "zh": {
+        "origin": "起源与地方特色",
+        "ingredients": "食材与搭配",
+        "how_to_eat": "地道吃法",
+        "order": "点菜短语与招牌识别",
+        "signage": "菜单和招牌常见写法",
+        "comparison": "与相似菜品的区别",
+        "faq": "常见问题",
+        "sources": "核实来源",
+        "updated": "数据更新日期",
+        "related_city": "同城其他特色菜",
+        "related_other": "更多地区特色美食",
+        "back_city": "返回{city}美食指南",
+        "find_dish": "🔎 附近查找这道菜",
+        "city_map": "🗺 城市地图",
+        "badge_city_origin": "发源地：{city}",
+        "badge_city_specialty": "{city}招牌特色菜",
+        "badge_default": "{city}当地美食",
+    },
+}
+
+
+def _dish_signage_tokens(d: dict[str, Any]) -> list[str]:
+    """Локальное название, латиница и токены вывесок без дублей (для поиска в меню и на улице)."""
+    seen: list[str] = []
+    for raw in (
+        d.get("title_local"),
+        d.get("title_ascii"),
+        *(d.get("venue_tokens") or ()),
+        *(d.get("search_tokens") or ()),
+    ):
+        tok = str(raw or "").strip()
+        if not tok or any(tok.casefold() == x.casefold() for x in seen):
+            continue
+        seen.append(tok)
+        if len(seen) >= 6:
+            break
+    return seen
+
+
+def dish_page(
+    cfg: Config,
+    lang: str,
+    city: Any,
+    d: dict[str, Any],
+    gen: dict[str, Any],
+    *,
+    page_langs: tuple[str, ...] | None = None,
+    date_modified: str | None = None,
+    other_dishes: list[tuple[str, str, str]] | None = None,
+) -> str:
+    """Самостоятельная страница блюда (/{lang}/dish/{dish_id}.html) с Web Finder и JSON-LD."""
+    c = cfg.content(lang)
+    g = c["guides"]
+    lbl = _DISH_LABELS[lang]
+    city_name = city.name(lang)
+    did = d["id"]
+    path = f"{lang}/dish/{did}.html"
+    city_path = f"{lang}/guide/{city.id}.html"
+    guides_index_path = f"{lang}/guide/index.html"
+    home_path = f"{lang}/index.html"
+
+    dish_name = str(gen["dish_name"]).strip()
+    h1 = str(gen["h1"]).strip()
+    title_limit = 40 if lang == "zh" else 65
+    meta_title = str(gen["meta_title"]).strip()[:title_limit]
+    meta_description = str(gen["meta_description"]).strip()[:160]
+
+    loc_type = str(d.get("locality_type") or "city_specialty")
+    badge_key = f"badge_{loc_type}" if f"badge_{loc_type}" in lbl else "badge_default"
+    badge_html = f'<p class="dish-badge">{render.esc(lbl[badge_key].format(city=city_name))}</p>'
+
+    breadcrumbs = (
+        f'<nav class="breadcrumbs" aria-label="Breadcrumb">'
+        f'<a href="{render.esc(render.rel(path, home_path))}">{render.esc(cfg.brand)}</a> · '
+        f'<a href="{render.esc(render.rel(path, guides_index_path))}">{render.esc(g["title"])}</a> · '
+        f'<a href="{render.esc(render.rel(path, city_path))}">{render.esc(city_name)}</a> · '
+        f"<span>{render.esc(dish_name)}</span></nav>"
+    )
+
+    action_bar = (
+        f'<div class="dish-actions">'
+        f'<button type="button" class="btn dish-find" '
+        f'data-city="{render.esc(city.id)}" data-dish="{render.esc(did)}" '
+        f'data-dish-title="{render.esc(dish_name)}">{render.esc(lbl["find_dish"])}</button>'
+        f'<button type="button" class="btn btn-secondary city-find" data-city="{render.esc(city.id)}">'
+        f"{render.esc(lbl['city_map'])}</button></div>"
+    )
+
+    img = d.get("image") or {}
+    photo = ""
+    if img.get("url"):
+        credit = f"{img.get('author') or 'Wikimedia Commons'} · {img.get('license') or 'CC'}"
+        if img.get("source_url"):
+            cap = f'<a href="{render.esc(img["source_url"])}" rel="nofollow noopener">{render.esc(credit)}</a>'
+        else:
+            cap = render.esc(credit)
+        photo = (
+            f'<figure class="dish-photo">'
+            f'<img src="{render.esc(img["url"])}" alt="{render.esc(dish_name)}" loading="lazy" decoding="async">'
+            f"<figcaption>{cap}</figcaption></figure>"
+        )
+
+    ord_html = _dish_order_html(city.country_code, d, g)
+    signage_tokens = _dish_signage_tokens(d)
+    signage_html = (
+        f'<p class="dish-aka"><strong>{render.esc(lbl["signage"])}:</strong> '
+        f'{render.esc(", ".join(signage_tokens))}</p>'
+        if signage_tokens
+        else ""
+    )
+
+    srcs = "".join(
+        f'<li><a href="{render.esc(u)}" rel="nofollow noopener">{render.esc(u)}</a></li>'
+        for u in d.get("sources", [])
+    )
+    updated_html = (
+        f'<p class="note">{render.esc(lbl["updated"])}: {render.esc(date_modified)}</p>'
+        if date_modified
+        else ""
+    )
+
+    related_html = ""
+    if other_dishes:
+        same_city = [(od_id, od_name) for od_id, od_cid, od_name in other_dishes if od_cid == city.id and od_id != did]
+        other_cities = [(od_id, od_name) for od_id, od_cid, od_name in other_dishes if od_cid != city.id]
+        parts: list[str] = []
+        if same_city:
+            links = " · ".join(
+                f'<a href="{render.esc(render.rel(path, f"{lang}/dish/{od_id}.html"))}">{render.esc(od_name)}</a>'
+                for od_id, od_name in same_city
+            )
+            parts.append(f'<p class="note"><strong>{render.esc(lbl["related_city"])}:</strong> {links}</p>')
+        if other_cities:
+            links = " · ".join(
+                f'<a href="{render.esc(render.rel(path, f"{lang}/dish/{od_id}.html"))}">{render.esc(od_name)}</a>'
+                for od_id, od_name in other_cities[:8]
+            )
+            parts.append(f'<p class="note"><strong>{render.esc(lbl["related_other"])}:</strong> {links}</p>')
+        related_html = "".join(parts)
+
+    faq_html = f"<h2>{render.esc(lbl['faq'])}</h2>{render.faq_block(gen['faq'])}" if gen.get("faq") else ""
+    cta = f'<a class="btn" href="{render.esc(render.bot_url(cfg, f"site_dish_{lang}_{city.id}"))}"><span>{render.esc(g["open_bot"])}</span>{render._ICONS["arrow"]}</a>'  # noqa: SLF001
+    back = f'<a class="back-link" href="{render.esc(render.rel(path, city_path))}">← {render.esc(lbl["back_city"].format(city=city_name))}</a>'
+
+    finder_css = render.rel(path, "static/finder.css")
+    finder_js = render.rel(path, "static/finder.js")
+    article_attrs = (
+        f'data-city="{render.esc(city.id)}" '
+        f'data-city-lat="{city.center_lat}" '
+        f'data-city-lon="{city.center_lon}" '
+        f'data-endpoint="{render.esc(cfg.web_endpoint)}" '
+        f'data-bot="{render.esc(cfg.bot_username)}"'
+    )
+    body = (
+        f'<main class="wrap"><article {article_attrs}>'
+        f"{breadcrumbs}{badge_html}"
+        f"<h1>{render.esc(h1)}</h1>"
+        f'<p class="lede">{render.esc(gen["summary"])}</p>'
+        f"{action_bar}{photo}"
+        f"<h2>{render.esc(lbl['origin'])}</h2><p>{render.esc(gen['origin'])}</p>"
+        f"<h2>{render.esc(lbl['ingredients'])}</h2><p>{render.esc(gen['ingredients'])}</p>"
+        f"<h2>{render.esc(lbl['how_to_eat'])}</h2><p>{render.esc(gen['how_to_eat'])}</p>"
+        f"<h2>{render.esc(lbl['order'])}</h2>{ord_html}{signage_html}"
+        f"<h2>{render.esc(lbl['comparison'])}</h2><p>{render.esc(gen['comparison'])}</p>"
+        f"{faq_html}"
+        f"<h2>{render.esc(lbl['sources'])}</h2><ul class=\"sources\">{srcs}</ul>{updated_html}"
+        f"{related_html}"
+        f'<div class="article-actions">{cta}{back}</div>'
+        f"</article></main>"
+        f'<script src="{render.esc(finder_js)}" defer></script>'
+    )
+
+    schemas: list[dict[str, Any]] = [
+        render.schema_dish_breadcrumbs(cfg, lang, city_name, city_path, dish_name, path),
+        render.schema_article(cfg, lang, h1, meta_description, path, date_modified=date_modified),
+    ]
+    if gen.get("faq"):
+        schemas.append(
+            {
+                "@context": "https://schema.org",
+                "@type": "FAQPage",
+                "mainEntity": [
+                    {"@type": "Question", "name": i["q"], "acceptedAnswer": {"@type": "Answer", "text": i["a"]}}
+                    for i in gen["faq"]
+                ],
+            }
+        )
+    head_extra = f'<link rel="stylesheet" href="{render.esc(finder_css)}">' + render.jsonld(*schemas)
+    return render.chrome(
+        cfg,
+        lang,
+        path,
+        meta_title,
+        meta_description,
+        body,
+        head_extra=head_extra,
+        page_langs=page_langs,
     )
 
 
@@ -759,6 +1011,27 @@ def _inject_engines(cfg: Config, site: Path, meta: engines.EngineMeta) -> int:
     return injected
 
 
+def _update_llms_txt(cfg: Config, site: Path, built: list[tuple[Any, dict[str, Any], tuple[str, ...]]]) -> None:
+    """Идемпотентно добавляет секцию ## Dish Guides в llms.txt, если собраны страницы блюд."""
+    if not built:
+        return
+    p = site / "llms.txt"
+    if not p.is_file():
+        return
+    base = p.read_text(encoding="utf-8")
+    marker = "\n## Dish Guides\n"
+    if marker in base:
+        base = base.split(marker, 1)[0]
+    lines = [base.rstrip("\n"), "", "## Dish Guides"]
+    for city, dish, langs in built:
+        did = dish["id"]
+        title_en = str(dish.get("title_en") or dish.get("title_local") or did)
+        urls = " · ".join(f"{cfg.url(f'{lg}/dish/{did}.html')}" for lg in langs)
+        lines.append(f"- {title_en} ({city.name_en}, `{did}`): {urls}")
+    lines.append("")
+    p.write_text("\n".join(lines), encoding="utf-8")
+
+
 def run(cfg: Config, site: Path, *, today: str | None = None) -> dict[str, int]:
     """Вся пост-обработка; возвращает счётчики для лога/CI."""
     today = today or date.today().isoformat()
@@ -784,6 +1057,53 @@ def run(cfg: Config, site: Path, *, today: str | None = None) -> dict[str, int]:
             (site / rel_guide).write_text(page, encoding="utf-8")
             guides_made += 1
     stats["guides"] = guides_made
+
+    # самостоятельные страницы блюд (site/generated/dishes/<lang>/<dish_id>.json)
+    dish_caches: dict[tuple[str, str], dict[str, Any]] = {}
+    dish_langs_map: dict[str, list[str]] = {}
+    dish_meta: list[tuple[Any, dict[str, Any]]] = []
+    for city in cfg.cities:
+        for d in city.dishes:
+            did = d["id"]
+            found_langs: list[str] = []
+            for lang in cfg.langs:
+                gd = generated.load_dish(lang, did)
+                if gd and gd.get("city_id") == city.id:
+                    dish_caches[(lang, did)] = gd
+                    found_langs.append(lang)
+            if found_langs:
+                dish_langs_map[did] = found_langs
+                dish_meta.append((city, d))
+    dishes_made = 0
+    for lang in cfg.langs:
+        lang_dishes = [
+            (d["id"], city.id, str(dish_caches[(lang, d["id"])]["dish_name"]))
+            for city, d in dish_meta
+            if (lang, d["id"]) in dish_caches
+        ]
+        for city, d in dish_meta:
+            did = d["id"]
+            gd = dish_caches.get((lang, did))
+            if not gd:
+                continue
+            rel_dish = f"{lang}/dish/{did}.html"
+            mod = lastmod_for(_lastmod_source(cfg, rel_dish), today)
+            page = dish_page(
+                cfg,
+                lang,
+                city,
+                d,
+                gd,
+                page_langs=tuple(dish_langs_map[did]),
+                date_modified=mod,
+                other_dishes=lang_dishes,
+            )
+            (site / rel_dish).parent.mkdir(parents=True, exist_ok=True)
+            (site / rel_dish).write_text(page, encoding="utf-8")
+            dishes_made += 1
+    stats["dishes"] = dishes_made
+    _update_llms_txt(cfg, site, [(city, d, tuple(dish_langs_map[d["id"]])) for city, d in dish_meta])
+
     for lang in cfg.langs:
         _guide_index(cfg, site, lang)
     _root_and_404(cfg, site)

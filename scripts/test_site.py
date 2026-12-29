@@ -306,10 +306,119 @@ def main() -> None:
         finder_src = finder_js_path.read_text(encoding="utf-8")
         assert "innerHTML" not in finder_src
         assert "safeHttpsUrl" in finder_src and "AbortController" in finder_src
-        assert "withSourceTag" in finder_src and "utm_source" in finder_src
+        assert "withSourceTag" in finder_src and "utm_source" in finder_src and "site_dish_" in finder_src
         assert "ru:" in finder_src and "en:" in finder_src and "zh:" in finder_src
         if shutil.which("node"):
             assert subprocess.run(["node", "--check", str(finder_js_path)], check=False).returncode == 0
+
+        # 9. Самостоятельные страницы блюд (/{lang}/dish/{dish_id}.html): генерация, перелинковка,
+        # Web Finder, JSON-LD (без Recipe), llms.txt и идемпотентность на синтетическом блюде test_soup_xx
+        dish_site_out = Path(tmp) / "_site_dish"
+        for lg, dname, h1, mt, md, body_txt in (
+            (
+                "ru",
+                "Тестовый суп",
+                "Тестовый суп в Тест Граде — что это и как есть",
+                "Тестовый суп в Тест Граде: что это и как его есть",
+                "Подробный гид по синтетическому Тестовому супу в Тест Граде: состав, региональное происхождение, подача и как заказать.",
+                "Подробный проверенный текст о синтетическом блюде Тестовый суп в городе Тест Град с описанием состава, способа подачи, регионального происхождения, отличий от похожих блюд и практических советов для путешественников на месте. " * 4,
+            ),
+            (
+                "en",
+                "Test Soup",
+                "Test Soup in Test Town: what it is and how to eat it",
+                "Test Soup in Test Town: what it is & how to eat it",
+                "Complete synthetic guide to Test Soup in Test Town: ingredients, regional origin, local serving tips and how to order it nearby.",
+                "Detailed verified guide to synthetic Test Soup in Test Town covering regional origin, broth ingredients, serving garnishes, local eating etiquette, differences from similar dishes, and practical ordering tips for travelers exploring local food. " * 4,
+            ),
+            (
+                "zh",
+                "测试汤",
+                "测试城测试汤：特色食材与地道吃法",
+                "测试城测试汤：是什么及地道吃法指南",
+                "测试城招牌合成美食测试汤全指南：详细介绍食材搭配、地方起源、地道吃法、相似菜品区别与当地点菜短语。",
+                "这是一段用于自动化测试的完整中文菜品介绍，包含测试城测试汤的地方起源、主要食材搭配、地道食用步骤、与相似菜品的区别以及旅行者在当地点菜和识别招牌的实用建议，确保页面内容充实并满足质量审计标准。" * 3,
+            ),
+        ):
+            dp = fake_gen_dir / "dishes" / lg / "test_soup_xx.json"
+            dp.parent.mkdir(parents=True, exist_ok=True)
+            dp.write_text(
+                json.dumps(
+                    {
+                        "dish_id": "test_soup_xx",
+                        "city_id": "test_city_xx",
+                        "lang": lg,
+                        "generated_at": "2026-12-29",
+                        "dish_name": dname,
+                        "h1": h1,
+                        "meta_title": mt,
+                        "meta_description": md,
+                        "summary": body_txt,
+                        "origin": body_txt,
+                        "ingredients": body_txt,
+                        "how_to_eat": body_txt,
+                        "comparison": body_txt,
+                        "faq": [{"q": "Q1?", "a": "A1."}, {"q": "Q2?", "a": "A2."}],
+                    },
+                    ensure_ascii=False,
+                ),
+                encoding="utf-8",
+            )
+        try:
+            specialties.load = lambda: synth_dict
+            seo_generated.GENERATED_DIR = fake_gen_dir
+            seo_enhance.GENERATED_DIR = fake_gen_dir
+            bs.build(dish_site_out, {**cfg, "web_endpoint": "https://api.example.org"})
+            st1 = seo_enhance.run(seo_cfg, dish_site_out, today="2026-12-29")
+            assert st1["dishes"] == 3, st1
+            first_dish = {
+                lg: (dish_site_out / f"{lg}/dish/test_soup_xx.html").read_text(encoding="utf-8")
+                for lg in ("ru", "en", "zh")
+            }
+            first_llms = (dish_site_out / "llms.txt").read_text(encoding="utf-8")
+            seo_enhance.run(seo_cfg, dish_site_out, today="2026-12-29")
+            assert (dish_site_out / "llms.txt").read_text(encoding="utf-8") == first_llms
+            assert "## Dish Guides" in first_llms and "/en/dish/test_soup_xx.html" in first_llms
+            assert bs.check(dish_site_out) == [], bs.check(dish_site_out)
+            sm = (dish_site_out / "sitemap.xml").read_text(encoding="utf-8")
+            for lg in ("ru", "en", "zh"):
+                d_html = (dish_site_out / f"{lg}/dish/test_soup_xx.html").read_text(encoding="utf-8")
+                assert d_html == first_dish[lg], f"dish page not idempotent for {lg}"
+                assert 'class="btn dish-find"' in d_html and 'data-dish="test_soup_xx"' in d_html
+                assert 'class="order-phrase"' in d_html and "1 Test Soup, please!" in d_html
+                assert f"site_dish_{lg}_test_city_xx" in d_html
+                assert "../guide/test_city_xx.html" in d_html
+                assert f"/{lg}/dish/test_soup_xx.html" in sm
+                g_html = (dish_site_out / f"{lg}/guide/test_city_xx.html").read_text(encoding="utf-8")
+                assert "../dish/test_soup_xx.html" in g_html
+                ld_blocks = [
+                    json.loads(b)
+                    for b in re.findall(r'<script type="application/ld\+json">(.*?)</script>', d_html)
+                ]
+                ld_types = {b.get("@type") for b in ld_blocks}
+                assert {"BreadcrumbList", "Article", "FAQPage"} <= ld_types, ld_types
+                assert "Recipe" not in ld_types, ld_types
+            rep = seo_audit.audit_dir(seo_cfg, dish_site_out)
+            assert rep.counts[seo_audit.CRITICAL] == 0, [
+                i.line for i in rep.items if i.severity == seo_audit.CRITICAL
+            ]
+            dish_warns = [
+                i.line
+                for i in rep.items
+                if "/dish/" in i.page and i.severity in (seo_audit.CRITICAL, seo_audit.WARN)
+            ]
+            assert not dish_warns, dish_warns
+        finally:
+            specialties.load = saved_load
+            seo_generated.GENERATED_DIR = saved_gen_dir
+            seo_enhance.GENERATED_DIR = saved_enh_gen_dir
+
+        # Проверка валидности всех закоммиченных кэшей блюд в site/generated/dishes/
+        dishes_root = seo_generated.GENERATED_DIR / "dishes"
+        if dishes_root.is_dir():
+            for p in sorted(dishes_root.rglob("*.json")):
+                errs = seo_generated.validate_dish(json.loads(p.read_text(encoding="utf-8")))
+                assert not errs, f"{p}: {errs}"
 
     print("site ok")
 

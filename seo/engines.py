@@ -194,11 +194,27 @@ def meta_keywords(cfg: Config, lang: str, page: str, keywords_dir: Path | None =
         elif page.endswith("guide/index.html"):
             synth = [c.name_zh for c in cfg.cities[:8]] + ["越南美食指南", "美食攻略"]
         else:
-            m = re.match(r"zh/guide/([a-z_]+)\.html$", page)
+            m = re.match(r"zh/guide/([a-z0-9_]+)\.html$", page)
             if m:
                 city = next((c for c in cfg.cities if c.id == m.group(1)), None)
                 if city:
                     synth = [f"{city.name_zh}美食", f"{city.name_zh}必吃", f"{city.name_zh}小吃", f"{city.name_zh}餐厅推荐", city.name_zh]
+            else:
+                dm = re.match(r"zh/dish/([a-z0-9_]+)\.html$", page)
+                if dm:
+                    did = dm.group(1)
+                    for city in cfg.cities:
+                        dish = next((d for d in city.dishes if d.get("id") == did), None)
+                        if dish:
+                            local = str(dish.get("title_local") or dish.get("title_ascii") or did)
+                            synth = [
+                                local,
+                                f"{city.name_zh}{local}",
+                                f"{city.name_zh}特色美食",
+                                f"{city.name_zh}必吃",
+                                f"{city.name_zh}美食攻略",
+                            ]
+                            break
         for s in synth:
             if s not in phrases:
                 phrases.append(s)

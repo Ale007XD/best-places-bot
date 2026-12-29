@@ -143,3 +143,74 @@ def dish_zh_check(data: Any) -> list[str]:
             if not isinstance(v, str) or not v.strip():
                 errs.append(f"[{i}].{key}: обязательная строка")
     return errs
+
+
+DISH_PAGE_SYSTEM = {
+    "ru": (
+        "Ты редактор кулинарного гида по региональной кухне Юго-Восточной Азии (NearbyNinja). "
+        "Пишешь самостоятельную страницу об одном блюде на основе проверенных фактов из входа. "
+        "Не выдумывай цены, конкретные адреса ресторанов или неподтверждённые факты. Верни строгий JSON."
+    ),
+    "en": (
+        "You are an editor of a regional food guide for Southeast Asia (NearbyNinja). "
+        "Write a standalone dish guide strictly grounded in the provided verified facts. "
+        "Do not invent prices, specific restaurant addresses, or unverified claims. Return strict JSON."
+    ),
+    "zh": (
+        "你是东南亚地方美食指南（NearbyNinja）的编辑。请严格依据提供的核实信息撰写单道菜品的独立介绍页面（简体中文）。"
+        "不要编造价格、具体餐厅地址或未经核实的说法。只返回严格 JSON。"
+    ),
+}
+
+
+def dish_page_user(lang: str, city_name: str, country: str, dish: dict[str, Any]) -> str:
+    """Промпт генерации самостоятельной страницы блюда (site/generated/dishes/<lang>/<dish_id>.json)."""
+    return (
+        f"Язык ответа: {lang}\n"
+        f"Город: {city_name} ({country})\n"
+        f"id: {dish['id']} | local: {dish.get('title_local', '')} | ascii: {dish.get('title_ascii', '')}\n"
+        f"locality_type: {dish.get('locality_type', 'city_specialty')}\n"
+        f"title_ru: {dish.get('title_ru', '')} | title_en: {dish.get('title_en', '')}\n"
+        f"desc_ru: {dish.get('short_desc', '')}\n"
+        f"desc_en: {dish.get('short_desc_en', '')}\n"
+        f"how_to_eat_ru: {dish.get('how_to_eat', '')}\n"
+        f"how_to_eat_en: {dish.get('how_to_eat_en', '')}\n"
+        f"tokens: {', '.join(dish.get('search_tokens') or ())}\n\n"
+        "Верни JSON-объект со следующими ключами (без лишних ключей):\n"
+        '{"dish_name": "...", "h1": "...", "meta_title": "...", "meta_description": "...", '
+        '"summary": "2–3 предложения прямого ответа в первом абзаце", '
+        '"origin": "3–4 предложения о региональном происхождении и роли блюда в городе", '
+        '"ingredients": "3–4 предложения о составе, бульоне/соусе и подаче", '
+        '"how_to_eat": "3–4 предложения практической инструкции как едят местные", '
+        '"comparison": "3–4 предложения чем отличается от похожих блюд", '
+        '"faq": [{"q": "...", "a": "..."}, {"q": "...", "a": "..."}, {"q": "...", "a": "..."}]}'
+    )
+
+
+def dish_page_check(data: Any, lang: str) -> list[str]:
+    if not isinstance(data, dict):
+        return ["ожидался JSON-объект"]
+    errs: list[str] = []
+    title_hi = 40 if lang == "zh" else 65
+    desc_lo = 20 if lang == "zh" else 70
+    dn = str(data.get("dish_name") or "").strip()
+    if len(dn) < 2:
+        errs.append("dish_name: слишком короткое название")
+    for key in ("h1", "summary", "origin", "ingredients", "how_to_eat", "comparison"):
+        v = data.get(key)
+        if not isinstance(v, str) or len(v.strip()) < 10:
+            errs.append(f"{key}: слишком короткая или пустая строка")
+    mt = str(data.get("meta_title") or "").strip()
+    md = str(data.get("meta_description") or "").strip()
+    if not (4 <= len(mt) <= title_hi):
+        errs.append(f"meta_title: 4–{title_hi} знаков")
+    if not (desc_lo <= len(md) <= 160):
+        errs.append(f"meta_description: {desc_lo}–160 знаков")
+    faq = data.get("faq")
+    if not isinstance(faq, list) or not 2 <= len(faq) <= 5:
+        return errs + ["faq: 2–5 вопросов"]
+    for i, item in enumerate(faq):
+        if not isinstance(item, dict) or not str(item.get("q", "")).strip() or not str(item.get("a", "")).strip():
+            errs.append(f"faq[{i}]: нужны непустые q и a")
+    return errs
+

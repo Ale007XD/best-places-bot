@@ -1,0 +1,29 @@
+{
+ "dish_id": "bun_bo_hue",
+ "city_id": "hue",
+ "lang": "en",
+ "generated_at": "2026-12-29",
+ "dish_name": "Bun Bo Hue",
+ "h1": "Bun Bo Hue in Hue: spicy lemongrass beef noodle soup",
+ "meta_title": "Bun Bo Hue in Hue: what it is, how to eat & vs Pho Bo",
+ "meta_description": "Bun Bo Hue is Hue's iconic lemongrass beef and pork hock noodle soup with mam ruoc and annatto oil. How locals eat it and how it differs from Pho.",
+ "summary": "Bún bò Huế is Hue's iconic noodle soup featuring round rice noodles, sliced beef shank, and tender pork hock in a fragrant broth simmered with lemongrass, strained fermented shrimp paste (mắm ruốc), and red annatto oil. In Hue itself, locals simply call it 'bún bò' and eat it mainly for breakfast.",
+ "origin": "Born in Hue—the historic seat of Vietnam's Nguyen dynasty—Bún bò Huế captures Central Vietnam's taste for bold, layered, aromatic broths. While served worldwide today, Hue's local bowls remain distinct for their finer rice noodles and delicate balance of lemongrass and mắm ruốc.",
+ "ingredients": "Beef and pork bones simmer for hours with bruised lemongrass stalks, strained mắm ruốc, and bright orange-red annatto oil. Typical bowls combine beef shank, a slice of pork hock (giò heo), savory crab or pork cakes (chả cua), fresh onions, and sometimes cubes of congealed blood (huyết).",
+ "how_to_eat": "Add fresh herbs, shredded banana blossom, and bean sprouts into the hot broth, squeeze in fresh lime, and stir in Hue chili sate paste (sa tế) gradually—it packs real heat. If you prefer to skip blood cubes, simply ask for 'không huyết' when ordering.",
+ "comparison": "Unlike northern Phở bò, which pairs flat rice noodles with a clear, gently sweet broth perfumed by cinnamon and star anise, Bún bò Huế uses round bún noodles and a bold lemongrass-and-shrimp-paste broth tinted with chili-annatto oil—and despite 'bò' meaning beef, traditional bowls almost always include pork hock too.",
+ "faq": [
+  {
+   "q": "Why do signs in Hue just say 'Bun Bo' without 'Hue'?",
+   "a": "Inside Hue there is no need to specify the city—locals simply call it bún bò or bún bò giò heo."
+  },
+  {
+   "q": "Is Bun Bo Hue always extremely spicy?",
+   "a": "The base broth is warmly aromatic rather than painfully hot; most of the fire comes from the chili sate paste added at the table or upon request."
+  },
+  {
+   "q": "Can I order Bun Bo Hue without blood cubes?",
+   "a": "Yes, that is very common—just say 'không huyết' (no blood) or ask for beef only ('bún bò tái nạm')."
+  }
+ ]
+}

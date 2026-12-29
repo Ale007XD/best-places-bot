@@ -222,9 +222,87 @@ def run(
     return made
 
 
+def _generate_dish_llm(cl, city: Any, dish: dict[str, Any], lang: str) -> dict[str, Any]:
+    city_name = city.name(lang)
+    system = prompts.DISH_PAGE_SYSTEM[lang]
+    user = prompts.dish_page_user(lang, city_name, city.country_code, dish)
+    data = llm.complete_json(cl, system, user, lambda d: prompts.dish_page_check(d, lang))
+    return {
+        "dish_id": dish["id"],
+        "city_id": city.id,
+        "lang": lang,
+        "generated_at": date.today().isoformat(),
+        "dish_name": str(data["dish_name"]).strip(),
+        "h1": str(data["h1"]).strip(),
+        "meta_title": str(data["meta_title"]).strip(),
+        "meta_description": str(data["meta_description"]).strip(),
+        "summary": str(data["summary"]).strip(),
+        "origin": str(data["origin"]).strip(),
+        "ingredients": str(data["ingredients"]).strip(),
+        "how_to_eat": str(data["how_to_eat"]).strip(),
+        "comparison": str(data["comparison"]).strip(),
+        "faq": [{"q": i["q"].strip(), "a": i["a"].strip()} for i in data["faq"]],
+    }
+
+
+def run_dishes(
+    cfg: Config,
+    dish_ids: list[str] | None,
+    langs: list[str] | None,
+    *,
+    force: bool = False,
+    dry_run: bool = False,
+    use_llm: bool = True,
+) -> int:
+    """Генерация кэшей отдельных страниц блюд (site/generated/dishes/<lang>/<dish_id>.json)."""
+    dish_map: dict[str, tuple[Any, dict[str, Any]]] = {
+        d["id"]: (c, d) for c in cfg.cities for d in c.dishes
+    }
+    if dish_ids:
+        targets = [did for did in dish_ids if did in dish_map]
+        unknown = [did for did in dish_ids if did not in dish_map]
+        if unknown:
+            logger.warning("нет таких verified-блюд: %s", ", ".join(unknown))
+    else:
+        targets = [
+            did
+            for did, (_c, d) in dish_map.items()
+            if d.get("locality_type") in ("city_origin", "city_specialty") and (d.get("image") or {}).get("url")
+        ]
+    langs = langs or list(cfg.langs)
+    cl = None
+    if use_llm and not dry_run:
+        cl = llm.client()
+        if cl is None:
+            logger.warning("LLM недоступен (нет GEMINI_API_KEY/OPENROUTER_API_KEY) — генерация страниц блюд пропущена")
+            return 0
+    made = 0
+    for did in targets:
+        city, dish = dish_map[did]
+        for lang in langs:
+            existing = generated.load_dish(lang, did)
+            if existing and not force:
+                logger.info("кэш блюда есть: %s/%s (%s), пропускаю", lang, did, existing["generated_at"])
+                continue
+            if dry_run:
+                print(f"план: сгенерировать блюдо {lang}/{did} ({city.id})")
+                continue
+            if cl is None:
+                continue
+            try:
+                data = _generate_dish_llm(cl, city, dish, lang)
+                p = generated.save_dish(lang, did, data)
+                made += 1
+                print(f"ok: dish {lang}/{did} → {p.relative_to(generated.GENERATED_DIR)}")
+            except (llm.LLMError, ValueError) as e:
+                logger.warning("LLM не справился с блюдом (%s/%s): %s", lang, did, e)
+    return made
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--cities", nargs="*", help="id городов (по умолчанию все с verified-блюдами)")
+    parser.add_argument("--dishes", nargs="*", help="сгенерировать страницы отдельных блюд (пустой флаг = все региональные с фото)")
     parser.add_argument("--langs", nargs="*", help="языки: ru en zh (по умолчанию из конфига)")
     parser.add_argument("--force", action="store_true", help="перегенерировать даже при свежем кэше")
     parser.add_argument("--dry-run", action="store_true", help="показать план, ничего не писать")
@@ -232,14 +310,25 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--verbose", action="store_true")
     args = parser.parse_args(argv)
     logging.basicConfig(level=logging.DEBUG if args.verbose else logging.INFO, format="%(message)s")
-    made = run(
-        load_config(),
-        args.cities,
-        args.langs,
-        force=args.force,
-        dry_run=args.dry_run,
-        use_llm=not args.no_llm,
-    )
+    cfg = load_config()
+    if args.dishes is not None:
+        made = run_dishes(
+            cfg,
+            args.dishes or None,
+            args.langs,
+            force=args.force,
+            dry_run=args.dry_run,
+            use_llm=not args.no_llm,
+        )
+    else:
+        made = run(
+            cfg,
+            args.cities,
+            args.langs,
+            force=args.force,
+            dry_run=args.dry_run,
+            use_llm=not args.no_llm,
+        )
     print(f"\nобновлено файлов: {made}" + ("" if made else " (всё было свежо)"))
     print("изменения коммитятся вручную: git add site/generated && git commit -m \"seo: guides refresh\"")
     return 0
