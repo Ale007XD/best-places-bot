@@ -36,9 +36,9 @@ TEXT_LIGHT = "#e2e8f0"
 TEXT_MUTED = "#94a3b8"
 
 _FONT_BOLD_CANDIDATES = (
+    "/usr/share/fonts/truetype/noto/NotoSans-Bold.ttf",
     "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
     "/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf",
-    "/usr/share/fonts/truetype/noto/NotoSans-Bold.ttf",
     "/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc",
     "/usr/share/fonts/truetype/chinese/NotoSansSC-Bold.ttf",
     "/System/Library/Fonts/Supplemental/Arial Bold.ttf",
@@ -46,22 +46,118 @@ _FONT_BOLD_CANDIDATES = (
 )
 
 _FONT_REGULAR_CANDIDATES = (
+    "/usr/share/fonts/truetype/noto/NotoSans-Regular.ttf",
     "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",
     "/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf",
-    "/usr/share/fonts/truetype/noto/NotoSans-Regular.ttf",
     "/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc",
     "/System/Library/Fonts/Supplemental/Arial.ttf",
     "C:/Windows/Fonts/arial.ttf",
 )
 
+# Шрифты для нелатинских/некириллических письменностей (Тайланд, Шри-Ланка, Бали).
+# Вьетнамские диакритики (U+1E00..U+1EFF) и латинский балийский/индонезийский
+# покрываются основными NotoSans / DejaVuSans.
+_SCRIPT_FONT_CANDIDATES: dict[str, dict[bool, tuple[str, ...]]] = {
+    "thai": {
+        True: (
+            "/usr/share/fonts/truetype/noto/NotoSansThai-Bold.ttf",
+            "/usr/share/fonts/opentype/tlwg/Loma-Bold.otf",
+            "/usr/share/fonts/truetype/tlwg/Loma-Bold.ttf",
+            "/usr/share/fonts/truetype/noto/NotoSansThai-Regular.ttf",
+            "/usr/share/fonts/opentype/tlwg/Loma.otf",
+            "/System/Library/Fonts/Thonburi.ttc",
+            "C:/Windows/Fonts/leelawdb.ttf",
+        ),
+        False: (
+            "/usr/share/fonts/truetype/noto/NotoSansThai-Regular.ttf",
+            "/usr/share/fonts/opentype/tlwg/Loma.otf",
+            "/usr/share/fonts/truetype/tlwg/Loma.ttf",
+            "/System/Library/Fonts/Thonburi.ttc",
+            "C:/Windows/Fonts/leelawui.ttf",
+        ),
+    },
+    "sinhala": {
+        True: (
+            "/usr/share/fonts/truetype/noto/NotoSansSinhala-Bold.ttf",
+            "/usr/share/fonts/truetype/noto/NotoSansSinhala-Regular.ttf",
+            "/usr/share/fonts/truetype/sinhala/lklug.ttf",
+            "/usr/share/fonts/truetype/freefont/FreeSerifBold.ttf",
+            "/System/Library/Fonts/Supplemental/Sinhala MN.ttc",
+            "C:/Windows/Fonts/iskpotab.ttf",
+        ),
+        False: (
+            "/usr/share/fonts/truetype/noto/NotoSansSinhala-Regular.ttf",
+            "/usr/share/fonts/truetype/sinhala/lklug.ttf",
+            "/usr/share/fonts/truetype/freefont/FreeSerif.ttf",
+            "/System/Library/Fonts/Supplemental/Sinhala MN.ttc",
+            "C:/Windows/Fonts/iskpota.ttf",
+        ),
+    },
+    "tamil": {
+        True: (
+            "/usr/share/fonts/truetype/noto/NotoSansTamil-Bold.ttf",
+            "/usr/share/fonts/truetype/noto/NotoSansTamil-Regular.ttf",
+            "/usr/share/fonts/truetype/lohit-tamil/Lohit-Tamil.ttf",
+            "/usr/share/fonts/truetype/freefont/FreeSansBold.ttf",
+            "/System/Library/Fonts/Supplemental/Tamil MN.ttc",
+            "C:/Windows/Fonts/latha.ttf",
+        ),
+        False: (
+            "/usr/share/fonts/truetype/noto/NotoSansTamil-Regular.ttf",
+            "/usr/share/fonts/truetype/lohit-tamil/Lohit-Tamil.ttf",
+            "/usr/share/fonts/truetype/freefont/FreeSans.ttf",
+            "/System/Library/Fonts/Supplemental/Tamil MN.ttc",
+            "C:/Windows/Fonts/latha.ttf",
+        ),
+    },
+    "balinese": {
+        True: (
+            "/usr/share/fonts/truetype/noto/NotoSansBalinese-Bold.ttf",
+            "/usr/share/fonts/truetype/noto/NotoSansBalinese-Regular.ttf",
+        ),
+        False: (
+            "/usr/share/fonts/truetype/noto/NotoSansBalinese-Regular.ttf",
+        ),
+    },
+}
 
-def load_font(size: int, *, bold: bool = False) -> ImageFont.FreeTypeFont | ImageFont.ImageFont:
-    """Подбирает шрифт с поддержкой кириллицы, латиницы и вьетнамских диакритик."""
+
+def detect_script(text: str) -> str:
+    """Определяет письменность строки для выбора шрифта (thai/sinhala/tamil/balinese/default)."""
+    for ch in str(text or ""):
+        cp = ord(ch)
+        if 0x0E00 <= cp <= 0x0E7F:
+            return "thai"
+        if 0x0D80 <= cp <= 0x0DFF:
+            return "sinhala"
+        if 0x0B80 <= cp <= 0x0BFF:
+            return "tamil"
+        if 0x1B00 <= cp <= 0x1B7F:
+            return "balinese"
+    return "default"
+
+
+def load_font(
+    size: int,
+    *,
+    bold: bool = False,
+    script: str = "default",
+) -> ImageFont.FreeTypeFont | ImageFont.ImageFont:
+    """Подбирает шрифт под письменность (кириллица/латиница/вьетнамский, тайский, сингальский, тамильский, балийский)."""
+    candidates: list[str] = []
+    if script != "default" and script in _SCRIPT_FONT_CANDIDATES:
+        env_script = f"SOCIAL_FONT_{script.upper()}_{'BOLD' if bold else 'REGULAR'}"
+        val = os.environ.get(env_script, "").strip()
+        if val:
+            candidates.append(val)
+        candidates.extend(_SCRIPT_FONT_CANDIDATES[script][bold])
+
     env_key = "SOCIAL_FONT_BOLD" if bold else "SOCIAL_FONT_REGULAR"
     env_path = os.environ.get(env_key, "").strip()
-    candidates = ([env_path] if env_path else []) + list(
-        _FONT_BOLD_CANDIDATES if bold else _FONT_REGULAR_CANDIDATES
-    )
+    if env_path:
+        candidates.append(env_path)
+    candidates.extend(_FONT_BOLD_CANDIDATES if bold else _FONT_REGULAR_CANDIDATES)
+
     for path in candidates:
         if path and Path(path).is_file():
             try:
@@ -69,6 +165,16 @@ def load_font(size: int, *, bold: bool = False) -> ImageFont.FreeTypeFont | Imag
             except OSError:
                 continue
     return ImageFont.load_default()
+
+
+def load_font_for_text(
+    text: str,
+    size: int,
+    *,
+    bold: bool = False,
+) -> ImageFont.FreeTypeFont | ImageFont.ImageFont:
+    """Выбирает шрифт автоматически по письменности переданного текста."""
+    return load_font(size, bold=bold, script=detect_script(text))
 
 
 def wrap_text(
@@ -240,7 +346,12 @@ def _render_slide_1(bundle: PostBundle, photo: Image.Image | None) -> Image.Imag
     f_badge = load_font(28, bold=True)
     f_brand = load_font(30, bold=True)
     f_title = load_font(62, bold=True)
-    f_local = load_font(36, bold=False)
+    local_script = detect_script(bundle.title_local)
+    f_local = load_font_for_text(
+        bundle.title_local,
+        40 if local_script != "default" else 36,
+        bold=local_script != "default",
+    )
     f_meta = load_font(22, bold=False)
 
     badge_text = f"{bundle.city_name} · {bundle.country_name}"
@@ -268,7 +379,7 @@ def _render_slide_1(bundle: PostBundle, photo: Image.Image | None) -> Image.Imag
         local_lines = wrap_text(d, bundle.title_local, f_local, CARD_W - pad * 2, max_lines=2)
 
     title_lh = 74
-    local_lh = 46
+    local_lh = 54 if local_script != "default" else 46
     block_h = len(title_lines) * title_lh + (len(local_lines) * local_lh + 18 if local_lines else 0)
     y = footer_y - 44 - block_h
 
@@ -297,10 +408,11 @@ def _render_slide_2(bundle: PostBundle) -> Image.Image:
     pad = 68
     content_w = CARD_W - pad * 2
 
+    local_script = detect_script(bundle.title_local)
     f_kicker = load_font(26, bold=True)
-    f_title = load_font(52, bold=True)
+    f_title = load_font(46 if len(bundle.dish_title) > 36 else 52, bold=True)
     f_sec = load_font(26, bold=True)
-    f_local = load_font(42, bold=True)
+    f_local = load_font_for_text(bundle.title_local, 46 if local_script != "default" else 42, bold=True)
     f_body = load_font(34, bold=False)
     f_meta = load_font(22, bold=False)
 
@@ -318,21 +430,23 @@ def _render_slide_2(bundle: PostBundle) -> Image.Image:
     d.text((pad, y), kicker, font=f_kicker, fill=ACCENT_LIGHT)
     y += 48
 
-    title_lines = wrap_text(d, bundle.dish_title, f_title, content_w, max_lines=2)
+    title_lh = 56 if len(bundle.dish_title) > 36 else 62
+    title_lines = wrap_text(d, bundle.dish_title, f_title, content_w, max_lines=3)
     for line in title_lines:
         d.text((pad, y), line, font=f_title, fill=TEXT_WHITE)
-        y += 62
+        y += title_lh
     y += 32
 
     if bundle.title_local:
+        local_lh = 60 if local_script != "default" else 52
         local_lines = wrap_text(d, bundle.title_local, f_local, content_w - 64, max_lines=2)
-        card_h = 34 + 34 + len(local_lines) * 52 + 30
+        card_h = 34 + 34 + len(local_lines) * local_lh + 30
         d.rounded_rectangle([pad, y, CARD_W - pad, y + card_h], radius=24, fill=CARD_BG, outline=CARD_BORDER, width=2)
         d.text((pad + 32, y + 26), lbl_show, font=f_sec, fill=ACCENT_LIGHT)
         ly = y + 66
         for line in local_lines:
             d.text((pad + 32, ly), line, font=f_local, fill=TEXT_WHITE)
-            ly += 52
+            ly += local_lh
         y += card_h + 44
 
     if bundle.short_desc:

@@ -197,6 +197,49 @@ def test_card_rendering() -> None:
             with Image.open(fb_paths[0]) as im:
                 assert im.size == (cards.CARD_W, cards.CARD_H) and im.format == "JPEG"
 
+        # Определение письменности и рендер тайского, вьетнамского, ланкийского (сингальский/тамильский) и балийского.
+        assert cards.detect_script("ต้มยำกุ้งน้ำข้น") == "thai"
+        assert cards.detect_script("කොත්තු රොටි") == "sinhala"
+        assert cards.detect_script("கொத்து ரொட்டி") == "tamil"
+        assert cards.detect_script("ᬩᬩᬶᬕᬸᬮᬶᬂ") == "balinese"
+        assert cards.detect_script("Phở bò") == "default"
+        assert cards.detect_script("Babi Guling") == "default"
+
+        script_cases = [
+            ("test_lk_si", "LK", "Sri Lanka", "කොත්තු රොටි"),
+            ("test_lk_ta", "LK", "Sri Lanka", "கொத்து ரொட்டி"),
+            ("test_id_ba", "ID", "Indonesia", "ᬩᬩᬶᬕᬸᬮᬶᬂ"),
+            ("test_th", "TH", "Thailand", "ต้มยำกุ้งน้ำข้น"),
+            ("test_vn", "VN", "Vietnam", "Phở bò đặc biệt"),
+        ]
+        for cid, cc, expected_country, local_name in script_cases:
+            c_sc = City(
+                id=cid,
+                name_ru=cid,
+                name_en=cid,
+                country_code=cc,
+                dishes=[
+                    {
+                        "id": f"{cid}_dish",
+                        "title_ru": "Тестовое блюдо",
+                        "title_en": "Test Local Dish With A Fairly Long Descriptive Name",
+                        "title_local": local_name,
+                        "short_desc": "Описание.",
+                        "short_desc_en": "Short description.",
+                        "how_to_eat": "Есть тёплым.",
+                        "how_to_eat_en": "Eat warm.",
+                        "verified": True,
+                    }
+                ],
+            )
+            b_sc = content.build_bundle(cfg, c_sc, c_sc.dishes[0], lang="en", featured_dir=Path("/nonexistent"))
+            assert b_sc.country_name == expected_country
+            out_sc = Path(tmp) / cid
+            sc_paths = cards.render_carousel(b_sc, out_sc, photo_image=None, fetch_photo=False)
+            assert len(sc_paths) == 3
+            with Image.open(sc_paths[1]) as im:
+                assert im.size == (cards.CARD_W, cards.CARD_H) and im.format == "JPEG"
+
 
 def test_publishers_and_secrets() -> None:
     cfg = _sample_config()

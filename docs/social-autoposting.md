@@ -36,7 +36,9 @@ THREADS_ACCESS_TOKEN=... python -m scripts.social refresh-threads-token
 
 ## Настройка площадок (GitHub Secrets / Variables)
 
-Workflow `.github/workflows/social-post.yml` запускается по понедельникам и четвергам в **06:00 UTC (13:00 по Хошимину)**, а также вручную через *Actions → social-post → Run workflow*.
+Workflow `.github/workflows/social-post.yml` запускается по понедельникам и четвергам в **06:00 UTC (13:00 по Хошимину)** на **английском (`en`)** по умолчанию; русский (`ru`) можно запускать вручную через *Actions → social-post → Run workflow → lang: ru*.
+
+В раннере автоматически ставится `fonts-noto-core`, поэтому локальные названия блюд на **тайском, вьетнамском, ланкийском (сингальском и тамильском) и балийском** рендерятся без квадратов `□□`.
 
 По умолчанию переменная `SOCIAL_POST_MODE` не задана, поэтому плановые запуски работают в режиме **`preview`** (слайды сохраняются в артефакт run и приходят в личку `ADMIN_ID` в Telegram). Чтобы включить реальный автопостинг по расписанию, добавьте Repository Variable:
 
