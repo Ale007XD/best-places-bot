@@ -37,6 +37,8 @@ jobs:
       FSQ_API_KEY: fake
     steps:
       - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
       - uses: actions/setup-python@v7
         with:
           python-version: "3.11"
@@ -56,6 +58,8 @@ jobs:
           YANDEX_METRICA_ID: ${{ secrets.YANDEX_METRICA_ID }}
           BAIDU_VERIFICATION: ${{ secrets.BAIDU_VERIFICATION }}
           BAIDU_PUSH_TOKEN: ${{ secrets.BAIDU_PUSH_TOKEN }}
+      - name: seo audit
+        run: python -m seo audit --dir _site
       - name: indexnow key file
         run: python -m seo indexnow --write-key --site _site
         env:
@@ -92,4 +96,4 @@ jobs:
           cache: pip
           cache-dependency-path: requirements.txt
       - run: pip install -r requirements.txt
-      - run: python -m seo indexnow --submit
+      - run: python -m seo indexnow --submit --since-days 2

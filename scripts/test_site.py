@@ -500,6 +500,102 @@ def main() -> None:
         assert not waf_res["api_openapi"].ok and "WAF" in waf_res["api_openapi"].detail
         assert not waf_res["robots.txt"].ok and waf_res["robots.txt"].status == 403
 
+        # 11. Канонический EN-корень (/), чистый sitemap, дедуп OG, переключатель zh, Метрика и IndexNow
+        import os
+        from datetime import date as _date
+
+        from seo import engines as seo_engines
+        from seo import indexnow as seo_indexnow
+
+        root_site = Path(tmp) / "_site_root"
+        saved_env = os.environ.get("YANDEX_METRICA_ID")
+        try:
+            specialties.load = lambda: synth_dict
+            seo_generated.GENERATED_DIR = fake_gen_dir
+            seo_enhance.GENERATED_DIR = fake_gen_dir
+            os.environ["YANDEX_METRICA_ID"] = ""
+            meta = seo_engines.load(seo_cfg)
+            assert meta.yandex_metrica_id == "115511240", meta
+            bs.build(root_site, {**cfg, "web_endpoint": "https://api.example.org"})
+            seo_enhance.run(seo_cfg, root_site, today="2026-12-31")
+            snap_targets = (
+                "index.html",
+                "en/index.html",
+                "ru/index.html",
+                "zh/index.html",
+                "ru/terms.html",
+                "en/guide/index.html",
+                "en/dish/test_soup_xx.html",
+            )
+            pass1 = {p: (root_site / p).read_text(encoding="utf-8") for p in snap_targets}
+            seo_enhance.run(seo_cfg, root_site, today="2026-12-31")
+            for p in snap_targets:
+                assert (root_site / p).read_text(encoding="utf-8") == pass1[p], f"not idempotent: {p}"
+
+            root_html = pass1["index.html"]
+            assert 'http-equiv="refresh"' not in root_html.lower()
+            assert "location.replace" not in root_html
+            assert f'<link rel="canonical" href="{cfg["site_url"].rstrip("/")}/">' in root_html
+            assert f'<link rel="alternate" hreflang="x-default" href="{cfg["site_url"].rstrip("/")}/">' in root_html
+            assert '<meta property="og:locale" content="en_US">' in root_html
+            assert 'og:locale:alternate" content="en_US"' not in root_html
+            assert '"@type": "SoftwareApplication"' in root_html
+            assert 'href="ru/index.html"' in root_html and 'href="zh/index.html"' in root_html
+            assert "mc.yandex.ru/watch/115511240" in root_html
+
+            en_alias = pass1["en/index.html"]
+            assert f'<link rel="canonical" href="{cfg["site_url"].rstrip("/")}/">' in en_alias
+            for lg in ("ru", "zh"):
+                assert f'<link rel="alternate" hreflang="en" href="{cfg["site_url"].rstrip("/")}/">' in pass1[f"{lg}/index.html"]
+                assert f'<link rel="alternate" hreflang="x-default" href="{cfg["site_url"].rstrip("/")}/">' in pass1[f"{lg}/index.html"]
+
+            ru_terms = pass1["ru/terms.html"]
+            assert ru_terms.count('property="og:type"') == 1
+            assert ru_terms.count('property="og:title"') == 1
+            sw_match = re.search(r'<span class="lang">(.*?)</span>', ru_terms, re.DOTALL)
+            assert sw_match and "中文" in sw_match.group(1), sw_match
+
+            en_gidx = pass1["en/guide/index.html"]
+            assert "../dish/test_soup_xx.html" in en_gidx
+
+            sm_root = (root_site / "sitemap.xml").read_text(encoding="utf-8")
+            site_base = cfg["site_url"].rstrip("/")
+            assert f"<loc>{site_base}/</loc>" in sm_root
+            assert "/en/index.html</loc>" not in sm_root
+            assert "terms.html</loc>" not in sm_root and "privacy.html</loc>" not in sm_root
+            assert f"<loc>{site_base}/ru/index.html</loc>" in sm_root
+            assert f"<loc>{site_base}/zh/index.html</loc>" in sm_root
+
+            sample_sm = (
+                f'<?xml version="1.0" encoding="UTF-8"?>'
+                f'<urlset>'
+                f'<url><loc>{site_base}/</loc><lastmod>2026-12-30</lastmod></url>'
+                f'<url><loc>{site_base}/ru/index.html</loc><lastmod>2026-12-20</lastmod></url>'
+                f'</urlset>'
+            )
+            assert seo_indexnow.sitemap_urls(sample_sm, seo_cfg) == [f"{site_base}/", f"{site_base}/ru/index.html"]
+            assert seo_indexnow.sitemap_urls(sample_sm, seo_cfg, since_days=2, today=_date(2026, 12, 31)) == [f"{site_base}/"]
+
+            rep_root = seo_audit.audit_dir(seo_cfg, root_site)
+            assert rep_root.counts[seo_audit.CRITICAL] == 0, [
+                i.line for i in rep_root.items if i.severity == seo_audit.CRITICAL
+            ]
+            other_warns = [
+                i.line
+                for i in rep_root.items
+                if i.severity == seo_audit.WARN
+                and not (i.check == "thin-content" and "test_city_xx.html" in i.page)
+            ]
+            assert not other_warns, other_warns
+        finally:
+            specialties.load = saved_load
+            seo_generated.GENERATED_DIR = saved_gen_dir
+            seo_enhance.GENERATED_DIR = saved_enh_gen_dir
+            if saved_env is None:
+                os.environ.pop("YANDEX_METRICA_ID", None)
+            else:
+                os.environ["YANDEX_METRICA_ID"] = saved_env
+
     print("site ok")
 
 

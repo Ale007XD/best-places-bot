@@ -103,7 +103,7 @@ def load(cfg: Config) -> EngineMeta:
         section = {}
 
     def pick(key: str, env: str) -> str:
-        return os.environ.get(env, str(section.get(key, "") or "")).strip()
+        return os.environ.get(env, "").strip() or str(section.get(key, "") or "").strip()
 
     extra = tuple(
         {"name": str(m.get("name", "")).strip(), "content": str(m.get("content", "")).strip()}

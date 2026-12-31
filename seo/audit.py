@@ -162,13 +162,22 @@ def _is_guide(rel: str) -> bool:
     return "/guide/" in rel and not rel.endswith("guide/index.html")
 
 
+def _is_redirect_stub(html: str) -> bool:
+    return 'http-equiv="refresh"' in html.lower()
+
+
+def _is_canonical_alias(page: Page) -> bool:
+    m = _CANONICAL.search(page.html)
+    return bool(m and m.group(1).rstrip("/") != page.url.rstrip("/"))
+
+
 def check_page(r: Report, page: Page, cfg: Config | None) -> None:
     """Все проверки одной страницы (кроме межстраничных: дубли, sitemap, ссылки)."""
     html = page.html
     rel = page.rel
     r.pages += 1
-    # служебные страницы: заглушка Mini App и корневой редирект — контентом не являются
-    if "app/" in rel or rel == "index.html":
+    # служебные страницы: заглушка Mini App и старый корневой редирект — контентом не являются
+    if "app/" in rel or (rel == "index.html" and _is_redirect_stub(html)):
         return
     # — индексация
     robots = _ROBOTS_META.search(html)
@@ -265,7 +274,7 @@ def check_page(r: Report, page: Page, cfg: Config | None) -> None:
             continue
         if isinstance(data, dict):
             types.append(str(data.get("@type", "")))
-    if rel.endswith("index.html") and not rel.endswith("guide/index.html"):
+    if rel == "index.html" or (rel.endswith("index.html") and not rel.endswith("guide/index.html")):
         need = {"SoftwareApplication", "FAQPage"}
         if not need & set(types):
             r.add("json-ld", WARN, "на лендинге нет SoftwareApplication/FAQPage", rel)
@@ -305,11 +314,15 @@ def check_page(r: Report, page: Page, cfg: Config | None) -> None:
 
 
 def _check_duplicates(r: Report, pages: list[Page]) -> None:
-    """Межстраничное: уникальность title/description по сайту (кроме служебных страниц)."""
+    """Межстраничное: уникальность title/description по сайту (кроме служебных страниц и алиасов)."""
     seen_t: dict[str, str] = {}
     seen_d: dict[str, str] = {}
     for p in pages:
-        if p.rel == "index.html" or p.rel.startswith("app/"):
+        if (
+            p.rel.startswith("app/")
+            or (p.rel == "index.html" and _is_redirect_stub(p.html))
+            or _is_canonical_alias(p)
+        ):
             continue
         t = _TITLE.search(p.html)
         d = _DESC.search(p.html)
@@ -328,7 +341,7 @@ def _check_duplicates(r: Report, pages: list[Page]) -> None:
 
 
 def _check_sitemap(r: Report, pages: list[Page], sitemap_xml: str | None, cfg: Config) -> None:
-    """Полнота sitemap: все страницы попали, перечисленные существуют, есть lastmod."""
+    """Полнота sitemap: все индексируемые страницы попали, перечисленные существуют, есть lastmod."""
     in_map = re.findall(r"<loc>([^<]+)</loc>", sitemap_xml or "")
     if sitemap_xml is None:
         r.add("sitemap", CRITICAL, "sitemap.xml не найден")
@@ -337,17 +350,22 @@ def _check_sitemap(r: Report, pages: list[Page], sitemap_xml: str | None, cfg: C
     if not in_map:
         r.add("sitemap", CRITICAL, "sitemap.xml пуст")
         return
+    all_page_urls = {p.url.rstrip("/") for p in pages if p.rel != "404.html"}
     content_urls = {
         p.url.rstrip("/")
         for p in pages
-        if p.rel != "index.html" and not p.rel.startswith("app/") and p.rel != "404.html"
+        if not p.rel.startswith("app/")
+        and p.rel != "404.html"
+        and not (p.rel == "index.html" and _is_redirect_stub(p.html))
+        and not _is_canonical_alias(p)
+        and not p.rel.endswith(("terms.html", "privacy.html"))
     }
-    missing = [u for u in in_map if u.rstrip("/") not in content_urls]
+    missing = [u for u in in_map if u.rstrip("/") not in all_page_urls]
     if missing:
         r.add("sitemap", CRITICAL, f"{len(missing)} URL из sitemap не найдены среди страниц: {missing[0]}")
     orphan = sorted(content_urls - {u.rstrip("/") for u in in_map})
     if orphan:
-        names = [o.rsplit("/", 1)[-1] for o in orphan]
+        names = [o.rsplit("/", 1)[-1] or "/" for o in orphan]
         r.add("sitemap", WARN, f"{len(orphan)} страниц не в sitemap: {', '.join(sorted(names)[:3])}")
     if "<lastmod>" not in sitemap_xml:
         r.add("sitemap-lastmod", INFO, "в sitemap нет <lastmod>")
@@ -397,7 +415,13 @@ def _check_links_live(r: Report, pages: list[Page], http: httpx.Client, base: st
 def _check_engines(r: Report, pages: list[Page]) -> None:
     """Готовность к Яндексу и Baidu (seo/engines.py): инфо — пока не настроено, предупреждение —
     если что-то должно было попасть на страницу и не попало (enhance не заменён/не обновлён)."""
-    content = [p for p in pages if p.rel not in ("index.html", "404.html") and "app/" not in p.rel]
+    content = [
+        p
+        for p in pages
+        if p.rel != "404.html"
+        and "app/" not in p.rel
+        and not (p.rel == "index.html" and _is_redirect_stub(p.html))
+    ]
     if not content:
         return
     if not any('name="yandex-verification"' in p.html for p in content):
@@ -424,8 +448,9 @@ def audit_dir(cfg: Config, site: Path) -> Report:
         rel_p = p.relative_to(site).as_posix()
         if rel_p == "404.html":
             continue
-        url = cfg.url(rel_p)
-        pages.append(Page(rel_p, url, p.read_text(encoding="utf-8")))
+        html_text = p.read_text(encoding="utf-8")
+        url = cfg.url("") if (rel_p == "index.html" and not _is_redirect_stub(html_text)) else cfg.url(rel_p)
+        pages.append(Page(rel_p, url, html_text))
     before = len(r.items)
     for page in pages:
         check_page(r, page, cfg)

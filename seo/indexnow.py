@@ -21,6 +21,7 @@ import os
 import re
 import sys
 import time
+from datetime import date, timedelta
 from pathlib import Path
 from urllib.parse import urlparse
 
@@ -60,13 +61,41 @@ def write_key(site: Path, key: str) -> int:
     return len(dirs)
 
 
-def sitemap_urls(xml: str, cfg: Config) -> list[str]:
-    """URL из sitemap, только в каталоге ключа (иначе поисковик отклонит весь запрос)."""
-    prefix = cfg.site_url + "/"
+_URL_BLOCK = re.compile(r"<url>(.*?)</url>", re.DOTALL)
+_LOC_TAG = re.compile(r"<loc>\s*([^<\s]+)\s*</loc>")
+_LASTMOD_TAG = re.compile(r"<lastmod>\s*([^<\s]+)\s*</lastmod>")
+
+
+def sitemap_urls(
+    xml: str,
+    cfg: Config,
+    *,
+    since_days: int | None = None,
+    today: date | None = None,
+) -> list[str]:
+    """URL из sitemap в пределах сайта/каталога ключа; при since_days — только свежие по lastmod."""
+    base = cfg.site_url.rstrip("/")
+    prefix = base + "/"
+    cutoff = (today or date.today()) - timedelta(days=since_days) if since_days is not None else None
     seen: dict[str, None] = {}
-    for loc in re.findall(r"<loc>\s*([^<\s]+)\s*</loc>", xml):
-        if loc.startswith(prefix):
-            seen[loc] = None
+    blocks = _URL_BLOCK.findall(xml)
+    entries = blocks if blocks else [xml]
+    for block in entries:
+        locs = _LOC_TAG.findall(block)
+        if not locs:
+            continue
+        if blocks and cutoff is not None:
+            lm = _LASTMOD_TAG.search(block)
+            if lm:
+                try:
+                    mod_date = date.fromisoformat(lm.group(1)[:10])
+                except ValueError:
+                    mod_date = None
+                if mod_date is not None and mod_date < cutoff:
+                    continue
+        for loc in locs:
+            if loc == base or loc == prefix or loc.startswith(prefix):
+                seen[loc] = None
     return list(seen)
 
 
@@ -178,6 +207,12 @@ def main(argv: list[str] | None = None, client: httpx.Client | None = None) -> i
     ap.add_argument(
         "--dry-run", action="store_true", help="показать, что отправится, ничего не слать"
     )
+    ap.add_argument(
+        "--since-days",
+        type=int,
+        default=None,
+        help="отправлять только URL с lastmod за последние N дней",
+    )
     ap.add_argument("--verbose", action="store_true")
     args = ap.parse_args(argv)
     logging.basicConfig(level=logging.DEBUG if args.verbose else logging.INFO, format="%(message)s")
@@ -206,12 +241,24 @@ def main(argv: list[str] | None = None, client: httpx.Client | None = None) -> i
             xml = r.text if r is not None else ""
         else:
             xml = Path(sm).read_text(encoding="utf-8")
-        urls = sitemap_urls(xml, cfg)
-        if not urls:
-            print(
-                "::error::IndexNow: не удалось получить URL из sitemap.xml (сайт ещё не задеплоен?)"
-            )
-            return 1
+        if args.since_days is not None:
+            all_urls = sitemap_urls(xml, cfg)
+            urls = sitemap_urls(xml, cfg, since_days=args.since_days)
+            if not all_urls:
+                print(
+                    "::error::IndexNow: не удалось получить URL из sitemap.xml (сайт ещё не задеплоен?)"
+                )
+                return 1
+            if not urls:
+                print(f"indexnow: нет обновлённых URL за последние {args.since_days} дн. — пропуск")
+                return 0
+        else:
+            urls = sitemap_urls(xml, cfg)
+            if not urls:
+                print(
+                    "::error::IndexNow: не удалось получить URL из sitemap.xml (сайт ещё не задеплоен?)"
+                )
+                return 1
         if not args.dry_run:
             r = _get(http, key_url(cfg, key))
             if r is None or r.text.strip() != key:

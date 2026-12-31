@@ -48,10 +48,35 @@ _OG_URL = re.compile(r'<meta property="og:url" content="[^"]+">')
 _SCRIPT_TAG = re.compile(r"<script.*?</script>", re.DOTALL)
 
 
+_OG_BLOCK = re.compile(
+    r'<meta property="og:type" content="[^"]*">'
+    r'<meta property="og:title" content="[^"]*">'
+    r'<meta property="og:description" content="[^"]*">'
+    r'<meta property="og:url" content="[^"]*">'
+)
+_LANG_SPAN = re.compile(r'<span class="lang">.*?</span>', re.DOTALL)
+
+
+def _lang_switch_html(cfg: Config, lang: str, path: str, *, alts: dict[str, str] | None = None) -> str:
+    """Переключатель языков в шапке для всех языков сайта (включая zh)."""
+    from seo.config import LANG_NAMES
+
+    mapping = alts if alts is not None else {code: path.replace(path.split("/")[0], code, 1) for code in cfg.langs}
+    parts = []
+    for code in cfg.langs:
+        if code == lang or code not in mapping:
+            continue
+        href = render.home_rel(path, "en") if mapping[code] == "" else render.rel(path, mapping[code])
+        parts.append(
+            f'<a href="{render.esc(href)}" hreflang="{code}" lang="{code}">{render.esc(LANG_NAMES[code])}</a>'
+        )
+    return f'<span class="lang">{" · ".join(parts)}</span>'
+
+
 def patch_head(
     html_text: str, cfg: Config, lang: str, path: str, schemas: list[dict[str, Any]], *, description: str | None = None
 ) -> str:
-    """Правки <head> страницы базовой сборки. Не нашли паттерн — не трогаем (сборка не ломается)."""
+    """Правки <head> и переключателя языков страницы базовой сборки. Не нашли паттерн — не трогаем."""
     if lang not in cfg.langs:  # например zh-страниц нет, а langs = ru/en — страница без изменений
         return html_text
     title = re.search(r"<title>(.*?)</title>", html_text, re.DOTALL)
@@ -68,14 +93,24 @@ def patch_head(
     if m and 'hreflang="x-default"' not in html_text:
         alts = {code: path.replace(path.split("/")[0], code, 1) for code in cfg.langs}
         html_text = html_text[: m.start()] + render.hreflang_links(cfg, path, alts) + html_text[m.end() :]
-    og = _OG_URL.search(html_text)
-    if og and 'property="og:image"' not in html_text:
-        block = render.og_block(cfg, path, title.group(1), desc.group(1))
-        # og:url уже есть в собранной странице — из блока его выбрасываем
-        block = block.replace(f'<meta property="og:url" content="{cfg.url(path)}">', "")
-        html_text = html_text[: og.end()] + block + html_text[og.end() :]
+    if 'property="og:image"' not in html_text:
+        block = render.og_block(cfg, path, title.group(1), desc.group(1), lang=lang)
+        og_seq = _OG_BLOCK.search(html_text)
+        if og_seq:
+            html_text = html_text[: og_seq.start()] + block + html_text[og_seq.end() :]
+        else:
+            og = _OG_URL.search(html_text)
+            if og:
+                for prop in ("og:type", "og:title", "og:description", "og:url"):
+                    block = re.sub(rf'<meta property="{prop}" content="[^"]*">', "", block)
+                html_text = html_text[: og.end()] + block + html_text[og.end() :]
     if "application/ld+json" not in html_text:
         html_text = html_text.replace("</head>", render.jsonld(*schemas) + "</head>")
+    sw = _LANG_SPAN.search(html_text)
+    if sw:
+        new_sw = _lang_switch_html(cfg, lang, path)
+        if sw.group(0) != new_sw:
+            html_text = html_text[: sw.start()] + new_sw + html_text[sw.end() :]
     return html_text
 
 
@@ -101,6 +136,8 @@ def lastmod_for(source: Path, today: str) -> str:
 
 def _lastmod_source(cfg: Config, rel_page: str) -> Path:
     """Исходник, определяющий дату страницы: контент языка, кэш генерации или словарь блюд."""
+    if rel_page == "index.html":
+        return SITE_DIR / "content" / "en.json"
     parts = rel_page.split("/")
     lang = parts[0] if parts[0] in cfg.langs else ""
     if not lang:
@@ -119,31 +156,9 @@ def _lastmod_source(cfg: Config, rel_page: str) -> Path:
 
 
 def _patch_built_pages(cfg: Config, site: Path) -> int:
-    """Лендинг/terms/privacy ru/en базовой сборки: hreflang, og, JSON-LD строковой правкой."""
+    """terms/privacy ru/en базовой сборки: hreflang, og (без дублей), JSON-LD и переключатель языков."""
     patched = 0
     for lang in BASE_LANGS:
-        base = site / lang / "index.html"
-        if base.is_file():
-            schemas = [
-                render.schema_software(cfg, lang),
-                render.schema_faqpage(lang),
-                render.schema_website(cfg),
-            ]
-            featured = _featured_dishes(cfg, lang)
-            if featured:  # витрина специалитетов — ItemList со ссылками на карточки в гайдах
-                schemas.append(
-                    render.schema_itemlist(
-                        cfg,
-                        cfg.content(lang)["dishes"]["title"],
-                        [t for t, _ in featured],
-                        [u for _, u in featured],
-                    )
-                )
-            text = base.read_text(encoding="utf-8")
-            new = patch_head(text, cfg, lang, f"{lang}/index.html", schemas)
-            if new != text:
-                base.write_text(new, encoding="utf-8")
-                patched += 1
         for kind in ("terms", "privacy"):
             p = site / lang / f"{kind}.html"
             if p.is_file():
@@ -165,7 +180,6 @@ def _patch_built_pages(cfg: Config, site: Path) -> int:
                 if new != text:
                     p.write_text(new, encoding="utf-8")
                     patched += 1
-    # если zh-страниц нет — базовые страницы остаются с hreflang ru/en/+x-default
     return patched
 
 
@@ -488,7 +502,6 @@ def dish_page(
     path = f"{lang}/dish/{did}.html"
     city_path = f"{lang}/guide/{city.id}.html"
     guides_index_path = f"{lang}/guide/index.html"
-    home_path = f"{lang}/index.html"
 
     dish_name = str(gen["dish_name"]).strip()
     h1 = str(gen["h1"]).strip()
@@ -502,7 +515,7 @@ def dish_page(
 
     breadcrumbs = (
         f'<nav class="breadcrumbs" aria-label="Breadcrumb">'
-        f'<a href="{render.esc(render.rel(path, home_path))}">{render.esc(cfg.brand)}</a> · '
+        f'<a href="{render.esc(render.home_rel(path, lang))}">{render.esc(cfg.brand)}</a> · '
         f'<a href="{render.esc(render.rel(path, guides_index_path))}">{render.esc(g["title"])}</a> · '
         f'<a href="{render.esc(render.rel(path, city_path))}">{render.esc(city_name)}</a> · '
         f"<span>{render.esc(dish_name)}</span></nav>"
@@ -649,17 +662,22 @@ def _featured_pairs(cfg: Config) -> list[tuple[Any, dict[str, Any]]]:
     return pairs[:6]
 
 
+def _featured_target(lang: str, city: Any, dish: dict[str, Any]) -> str:
+    """Целевой путь карточки витрины: отдельная страница блюда, если она сгенерирована, иначе якорь в гайде."""
+    if generated.load_dish(lang, dish["id"]) is not None:
+        return f"{lang}/dish/{dish['id']}.html"
+    return f"{lang}/guide/{city.id}.html#{dish['id'].replace('_', '-')}"
+
+
 def _featured_dishes(cfg: Config, lang: str) -> list[tuple[str, str]]:
-    """Витрина специалитетов лендинга: [(название блюда, абсолютный URL карточки в гайде)]
-    — для ItemList в JSON-LD лендинга. Для zh блюдо без вычитанного текста не показывается."""
+    """Витрина специалитетов лендинга: [(название блюда, абсолютный URL)] для ItemList в JSON-LD."""
     out: list[tuple[str, str]] = []
     for city, dish in _featured_pairs(cfg):
         gen = generated.load(lang, city.id) or {}
         if lang == "zh" and not gen.get("dishes_zh", {}).get(dish["id"]):
             continue
         title, _, _ = _dish_texts(dish, lang, gen)
-        anchor = dish["id"].replace("_", "-")
-        out.append((title, cfg.url(f"{lang}/guide/{city.id}.html#{anchor}")))
+        out.append((title, cfg.url(_featured_target(lang, city, dish))))
     return out[:6]
 
 
@@ -668,21 +686,24 @@ def _short_card_title(title: str) -> str:
     return re.sub(r"\s*\([^)]*\)\s*$", "", title).strip()
 
 
-def _featured_cards_zh(cfg: Config, c: dict[str, Any]) -> str:
-    """HTML витрины специалитетов для zh-лендинга — тот же набор блюд и заголовков, что в ItemList."""
+def _featured_cards(cfg: Config, lang: str, c: dict[str, Any], out_rel: str) -> str:
+    """HTML витрины специалитетов для лендинга — тот же набор блюд и ссылок, что в ItemList."""
     cards = []
     for city, d in _featured_pairs(cfg):
-        gen = generated.load("zh", city.id) or {}
-        if not gen.get("dishes_zh", {}).get(d["id"]):
+        gen = generated.load(lang, city.id) or {}
+        if lang == "zh" and not gen.get("dishes_zh", {}).get(d["id"]):
             continue  # без вычитанного zh-текста на zh-лендинг не ставим
-        title, _, _ = _dish_texts(d, "zh", gen)
+        title, _, _ = _dish_texts(d, lang, gen)
         short_title = _short_card_title(title)
-        anchor = d["id"].replace("_", "-")
-        href = render.rel("zh/index.html", f"zh/guide/{city.id}.html#{anchor}")
+        href = render.rel(out_rel, _featured_target(lang, city, d))
         img = d.get("image") or {}
         photo = ""
         local_img = SITE_DIR / "static" / "featured" / f"{d['id']}.jpg"
-        img_src = render.rel("zh/index.html", f"static/featured/{d['id']}.jpg") if local_img.is_file() else img.get("url", "")
+        img_src = (
+            render.rel(out_rel, f"static/featured/{d['id']}.jpg")
+            if local_img.is_file()
+            else img.get("url", "")
+        )
         if img_src:
             credit = f"{img.get('author') or 'Wikimedia Commons'} · {img.get('license') or 'CC'}"
             if img.get("source_url"):
@@ -698,7 +719,7 @@ def _featured_cards_zh(cfg: Config, c: dict[str, Any]) -> str:
         cards.append(
             f'<div class="dish-card">{photo}'
             f'<div class="card-body"><h3><a href="{render.esc(href)}">{render.esc(short_title)}</a></h3>'
-            f'<p class="card-city">{render.esc(city.name_zh)} · {render.esc(country)}</p></div></div>'
+            f'<p class="card-city">{render.esc(city.name(lang))} · {render.esc(country)}</p></div></div>'
         )
     if not cards:
         return ""
@@ -709,11 +730,19 @@ def _featured_cards_zh(cfg: Config, c: dict[str, Any]) -> str:
     )
 
 
-def _build_zh_landing(cfg: Config, site: Path) -> bool:
-    """zh-лендинг: структура как у базового, тексты из site/content/zh.json (структура = en.json)."""
-    lang = "zh"
-    if lang not in cfg.langs or not (SITE_DIR / "content" / "zh.json").is_file():
+def _build_landing(
+    cfg: Config,
+    site: Path,
+    lang: str,
+    *,
+    out_rel: str | None = None,
+    canonical: str | None = None,
+) -> bool:
+    """Единый рендер лендинга для /, /en/index.html, /ru/index.html и /zh/index.html."""
+    if lang not in cfg.langs or not (SITE_DIR / "content" / f"{lang}.json").is_file():
         return False
+    out_rel = out_rel or f"{lang}/index.html"
+    canonical = canonical or render.home_url(cfg, lang)
     c = cfg.content(lang)
     bot = cfg.bot_username
     cta = render.bot_url(cfg, f"site_{lang}")
@@ -721,17 +750,20 @@ def _build_zh_landing(cfg: Config, site: Path) -> bool:
         f'<li class="step"><h3>{render.esc(s["title"])}</h3><p>{render.esc(s["text"])}</p></li>'
         for s in c["how"]["steps"]
     )
-    zh_cities = [city for city in cfg.cities if (g2 := generated.load("zh", city.id)) and g2.get("dishes_zh")]
-    guides_index_rel = render.rel(f"{lang}/index.html", f"{lang}/guide/index.html")
+    if lang == "zh":
+        ready_cities = [city for city in cfg.cities if (g2 := generated.load("zh", city.id)) and g2.get("dishes_zh")]
+    else:
+        ready_cities = list(cfg.cities)
+    guides_index_rel = render.rel(out_rel, f"{lang}/guide/index.html")
     pain_parts = []
     for i in c["pains"]["items"]:
-        if i.get("id") == "guides" and not zh_cities:
+        if i.get("id") == "guides" and not ready_cities:
             continue
         extra_link = ""
-        if i.get("id") == "guides" and zh_cities:
+        if i.get("id") == "guides" and ready_cities:
             extra_link = (
                 f'<br><a class="pain-link" href="{render.esc(guides_index_rel)}">'
-                f'{render.esc(c["guides"]["pain_link"])} ({len(zh_cities)}) →</a>'
+                f'{render.esc(c["guides"]["pain_link"])} ({len(ready_cities)}) →</a>'
             )
         pain_parts.append(
             f'<div class="pain-item"><p class="pain">{render.esc(i["pain"])}</p>'
@@ -739,19 +771,19 @@ def _build_zh_landing(cfg: Config, site: Path) -> bool:
         )
     pains = "".join(pain_parts)
     guides_sec = ""
-    if zh_cities:
-        by_id = {city.id: city for city in zh_cities}
+    if ready_cities:
+        by_id = {city.id: city for city in ready_cities}
         featured = [by_id[cid] for cid in ("hanoi", "ho_chi_minh", "bangkok", "phuket") if cid in by_id]
         if not featured:
-            featured = zh_cities[:4]
+            featured = ready_cities[:4]
         pills = "".join(
-            f'<a class="btn btn-secondary" href="{render.esc(render.rel(f"{lang}/index.html", f"{lang}/guide/{city.id}.html"))}">'
+            f'<a class="btn btn-secondary" href="{render.esc(render.rel(out_rel, f"{lang}/guide/{city.id}.html"))}">'
             f'{render.esc(city.name(lang))}</a>'
             for city in featured
         )
         pills += (
             f'<a class="btn btn-secondary" href="{render.esc(guides_index_rel)}">'
-            f'{render.esc(c["guides"]["all_link"])} ({len(zh_cities)}) →</a>'
+            f'{render.esc(c["guides"]["all_link"])} ({len(ready_cities)}) →</a>'
         )
         guides_sec = (
             f'<section id="guides"><h2>{render.esc(c["guides"]["popular_title"])}</h2>'
@@ -759,9 +791,10 @@ def _build_zh_landing(cfg: Config, site: Path) -> bool:
             f'<div class="guide-links">{pills}</div></section>'
         )
     p = c["pricing"]
+    money_enabled = json.loads((SITE_DIR / "config.json").read_text(encoding="utf-8")).get("money_enabled")
     pricing = (
         f'<div class="tier"><h3>{render.esc(p["free_title"])}</h3><p>{render.esc(p["free_text"])}</p></div>'
-        if not json.loads((SITE_DIR / "config.json").read_text(encoding="utf-8")).get("money_enabled")
+        if not money_enabled
         else ""
     ) + f'<div class="tier"><h3>{render.esc(p["paid_title"])}</h3><p>{render.esc(p["paid_text"])}</p></div>'
     faq = "".join(
@@ -779,7 +812,7 @@ def _build_zh_landing(cfg: Config, site: Path) -> bool:
         if comm
         else ""
     )
-    dishes_sec = _featured_cards_zh(cfg, c)
+    dishes_sec = _featured_cards(cfg, lang, c, out_rel)
     cta2 = (
         f'<a class="btn btn-secondary" href="#dishes">{render.esc(c["hero"]["cta_secondary"])}</a>'
         if dishes_sec
@@ -796,29 +829,31 @@ def _build_zh_landing(cfg: Config, site: Path) -> bool:
 <section id="faq"><h2>{render.esc(c["faq"]["title"])}</h2><div class="faq-list">{faq}</div></section>
 {community}
 </main>"""
-    zh_schemas = [
+    schemas = [
         render.schema_software(cfg, lang),
         render.schema_faqpage(lang),
         render.schema_website(cfg),
     ]
-    featured_zh = _featured_dishes(cfg, lang)
-    if featured_zh:
-        zh_schemas.append(
+    featured_items = _featured_dishes(cfg, lang)
+    if featured_items:
+        schemas.append(
             render.schema_itemlist(
-                cfg, c["dishes"]["title"], [t for t, _ in featured_zh], [u for _, u in featured_zh]
+                cfg, c["dishes"]["title"], [t for t, _ in featured_items], [u for _, u in featured_items]
             )
         )
     page = render.chrome(
         cfg,
         lang,
-        f"{lang}/index.html",
+        out_rel,
         c["meta"]["title"],
         c["meta"]["description"],
         body,
-        head_extra=render.jsonld(*zh_schemas),
+        head_extra=render.jsonld(*schemas),
+        canonical=canonical,
     )
-    (site / lang / "index.html").parent.mkdir(parents=True, exist_ok=True)
-    (site / lang / "index.html").write_text(page, encoding="utf-8")
+    target = site / out_rel
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_text(page, encoding="utf-8")
     return True
 
 
@@ -874,7 +909,12 @@ def _build_zh_legal(cfg: Config, site: Path) -> int:
     return made
 
 
-def _guide_index(cfg: Config, site: Path, lang: str) -> None:
+def _guide_index(
+    cfg: Config,
+    site: Path,
+    lang: str,
+    lang_dishes: list[tuple[str, str, str]] | None = None,
+) -> None:
     """Индекс гайдов (все языки — движок перегенерирует его ради консистентного хедера и schema)."""
     c = cfg.content(lang)
     g = c["guides"]
@@ -912,10 +952,23 @@ def _guide_index(cfg: Config, site: Path, lang: str) -> None:
             "每张卡片都带描述、吃法提示和核实过的来源。"
         ),
     }[lang]
+    dishes_sec = ""
+    if lang_dishes:
+        dish_h = {
+            "ru": "Подробные гиды по блюдам",
+            "en": "Individual dish guides",
+            "zh": "单品美食详解",
+        }[lang]
+        pills = "".join(
+            f'<a class="btn btn-secondary" href="{render.esc(render.rel(path, f"{lang}/dish/{did}.html"))}">'
+            f"{render.esc(dname)}</a>"
+            for did, _cid, dname in lang_dishes
+        )
+        dishes_sec = f'<h2>{render.esc(dish_h)}</h2><div class="guide-links">{pills}</div>'
     body = (
         f'<main class="wrap"><article><h1>{render.esc(g["title"])}</h1>'
         f'<p class="lede">{render.esc(g["lead"])}</p>'
-        f'<p>{render.esc(hub)}</p><div class="city-list">{rows}</div></article></main>'
+        f'<p>{render.esc(hub)}</p><div class="city-list">{rows}</div>{dishes_sec}</article></main>'
     )
     meta_description = f"{g['lead']} {hub}"[:160]
     schema = {
@@ -937,15 +990,20 @@ def _guide_index(cfg: Config, site: Path, lang: str) -> None:
 
 
 def _sitemap(cfg: Config, site: Path, today: str) -> str:
-    """Пересборка sitemap.xml по фактическим страницам + lastmod; все .html кроме 404/app."""
+    """Пересборка sitemap.xml: включаем корень / вместо en/index.html, исключаем 404/app и юр. страницы."""
     urls = []
     for page in sorted(site.rglob("*.html")):
         rel_p = page.relative_to(site).as_posix()
-        # служебные: корневой редирект (как в базовой сборке — sitemap из self.pages), 404 и Mini App
-        if rel_p.startswith("app/") or rel_p == "404.html" or rel_p == "index.html":
+        if (
+            rel_p.startswith("app/")
+            or rel_p == "404.html"
+            or rel_p == "en/index.html"
+            or rel_p.endswith(("terms.html", "privacy.html"))
+        ):
             continue
         mod = lastmod_for(_lastmod_source(cfg, rel_p), today)
-        urls.append(f"<url><loc>{cfg.url(rel_p)}</loc><lastmod>{mod}</lastmod></url>")
+        loc = cfg.url("") if rel_p == "index.html" else cfg.url(rel_p)
+        urls.append(f"<url><loc>{loc}</loc><lastmod>{mod}</lastmod></url>")
     xml = (
         '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
         + "".join(urls)
@@ -955,29 +1013,14 @@ def _sitemap(cfg: Config, site: Path, today: str) -> str:
     return xml
 
 
-def _root_and_404(cfg: Config, site: Path) -> None:
-    """Корневой редирект по языку браузера и 404 — теперь с zh; canonical на en (как было)."""
+def _write_404(cfg: Config, site: Path) -> None:
+    """404 со ссылками на все языковые главные (корень / — EN)."""
     default = "en" if "en" in cfg.langs else cfg.langs[0]
+    names = {"ru": "Русский", "en": "English", "zh": "中文"}
     langs_links = " · ".join(
-        f'<a href="{code}/index.html">{name}</a>'
+        f'<a href="{render.esc(render.home_url(cfg, code))}">{names.get(code, code)}</a>'
         for code in cfg.langs
-        for name in [({"ru": "Русский", "en": "English", "zh": "中文"}.get(code, code))]
     )
-    # Вложенный тернарник с двоеточиями: indexOf(ru)?"ru":indexOf(zh)?"zh":"en".
-    # Склеивать условия через || нельзя — итоговый JS не парсится (SyntaxError) и редирект умирает.
-    chain = f'"{default}"'
-    for code in reversed([c for c in cfg.langs if c != default]):
-        chain = f'l.indexOf("{code}")===0?"{code}":({chain})'
-    redirect = f"""<!doctype html>
-<html lang="{default}"><head><meta charset="utf-8"><title>{render.esc(cfg.brand)}</title>
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="canonical" href="{cfg.url(f'{default}/index.html')}">
-{render.hreflang_links(cfg, f"{default}/index.html", {c: f"{c}/index.html" for c in cfg.langs})}
-<script>var l=((navigator.languages&&navigator.languages[0])||navigator.language||"{default}").toLowerCase();location.replace(({chain})+"/index.html");</script>
-<noscript><meta http-equiv="refresh" content="0; url={default}/index.html"></noscript></head>
-<body><p>{langs_links}</p></body></html>
-"""
-    (site / "index.html").write_text(redirect, encoding="utf-8")
     not_found = f"""<!doctype html>
 <html lang="{default}"><head><meta charset="utf-8"><title>404</title><meta name="viewport" content="width=device-width,initial-scale=1"></head>
 <body><p>404 · {langs_links}</p></body></html>
@@ -1037,7 +1080,18 @@ def run(cfg: Config, site: Path, *, today: str | None = None) -> dict[str, int]:
     today = today or date.today().isoformat()
     stats: dict[str, int] = {}
     stats["patched_head"] = _patch_built_pages(cfg, site)
-    stats["zh_landing"] = 1 if _build_zh_landing(cfg, site) else 0
+    landings = 0
+    if "en" in cfg.langs:
+        if _build_landing(cfg, site, "en", out_rel="index.html", canonical=cfg.url("")):
+            landings += 1
+        if _build_landing(cfg, site, "en", out_rel="en/index.html", canonical=cfg.url("")):
+            landings += 1
+    for lang in cfg.langs:
+        if lang == "en":
+            continue
+        if _build_landing(cfg, site, lang, out_rel=f"{lang}/index.html", canonical=cfg.url(f"{lang}/index.html")):
+            landings += 1
+    stats["landings"] = landings
     stats["zh_legal"] = _build_zh_legal(cfg, site)
     guides_made = 0
     # в каких языках существует страница города: ru/en строит базовая сборка у всех городов,
@@ -1075,12 +1129,14 @@ def run(cfg: Config, site: Path, *, today: str | None = None) -> dict[str, int]:
                 dish_langs_map[did] = found_langs
                 dish_meta.append((city, d))
     dishes_made = 0
+    dishes_by_lang: dict[str, list[tuple[str, str, str]]] = {}
     for lang in cfg.langs:
         lang_dishes = [
             (d["id"], city.id, str(dish_caches[(lang, d["id"])]["dish_name"]))
             for city, d in dish_meta
             if (lang, d["id"]) in dish_caches
         ]
+        dishes_by_lang[lang] = lang_dishes
         for city, d in dish_meta:
             did = d["id"]
             gd = dish_caches.get((lang, did))
@@ -1105,8 +1161,8 @@ def run(cfg: Config, site: Path, *, today: str | None = None) -> dict[str, int]:
     _update_llms_txt(cfg, site, [(city, d, tuple(dish_langs_map[d["id"]])) for city, d in dish_meta])
 
     for lang in cfg.langs:
-        _guide_index(cfg, site, lang)
-    _root_and_404(cfg, site)
+        _guide_index(cfg, site, lang, dishes_by_lang.get(lang))
+    _write_404(cfg, site)
     xml = _sitemap(cfg, site, today)
     # поисковики вне Google: верификация/Метрика/keywords — и push в Baidu, если настроен
     meta = engines.load(cfg)

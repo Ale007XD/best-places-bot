@@ -28,6 +28,20 @@ def rel(src: str, dst: str) -> str:
     return posixpath.relpath(dst, start)
 
 
+def home_rel(src: str, lang: str) -> str:
+    """Относительная ссылка на главную языка: EN живёт в корне (/), остальные — /{lang}/index.html."""
+    if lang == "en":
+        start = posixpath.dirname(src) or "."
+        r = posixpath.relpath(".", start)
+        return "./" if r == "." else f"{r}/"
+    return rel(src, f"{lang}/index.html")
+
+
+def home_url(cfg: Config, lang: str) -> str:
+    """Абсолютный URL главной языка: EN — корень сайта /, остальные — /{lang}/index.html."""
+    return cfg.url("") if lang == "en" else cfg.url(f"{lang}/index.html")
+
+
 def bot_url(cfg: Config, tag: str) -> str:
     return f"https://t.me/{cfg.bot_username}?start={tag}"
 
@@ -48,21 +62,31 @@ def hreflang_links(cfg: Config, path: str, existing_langs: dict[str, str]) -> st
     return "".join(rows)
 
 
-def og_block(cfg: Config, path: str, title: str, description: str, *, langs: tuple[str, ...] | None = None) -> str:
+def og_block(
+    cfg: Config,
+    path: str,
+    title: str,
+    description: str,
+    *,
+    langs: tuple[str, ...] | None = None,
+    lang: str | None = None,
+    canonical: str | None = None,
+) -> str:
     """OG + Twitter Card; og:locale плюс чередование на те языки, где страница существует."""
     langs = langs if langs is not None else cfg.langs
-    canonical = cfg.url(path)
+    page_lang = lang or path[:2]
+    canonical_url = canonical or cfg.url(path)
     parts = [
         '<meta property="og:type" content="website">',
         f'<meta property="og:title" content="{esc(title)}">',
         f'<meta property="og:description" content="{esc(description)}">',
-        f'<meta property="og:url" content="{canonical}">',
+        f'<meta property="og:url" content="{canonical_url}">',
         f'<meta property="og:image" content="{cfg.url("static/og.png")}">',
         '<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">',
-        f'<meta property="og:locale" content="{OG_LOCALES.get(path[:2], "en_US")}">',
+        f'<meta property="og:locale" content="{OG_LOCALES.get(page_lang, "en_US")}">',
     ]
     for code in langs:
-        if code != path[:2]:
+        if code != page_lang:
             parts.append(f'<meta property="og:locale:alternate" content="{OG_LOCALES.get(code, "en_US")}">')
     parts.append('<meta name="twitter:card" content="summary_large_image">')
     parts.append(f'<meta name="twitter:title" content="{esc(title)}">')
@@ -178,7 +202,7 @@ def schema_breadcrumbs(cfg: Config, lang: str, city_name: str, path: str) -> dic
         "@context": "https://schema.org",
         "@type": "BreadcrumbList",
         "itemListElement": [
-            {"@type": "ListItem", "position": 1, "name": cfg.brand, "item": cfg.url(f"{lang}/index.html")},
+            {"@type": "ListItem", "position": 1, "name": cfg.brand, "item": home_url(cfg, lang)},
             {
                 "@type": "ListItem",
                 "position": 2,
@@ -202,7 +226,7 @@ def schema_dish_breadcrumbs(
         "@context": "https://schema.org",
         "@type": "BreadcrumbList",
         "itemListElement": [
-            {"@type": "ListItem", "position": 1, "name": cfg.brand, "item": cfg.url(f"{lang}/index.html")},
+            {"@type": "ListItem", "position": 1, "name": cfg.brand, "item": home_url(cfg, lang)},
             {
                 "@type": "ListItem",
                 "position": 2,
@@ -243,30 +267,44 @@ def chrome(
     head_extra: str = "",
     canonical: str | None = None,
     page_langs: tuple[str, ...] | None = None,
+    alts_override: dict[str, str] | None = None,
 ) -> str:
     """Каркас страницы — как scripts/build_site.py::Site.page, но с полным SEO-набором в head.
 
     page_langs — языки, в которых ЭТА страница реально существует: hreflang, переключатель
     языков и og:locale:alternate не должны ссылаться на отсутствующие версии (город без
-    zh-кэша живёт только на ru/en). По умолчанию — все языки сайта."""
+    zh-кэша живёт только на ru/en). По умолчанию — все языки сайта.
+    alts_override — явная карта {lang: relative_path} ("" означает корень сайта /)."""
     canonical = canonical or cfg.url(path)
     langs = tuple(page_langs) if page_langs else cfg.langs
-    alts = {code: path.replace(path.split("/")[0], code, 1) for code in langs}
+    is_landing = path == "index.html" or path == f"{lang}/index.html"
+    if alts_override is not None:
+        alts = dict(alts_override)
+    elif is_landing:
+        alts = {code: ("" if code == "en" else f"{code}/index.html") for code in langs}
+    else:
+        alts = {code: path.replace(path.split("/")[0], code, 1) for code in langs}
     c = cfg.content(lang)
+    home_href = home_rel(path, lang)
     nav = ""
     if cfg.cities:
         nav += f'<a href="{esc(rel(path, f"{lang}/guide/index.html"))}">{esc(c["nav"]["guides"])}</a>'
     nav += "".join(
-        f'<a href="{esc(rel(path, f"{lang}/index.html"))}#{anchor}">{esc(c["nav"][key])}</a>'
+        f'<a href="{esc(f"#{anchor}" if is_landing else f"{home_href}#{anchor}")}">{esc(c["nav"][key])}</a>'
         for key, anchor in (("pains", "pains"), ("how", "how"), ("faq", "faq"))
     )
     if cfg.channel_url or cfg.chat_url or cfg.support_url:
-        nav += f'<a href="{esc(rel(path, f"{lang}/index.html"))}#community">{esc(c["nav"]["community"])}</a>'
-    switch = " · ".join(
-        f'<a href="{esc(rel(path, alts[code]))}" hreflang="{code}" lang="{code}">{esc(LANG_NAMES[code])}</a>'
-        for code in langs
-        if code != lang
-    )
+        href_comm = "#community" if is_landing else f"{home_href}#community"
+        nav += f'<a href="{esc(href_comm)}">{esc(c["nav"]["community"])}</a>'
+    switch_parts = []
+    for code in langs:
+        if code == lang or code not in alts:
+            continue
+        target_href = home_rel(path, "en") if alts[code] == "" else rel(path, alts[code])
+        switch_parts.append(
+            f'<a href="{esc(target_href)}" hreflang="{code}" lang="{code}">{esc(LANG_NAMES[code])}</a>'
+        )
+    switch = " · ".join(switch_parts)
     css = rel(path, "static/style.css")
     icon = rel(path, "static/favicon.svg")
     footer = _footer(cfg, lang, path)
@@ -278,14 +316,14 @@ def chrome(
 <title>{esc(title)}</title>
 <meta name="description" content="{esc(description)}">
 <link rel="canonical" href="{canonical}">{hreflang_links(cfg, path, alts)}
-{og_block(cfg, path, title, description, langs=langs)}
+{og_block(cfg, path, title, description, langs=langs, lang=lang, canonical=canonical)}
 <link rel="icon" href="{icon}" type="image/svg+xml">
 <link rel="stylesheet" href="{css}">
 {head_extra}
 </head>
 <body>
 <header class="top"><div class="wrap">
-<a class="brand" href="{esc(rel(path, f"{lang}/index.html"))}">{_ICONS["pin"]}<span>{esc(cfg.brand)}</span></a>
+<a class="brand" href="{esc(home_href)}">{_ICONS["pin"]}<span>{esc(cfg.brand)}</span></a>
 <nav class="main">{nav}</nav><span class="lang">{switch}</span>
 </div></header>
 {body}
