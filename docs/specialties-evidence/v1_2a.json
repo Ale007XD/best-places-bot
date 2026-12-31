@@ -395,7 +395,7 @@
    "note": "Подтверждено текстовыми источниками (tuoitre.vn, vietnamnet.vn, vi.wikipedia.org) и видео-доказательствами; статус локальности и состав выверены при сводной проверке."
   },
   "hoi_an/banh_dap_hen_xao_hoi_an": {
-   "locality_type": "city_specialty",
+   "locality_type": "regional",
    "verification": {
     "identity_confidence": "HIGH",
     "city_link_confidence": "MEDIUM",
@@ -786,7 +786,7 @@
    "note": "Подтверждено текстовыми источниками (vnexpress.net, vietnamnet.vn, langthangdalat.com) и видео-доказательствами (2 ролика, video_confidence: LOW); locality_type: city_specialty."
   },
   "da_lat/banh_can_da_lat": {
-   "locality_type": "regional",
+   "locality_type": "local_favorite",
    "verification": {
     "identity_confidence": "HIGH",
     "city_link_confidence": "HIGH",
@@ -940,7 +940,7 @@
    "note": "Подтверждено текстовыми источниками (vnexpress.net, znews.vn, eva.vn, langthangdalat.com) и видео-доказательствами (1 ролик, video_confidence: MEDIUM); locality_type: city_specialty."
   },
   "da_lat/lau_ga_la_e_da_lat": {
-   "locality_type": "city_specialty",
+   "locality_type": "local_favorite",
    "verification": {
     "identity_confidence": "HIGH",
     "city_link_confidence": "HIGH",
@@ -997,7 +997,7 @@
    "note": "Подтверждено текстовыми источниками (vnexpress.net, vietnamnet.vn, langthangdalat.com) и видео-доказательствами (1 ролик, video_confidence: MEDIUM); locality_type: city_specialty."
   },
   "da_lat/kem_bo_da_lat": {
-   "locality_type": "city_specialty",
+   "locality_type": "local_favorite",
    "verification": {
     "identity_confidence": "HIGH",
     "city_link_confidence": "HIGH",
@@ -1330,7 +1330,7 @@
   "nha_trang/banh_can_nha_trang": {
    "status": "confirmed",
    "note": "Подтверждено: видео с точками 'Bánh căn 51 Thái Nguyên' и '51 Tô Hiến Thành' в Нячанге (адреса в кадре), подача с яйцом/морепродуктами и соусом.",
-   "locality_type": "city_specialty",
+   "locality_type": "regional",
    "verification": {
     "identity_confidence": "HIGH",
     "city_link_confidence": "HIGH",
@@ -1853,7 +1853,7 @@
   "hanoi/pho_bo_hanoi": {
    "status": "confirmed",
    "note": "Подтверждено: видео с реальными ханойскими лапшичными (Pho Bat Dan, уличные точки в часы пик). how_to_eat из черновика смягчено: убрано «лучший» и «с 6 утра» (не подтверждено), оставлены утренняя традиция и палочки kuay (упомянуты в источниках).",
-   "locality_type": "city_origin",
+   "locality_type": "regional",
    "verification": {
     "identity_confidence": "HIGH",
     "city_link_confidence": "HIGH",
@@ -2087,7 +2087,7 @@
   "hanoi/banh_cuon_hanoi": {
    "status": "confirmed",
    "note": "Подтверждено: ролик 'I Tried 6 banh cuon in Hanoi' (реальные заведения) и уличный торговец бань куон в Ханое; состав (начинка из свинины с грибами, жареный лук) виден.",
-   "locality_type": "city_specialty",
+   "locality_type": "regional",
    "verification": {
     "identity_confidence": "HIGH",
     "city_link_confidence": "HIGH",
@@ -2763,7 +2763,7 @@
   "da_nang/mi_quang_da_nang": {
    "status": "confirmed",
    "note": "Подтверждено: видео с реальной лапшичной (Quán Bích) и домашние рецепты, показывающие состав; официальный портал Дананга подтверждает мь куанг как специалитет.",
-   "locality_type": "regional",
+   "locality_type": "city_specialty",
    "verification": {
     "identity_confidence": "HIGH",
     "city_link_confidence": "HIGH",
@@ -3244,7 +3244,7 @@
   "phan_rang/com_ga_phan_rang": {
    "status": "confirmed",
    "note": "Подтверждено: видео с рестораном Cơm Gà Khánh Kỳ (адрес 57-59-61 Trần Quang Diệu, Фанранг-Тхапчам, в кадре) и вьетнамские источники по Ниньтхуан.",
-   "locality_type": "city_specialty",
+   "locality_type": "local_favorite",
    "verification": {
     "identity_confidence": "HIGH",
     "city_link_confidence": "HIGH",
@@ -3433,7 +3433,7 @@
   "phan_rang/banh_can_phan_rang": {
    "status": "confirmed",
    "note": "Подтверждено: видео CuongCanCook (бань кан в глиняных формах на уличной точке в Ниньтхуан) и food247 (37 Nguyễn Thị Minh Khai, Фанранг). Уточнено how_to_eat из черновика — оставлены зелень и местные соусы.",
-   "locality_type": "regional",
+   "locality_type": "city_origin",
    "verification": {
     "identity_confidence": "HIGH",
     "city_link_confidence": "HIGH",
@@ -3570,7 +3570,7 @@
   "phan_rang/thit_cuu_phan_rang": {
    "status": "corrected",
    "note": "Блюдо существует и связано с Ниньтхуан (крупнейшее в стране овцеводство; источники подтверждают). Видеоподтверждения слабые: найденные ролики — телестудия VTC14 и продажа сырья, готовых блюд в кадре мало; video_confidence: LOW. how_to_eat из черновика оставлен в нейтральном виде (гриль/тушение — подтверждается источниками).",
-   "locality_type": "city_specialty",
+   "locality_type": "regional",
    "verification": {
     "identity_confidence": "HIGH",
     "city_link_confidence": "MEDIUM",
@@ -3666,7 +3666,7 @@
   "phan_rang/banh_trang_nuong_mam_ruoc_phan_rang": {
    "status": "confirmed",
    "note": "Подтверждено: видео с уличными жаровнями Ниньтхуан (Cảnh Sát Nhí TV, Tysu Chu du — лепёшка с мамырк, яйцом и зелёным луком на углях); текстовые источники (tuoitre.vn, dantri.com.vn, vietnamnet.vn) подтверждают локальность блюда и вечерний формат подачи.",
-   "locality_type": "city_specialty",
+   "locality_type": "regional",
    "verification": {
     "identity_confidence": "HIGH",
     "city_link_confidence": "HIGH",
@@ -3763,7 +3763,7 @@
   "bangkok/kuay_teow_ruea_bangkok": {
    "status": "confirmed",
    "note": "Подтверждено: Mark Wiens у Victory Monument (ориентир в кадре), Ted Aroi и Paul G Eats — лодочная лапша в маленьких мисках, наваристый тёмный бульон.",
-   "locality_type": "city_specialty",
+   "locality_type": "regional",
    "verification": {
     "identity_confidence": "HIGH",
     "city_link_confidence": "HIGH",
@@ -3898,7 +3898,7 @@
   "bangkok/pad_kra_pao_bangkok": {
    "status": "confirmed",
    "note": "Подтверждено: Ted Aroi (5 ресторанов пад кра пао в Бангкоке, вывеска 'ผักกะเพรา 100 ปี บางลำพู') и Travel Thirsty (уличная готовка в воке); asiatrip.pl подтверждает подачу с рисом и жареным яйцом.",
-   "locality_type": "local_favorite",
+   "locality_type": "generic",
    "verification": {
     "identity_confidence": "HIGH",
     "city_link_confidence": "MEDIUM",
@@ -4046,7 +4046,7 @@
   "bangkok/kai_jeow_poo_bangkok": {
    "status": "corrected",
    "note": "Блюдо подтверждено: Mark Wiens у Jay Fai (Бангкок, омлет с крабом в воке) — прямой аналог; how_to_eat из черновика уже нейтральное. Убрана привязка «Phra Nakhon» как единственного района (источники подтверждают общебангкокскую известность, включая Jay Fai в старом городе).",
-   "locality_type": "local_favorite",
+   "locality_type": "generic",
    "verification": {
     "identity_confidence": "HIGH",
     "city_link_confidence": "HIGH",
@@ -4237,7 +4237,7 @@
   "chiang_mai/khao_soi_chiang_mai": {
    "status": "confirmed",
    "note": "Подтверждено: видео с реальными точками Чиангмая (NETFLIX-известный вендор на рынке; отмеченная наградой лапшичная) + guides (eatingthaifood, asiaundiscovered).",
-   "locality_type": "regional",
+   "locality_type": "city_specialty",
    "verification": {
     "identity_confidence": "HIGH",
     "city_link_confidence": "HIGH",

@@ -1,0 +1,29 @@
+{
+ "dish_id": "banh_khoai_hue",
+ "city_id": "hue",
+ "lang": "en",
+ "generated_at": "2026-12-30",
+ "dish_name": "Banh Khoai",
+ "h1": "Banh Khoai in Hue: crispy pancake & nuoc leo sauce",
+ "meta_title": "Banh Khoai in Hue: how it differs from Banh Xeo",
+ "meta_description": "Banh Khoai is Hue small, thick crispy rice pancake with shrimp, pork, local fig and peanut-liver nuoc leo sauce. How to eat it vs Banh Xeo.",
+ "summary": "Bánh khoái is Hue's signature small, thick, crispy rice-flour pancake filled with shrimp, pork, bean sprouts, and often egg. Unlike southern bánh xèo, it is eaten without rice paper—paired instead with fresh herbs, slices of local fig (vả), starfruit, and Hue's rich warm liver-peanut dipping sauce (nước lèo).",
+ "origin": "Bánh khoái grew out of Hue's refined central Vietnamese food culture, where even crisp street snacks rely on layered sauces and carefully balanced bitter-sour greens. Locals link its name either to the word for 'delight' (khoái) or to the fragrant smoke (khói) rising from rows of sizzling small pans on Hue's rainy evenings.",
+ "ingredients": "A turmeric-tinted rice batter is shallow-fried in a small skillet until thick and deeply crisp on the outside, folded around pork slices, shrimp, bean sprouts, and frequently beaten egg. What truly defines the dish is nước lèo—a velvety warm sauce simmered with pork liver, crushed peanuts, sesame, and fermented soybean paste—served beside herbs, sliced green banana, sour starfruit, and local Hue fig (vả).",
+ "how_to_eat": "Eat bánh khoái hot off the pan while its thick crust keeps its crunch. Break pieces off with chopsticks, pick up fresh herbs plus a thin slice of astringent fig or tart starfruit, and dip generously into the warm nước lèo. Add a touch of Hue chili paste if you want extra heat.",
+ "comparison": "Visitors often mistake bánh khoái for southern bánh xèo, yet the two eat very differently. Southern bánh xèo is much larger and paper-thin, wrapped in rice paper or lettuce and dipped in light fish sauce; Hue's bánh khoái is compact, thick, and pan-fried crisp, eaten straight with chopsticks, local fig, and rich peanut-liver nước lèo.",
+ "faq": [
+  {
+   "q": "How is Hue Banh Khoai different from Banh Xeo?",
+   "a": "Banh Khoai is smaller, thicker, and crispier than southern Banh Xeo, is eaten without rice paper, and comes with thick peanut-liver nuoc leo sauce and local fig instead of fish sauce."
+  },
+  {
+   "q": "What is in Hue's nuoc leo dipping sauce?",
+   "a": "Traditional Hue nuoc leo combines pork liver, roasted peanuts, sesame seeds, and fermented bean paste into a rich, nutty warm sauce."
+  },
+  {
+   "q": "Why are slices of local fig (va) served alongside Banh Khoai?",
+   "a": "The mildly astringent crunch of local fig, along with tart starfruit and fresh herbs, cuts cleanly through the crisp fried pancake and rich sauce."
+  }
+ ]
+}

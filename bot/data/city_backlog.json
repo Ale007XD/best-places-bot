@@ -48,6 +48,18 @@
       },
       "radius_km": 50.0,
       "hint": "Реальные балийские специалитеты (Денпасар, Убуд, Чангу, Семиньяк, Улувату): например, babi guling, bebek betutu / ayam betutu, nasi campur Bali, sate lilit, lawar, tipat cantok. Не предлагай общеиндонезийские штампы без балийской специфики (базовые nasi goreng, mie goreng); честно указывай locality_type (city_origin / city_specialty / regional / local_favorite)."
+    },
+    {
+      "id": "quy_nhon",
+      "name_ru": "Куиньон",
+      "name_en": "Quy Nhon",
+      "country_code": "VN",
+      "center": {
+        "lat": 13.783,
+        "lon": 109.2197
+      },
+      "radius_km": 15.0,
+      "hint": "Специалитеты Куиньона и провинции Биньдинь: bánh canh chả cá Quy Nhơn (Top-50 Вьетнама 2015), bún chả cá Quy Nhơn, bánh hỏi cháo lòng, bánh xèo tôm nhảy, nem chợ Huyện. Чётко отличайте местную версию bánh canh от Фанранга и Хюэ (Nam Phổ); честно указывай locality_type (city_origin / city_specialty / regional / local_favorite)."
     }
   ]
 }
