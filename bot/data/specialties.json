@@ -2441,7 +2441,13 @@
             "kiến xây",
             "thanh hùng"
           ],
-          "locality_type": "city_specialty"
+          "locality_type": "city_specialty",
+          "image": {
+            "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/15/B%C3%BAn_qu%E1%BA%ADy_%E1%BB%9F_qu%C3%A1n_Qu%C3%AA_T%C3%B4i_ng%C3%A0y_15_th%C3%A1ng_10_n%C4%83m_2018_%282%29.jpg/960px-B%C3%BAn_qu%E1%BA%ADy_%E1%BB%9F_qu%C3%A1n_Qu%C3%AA_T%C3%B4i_ng%C3%A0y_15_th%C3%A1ng_10_n%C4%83m_2018_%282%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+            "author": "Phương Huy",
+            "license": "CC BY-SA 4.0",
+            "source_url": "https://commons.wikimedia.org/wiki/File:B%C3%BAn_qu%E1%BA%ADy_%E1%BB%9F_qu%C3%A1n_Qu%C3%AA_T%C3%B4i_ng%C3%A0y_15_th%C3%A1ng_10_n%C4%83m_2018_(2).jpg"
+          }
         },
         {
           "id": "goi_ca_trich",
@@ -2942,6 +2948,46 @@
             "author": "Lucas Jans from USA",
             "license": "CC BY-SA 2.0",
             "source_url": "https://commons.wikimedia.org/wiki/File:H%E1%BA%BFn_tr%E1%BB%99n.jpg"
+          }
+        },
+        {
+          "id": "banh_canh_nam_pho_hue",
+          "title_ru": "Бань кань Нам Фо (густой суп с креветкой и крабом)",
+          "title_local": "Bánh canh Nam Phổ",
+          "title_ascii": "Banh canh Nam Pho",
+          "short_desc": "Густой оранжево-красный суп из деревни Нам Фо под Хюэ: мягкая лапша из рисовой и тапиоковой муки в насыщенном бульоне на свиных костях, креветках и крабе с фрикадельками и нотой mắm ruốc.",
+          "how_to_eat": "Едят горячим, традиционно днём (с 13–14 часов); приправляйте чистым рыбным соусом nước mắm cốt и свежим зелёным чили по вкусу.",
+          "search_tokens": [
+            "banh canh nam pho",
+            "bánh canh nam phổ",
+            "banh canh hue",
+            "бань кань нам фо"
+          ],
+          "cuisine_tags": [
+            "vietnamese",
+            "noodle_soup",
+            "seafood"
+          ],
+          "verified": true,
+          "title_en": "Banh Canh Nam Pho (Hue thick crab-shrimp noodle soup)",
+          "short_desc_en": "Thick orange-red noodle soup from Nam Pho village near Hue: tender rice-and-tapioca noodles in a velvety pork-bone, shrimp and crab broth with shrimp-pork paste balls and a hint of mắm ruốc.",
+          "how_to_eat_en": "Traditionally served from early afternoon; eat piping hot, seasoning to taste with pure fish sauce (nước mắm cốt) and sliced green chili.",
+          "sources": [
+            "https://vnexpress.net/ngot-lanh-banh-canh-nam-pho-2307636.html",
+            "https://thanhnien.vn/thuong-hue-tu-mot-to-banh-canh-nam-pho-185261214153626515.htm",
+            "https://vietnamnet.vn/en/street-food-surprise-hue-s-nam-pho-noodle-soup-wows-foreign-tourists-2478781.html",
+            "https://dantri.com.vn/giai-tri/banh-canh-nam-pho-hue-1378752264.htm"
+          ],
+          "venue_tokens": [
+            "bánh canh",
+            "nam phổ"
+          ],
+          "locality_type": "city_origin",
+          "image": {
+            "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/86/B%C3%A1nh_Canh_Nam_Ph%E1%BB%95%2C_Da_Nang%2C_Vietnam.jpg/960px-B%C3%A1nh_Canh_Nam_Ph%E1%BB%95%2C_Da_Nang%2C_Vietnam.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+            "author": "Christopher Crouzet",
+            "license": "CC BY-SA 4.0",
+            "source_url": "https://commons.wikimedia.org/wiki/File:B%C3%A1nh_Canh_Nam_Ph%E1%BB%95,_Da_Nang,_Vietnam.jpg"
           }
         },
         {

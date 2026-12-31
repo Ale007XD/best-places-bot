@@ -5461,7 +5461,7 @@
   },
   "phu_quoc/bun_quay_phu_quoc": {
    "status": "audited",
-   "note": "Сводный независимый аудит 3 отчётов (2026-12-22): единогласный консенсус — city_specialty (прототип bún tôm из Биньдиня, формат DIY-соуса и свежепрессованной лапши оформился на Фукуоке; спорные даты в текст не выносились). 4 проверенных независимых источника (VnExpress, VietNamNet, Dân Trí, Vietnam.travel).",
+   "note": "Сводный независимый аудит 3 отчётов (2026-12-22): единогласный консенсус — city_specialty (прототип bún tôm из Биньдиня, формат DIY-соуса и свежепрессованной лапши оформился на Фукуоке; спорные даты в текст не выносились). 4 проверенных независимых источника (VnExpress, VietNamNet, Dân Trí, Vietnam.travel). Фото T2 (2026-12-31): прикреплён кадр Commons File:Bún quậy ở quán Quê Tôi ngày 15 tháng 10 năm 2018 (2).jpg (Phương Huy, CC BY-SA 4.0, 3120×3695; в EXIF без GPS-координат).",
    "locality_type": "city_specialty",
    "verification": {
     "decision": "confirmed"
@@ -5557,7 +5557,7 @@
   },
   "hue/com_hen_hue": {
    "status": "audited",
-   "note": "Сводный независимый аудит 3 отчётов (2026-12-24): city_origin — исторически связано с островком Cồn Hến на реке Хыонг (без утверждения, что моллюсков добывают в реке сегодня, по поправке Vietnam Coracle); отдельный горячий бульон nước hến. 5 проверенных независимых доменов (VnExpress, Thanh Niên, VietnamPlus, Vietnam Coracle, Wikipedia).",
+   "note": "Сводный независимый аудит 3 отчётов (2026-12-24): city_origin — исторически связано с островком Cồn Hến на реке Хыонг (без утверждения, что моллюсков добывают в реке сегодня, по поправке Vietnam Coracle); отдельный горячий бульон nước hến. 5 проверенных независимых доменов (VnExpress, Thanh Niên, VietnamPlus, Vietnam Coracle, Wikipedia). Проверка фото T2 (2026-12-31): файл File:Hến trộn.jpg (1900×1272, CC BY-SA 2.0) снят в Хойане («Hến trộn, ăn kèm với bánh đa nướng»), но используется как основная иллюстрация статей Wikipedia Cơm hến и Wikidata Q5202956; другие файлы на Commons — лишь общие кадры палатки фестиваля в Куангчи (Lễ hội ẩm thực Cửa Việt 2023), поэтому текущий снимок временно сохранён до появления свободного фото миски хюэского cơm hến.",
    "locality_type": "city_origin",
    "verification": {
     "decision": "confirmed"
@@ -5739,6 +5739,14 @@
     "https://explorersclub.baanlaesuan.com/trip/kopi-krabi",
     "https://mgronline.com/south/detail/9660000051447"
    ],
+   "verification": {
+    "decision": "confirmed"
+   }
+  },
+  "hue/banh_canh_nam_pho_hue": {
+   "status": "audited",
+   "note": "Добавлено в рамках T5 (2026-12-31): city_origin — традиционный густой оранжево-красный суп из деревни Nam Phổ (Phú Vang, Thừa Thiên Huế), традиционно продаётся со второй половины дня. 4 проверенных независимых источника (VnExpress, Thanh Niên, VietNamNet Global, Dân Trí). Фото Commons: File:Bánh Canh Nam Phổ, Da Nang, Vietnam.jpg (Christopher Crouzet, CC BY-SA 4.0, 4896×3264; снято в Дананге, автор указал блюдо Bánh Canh Nam Phổ).",
+   "locality_type": "city_origin",
    "verification": {
     "decision": "confirmed"
    }
