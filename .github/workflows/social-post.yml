@@ -70,7 +70,7 @@ jobs:
           [ -n "$SOCIAL_MEDIA_BASE_URL" ] && args+=(--media-base-url "$SOCIAL_MEDIA_BASE_URL")
           python -m scripts.social "${args[@]}"
       - name: Upload slides artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: social-carousel-${{ github.run_number }}
           path: _social
