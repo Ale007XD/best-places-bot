@@ -102,7 +102,7 @@ redis-cli HGETALL web:stats:dishes:2027-01-15
 >
 > - **Cao lầu (Hoi An):** Thick, chewy lye-treated rice noodles with char siu-style five-spice pork, herbs, crispy fried dough squares, and only a couple spoonfuls of rich dark broth at the bottom. Toss everything before eating.
 > - **Mì Quảng (Da Nang / Quang Nam):** Wide, soft turmeric-tinted flat rice noodles with shrimp/pork or chicken, roasted peanuts, a shallow ladle of savory broth, and a toasted black-sesame rice cracker you crumble right into the bowl.
-> - **Bún bò Huế (Hue):** Round rice noodles in a fragrant lemongrass + strained fermented shrimp paste (*mắm ruốc*) + annatto oil broth with beef shank and pork hock. In Hue signs just say *bún bò* — and say *"không huyết"* if you want to skip blood cubes.
+> - **Bún bò Huế (Hue):** Round rice noodles in a fragrant lemongrass + strained fermented shrimp paste (*mắm ruốc*) + chili oil (*ớt chưng*) clear broth (*nước trong*) with beef shank and pork hock (the heavy red annatto-oil version is Saigon/overseas style). In Hue signs just say *bún bò* — and say *"không huyết"* if you want to skip blood cubes.
 >
 > Handy order phrases:
 > - `Cho tôi 1 phần Cao lầu, cảm ơn!` (1 portion of Cao Lau, thank you)

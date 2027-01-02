@@ -2861,7 +2861,7 @@
           "title_ru": "Бун бо Хюэ (пряный суп с говядиной)",
           "title_local": "Bún bò Huế",
           "title_ascii": "Bun bo Hue",
-          "short_desc": "Пряный суп из Хюэ: рисовая лапша, говядина и свиная рулька в бульоне с лемонграссом, процеженной пастой mắm ruốc и маслом аннато; часто добавляют крабовые котлетки chả cua. В городе его зовут просто bún bò.",
+          "short_desc": "Пряный суп из Хюэ: рисовая лапша, говядина и рулька в прозрачном бульоне (nước trong) с лемонграссом, процеженной пастой mắm ruốc и маслом чили ớt chưng (аннато — сайгонская версия); часто добавляют chả cua. В Хюэ зовут просто bún bò.",
           "how_to_eat": "Добавьте зелень, банановый цветок, лайм и чили по вкусу; если не едите кровяные кубики, попросите не класть. В Хюэ это классический завтрак.",
           "search_tokens": [
             "bun bo hue",
@@ -2882,7 +2882,7 @@
           ],
           "verified": true,
           "title_en": "Bun Bo Hue (spicy beef & pork noodle soup)",
-          "short_desc_en": "Hue's iconic spicy soup: rice noodles, beef and pork hock in a broth of lemongrass, strained fermented shrimp paste (mắm ruốc) and annatto oil, often with crab cakes (chả cua). Locals simply call it bún bò.",
+          "short_desc_en": "Hue's iconic spicy soup: rice noodles, beef and pork hock in a clear broth (nước trong) with lemongrass, strained mắm ruốc and chili oil ớt chưng (bright red annatto oil is Saigon style), often with chả cua. Locals call it bún bò.",
           "how_to_eat_en": "Add herbs, banana blossom, lime and chili to taste; ask to skip blood cubes if you prefer. Traditionally eaten for breakfast in Hue.",
           "sources": [
             "https://vnexpress.net/nguon-goc-cua-bun-bo-hue-hon-cot-co-do-4910854.html",
