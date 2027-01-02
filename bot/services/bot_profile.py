@@ -34,10 +34,67 @@ _LANG = re.compile(r"^[a-z]{2}$")
 # (языка нет в JSON, а в Telegram что-то лежит) ищем перебором этого списка. Он не исчерпывающий:
 # защита от посторонней записи — это токен и доступ к аккаунту владельца, а не этот список.
 SWEEP_CODES = (
-    "af", "ar", "az", "be", "bg", "bn", "bs", "ca", "cs", "da", "de", "el", "en", "es", "et",
-    "fa", "fi", "fr", "he", "hi", "hr", "hu", "hy", "id", "is", "it", "ja", "ka", "kk", "km",
-    "ko", "ky", "lo", "lt", "lv", "mk", "mn", "ms", "my", "nb", "ne", "nl", "no", "pl", "pt",
-    "ro", "ru", "sk", "sl", "sq", "sr", "sv", "sw", "th", "tl", "tr", "uk", "ur", "uz", "vi", "zh",
+    "af",
+    "ar",
+    "az",
+    "be",
+    "bg",
+    "bn",
+    "bs",
+    "ca",
+    "cs",
+    "da",
+    "de",
+    "el",
+    "en",
+    "es",
+    "et",
+    "fa",
+    "fi",
+    "fr",
+    "he",
+    "hi",
+    "hr",
+    "hu",
+    "hy",
+    "id",
+    "is",
+    "it",
+    "ja",
+    "ka",
+    "kk",
+    "km",
+    "ko",
+    "ky",
+    "lo",
+    "lt",
+    "lv",
+    "mk",
+    "mn",
+    "ms",
+    "my",
+    "nb",
+    "ne",
+    "nl",
+    "no",
+    "pl",
+    "pt",
+    "ro",
+    "ru",
+    "sk",
+    "sl",
+    "sq",
+    "sr",
+    "sv",
+    "sw",
+    "th",
+    "tl",
+    "tr",
+    "uk",
+    "ur",
+    "uz",
+    "vi",
+    "zh",
 )
 _CONCURRENCY = 4  # одновременных запросов при сверке — не упираемся во flood-limit
 
@@ -131,12 +188,22 @@ async def apply(bot: Bot, admin_id: int | None = None) -> list[str]:
         p = data["languages"][lang]
         label = code or "default"
         writes = (
-            ("commands", lambda p=p, code=code: _call(
-                lambda: bot.set_my_commands([BotCommand(**c) for c in p["commands"]], language_code=code))),
-            ("description", lambda p=p, code=code: _call(
-                lambda: bot.set_my_description(p["description"], language_code=code))),
-            ("short_description", lambda p=p, code=code: _call(
-                lambda: bot.set_my_short_description(p["short_description"], language_code=code))),
+            (
+                "commands",
+                lambda p=p, code=code: _call(
+                    lambda: bot.set_my_commands([BotCommand(**c) for c in p["commands"]], language_code=code)
+                ),
+            ),
+            (
+                "description",
+                lambda p=p, code=code: _call(lambda: bot.set_my_description(p["description"], language_code=code)),
+            ),
+            (
+                "short_description",
+                lambda p=p, code=code: _call(
+                    lambda: bot.set_my_short_description(p["short_description"], language_code=code)
+                ),
+            ),
         )
         for what, write in writes:
             try:
@@ -149,11 +216,7 @@ async def apply(bot: Bot, admin_id: int | None = None) -> list[str]:
     if target_admin:
         try:
             menu = _admin_menu(data)
-            await _call(
-                lambda: bot.set_my_commands(
-                    menu, scope=BotCommandScopeChat(chat_id=target_admin)
-                )
-            )
+            await _call(lambda: bot.set_my_commands(menu, scope=BotCommandScopeChat(chat_id=target_admin)))
         except (OSError, ValueError, TelegramAPIError) as e:
             errors.append(f"admin/commands: {e}")
             logger.warning("bot profile admin/commands failed: %s", e)
@@ -197,7 +260,9 @@ async def audit(bot: Bot, data: dict[str, Any]) -> list[str]:
         if desc.description != p["description"]:
             out.append(f"{label}/description: в Telegram {desc.description[:80]!r}, ожидалось значение из JSON")
         if short.short_description != p["short_description"]:
-            out.append(f"{label}/short_description: в Telegram {short.short_description[:80]!r}, ожидалось значение из JSON")
+            out.append(
+                f"{label}/short_description: в Telegram {short.short_description[:80]!r}, ожидалось значение из JSON"
+            )
         if name is not None and name.name:
             out.append(f"{label}/name: локализованное имя {name.name[:80]!r} — проверьте, что оно ваше")
         return out

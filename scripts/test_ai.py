@@ -51,8 +51,11 @@ class StubLLM:
 
 def test_llm() -> None:
     # JSON из «болтливого» ответа модели
-    assert llm.extract_json('Вот:\n```json\n{"a": "br}ace \\\\ \\" q", "b": {"c": [1]}}\n```') == {"a": 'br}ace \\ " q', "b": {"c": [1]}}
-    assert llm.extract_json("text [1, {\"a\": 2}] tail") == [1, {"a": 2}]
+    assert llm.extract_json('Вот:\n```json\n{"a": "br}ace \\\\ \\" q", "b": {"c": [1]}}\n```') == {
+        "a": 'br}ace \\ " q',
+        "b": {"c": [1]},
+    }
+    assert llm.extract_json('text [1, {"a": 2}] tail') == [1, {"a": 2}]
     try:
         llm.extract_json("нет json")
         raise AssertionError
@@ -60,14 +63,20 @@ def test_llm() -> None:
         pass
 
     # каталог: только бесплатные «:free» с цены 0 и достаточным контекстом, по убыванию контекста
-    catalog = {"data": [
-        {"id": "a/small:free", "pricing": {"prompt": "0", "completion": "0"}, "context_length": 8000},
-        {"id": "b/big:free", "pricing": {"prompt": "0", "completion": "0"}, "context_length": 128000},
-        {"id": "c/mid:free", "pricing": {"prompt": "0", "completion": "0"}, "context_length": 32000},
-        {"id": "d/paid", "pricing": {"prompt": "0", "completion": "0"}, "context_length": 99999},
-        {"id": "e/trap:free", "pricing": {"prompt": "0.5", "completion": "0"}, "context_length": 99999},
-        {"id": "scaledown/toolcall-fast:free", "pricing": {"prompt": "0", "completion": "0"}, "context_length": 100000},
-    ]}
+    catalog = {
+        "data": [
+            {"id": "a/small:free", "pricing": {"prompt": "0", "completion": "0"}, "context_length": 8000},
+            {"id": "b/big:free", "pricing": {"prompt": "0", "completion": "0"}, "context_length": 128000},
+            {"id": "c/mid:free", "pricing": {"prompt": "0", "completion": "0"}, "context_length": 32000},
+            {"id": "d/paid", "pricing": {"prompt": "0", "completion": "0"}, "context_length": 99999},
+            {"id": "e/trap:free", "pricing": {"prompt": "0.5", "completion": "0"}, "context_length": 99999},
+            {
+                "id": "scaledown/toolcall-fast:free",
+                "pricing": {"prompt": "0", "completion": "0"},
+                "context_length": 100000,
+            },
+        ]
+    }
     assert llm.free_models(catalog) == ["b/big:free", "c/mid:free"]
 
     try:
@@ -143,10 +152,15 @@ def test_llm() -> None:
     assert sent_bodies[0]["reasoning"] == {"effort": "low"}
 
     # Отчёт об ошибках перечисляет ВСЕ модели цепочки (с деталями HTTP error и reasoning)
-    fail_seq = iter([
-        httpx.Response(400, json={"error": {"message": "bad model"}}),
-        httpx.Response(200, json={"choices": [{"finish_reason": "length", "message": {"content": "", "reasoning": "thinking..."}}]}),
-    ])
+    fail_seq = iter(
+        [
+            httpx.Response(400, json={"error": {"message": "bad model"}}),
+            httpx.Response(
+                200,
+                json={"choices": [{"finish_reason": "length", "message": {"content": "", "reasoning": "thinking..."}}]},
+            ),
+        ]
+    )
     cf = Client("k", ["m1:free", "m2:free"], http=mock(lambda r: next(fail_seq)), sleep=lambda _s: None)
     try:
         cf.complete([{"role": "user", "content": "x"}])
@@ -168,7 +182,9 @@ def test_llm() -> None:
             json={"candidates": [{"content": {"parts": [{"text": '{"ok": true}'}]}, "finishReason": "STOP"}]},
         )
 
-    gc = llm.GeminiClient("GEM-SECRET", ["gemini-2.5-flash", "gemini-2.5-flash-lite"], http=mock(gem_handler), sleep=lambda _s: None)
+    gc = llm.GeminiClient(
+        "GEM-SECRET", ["gemini-2.5-flash", "gemini-2.5-flash-lite"], http=mock(gem_handler), sleep=lambda _s: None
+    )
     res = gc.json([{"role": "system", "content": "SYS"}, {"role": "user", "content": "USR"}], lambda d: [])
     assert res == {"ok": True} and gc.requests == 2
     assert gem_seen[0][1] == "GEM-SECRET" and "GEM-SECRET" not in gem_seen[0][0]
@@ -184,16 +200,18 @@ def test_llm() -> None:
     assert "responseMimeType" not in gem_seen[0][2]["generationConfig"]
 
     # Автовыбор актуальных Gemini-моделей из GET /v1beta/models без хардкода
-    cat_models = llm.gemini_models({
-        "models": [
-            {"name": "models/gemini-2.5-flash", "supportedGenerationMethods": ["generateContent"]},
-            {"name": "models/gemini-3-flash-preview", "supportedGenerationMethods": ["generateContent"]},
-            {"name": "models/gemini-3.0-flash", "supportedGenerationMethods": ["generateContent"]},
-            {"name": "models/gemini-3.0-flash-lite", "supportedGenerationMethods": ["generateContent"]},
-            {"name": "models/gemini-3.0-flash-image", "supportedGenerationMethods": ["generateContent"]},
-            {"name": "models/text-embedding-004", "supportedGenerationMethods": ["embedContent"]},
-        ]
-    })
+    cat_models = llm.gemini_models(
+        {
+            "models": [
+                {"name": "models/gemini-2.5-flash", "supportedGenerationMethods": ["generateContent"]},
+                {"name": "models/gemini-3-flash-preview", "supportedGenerationMethods": ["generateContent"]},
+                {"name": "models/gemini-3.0-flash", "supportedGenerationMethods": ["generateContent"]},
+                {"name": "models/gemini-3.0-flash-lite", "supportedGenerationMethods": ["generateContent"]},
+                {"name": "models/gemini-3.0-flash-image", "supportedGenerationMethods": ["generateContent"]},
+                {"name": "models/text-embedding-004", "supportedGenerationMethods": ["embedContent"]},
+            ]
+        }
+    )
     assert cat_models == [
         "gemini-3.0-flash",
         "gemini-3.0-flash-lite",
@@ -203,20 +221,31 @@ def test_llm() -> None:
     gc_auto = llm.GeminiClient(
         "GEM-SECRET",
         None,
-        http=mock(lambda r: httpx.Response(200, json={"models": [{"name": "models/gemini-3.0-flash", "supportedGenerationMethods": ["generateContent"]}]})),
+        http=mock(
+            lambda r: httpx.Response(
+                200,
+                json={
+                    "models": [{"name": "models/gemini-3.0-flash", "supportedGenerationMethods": ["generateContent"]}]
+                },
+            )
+        ),
         sleep=lambda _s: None,
     )
     assert gc_auto.models == ["gemini-3.0-flash"]
 
     # GeminiClient: 403 не раскрывает ключ; daily 429 → QuotaExhausted
-    gc_auth = llm.GeminiClient("GEM-SECRET", ["m1"], http=mock(lambda r: httpx.Response(403, text="denied")), sleep=lambda _s: None)
+    gc_auth = llm.GeminiClient(
+        "GEM-SECRET", ["m1"], http=mock(lambda r: httpx.Response(403, text="denied")), sleep=lambda _s: None
+    )
     try:
         gc_auth.complete([{"role": "user", "content": "x"}])
         raise AssertionError
     except LLMError as e:
         assert "GEM-SECRET" not in str(e)
 
-    gc_quota = llm.GeminiClient("k", ["m1"], http=mock(lambda r: httpx.Response(429, text="GenerateRequestsPerDay")), sleep=lambda _s: None)
+    gc_quota = llm.GeminiClient(
+        "k", ["m1"], http=mock(lambda r: httpx.Response(429, text="GenerateRequestsPerDay")), sleep=lambda _s: None
+    )
     try:
         gc_quota.complete([{"role": "user", "content": "x"}])
         raise AssertionError
@@ -226,7 +255,10 @@ def test_llm() -> None:
     # FallbackClient + Client.from_env(): Gemini → OpenRouter при сбое основного
     import os
 
-    saved_env = {k: os.environ.get(k) for k in ("LLM_PROVIDER", "GEMINI_API_KEY", "GEMINI_MODELS", "OPENROUTER_API_KEY", "OPENROUTER_MODELS")}
+    saved_env = {
+        k: os.environ.get(k)
+        for k in ("LLM_PROVIDER", "GEMINI_API_KEY", "GEMINI_MODELS", "OPENROUTER_API_KEY", "OPENROUTER_MODELS")
+    }
     try:
         os.environ["LLM_PROVIDER"] = "auto"
         os.environ["GEMINI_API_KEY"] = "g-key"
@@ -259,13 +291,28 @@ def test_announce() -> None:
     assert announce.check(ok) == []
     assert any("непустой" in e for e in announce.check({"ru": "", "en": ""}))  # решает админ, не модель
     bad = {
-        "ru": "Привет <script>x</script>", "en": "Hi " + "x" * 950,
+        "ru": "Привет <script>x</script>",
+        "en": "Hi " + "x" * 950,
     }
     errs = announce.check(bad)
     assert any("тег <script>" in e for e in errs) and any("длиннее" in e for e in errs)
-    assert any("неразрешённый" in e for e in announce.check({"ru": 'Смотри <a href="https://evil.example/x">тут</a>', "en": "ok"}))
-    assert announce.check({"ru": 'Сайт <a href="https://t.me/NearbyNinjaBot">бот</a>', "en": 'Site <a href="https://u.github.io/r/en/">x</a>'}) == []
-    assert any("секрет" in e for e in announce.check({"ru": "Ключ 123456789:ABCdefGhIJKlmNoPQRsTUVwxyz0123456789 тут", "en": "ok"}))
+    assert any(
+        "неразрешённый" in e
+        for e in announce.check({"ru": 'Смотри <a href="https://evil.example/x">тут</a>', "en": "ok"})
+    )
+    assert (
+        announce.check(
+            {
+                "ru": 'Сайт <a href="https://t.me/NearbyNinjaBot">бот</a>',
+                "en": 'Site <a href="https://u.github.io/r/en/">x</a>',
+            }
+        )
+        == []
+    )
+    assert any(
+        "секрет" in e
+        for e in announce.check({"ru": "Ключ 123456789:ABCdefGhIJKlmNoPQRsTUVwxyz0123456789 тут", "en": "ok"})
+    )
     assert any("непустой" in e for e in announce.check({"ru": "Привет", "en": ""}))
     assert any("нет русского" in e for e in announce.check({"ru": "Hello", "en": "Hello"}))
     assert any("есть русский" in e for e in announce.check({"ru": "Привет", "en": "Привет"}))
@@ -284,7 +331,11 @@ def test_announce() -> None:
     http = mock(tg)
     assert "подтверждение" in announce.deliver(http, "123:tok", text, "approval", "42", "")
     kb = sent[0]["reply_markup"]["inline_keyboard"][0]
-    assert sent[0]["chat_id"] == "42" and [b["callback_data"] for b in kb] == ["ann:ok", "ann:no"] and sent[0]["parse_mode"] == "HTML"
+    assert (
+        sent[0]["chat_id"] == "42"
+        and [b["callback_data"] for b in kb] == ["ann:ok", "ann:no"]
+        and sent[0]["parse_mode"] == "HTML"
+    )
     sent.clear()
     assert "канал" in announce.deliver(http, "123:tok", text, "auto", "42", "@chan")
     assert [m["chat_id"] for m in sent] == ["@chan", "42"] and "reply_markup" not in sent[0]
@@ -309,7 +360,9 @@ def test_announce() -> None:
     # main: сухой прогон, approval, кэш (0 токенов при повторе), принудительный approval при изменении, квота
     import os
 
-    os.environ.update(RELEASE_NOTES="Добавили кнопку «Закрыто»", TELEGRAM_BOT_TOKEN="123:tok", ADMIN_ID="42", CHANNEL_ID="@c")
+    os.environ.update(
+        RELEASE_NOTES="Добавили кнопку «Закрыто»", TELEGRAM_BOT_TOKEN="123:tok", ADMIN_ID="42", CHANNEL_ID="@c"
+    )
     os.environ.pop("DRY_RUN", None)
     os.environ.pop("RESEND", None)
     sent.clear()
@@ -341,14 +394,19 @@ def test_announce() -> None:
         os.environ["RELEASE_NOTES"] = "Добавили кнопку «Закрыто» и поиск по блюдам"
         sent.clear()
         s3 = StubLLM(ok)
-        assert announce.main(["--tag", "v2", "--prev", "v1", "--mode", "auto", "--cache-dir", tmp], http=http, client=s3) == 0
+        assert (
+            announce.main(["--tag", "v2", "--prev", "v1", "--mode", "auto", "--cache-dir", tmp], http=http, client=s3)
+            == 0
+        )
         assert s3.calls == 1 and len(sent) == 1 and sent[0]["chat_id"] == "42" and "reply_markup" in sent[0]
 
     class Exhausted:
         def json(self, *a, **k):
             raise QuotaExhausted("лимит")
 
-    assert announce.main(["--tag", "v1", "--prev", "v0"], http=http, client=Exhausted()) == 0  # не падаем: повторим завтра
+    assert (
+        announce.main(["--tag", "v1", "--prev", "v0"], http=http, client=Exhausted()) == 0
+    )  # не падаем: повторим завтра
     assert announce.main([], http=http, client=stub) == 2  # нет тега
 
 
@@ -366,8 +424,11 @@ async def test_announce_handler() -> None:
     acc.Message = FakeMessage  # type: ignore[misc,assignment]
     settings.ADMIN_ID, settings.CHANNEL_ID = 42, "@chan"
     try:
+
         def cb(data: str, uid: int = 42):
-            return SimpleNamespace(data=data, from_user=SimpleNamespace(id=uid), message=FakeMessage(), answer=AsyncMock())
+            return SimpleNamespace(
+                data=data, from_user=SimpleNamespace(id=uid), message=FakeMessage(), answer=AsyncMock()
+            )
 
         bot = SimpleNamespace(send_message=AsyncMock())
         # чужой пользователь — ничего не публикуется
@@ -390,7 +451,9 @@ async def test_announce_handler() -> None:
         c2.message.message_id = 100
         await acc.announce_decision(c2, bot, redis)
         assert bot.send_message.await_count == 1
-        assert c2.message.edit_reply_markup.await_args.kwargs["reply_markup"].inline_keyboard[0][0].text == "❌ Отклонено"
+        assert (
+            c2.message.edit_reply_markup.await_args.kwargs["reply_markup"].inline_keyboard[0][0].text == "❌ Отклонено"
+        )
         # канал не задан → предупреждение, блокировка снята (можно повторить после настройки)
         settings.CHANNEL_ID = ""
         c3 = cb("ann:ok")
@@ -416,15 +479,33 @@ def test_dictionary() -> None:
     from bot.services import specialties
 
     base = json.loads(specialties.DATA_PATH.read_text(encoding="utf-8"))
-    city = {"id": "test_city_th", "name_ru": "Паттайя", "name_en": "Pattaya", "country_code": "TH",
-            "center": {"lat": 12.9236, "lon": 100.8825}, "radius_km": 12.0, "hint": "h"}
+    city = {
+        "id": "test_city_th",
+        "name_ru": "Паттайя",
+        "name_en": "Pattaya",
+        "country_code": "TH",
+        "center": {"lat": 12.9236, "lon": 100.8825},
+        "radius_km": 12.0,
+        "hint": "h",
+    }
 
     def dish(i: str, local: str, ascii_: str, sources: list[str], **extra) -> dict:
-        return {"id": i, "title_ru": f"{ascii_} (блюдо)", "title_local": local, "title_ascii": ascii_,
-                "short_desc": "Жареная лапша с яйцом и арахисом.", "how_to_eat": "Подают с лаймом и перцем.",
-                "search_tokens": [ascii_.lower()], "cuisine_tags": ["thai"], "title_en": ascii_,
-                "short_desc_en": "Fried noodles with egg and peanuts.", "how_to_eat_en": "Served with lime and chili.",
-                "sources": sources, "verified": True, **extra}
+        return {
+            "id": i,
+            "title_ru": f"{ascii_} (блюдо)",
+            "title_local": local,
+            "title_ascii": ascii_,
+            "short_desc": "Жареная лапша с яйцом и арахисом.",
+            "how_to_eat": "Подают с лаймом и перцем.",
+            "search_tokens": [ascii_.lower()],
+            "cuisine_tags": ["thai"],
+            "title_en": ascii_,
+            "short_desc_en": "Fried noodles with egg and peanuts.",
+            "how_to_eat_en": "Served with lime and chili.",
+            "sources": sources,
+            "verified": True,
+            **extra,
+        }
 
     pages = {  # url → (status, текст)
         "https://a.example/pad": (200, "<html>Best Pad Thai in town</html>"),
@@ -455,7 +536,9 @@ def test_dictionary() -> None:
         "Pad Thai",
         ["https://a.example/pad", "https://b.example/pad", "https://bazantravel.com/pad-thai/"],
     )
-    same_domain = dish("pad_same", "ผัดไทย2", "Pad Thai", ["https://a.example/pad", "https://a.example/pad2", "https://b.example/pad"])
+    same_domain = dish(
+        "pad_same", "ผัดไทย2", "Pad Thai", ["https://a.example/pad", "https://a.example/pad2", "https://b.example/pad"]
+    )
     dead = dish("som_tam", "ส้มตำ", "Som Tam", ["https://c.example/404", "https://e.example/som"])
     unrelated = dish("khao_soi", "ข้าวซอย", "Khao Soi", ["https://d.example/other", "https://a.example/pad"])
 
@@ -472,12 +555,19 @@ def test_dictionary() -> None:
     assert "название блюда на странице не найдено" in report[0]
     assert dictionary.enough_sources(["https://a.example/1", "https://b.example/2", "https://c.example/3"])
     assert not dictionary.enough_sources(["https://a.example/1", "https://b.example/2"])  # нужно ≥ 3
-    assert not dictionary.enough_sources(["https://a.example/1", "https://www.a.example/2", "https://b.example/3"])  # 2 сайта
-    assert not dictionary.enough_sources(["https://a.example/1", "https://b.example/2", "https://bazantravel.com/3"])  # стоп-лист
+    assert not dictionary.enough_sources(
+        ["https://a.example/1", "https://www.a.example/2", "https://b.example/3"]
+    )  # 2 сайта
+    assert not dictionary.enough_sources(
+        ["https://a.example/1", "https://b.example/2", "https://bazantravel.com/3"]
+    )  # стоп-лист
 
     # город: в словарь попадают только блюда с ≥ 3 рабочими источниками на разных сайтах (без стоп-листа);
     # verified принудительно false; лишние поля модели отбрасываются
-    payload = {"specialties": [pad, blocked_tour, same_domain, dead, unrelated], "notes": {"pad_thai": "тип в: везде есть"}}
+    payload = {
+        "specialties": [pad, blocked_tour, same_domain, dead, unrelated],
+        "notes": {"pad_thai": "тип в: везде есть"},
+    }
     payload["specialties"][0]["лишнее"] = "x"
     merged, report_md = dictionary.run_city(base, city, StubLLM(payload), http)
     added = merged["cities"]["test_city_th"]["specialties"]
@@ -511,23 +601,29 @@ def test_dictionary() -> None:
     ]
     assert "grounding URLs: 4" in rep_g
     # извлечение groundingChunks из ответа Gemini
-    assert llm._extract_gemini_grounding_urls({
-        "candidates": [{
-            "groundingMetadata": {
-                "groundingChunks": [
-                    {"web": {"uri": "https://a.example/1"}},
-                    {"web": {"uri": "https://a.example/1"}},
-                    {"web": {"uri": "https://b.example/2"}},
-                ]
-            }
-        }]
-    }) == ["https://a.example/1", "https://b.example/2"]
+    assert llm._extract_gemini_grounding_urls(
+        {
+            "candidates": [
+                {
+                    "groundingMetadata": {
+                        "groundingChunks": [
+                            {"web": {"uri": "https://a.example/1"}},
+                            {"web": {"uri": "https://a.example/1"}},
+                            {"web": {"uri": "https://b.example/2"}},
+                        ]
+                    }
+                }
+            ]
+        }
+    ) == ["https://a.example/1", "https://b.example/2"]
     # разные языки Wikipedia считаются одним сайтом (нельзя закрыть 3 источника двумя Википедиями)
-    assert not dictionary.enough_sources([
-        "https://en.wikipedia.org/wiki/Pad_thai",
-        "https://th.wikipedia.org/wiki/Pad_thai",
-        "https://a.example/pad",
-    ])
+    assert not dictionary.enough_sources(
+        [
+            "https://en.wikipedia.org/wiki/Pad_thai",
+            "https://th.wikipedia.org/wiki/Pad_thai",
+            "https://a.example/pad",
+        ]
+    )
 
     # детерминированный поиск источников в Python (Wikipedia API + Bing News RSS + extlinks)
     # спасает блюдо без веб-поиска LLM, даже если модель выдала одни 404
@@ -535,28 +631,50 @@ def test_dictionary() -> None:
         u = str(request.url)
         if "en.wikipedia.org/w/api.php" in u and "list=search" in u:
             assert "NearbyNinjaBot" in request.headers.get("user-agent", "")
-            return httpx.Response(200, json={"query": {"search": [
-                {"title": "Pad-Thai-Movie", "snippet": "Pad Thai is a 2005 martial arts film directed by X"},
-                {"title": "Pad thai", "snippet": "Pad thai is a Thai dish"},
-            ]}})
+            return httpx.Response(
+                200,
+                json={
+                    "query": {
+                        "search": [
+                            {
+                                "title": "Pad-Thai-Movie",
+                                "snippet": "Pad Thai is a 2005 martial arts film directed by X",
+                            },
+                            {"title": "Pad thai", "snippet": "Pad thai is a Thai dish"},
+                        ]
+                    }
+                },
+            )
         if "en.wikipedia.org/w/api.php" in u and "prop=extlinks" in u:
-            return httpx.Response(200, json={"query": {"pages": {"1": {"extlinks": [{"*": "https://ref.example/pad-thai#sec"}]}}}})
+            return httpx.Response(
+                200, json={"query": {"pages": {"1": {"extlinks": [{"*": "https://ref.example/pad-thai#sec"}]}}}}
+            )
         if "bing.com/news/search" in u:
             rss = (
                 '<?xml version="1.0"?><rss version="2.0"><channel><item>'
-                '<link>https://www.bing.com/news/apiclick.aspx?url=https%3A%2F%2Fnews.example%2Fthai-pad</link>'
-                '</item></channel></rss>'
+                "<link>https://www.bing.com/news/apiclick.aspx?url=https%3A%2F%2Fnews.example%2Fthai-pad</link>"
+                "</item></channel></rss>"
             )
             return httpx.Response(200, text=rss, headers={"content-type": "application/xml"})
         if u == "https://en.wikipedia.org/wiki/Pad_thai":
-            return httpx.Response(200, text="<html>Pad thai is a dish in Thailand</html>", headers={"content-type": "text/html"})
+            return httpx.Response(
+                200, text="<html>Pad thai is a dish in Thailand</html>", headers={"content-type": "text/html"}
+            )
         if u == "https://news.example/thai-pad":
-            return httpx.Response(200, text="<html>Street food Pad Thai in Pattaya, Thailand</html>", headers={"content-type": "text/html"})
+            return httpx.Response(
+                200,
+                text="<html>Street food Pad Thai in Pattaya, Thailand</html>",
+                headers={"content-type": "text/html"},
+            )
         if u == "https://ref.example/pad-thai":
-            return httpx.Response(200, text="<html>History of Pad Thai in Thailand</html>", headers={"content-type": "text/html"})
+            return httpx.Response(
+                200, text="<html>History of Pad Thai in Thailand</html>", headers={"content-type": "text/html"}
+            )
         return httpx.Response(404, text="nope")
 
-    stub_disc = StubLLM({"specialties": [dish("pad_d", "ผัดไทย", "Pad Thai", ["https://dead.example/404"], locality_type="regional")]})
+    stub_disc = StubLLM(
+        {"specialties": [dish("pad_d", "ผัดไทย", "Pad Thai", ["https://dead.example/404"], locality_type="regional")]}
+    )
     stub_disc.last_model = "openrouter/google/gemini-2.5-flash-lite"
     merged_d, rep_d = dictionary.run_city(base, city, stub_disc, mock(discovery_site))
     assert [d["id"] for d in merged_d["cities"]["test_city_th"]["specialties"]] == ["pad_d"]
@@ -597,8 +715,15 @@ def test_dictionary() -> None:
         specialties.DATA_PATH, dictionary.BACKLOG = path, backlog
         try:
             report_file = Path(tmp) / "r.md"
-            assert dictionary.main(["city", "next", "--report", str(report_file)], client=StubLLM(copy.deepcopy(payload)), http=http) == 0
-            assert "test_city_th" not in json.loads(path.read_text(encoding="utf-8"))["cities"] and report_file.exists()  # без --write не пишем
+            assert (
+                dictionary.main(
+                    ["city", "next", "--report", str(report_file)], client=StubLLM(copy.deepcopy(payload)), http=http
+                )
+                == 0
+            )
+            assert (
+                "test_city_th" not in json.loads(path.read_text(encoding="utf-8"))["cities"] and report_file.exists()
+            )  # без --write не пишем
             assert dictionary.main(["city", "next", "--write"], client=StubLLM(copy.deepcopy(payload)), http=http) == 0
             assert "test_city_th" in json.loads(path.read_text(encoding="utf-8"))["cities"]
             assert dictionary.main(["city", "next"], client=StubLLM(), http=http) == 0  # бэклог пуст — нечего делать
@@ -617,8 +742,9 @@ def test_translate() -> None:
     en = {"a": "Hello {n}", "b": "Search <b>now</b>", "c": "Bye"}
     ru = {"a": "Привет {n}", "b": "Ищите <b>сейчас</b>", "c": "Пока"}
     assert translate_locales.missing_keys(en, {"a": "Xin chào {n}"}) == ["b", "c"]
-    assert translate_locales.merged_file(en, {"a": "готово", "z": "старое"}, {"b": "Tìm <b>ngay</b>", "c": "Tạm biệt"}) == {
-        "a": "готово", "b": "Tìm <b>ngay</b>", "c": "Tạm biệt", "z": "старое"}
+    assert translate_locales.merged_file(
+        en, {"a": "готово", "z": "старое"}, {"b": "Tìm <b>ngay</b>", "c": "Tạm biệt"}
+    ) == {"a": "готово", "b": "Tìm <b>ngay</b>", "c": "Tạm biệt", "z": "старое"}
 
     good = {"b": "Tìm <b>ngay</b>", "c": "Tạm biệt"}
     assert translate_locales.translate(StubLLM(good), "vi", en, ru, ["b", "c"], limit=2) == good
@@ -631,18 +757,39 @@ def test_translate() -> None:
     with tempfile.TemporaryDirectory() as tmp:
         folder = Path(tmp)
         for lang, data in (("en", en), ("ru", ru), ("zh", {"a": "你好 {n}"})):
-            (folder / f"{lang}.json").write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+            (folder / f"{lang}.json").write_text(
+                json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+            )
         real = translate_locales.LOCALES
         translate_locales.LOCALES = folder
         try:
             report = folder / "r.md"
-            assert translate_locales.main(["--existing", "--report", str(report)], client=StubLLM({"b": "沿着 <b>现在</b>", "c": "再见"})) == 0
-            assert json.loads((folder / "zh.json").read_text(encoding="utf-8")) == {"a": "你好 {n}"}  # без --write не пишем
+            assert (
+                translate_locales.main(
+                    ["--existing", "--report", str(report)], client=StubLLM({"b": "沿着 <b>现在</b>", "c": "再见"})
+                )
+                == 0
+            )
+            assert json.loads((folder / "zh.json").read_text(encoding="utf-8")) == {
+                "a": "你好 {n}"
+            }  # без --write не пишем
             stub = StubLLM({"b": "沿着 <b>现在</b>", "c": "再见"})
             assert translate_locales.main(["--existing", "--write"], client=stub) == 0
-            assert json.loads((folder / "zh.json").read_text(encoding="utf-8")) == {"a": "你好 {n}", "b": "沿着 <b>现在</b>", "c": "再见"}
-            assert translate_locales.main(["--existing", "--write"], client=StubLLM()) == 0  # всё переведено — модель не нужна
-            assert translate_locales.main(["--langs", "vi", "--write"], client=StubLLM({"a": "Xin chào {n}", "b": "Tìm <b>ngay</b>", "c": "Tạm biệt"})) == 0
+            assert json.loads((folder / "zh.json").read_text(encoding="utf-8")) == {
+                "a": "你好 {n}",
+                "b": "沿着 <b>现在</b>",
+                "c": "再见",
+            }
+            assert (
+                translate_locales.main(["--existing", "--write"], client=StubLLM()) == 0
+            )  # всё переведено — модель не нужна
+            assert (
+                translate_locales.main(
+                    ["--langs", "vi", "--write"],
+                    client=StubLLM({"a": "Xin chào {n}", "b": "Tìm <b>ngay</b>", "c": "Tạm biệt"}),
+                )
+                == 0
+            )
             assert set(json.loads((folder / "vi.json").read_text(encoding="utf-8"))) == {"a", "b", "c"}
         finally:
             translate_locales.LOCALES = real
@@ -664,7 +811,9 @@ def test_workflows() -> None:
                 body.append(nxt)
             assert not any("${{" in b for b in body), (name, body)
     ann = (ROOT / ".github/workflows/announce.yml").read_text(encoding="utf-8")
-    assert "ANNOUNCE_MODE: ${{ inputs.mode || vars.ANNOUNCE_MODE || 'approval' }}" in ann  # по умолчанию — подтверждение
+    assert (
+        "ANNOUNCE_MODE: ${{ inputs.mode || vars.ANNOUNCE_MODE || 'approval' }}" in ann
+    )  # по умолчанию — подтверждение
     assert "ADMIN_ID: ${{ secrets.ADMIN_ID || vars.ADMIN_ID }}" in ann
     assert "CHANNEL_ID: ${{ secrets.CHANNEL_ID || vars.CHANNEL_ID }}" in ann
     for wf in ("announce.yml", "dictionary.yml", "translate.yml"):

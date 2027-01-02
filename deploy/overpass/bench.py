@@ -45,7 +45,9 @@ def main() -> int:
     p50 = times_ms[len(times_ms) // 2]
     p95 = times_ms[min(int(len(times_ms) * 0.95), len(times_ms) - 1)]
     mx = times_ms[-1]
-    print(f"n={len(times_ms)} avg_places={sum(counts)/len(counts):.1f} p50={p50:.0f}ms p95={p95:.0f}ms max={mx:.0f}ms")
+    print(
+        f"n={len(times_ms)} avg_places={sum(counts) / len(counts):.1f} p50={p50:.0f}ms p95={p95:.0f}ms max={mx:.0f}ms"
+    )
     if p95 >= 300:
         print("FAIL: p95 >= 300 ms")
         return 1

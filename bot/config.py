@@ -58,8 +58,7 @@ class Settings(BaseSettings):
     # В проде первым стоит своё зеркало (OVERPASS_URL в .env), далее — аварийные публичные:
     # private.coffee (бывший kumi.systems) и VK Maps (без лимита FOSSGIS overpass-api.de).
     OVERPASS_URL: str = (
-        "https://overpass.private.coffee/api/interpreter,"
-        "https://maps.vk.com/osm/tools/overpass/api/interpreter"
+        "https://overpass.private.coffee/api/interpreter,https://maps.vk.com/osm/tools/overpass/api/interpreter"
     )
     ADMIN_ID: int = 0  # Telegram user_id: /feedback и /stats (0 = выключено)
     REDIS_URL: str = "redis://redis:6379/0"
@@ -137,9 +136,7 @@ class Settings(BaseSettings):
     # --- Публичный read-only HTTP API (bot/web_api) ---
     WEB_API_HOST: str = "0.0.0.0"
     WEB_API_PORT: int = 8080
-    WEB_API_CORS_ORIGINS: str = (
-        "https://nearbyninja.top,http://localhost:8000,http://127.0.0.1:8000"
-    )
+    WEB_API_CORS_ORIGINS: str = "https://nearbyninja.top,http://localhost:8000,http://127.0.0.1:8000"
     WEB_API_PROVIDERS: str = "overpass,overture"
     WEB_API_DEGRADED_PROVIDERS: str = "overture,overpass"
     WEB_API_RATE_LIMIT_PER_MIN: int = 30

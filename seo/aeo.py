@@ -31,8 +31,7 @@ REPORTS_DIR = ROOT / "seo" / "reports"
 
 # Официальный User-Agent поискового робота OpenAI (https://developers.openai.com/api/docs/bots)
 OAI_SEARCHBOT_UA = (
-    "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko); "
-    "compatible; OAI-SearchBot/1.0; +https://openai.com/searchbot"
+    "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko); compatible; OAI-SearchBot/1.0; +https://openai.com/searchbot"
 )
 
 CSV_FIELDS = (
@@ -132,7 +131,11 @@ def check_bots(
         ("sitemap.xml", f"{base}/sitemap.xml", ["<urlset", "/dish/"]),
         ("llms.txt", f"{base}/llms.txt", ["## Dish Guides", "Web Finder"]),
         ("city_guide_en", f"{base}/en/guide/nha_trang.html", ['class="order-phrase"', "dateModified"]),
-        ("dish_page_en", f"{base}/en/dish/nem_nuong_nha_trang.html", ['class="order-phrase"', "dish-find", "dateModified"]),
+        (
+            "dish_page_en",
+            f"{base}/en/dish/nem_nuong_nha_trang.html",
+            ['class="order-phrase"', "dish-find", "dateModified"],
+        ),
         ("dish_page_ru", f"{base}/ru/dish/cao_lau_hoi_an.html", ['class="order-phrase"', "dish-find", "FAQPage"]),
     ]
     if api:
@@ -347,7 +350,9 @@ def score_csv(run_path: Path, *, prev_path: Path | None = None) -> tuple[dict[st
         "|---|---:|---:|---:|---:|",
     ]
     for cat, m in summary["by_category"].items():
-        lines.append(f"| `{cat}` | {m['n']} | {m['citation']:.1f}% | {m['mention']:.1f}% | {m['recommendation']:.1f}% |")
+        lines.append(
+            f"| `{cat}` | {m['n']} | {m['citation']:.1f}% | {m['mention']:.1f}% | {m['recommendation']:.1f}% |"
+        )
 
     lines += [
         "",

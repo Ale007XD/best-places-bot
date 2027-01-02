@@ -58,7 +58,9 @@ def merge(base: dict[str, Any], review: dict[str, Any]) -> tuple[dict[str, Any],
     for cid, city in (review.get("additions") or {}).items():
         if cid not in existing_cities:
             city = copy.deepcopy(city)
-            city["specialties"] = [{**_clean(d), "verified": False} for d in city.get("specialties", [])]  # проверяет человек
+            city["specialties"] = [
+                {**_clean(d), "verified": False} for d in city.get("specialties", [])
+            ]  # проверяет человек
             data["cities"][cid] = city
             report.append(f"additions: добавлен город {cid} ({len(city['specialties'])} блюд)")
             continue
@@ -68,7 +70,9 @@ def merge(base: dict[str, Any], review: dict[str, Any]) -> tuple[dict[str, Any],
             dish = index.get(key)
             if dish is None:
                 if len(data["cities"][cid]["specialties"]) >= MAX_DISHES_PER_CITY:
-                    report.append(f"additions: {cid}/{src['id']} — в городе уже {MAX_DISHES_PER_CITY} блюд, не добавлено")
+                    report.append(
+                        f"additions: {cid}/{src['id']} — в городе уже {MAX_DISHES_PER_CITY} блюд, не добавлено"
+                    )
                     continue
                 new = {**_clean(src), "verified": False}
                 data["cities"][cid]["specialties"].append(new)
@@ -94,7 +98,9 @@ def merge(base: dict[str, Any], review: dict[str, Any]) -> tuple[dict[str, Any],
         status = u.get("status")
         if status != "confirmed":
             report.append(f"updates: {key[0]}/{key[1]} — {status}: {u.get('note', '')}")
-    report.append(f"updates: применено {len([k for k in seen if k in {(x.get('city_id'), x.get('id')) for x in review.get('updates') or []}])}")
+    report.append(
+        f"updates: применено {len([k for k in seen if k in {(x.get('city_id'), x.get('id')) for x in review.get('updates') or []}])}"
+    )
 
     unreviewed = sorted(k for k in index if k not in seen and k[0] in existing_cities)
     if unreviewed:

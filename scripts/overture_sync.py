@@ -72,15 +72,15 @@ FOOD_CATEGORIES: dict[str, str] = {
     "bar": "Bar",
     "alcoholic_beverage_venue": "Bar",
     "brewery": "Bar",
-    "pub": "Bar",          # в VN+TH пока не встречается — на случай будущих релизов
+    "pub": "Bar",  # в VN+TH пока не встречается — на случай будущих релизов
     "ice_cream_shop": "Café",
 }
 
 # Прямоугольники регионов (не полигоны: лишние км² Камбоджи/Лаоса безвредны —
 # поиск в рантайме идёт по радиусу, а база остаётся маленькой).
 REGIONS: dict[str, tuple[float, float, float, float]] = {
-    "vn": (102.1, 8.3, 109.7, 23.5),   # включая Фукуок и весь юг
-    "th": (97.3, 5.6, 105.8, 20.6),    # включая Пхукет и Чиангмай
+    "vn": (102.1, 8.3, 109.7, 23.5),  # включая Фукуок и весь юг
+    "th": (97.3, 5.6, 105.8, 20.6),  # включая Пхукет и Чиангмай
 }
 
 # Города гайдов сайта — для отчёта полноты (в expansion_cities.json их нет).
@@ -201,11 +201,11 @@ def build_sqlite(raw_path: Path, out_db: Path, min_confidence: float, release: s
     con = _connect(threads=4, memory_limit="1GB")
     src = con.execute(f"""
         SELECT id, name, lat, lng,
-               CASE basic_category {' '.join(f"WHEN '{k}' THEN '{v}'" for k, v in FOOD_CATEGORIES.items())} END,
+               CASE basic_category {" ".join(f"WHEN '{k}' THEN '{v}'" for k, v in FOOD_CATEGORIES.items())} END,
                subtype, confidence, address, locality
         FROM read_parquet('{raw_path}')
         WHERE confidence >= {min_confidence}
-          AND coalesce(upper(operating_status), '') NOT IN ({', '.join(f"'{s}'" for s in _CLOSED_STATUSES)})
+          AND coalesce(upper(operating_status), '') NOT IN ({", ".join(f"'{s}'" for s in _CLOSED_STATUSES)})
         ORDER BY id
     """)
     tmp = out_db.with_suffix(".db.tmp")
@@ -238,9 +238,7 @@ def build_sqlite(raw_path: Path, out_db: Path, min_confidence: float, release: s
         rows = src.fetchmany(50_000)
         if not rows:
             break
-        db.executemany(
-            "INSERT OR IGNORE INTO places VALUES (?,?,?,?,?,?,?,?,?)", rows
-        )
+        db.executemany("INSERT OR IGNORE INTO places VALUES (?,?,?,?,?,?,?,?,?)", rows)
         total += len(rows)
     db.executemany(
         "INSERT OR REPLACE INTO meta VALUES (?,?)",
@@ -318,9 +316,7 @@ def make_report(raw_path: Path | None, db_path: Path, live: bool) -> dict[str, A
         # число в РАБОЧЕЙ базе (порог сборки уже применён)
         try:
             lite = sqlite3.connect(f"file:{db_path}?mode=ro", uri=True)
-            entry["db"] = lite.execute(
-                f"SELECT count(*) FROM places WHERE {box}"
-            ).fetchone()[0]
+            entry["db"] = lite.execute(f"SELECT count(*) FROM places WHERE {box}").fetchone()[0]
             lite.close()
         except sqlite3.Error:
             entry["db"] = None
@@ -356,7 +352,10 @@ def make_report(raw_path: Path | None, db_path: Path, live: bool) -> dict[str, A
 def print_report(report: dict[str, Any]) -> None:
     cities = report["cities"]
     have_live = any("osm_live" in c and c["osm_live"] is not None for c in cities)
-    print(f"\n{'Город':<13} {'OSM баз.':>9} {'OVR≥.5':>8} {'OVR≥.6':>8} {'OVR≥.7':>8} {'OVR≥.8':>8} {'БД':>6} {'имя%':>6} {'адр%':>6}", end="")
+    print(
+        f"\n{'Город':<13} {'OSM баз.':>9} {'OVR≥.5':>8} {'OVR≥.6':>8} {'OVR≥.7':>8} {'OVR≥.8':>8} {'БД':>6} {'имя%':>6} {'адр%':>6}",
+        end="",
+    )
     if have_live:
         print(f" {'OSM live':>9}", end="")
     print("  OVR7/OSM")

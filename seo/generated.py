@@ -130,7 +130,17 @@ def validate_dish(data: Any) -> list[str]:
             errs.append(f"{slug_key}: слаг")
     if data.get("lang") not in ("ru", "en", "zh"):
         errs.append("lang: ru|en|zh")
-    for text_key in ("dish_name", "h1", "meta_title", "meta_description", "summary", "origin", "ingredients", "how_to_eat", "comparison"):
+    for text_key in (
+        "dish_name",
+        "h1",
+        "meta_title",
+        "meta_description",
+        "summary",
+        "origin",
+        "ingredients",
+        "how_to_eat",
+        "comparison",
+    ):
         val = data.get(text_key)
         if not (isinstance(val, str) and val.strip()):
             errs.append(f"{text_key}: нужна непустая строка")

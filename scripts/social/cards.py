@@ -115,9 +115,7 @@ _SCRIPT_FONT_CANDIDATES: dict[str, dict[bool, tuple[str, ...]]] = {
             "/usr/share/fonts/truetype/noto/NotoSansBalinese-Bold.ttf",
             "/usr/share/fonts/truetype/noto/NotoSansBalinese-Regular.ttf",
         ),
-        False: (
-            "/usr/share/fonts/truetype/noto/NotoSansBalinese-Regular.ttf",
-        ),
+        False: ("/usr/share/fonts/truetype/noto/NotoSansBalinese-Regular.ttf",),
     },
 }
 
@@ -393,7 +391,9 @@ def _render_slide_1(bundle: PostBundle, photo: Image.Image | None) -> Image.Imag
             y += local_lh
 
     # Тонкая акцентная линия над заголовком.
-    d.rounded_rectangle([pad, footer_y - 44 - block_h - 30, pad + 96, footer_y - 44 - block_h - 22], radius=4, fill=ACCENT)
+    d.rounded_rectangle(
+        [pad, footer_y - 44 - block_h - 30, pad + 96, footer_y - 44 - block_h - 22], radius=4, fill=ACCENT
+    )
     return img
 
 

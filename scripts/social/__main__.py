@@ -1,9 +1,9 @@
 """CLI автопостинга в соцсети (Волна 1):
 
-    python -m scripts.social list [--lang ru|en] [--all]
-    python -m scripts.social render [--dish city:id] [--city id] [--lang ru|en] [--out _social]
-    python -m scripts.social publish [--manifest _social/manifest.json] [--targets telegram,vk,threads,instagram] [--mode preview|auto] [--dry-run]
-    python -m scripts.social refresh-threads-token [--show-token]
+python -m scripts.social list [--lang ru|en] [--all]
+python -m scripts.social render [--dish city:id] [--city id] [--lang ru|en] [--out _social]
+python -m scripts.social publish [--manifest _social/manifest.json] [--targets telegram,vk,threads,instagram] [--mode preview|auto] [--dry-run]
+python -m scripts.social refresh-threads-token [--show-token]
 """
 
 from __future__ import annotations
@@ -228,9 +228,7 @@ def _cmd_publish(cfg: Config, args: argparse.Namespace, transport: Transport | N
     if args.manifest:
         bundle, slide_paths, manifest_urls = _load_manifest(Path(args.manifest))
         media_urls = (
-            _media_urls(bundle, [p.name for p in slide_paths], media_base_url)
-            if media_base_url
-            else manifest_urls
+            _media_urls(bundle, [p.name for p in slide_paths], media_base_url) if media_base_url else manifest_urls
         )
     else:
         city, dish = pick_dish(

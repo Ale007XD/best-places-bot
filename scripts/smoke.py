@@ -38,9 +38,7 @@ def check_locales() -> None:
 
 def check_geospatial() -> None:
     assert calculate_distance(0, 0, 0, 0) == 0
-    assert (
-        abs(calculate_distance(0, 0, 0, 1) - 111_320) < 1_000
-    )  # ~1° долготы на экваторе
+    assert abs(calculate_distance(0, 0, 0, 1) - 111_320) < 1_000  # ~1° долготы на экваторе
     brg = calculate_bearing(0, 0, 1, 0)
     assert abs(brg - 0) < 1 or abs(brg - 360) < 1  # строго на север
 
@@ -90,7 +88,6 @@ def check_fsq_normalize() -> None:
     ph = _normalize_place({"fsq_place_id": "z", "photos": [{"prefix": "https://i/", "suffix": "/a.jpg"}]})
     assert ph["photo_url"] == "https://i/600x400/a.jpg"
     assert _normalize_place({"fsq_place_id": "z"})["photo_url"] is None
-
 
 
 def check_select() -> None:
@@ -199,7 +196,10 @@ def check_links_and_points() -> None:
     assert P("https://www.google.com/maps/@12.2,109.1,17z") == (12.2, 109.1)
     assert P("https://maps.google.com/?q=12.2335,109.1963") == (12.2335, 109.1963)
     assert P("https://www.openstreetmap.org/#map=18/12.2335/109.1963") == (12.2335, 109.1963)
-    assert P("https://consent.google.com/?continue=https%3A%2F%2Fwww.google.com%2Fmaps%2F%4012.2%2C109.1%2C17z") == (12.2, 109.1)
+    assert P("https://consent.google.com/?continue=https%3A%2F%2Fwww.google.com%2Fmaps%2F%4012.2%2C109.1%2C17z") == (
+        12.2,
+        109.1,
+    )
     assert P("https://example.com/?q=95.5,10.1") is None  # вне диапазона широты
 
 
@@ -271,6 +271,7 @@ def check_text_helpers() -> None:
 def check_keyboards() -> None:
     def _(k):
         return get_string(k, lang="ru")
+
     m = kb.get_params_keyboard(_, 500, 4.0)
     texts = [b.text for row in m.inline_keyboard for b in row]
     assert sum(t.startswith("✅") for t in texts) == 3, texts  # радиус, категория, рейтинг

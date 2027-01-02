@@ -144,10 +144,7 @@ def test_opening_hours_parser():
     assert hours.format_hours("07:00-22:00", "ru", mon_late) == "07:00-22:00 (закрыто)"
     assert hours.format_hours("07:00-22:00", "en", mon_day) == "07:00-22:00 (open)"
     assert hours.format_hours("We-Su 18:00-23:00", "ru", mon_day) == "Ср-Вс 18:00-23:00 (закрыто)"
-    assert (
-        hours.format_hours("Mo-Sa 09:00-22:00; Su off", "ru", sun_noon)
-        == "Пн-Сб 09:00-22:00; Вс выходной (закрыто)"
-    )
+    assert hours.format_hours("Mo-Sa 09:00-22:00; Su off", "ru", sun_noon) == "Пн-Сб 09:00-22:00; Вс выходной (закрыто)"
     assert hours.format_hours("We-Su 18:00-23:00", "zh", mon_day) == "周三-周日 18:00-23:00 (已打烊)"
     assert hours.format_hours("sunrise-sunset", "ru", mon_day) == "sunrise-sunset"
     assert hours.format_hours("", "ru", mon_day) == ""
@@ -233,6 +230,7 @@ async def test_watch_retry_exhaustion_no_phantom_reward():
 
 def test_low_rating_ranks_below_unrated():
     """Низкий/отрицательный рейтинг (народный ≤ 2.5 и провайдерский < 2.5) не всплывает выше unrated."""
+
     def _pl(pid: str, dlat: float, rating: float | None = None, src: str | None = None) -> dict:
         p = {
             "place_id": pid,

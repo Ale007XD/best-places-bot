@@ -60,9 +60,7 @@ async def main():
     redis_conn = redis.Redis.from_url(settings.REDIS_URL, decode_responses=True)
     await redis_conn.ping()  # падаем сразу и понятно, если Redis недоступен
 
-    storage = RedisStorage(
-        redis=redis_conn, state_ttl=FSM_TTL_SEC, data_ttl=FSM_TTL_SEC
-    )
+    storage = RedisStorage(redis=redis_conn, state_ttl=FSM_TTL_SEC, data_ttl=FSM_TTL_SEC)
 
     bot = Bot(token=settings.BOT_TOKEN)
     dp = Dispatcher(storage=storage)

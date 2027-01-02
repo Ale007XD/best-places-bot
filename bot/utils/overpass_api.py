@@ -61,9 +61,7 @@ def _normalize(el: dict[str, Any]) -> dict[str, Any] | None:
     if lat is None or lon is None or not (name or tags.get("amenity")):
         return None
 
-    street = " ".join(
-        x for x in (tags.get("addr:housenumber"), tags.get("addr:street")) if x
-    )
+    street = " ".join(x for x in (tags.get("addr:housenumber"), tags.get("addr:street")) if x)
     return {
         "place_id": f"osm:{el.get('type')}/{el.get('id')}",
         "name": name,

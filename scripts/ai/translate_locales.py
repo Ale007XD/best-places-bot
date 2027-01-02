@@ -24,7 +24,14 @@ SOURCE_LANGS = ("ru", "en")
 PLACEHOLDER = re.compile(r"\{[A-Za-z_][A-Za-z0-9_]*\}")
 TAG = re.compile(r"</?[a-z]+(?:\s[^>]*)?>")
 BATCH = 25
-LANG_NAMES = {"vi": "Vietnamese", "th": "Thai", "zh": "Simplified Chinese", "es": "Spanish", "de": "German", "fr": "French"}
+LANG_NAMES = {
+    "vi": "Vietnamese",
+    "th": "Thai",
+    "zh": "Simplified Chinese",
+    "es": "Spanish",
+    "de": "German",
+    "fr": "French",
+}
 
 
 def load(lang: str) -> dict[str, str]:
@@ -64,7 +71,9 @@ def messages(lang: str, batch: dict[str, str], context: dict[str, str]) -> list[
     return [{"role": "system", "content": system}, {"role": "user", "content": user}]
 
 
-def translate(llm: Client, lang: str, source: dict[str, str], ru: dict[str, str], keys: list[str], limit: int) -> dict[str, str]:
+def translate(
+    llm: Client, lang: str, source: dict[str, str], ru: dict[str, str], keys: list[str], limit: int
+) -> dict[str, str]:
     done: dict[str, str] = {}
     for i in range(0, min(len(keys), limit * BATCH), BATCH):
         part = keys[i : i + BATCH]
@@ -81,7 +90,9 @@ def translate(llm: Client, lang: str, source: dict[str, str], ru: dict[str, str]
 
 def merged_file(source: dict[str, str], target: dict[str, str], new: dict[str, str]) -> dict[str, str]:
     """Порядок ключей — как в исходнике; существующие переводы сохраняются как есть."""
-    return {k: target.get(k, new.get(k)) for k in source if k in target or k in new} | {k: v for k, v in target.items() if k not in source}
+    return {k: target.get(k, new.get(k)) for k in source if k in target or k in new} | {
+        k: v for k, v in target.items() if k not in source
+    }
 
 
 def main(argv: list[str] | None = None, client: Client | None = None) -> int:
@@ -113,14 +124,21 @@ def main(argv: list[str] | None = None, client: Client | None = None) -> int:
             lines.append(f"- {lang}: переведено {len(new)} из {len(keys)} недостающих строк")
             if args.write and new:
                 path = LOCALES / f"{lang}.json"
-                path.write_text(json.dumps(merged_file(source, load(lang), new), ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+                path.write_text(
+                    json.dumps(merged_file(source, load(lang), new), ensure_ascii=False, indent=2) + "\n",
+                    encoding="utf-8",
+                )
     except QuotaExhausted as e:
         print(f"::warning::{e}")
         return 0
     except LLMError as e:
         print(f"::error::{e}")
         return 1
-    report = "## Перевод локалей\n\n" + "\n".join(lines) + "\n\nПроверьте тон и термины; новый язык подключается в боте отдельно."
+    report = (
+        "## Перевод локалей\n\n"
+        + "\n".join(lines)
+        + "\n\nПроверьте тон и термины; новый язык подключается в боте отдельно."
+    )
     print(report)
     if args.report:
         Path(args.report).write_text(report + "\n", encoding="utf-8")

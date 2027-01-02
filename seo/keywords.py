@@ -123,11 +123,7 @@ def base_matrix(cfg: Config) -> list[Keyword]:
         for city in cfg.cities:
             size = _city_size_weight(
                 next(
-                    (
-                        c.get("radius_km")
-                        for c in _specialties_cities()
-                        if c.get("id", "") == city.id
-                    ),
+                    (c.get("radius_km") for c in _specialties_cities() if c.get("id", "") == city.id),
                     10,
                 )
             )
@@ -135,12 +131,7 @@ def base_matrix(cfg: Config) -> list[Keyword]:
             for ru_t, en_t, zh_t, demand in _INTENTS:
                 tpl = {"ru": ru_t, "en": en_t, "zh": zh_t}[lang]
                 phrase = tpl.format(city=ru_in_city(name) if lang == "ru" else name)
-                score = (
-                    demand
-                    + size
-                    + _closeness(cfg, city.id, phrase)
-                    + _competition_weight(phrase)
-                )
+                score = demand + size + _closeness(cfg, city.id, phrase) + _competition_weight(phrase)
                 out.append(
                     Keyword(
                         phrase=phrase,
@@ -223,18 +214,26 @@ def _seed_for_suggest(cfg: Config, lang: str) -> list[tuple[str, dict[str, Any]]
     for city in cfg.cities:
         name = city.name(lang)
         name_p = ru_in_city(name) if lang == "ru" else name
-        for tpl in ("что попробовать {}", "где поесть {}", "лучшая еда {}") if lang == "ru" else (
-            "what to try in {}", "where to eat in {}", "best food in {}"
-        ) if lang == "en" else ("{}必吃", "{}美食", "{}小吃"):
+        for tpl in (
+            ("что попробовать {}", "где поесть {}", "лучшая еда {}")
+            if lang == "ru"
+            else ("what to try in {}", "where to eat in {}", "best food in {}")
+            if lang == "en"
+            else ("{}必吃", "{}美食", "{}小吃")
+        ):
             seed_city = name_p
             seeds.append((tpl.format(seed_city), {"city_id": city.id, "page": f"{lang}/guide/{city.id}.html"}))
-    for phrase in ({"ru": ("бот где поесть рядом", "что попробовать во вьетнаме", "что попробовать в таиланде"), "en": ("telegram food bot", "what to try in vietnam", "what to try in thailand"), "zh": ("Telegram 美食机器人", "越南必吃", "泰国必吃")}[lang]):
+    for phrase in {
+        "ru": ("бот где поесть рядом", "что попробовать во вьетнаме", "что попробовать в таиланде"),
+        "en": ("telegram food bot", "what to try in vietnam", "what to try in thailand"),
+        "zh": ("Telegram 美食机器人", "越南必吃", "泰国必吃"),
+    }[lang]:
         seeds.append((phrase, {"city_id": "", "page": f"{lang}/index.html"}))
     return seeds
 
 
 _CJK = re.compile(r"[\u4e00-\u9fff\u3040-\u30ff]")
-#食品-глоссарий: подсказка без этих слов — шум, даже если формально связана с городом
+# 食品-глоссарий: подсказка без этих слов — шум, даже если формально связана с городом
 _FOOD_WORDS = re.compile(
     r"еда|еды|еду|поесть|перекус|кафе|ресторан|кофе|лапш|суп|кухн|блюд|вкусн|завтрак|обед|ужин|десерт|выпечк|морож|фо\b|бун\b|ном\b|бань|чае|сока|морепродукт|"
     r"food|eat|cafe|café|restaurant|coffee|noodle|soup|dish|cuisine|breakfast|dinner|lunch|dessert|pho\b|bun\b|banh|seafood|drink|"
@@ -273,7 +272,9 @@ def refresh_suggest(cfg: Config, base: list[Keyword]) -> list[Keyword]:
                         phrase=p,
                         lang=lang,
                         intent="suggest",
-                        score=max(0, min(100, 45 + relevance + _competition_weight(p) + _closeness(cfg, meta["city_id"], p))),
+                        score=max(
+                            0, min(100, 45 + relevance + _competition_weight(p) + _closeness(cfg, meta["city_id"], p))
+                        ),
                         page=meta["page"],
                         source="suggest",
                         city_id=meta["city_id"],
@@ -295,15 +296,17 @@ def run(cfg: Config, out_dir: Path, *, refresh: bool, min_score: int, save: bool
     for k in kws:
         by_lang.setdefault(k.lang, []).append(asdict(k))
     for lang, rows in by_lang.items():
-        (out_dir / f"{lang}.json").write_text(
-            json.dumps(rows, ensure_ascii=False, indent=1) + "\n", encoding="utf-8"
-        )
+        (out_dir / f"{lang}.json").write_text(json.dumps(rows, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     with (out_dir / "keywords.csv").open("w", encoding="utf-8-sig", newline="") as f:
         w = csv.writer(f)
         w.writerow(["lang", "phrase", "score", "page", "intent", "source", "city_id"])
         for k in kws:
             w.writerow(k.row + [k.city_id])
-    print(f"ключей: {len(kws)} (по языкам: " + ", ".join(f"{lg}={len(rows)}" for lg, rows in sorted(by_lang.items())) + ")")
+    print(
+        f"ключей: {len(kws)} (по языкам: "
+        + ", ".join(f"{lg}={len(rows)}" for lg, rows in sorted(by_lang.items()))
+        + ")"
+    )
     print(f"сохранено: {out_dir}/<lang>.json, keywords.csv")
     return kws
 

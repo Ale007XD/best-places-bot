@@ -8,7 +8,7 @@ SPECIALTIES_SHOW_UNVERIFIED — словарь, написанный без вы
 Схема (schema_version "1.0"): cities — объект «id города → город»; у города name_ru, name_en,
 country_code, center{lat,lon}, radius_km, specialties[]; у блюда id, title_ru, title_local,
 title_ascii, short_desc, how_to_eat, search_tokens[], cuisine_tags[], verified. Необязательные
-поля: title_en, short_desc_en, how_to_eat_en (для en/zh), sources[] (ссылки; обязательны
+поля: title_en, short_desc_en, how_to_eat_en (для en/zh; обязательны для verified=true), sources[] (ссылки; обязательны
 для verified=true) и venue_tokens[] — слова, которые встречаются в НАЗВАНИЯХ заведений этого
 блюда («pho» для «Phở Hòa»; не «pho bo»). По ним работает «Найти блюдо»; нет поля — используются
 search_tokens (полнота ниже, потому что в названии заведения обычно лишь часть названия блюда).
@@ -77,6 +77,7 @@ _DISH_REQUIRED = {
     "search_tokens", "cuisine_tags", "verified",
 }  # fmt: skip
 _DISH_OPTIONAL = {"title_en", "short_desc_en", "how_to_eat_en", "sources", "venue_tokens", "locality_type", "image"}
+_DISH_EN_FIELDS = ("title_en", "short_desc_en", "how_to_eat_en")
 DISH_FIELDS = frozenset(_DISH_REQUIRED | _DISH_OPTIONAL)  # всё, что вправе лежать в словаре у блюда
 LOCALITY_TYPES = ("city_origin", "city_specialty", "local_favorite", "regional", "generic")
 _LOCALITY_RANK = {name: rank for rank, name in enumerate(LOCALITY_TYPES)}
@@ -181,19 +182,19 @@ def _validate_dish(cid: Any, d: Any, seen: set[str]) -> list[str]:
     if "verified" in d and not isinstance(d["verified"], bool):
         errs.append(f"{tag}: verified — true/false")
     vt = d.get("venue_tokens")
-    if "venue_tokens" in d and not (
-        isinstance(vt, list) and 1 <= len(vt) <= 6 and all(_is_text(t, 2, 40) for t in vt)
-    ):
+    if "venue_tokens" in d and not (isinstance(vt, list) and 1 <= len(vt) <= 6 and all(_is_text(t, 2, 40) for t in vt)):
         errs.append(f"{tag}: venue_tokens — от 1 до 6 слов из названий заведений")
     if "locality_type" in d and d["locality_type"] not in LOCALITY_TYPES:
         errs.append(f"{tag}: locality_type — одно из {list(LOCALITY_TYPES)}")
     src = d.get("sources")
-    if "sources" in d and not (
-        isinstance(src, list) and all(isinstance(u, str) and u.startswith("http") for u in src)
-    ):
+    if "sources" in d and not (isinstance(src, list) and all(isinstance(u, str) and u.startswith("http") for u in src)):
         errs.append(f"{tag}: sources — список ссылок http(s)")
     elif d.get("verified") is True and not src:
         errs.append(f"{tag}: verified=true требует хотя бы одну ссылку в sources")
+    if d.get("verified") is True:
+        missing_en = [k for k in _DISH_EN_FIELDS if k not in d]
+        if missing_en:
+            errs.append(f"{tag}: verified=true требует английские поля {missing_en}")
     img = d.get("image")
     if "image" in d:
         if not (isinstance(img, dict) and isinstance(img.get("url"), str) and img["url"].startswith("https://")):
@@ -202,7 +203,9 @@ def _validate_dish(cid: Any, d: Any, seen: set[str]) -> list[str]:
             for k in ("author", "license"):
                 if k in img and not _is_text(img[k], 1, 120):
                     errs.append(f"{tag}: image.{k} — строка до 120 символов")
-            if "source_url" in img and not (isinstance(img["source_url"], str) and img["source_url"].startswith("http")):
+            if "source_url" in img and not (
+                isinstance(img["source_url"], str) and img["source_url"].startswith("http")
+            ):
                 errs.append(f"{tag}: image.source_url — ссылка http(s)")
     if len(f"{DISH_PREFIX}{cid}:{did}".encode()) > 64:
         errs.append(f"{tag}: id города и блюда слишком длинные для callback_data (≤ 64 байт)")
@@ -238,9 +241,7 @@ def detect_city(lat: float, lon: float, data: dict[str, Any] | None = None) -> d
     return {**best, "id": best_id} if best else None
 
 
-def tz_offset_for_point(
-    lat: float, lon: float, data: dict[str, Any] | None = None
-) -> float | None:
+def tz_offset_for_point(lat: float, lon: float, data: dict[str, Any] | None = None) -> float | None:
     """UTC-смещение (в часах) для города точки из specialties.json, или None если не задано."""
     city = detect_city(lat, lon, data)
     if not city:
@@ -287,17 +288,13 @@ def render(lang: str, city: dict[str, Any], show_unverified: bool | None = None)
             title += f" · <i>⏳ {esc(get_string('rich_unverified', lang=lang))}</i>"
         desc = clean(d["short_desc"] if ru else d.get("short_desc_en") or d["short_desc"])
         tip = clean(d["how_to_eat"] if ru else d.get("how_to_eat_en") or d["how_to_eat"])
-        blocks.append(
-            f"{title}\n{esc(truncate(desc, DESC_LIMIT))}\n💡 {esc(truncate(tip, TIP_LIMIT))}"
-        )
+        blocks.append(f"{title}\n{esc(truncate(desc, DESC_LIMIT))}\n💡 {esc(truncate(tip, TIP_LIMIT))}")
     blocks.append(get_string("try_here_search_hint", lang=lang))
     blocks.append(f"<i>{esc(get_string('try_here_footer', lang=lang))}</i>")
     return "\n\n".join(blocks)
 
 
-def render_for_point(
-    lang: str, lat: float, lon: float, show_unverified: bool | None = None
-) -> str | None:
+def render_for_point(lang: str, lat: float, lon: float, show_unverified: bool | None = None) -> str | None:
     city = detect_city(lat, lon)
     return render(lang, city, show_unverified) if city else None
 
@@ -387,9 +384,7 @@ def _order_template(city: dict[str, Any]) -> dict[str, str]:
     return _ORDER_TEMPLATES.get(cc, _DEFAULT_ORDER_TEMPLATE)
 
 
-def order_phrase(
-    city: dict[str, Any], dish: dict[str, Any], *, qty: int = 1, mild: bool = False
-) -> str:
+def order_phrase(city: dict[str, Any], dish: dict[str, Any], *, qty: int = 1, mild: bool = False) -> str:
     """Шаблонная фраза для заказа блюда на местном языке (VN/TH/ID/MY + запасной вариант)."""
     clamped = max(1, min(int(qty), 9))
     local = clean(dish["title_local"])
@@ -402,9 +397,7 @@ def mild_phrase(city: dict[str, Any]) -> str:
     return _order_template(city)["mild_short"]
 
 
-def order_callback(
-    city_id: str, dish_id: str, *, qty: int | None = None, mild: bool = False
-) -> str:
+def order_callback(city_id: str, dish_id: str, *, qty: int | None = None, mild: bool = False) -> str:
     """callback_data для карточки официанта; пустая строка, если превышает лимит 64 байт."""
     if qty is None:
         cb = f"{ORDER_PREFIX}{city_id}:{dish_id}"
@@ -425,12 +418,6 @@ def parse_order_callback(data: str) -> tuple[str, int, bool, bool] | None:
         return None
     if len(parts) == 3:
         flags, cid, did = parts
-        if (
-            len(flags) == 2
-            and flags[0] in ("1", "2")
-            and flags[1] in ("0", "1")
-            and cid
-            and did
-        ):
+        if len(flags) == 2 and flags[0] in ("1", "2") and flags[1] in ("0", "1") and cid and did:
             return (f"{cid}:{did}", int(flags[0]), flags[1] == "1", True)
     return None

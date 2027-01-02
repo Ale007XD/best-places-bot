@@ -47,11 +47,7 @@ _TOGGLE_KEY = "offers:toggle"  # hash offer_id -> "1" | "0" (переключе�
 
 def bot_ads_allowed(lang_code: str) -> bool:
     """Разрешены ли B2B-слоты, CPA и купоны внутри Telegram-бота для языка пользователя."""
-    disabled = {
-        part.strip().lower()
-        for part in (settings.BOT_ADS_DISABLED_LANGS or "").split(",")
-        if part.strip()
-    }
+    disabled = {part.strip().lower() for part in (settings.BOT_ADS_DISABLED_LANGS or "").split(",") if part.strip()}
     return (lang_code or "").strip().lower() not in disabled
 
 
@@ -127,9 +123,7 @@ def validate(data: Any) -> list[str]:
                 continue
             dist = calculate_distance(float(a["lat"]), float(a["lon"]), float(b["lat"]), float(b["lon"]))
             if dist < max(int(a["radius_m"]), int(b["radius_m"])):
-                errs.append(
-                    f"{a['id']} и {b['id']}: пересечение активных офферов категории {ca!r} ({dist} м)"
-                )
+                errs.append(f"{a['id']} и {b['id']}: пересечение активных офферов категории {ca!r} ({dist} м)")
     return errs
 
 
@@ -228,9 +222,7 @@ def offer_map_url(offer: dict[str, Any]) -> str:
     return f"https://www.google.com/maps/search/?api=1&query={offer['lat']},{offer['lon']}"
 
 
-def pick_nearby(
-    offers: list[dict[str, Any]], lat: float, lon: float
-) -> tuple[dict[str, Any], int] | None:
+def pick_nearby(offers: list[dict[str, Any]], lat: float, lon: float) -> tuple[dict[str, Any], int] | None:
     """Слот 1 («Партнёр рядом»): лучший активный оффер (не top3/inline), в чей радиус попала точка."""
     best_by_cat: dict[str, tuple[int, int, dict[str, Any]]] = {}
     for o in offers:
@@ -250,9 +242,7 @@ def pick_nearby(
     return chosen, fmt_distance(dist)
 
 
-def pick_sponsored_top3(
-    offers: list[dict[str, Any]], lat: float, lon: float
-) -> tuple[dict[str, Any], int] | None:
+def pick_sponsored_top3(offers: list[dict[str, Any]], lat: float, lon: float) -> tuple[dict[str, Any], int] | None:
     """Спонсорская карточка в топ-3 выдачи (оффер с slot="top3" в радиусе точки)."""
     cands: list[tuple[int, int, dict[str, Any]]] = []
     for o in offers:
@@ -271,9 +261,7 @@ def pick_sponsored_top3(
 _INLINE_TOURIST_CATS = frozenset({"exchange", "sim", "transfer", "rental"})
 
 
-def pick_inline_pin(
-    offers: list[dict[str, Any]], lat: float, lon: float
-) -> tuple[dict[str, Any], int] | None:
+def pick_inline_pin(offers: list[dict[str, Any]], lat: float, lon: float) -> tuple[dict[str, Any], int] | None:
     """Слот 3 («Inline-закреп»): первый пункт inline-выдачи @бота у туристических точек.
 
     Приоритет — офферы с slot="inline"; иначе туристические категории (обмен, SIM, трансфер, прокат).
@@ -297,9 +285,7 @@ def pick_inline_pin(
     return chosen, fmt_distance(dist)
 
 
-def pick_vote_coupon(
-    offers: list[dict[str, Any]], lat: float, lon: float
-) -> tuple[dict[str, Any], int] | None:
+def pick_vote_coupon(offers: list[dict[str, Any]], lat: float, lon: float) -> tuple[dict[str, Any], int] | None:
     """Купон-промокод по кнопке «был здесь» (👍): ближайший активный оффер с промокодом."""
     cands: list[tuple[int, int, int, dict[str, Any]]] = []
     for o in offers:

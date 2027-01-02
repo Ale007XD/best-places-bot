@@ -75,9 +75,7 @@ def street_of(vicinity: object) -> str:
     return truncate(s.split(",")[0].strip(), STREET_MAX) if s else ""
 
 
-def view_place(
-    place: dict[str, Any], user_lat: float, user_lon: float, lang: str, ref_link: str
-) -> dict[str, Any]:
+def view_place(place: dict[str, Any], user_lat: float, user_lon: float, lang: str, ref_link: str) -> dict[str, Any]:
     """Место → словарь для показа (без пустых полей: их сегменты просто не рендерятся)."""
     vp: dict[str, Any] = {
         "pid": place.get("place_id") or "",
@@ -221,9 +219,7 @@ async def load_view(r, chat_id: int, message_id: int) -> dict[str, Any] | None:
 
 async def save_widget(r, chat_id: int, message_id: int, pids: list[str], lang: str) -> None:
     try:
-        await r.set(
-            _wkey(chat_id, message_id), json.dumps({"p": pids, "l": lang}), ex=WIDGET_TTL
-        )
+        await r.set(_wkey(chat_id, message_id), json.dumps({"p": pids, "l": lang}), ex=WIDGET_TTL)
     except Exception:  # noqa: BLE001
         logger.warning("widget state save failed")
 

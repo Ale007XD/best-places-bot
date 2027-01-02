@@ -85,6 +85,19 @@ def main() -> None:
     assert "sources" not in unsourced(copy.deepcopy(data))
     assert any("sources" in e for e in errs_of(lambda d: unsourced(d).update(verified=True)))
     assert not any("sources" in e for e in errs_of(lambda d: first(d).update(verified=True)))  # ссылки есть
+    for en_key in ("title_en", "short_desc_en", "how_to_eat_en"):
+        assert any(
+            en_key in e for e in errs_of(lambda d, k=en_key: (first(d).update(verified=True), first(d).pop(k, None)))
+        ), en_key
+    assert (
+        errs_of(
+            lambda d: (
+                first(d).update(verified=False),
+                [first(d).pop(k, None) for k in ("title_en", "short_desc_en", "how_to_eat_en")],
+            )
+        )
+        == []
+    )
     assert any("лишние ключи" in e for e in errs_of(lambda d: first(d).update(lol=1)))
     assert any("нет полей" in e for e in errs_of(lambda d: first(d).pop("how_to_eat")))
     assert any("дубль" in e for e in errs_of(lambda d: d["cities"]["hanoi"]["specialties"].append(dict(first(d)))))
@@ -122,8 +135,15 @@ def main() -> None:
     review = {
         "additions": {"test_city": {**copy.deepcopy(data["cities"]["hanoi"]), "name_ru": "Тест", "name_en": "Test"}},
         "updates": [
-            {"city_id": "hanoi", "id": first(data)["id"], "status": "corrected", "note": "n",
-             "title_en": "Pho", "short_desc_en": "Beef noodle soup of Hanoi.", "sources": ["https://a.org/x", "https://b.org/y"]},
+            {
+                "city_id": "hanoi",
+                "id": first(data)["id"],
+                "status": "corrected",
+                "note": "n",
+                "title_en": "Pho",
+                "short_desc_en": "Beef noodle soup of Hanoi.",
+                "sources": ["https://a.org/x", "https://b.org/y"],
+            },
             {"city_id": "hanoi", "id": "нет-такого", "status": "confirmed", "note": "n"},
         ],
         "removals": [{"city_id": "hanoi", "id": first(data)["id"], "reason": "r"}],
@@ -133,11 +153,17 @@ def main() -> None:
     merged, report = merge(data, review)
     h = merged["cities"]["hanoi"]["specialties"][0]
     orig_verified = data["cities"]["hanoi"]["specialties"][0]["verified"]
-    assert h["title_en"] == "Pho" and h["sources"] == ["https://a.org/x", "https://b.org/y"] and h["verified"] is orig_verified
+    assert (
+        h["title_en"] == "Pho"
+        and h["sources"] == ["https://a.org/x", "https://b.org/y"]
+        and h["verified"] is orig_verified
+    )
     assert "status" not in h and "note" not in h
     assert merged["cities"]["test_city"]["specialties"][0]["verified"] is False
     assert any("нет блюда" in r for r in report) and any("removals" in r for r in report)
-    assert len(merged["cities"]["hanoi"]["specialties"]) == len(data["cities"]["hanoi"]["specialties"])  # removals не удаляют
+    assert len(merged["cities"]["hanoi"]["specialties"]) == len(
+        data["cities"]["hanoi"]["specialties"]
+    )  # removals не удаляют
     assert sp.validate(merged) == [], sp.validate(merged)
     assert "test_city" not in data["cities"]  # исходный словарь не изменился
 
@@ -192,18 +218,29 @@ def main() -> None:
         raise AssertionError(dish_id)
 
     for dish_id, name in (
-        ("pho_bo_hanoi", "Phở Thìn Lò Đúc"), ("pho_bo_hanoi", "PHỞ BÁT ĐÀN"), ("bun_cha_hanoi", "Bún Chả Hương Liên"),
+        ("pho_bo_hanoi", "Phở Thìn Lò Đúc"),
+        ("pho_bo_hanoi", "PHỞ BÁT ĐÀN"),
+        ("bun_cha_hanoi", "Bún Chả Hương Liên"),
         ("ca_phe_trung_hanoi", "Cafe Giảng"),
-        ("com_tam_saigon", "Cơm Tấm Ba Ghiền"), ("mi_quang_da_nang", "Mì Quảng Bà Mua"), ("cao_lau_hoi_an", "Cao Lầu Thanh"),
-        ("banh_xeo_muc_nha_trang", "Bánh Xèo 46A"), ("kuay_teow_ruea_bangkok", "ก๋วยเตี๋ยวเรืออยุธยา"),
-        ("khao_soi_chiang_mai", "Khao Soi Khun Yai"), ("pad_kra_pao_bangkok", "ร้านกะเพราเด็ด"),
-        ("khao_kha_moo_chang_phueak_chiang_mai", "ข้าวขาหมูช้างเผือก"), ("banh_mi_saigon", "Bánh Mì Huỳnh Hoa"),
+        ("com_tam_saigon", "Cơm Tấm Ba Ghiền"),
+        ("mi_quang_da_nang", "Mì Quảng Bà Mua"),
+        ("cao_lau_hoi_an", "Cao Lầu Thanh"),
+        ("banh_xeo_muc_nha_trang", "Bánh Xèo 46A"),
+        ("kuay_teow_ruea_bangkok", "ก๋วยเตี๋ยวเรืออยุธยา"),
+        ("khao_soi_chiang_mai", "Khao Soi Khun Yai"),
+        ("pad_kra_pao_bangkok", "ร้านกะเพราเด็ด"),
+        ("khao_kha_moo_chang_phueak_chiang_mai", "ข้าวขาหมูช้างเผือก"),
+        ("banh_mi_saigon", "Bánh Mì Huỳnh Hoa"),
         ("oc_saigon_hcmc", "Quán Ốc Đào"),
     ):
         assert venue_hits(dish_id, name), (dish_id, name)
     for dish_id, name in (
-        ("pho_bo_hanoi", "Phong Lan Cafe"), ("pho_bo_hanoi", "Highlands Coffee"), ("bun_cha_hanoi", "Bún Bò Huế"),
-        ("com_tam_saigon", "Cơm Gà Hội An"), ("oc_saigon_hcmc", "Mộc Café"), ("thit_cuu_phan_rang", "Cửu Long Restaurant"),
+        ("pho_bo_hanoi", "Phong Lan Cafe"),
+        ("pho_bo_hanoi", "Highlands Coffee"),
+        ("bun_cha_hanoi", "Bún Bò Huế"),
+        ("com_tam_saigon", "Cơm Gà Hội An"),
+        ("oc_saigon_hcmc", "Mộc Café"),
+        ("thit_cuu_phan_rang", "Cửu Long Restaurant"),
         ("khao_soi_chiang_mai", "Pad Thai Thip Samai"),
     ):
         assert not venue_hits(dish_id, name), (dish_id, name)
@@ -222,11 +259,17 @@ def main() -> None:
     assert sp.order_phrase(th_city, sample_pad) == "ขอ ผัดไทย 1 ที่ ขอบคุณครับ/ค่ะ"
     assert sp.order_phrase(th_city, sample_pad, qty=2, mild=True) == "ขอ ผัดไทย 2 ที่ ไม่เผ็ด ขอบคุณครับ/ค่ะ"
     assert sp.mild_phrase(th_city) == "ไม่เผ็ด"
-    assert sp.order_phrase(id_city, {"title_local": "Nasi Goreng"}, mild=True) == "Saya pesan 1 porsi Nasi Goreng, tidak pedas, terima kasih!"
+    assert (
+        sp.order_phrase(id_city, {"title_local": "Nasi Goreng"}, mild=True)
+        == "Saya pesan 1 porsi Nasi Goreng, tidak pedas, terima kasih!"
+    )
     assert sp.mild_phrase(id_city) == "Tidak pedas"
     assert sp.order_phrase(my_city, {"title_local": "Laksa"}) == "Saya mahu 1 Laksa, terima kasih!"
     assert sp.mild_phrase(my_city) == "Tidak pedas"
-    assert sp.order_phrase(sg_city, {"title_local": "Chicken Rice"}, qty=2, mild=True) == "2 Chicken Rice, not spicy, please!"
+    assert (
+        sp.order_phrase(sg_city, {"title_local": "Chicken Rice"}, qty=2, mild=True)
+        == "2 Chicken Rice, not spicy, please!"
+    )
     assert sp.mild_phrase(sg_city) == "Not spicy"
     assert sp.order_phrase(vn_city, sample_pho, qty=0).startswith("Cho tôi 1 ")
     assert sp.order_phrase(vn_city, sample_pho, qty=99).startswith("Cho tôi 9 ")

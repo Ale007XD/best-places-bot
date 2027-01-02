@@ -91,9 +91,7 @@ def _in_ranges(minute: int, ranges: list[tuple[int, int]], prev_day: bool = Fals
     return False
 
 
-def parse_opening_hours(
-    raw: object, now: datetime | None = None, *, tz_offset: float | None = None
-) -> HoursStatus:
+def parse_opening_hours(raw: object, now: datetime | None = None, *, tz_offset: float | None = None) -> HoursStatus:
     """Определяет статус работы (open / closed / unknown) по OSM-строке opening_hours."""
     text = clean(raw)
     if not text:

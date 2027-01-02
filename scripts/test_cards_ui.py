@@ -147,7 +147,11 @@ def test_free_rich_card():
     assert 'data="rr:500"' in html_code
 
     # Фото конкретного блюда при поиске по блюду (с фолбэком without_photos)
-    dish_view = {**view, "dish": "Bánh căn", "dish_photo": {"url": "https://upload.wikimedia.org/a.jpg", "credit": "CC"}}
+    dish_view = {
+        **view,
+        "dish": "Bánh căn",
+        "dish_photo": {"url": "https://upload.wikimedia.org/a.jpg", "credit": "CC"},
+    }
     assert '<img src="https://upload.wikimedia.org/a.jpg"/>' in cards.render_free_rich_card(dish_view, True)
     assert '<img src="https://upload.wikimedia.org/a.jpg"/>' not in cards.render_free_rich_card(dish_view, False)
 
@@ -156,9 +160,35 @@ def test_free_rich_card():
 
     city_obj = {"id": "nha_trang", "name_ru": "Нячанг", "name_en": "Nha Trang"}
     sample_dishes = [
-        {"id": "d1", "title_ru": "Блюдо 1", "title_en": "Dish 1", "title_local": "Món 1", "short_desc": "Описание 1", "how_to_eat": "Есть так", "verified": True, "image": {"url": "https://upload.wikimedia.org/1.jpg"}},
-        {"id": "d2", "title_ru": "Блюдо 2", "title_en": "Dish 2", "title_local": "Món 2", "short_desc": "Описание 2", "how_to_eat": "Есть сяк", "verified": True, "image": {"url": "https://upload.wikimedia.org/2.jpg"}},
-        {"id": "d3", "title_ru": "Блюдо 3", "title_en": "Dish 3", "title_local": "Món 3", "short_desc": "Описание 3", "how_to_eat": "Есть ещё", "verified": False},
+        {
+            "id": "d1",
+            "title_ru": "Блюдо 1",
+            "title_en": "Dish 1",
+            "title_local": "Món 1",
+            "short_desc": "Описание 1",
+            "how_to_eat": "Есть так",
+            "verified": True,
+            "image": {"url": "https://upload.wikimedia.org/1.jpg"},
+        },
+        {
+            "id": "d2",
+            "title_ru": "Блюдо 2",
+            "title_en": "Dish 2",
+            "title_local": "Món 2",
+            "short_desc": "Описание 2",
+            "how_to_eat": "Есть сяк",
+            "verified": True,
+            "image": {"url": "https://upload.wikimedia.org/2.jpg"},
+        },
+        {
+            "id": "d3",
+            "title_ru": "Блюдо 3",
+            "title_en": "Dish 3",
+            "title_local": "Món 3",
+            "short_desc": "Описание 3",
+            "how_to_eat": "Есть ещё",
+            "verified": False,
+        },
     ]
     th_html = cards.render_try_here_rich("ru", city_obj, sample_dishes)
     assert "<tg-slideshow>" not in th_html and "Wikimedia Commons" in th_html
@@ -261,8 +291,13 @@ def test_paid_widget_and_rich_fallback():
 
 def test_inline_rich():
     rm = cards.render_inline_rich(
-        PAID_PLACES[0], "ru", LAT, LON, "https://t.me/NearbyNinjaBot?start=ref_1",
-        "NearbyNinjaBot", "📍 Powered by Foursquare",
+        PAID_PLACES[0],
+        "ru",
+        LAT,
+        LON,
+        "https://t.me/NearbyNinjaBot?start=ref_1",
+        "NearbyNinjaBot",
+        "📍 Powered by Foursquare",
     )
     assert isinstance(rm, InputRichMessage)
     assert rm.html and 'style="primary"' in rm.html
@@ -281,15 +316,27 @@ async def test_microstates_and_widget_queries():
 
     # 2. Privacy: FSQ view не сохраняется; OSM/Geoapify сохраняется
     fsq_view = rv.build_view(
-        lang="ru", tier="paid", places=PAID_PLACES, user_lat=LAT, user_lon=LON,
-        ref_link="", kind="all", radius=200,
+        lang="ru",
+        tier="paid",
+        places=PAID_PLACES,
+        user_lat=LAT,
+        user_lon=LON,
+        ref_link="",
+        kind="all",
+        radius=200,
     )
     assert await rv.save_view(r, 100, 1, fsq_view) is False
     assert await rv.load_view(r, 100, 1) is None
 
     free_view = rv.build_view(
-        lang="ru", tier="free", places=FREE_PLACES, user_lat=LAT, user_lon=LON,
-        ref_link="", kind="all", radius=200,
+        lang="ru",
+        tier="free",
+        places=FREE_PLACES,
+        user_lat=LAT,
+        user_lon=LON,
+        ref_link="",
+        kind="all",
+        radius=200,
     )
     assert await rv.save_view(r, 100, 2, free_view) is True
 
@@ -309,22 +356,30 @@ async def test_microstates_and_widget_queries():
 
     ch._rich_view = fake_rich_view
     try:
-        cb = SimpleNamespace(data="vu:gp:place1", from_user=SimpleNamespace(id=42), message=msg, answer=AsyncMock(), bot=bot)
+        cb = SimpleNamespace(
+            data="vu:gp:place1", from_user=SimpleNamespace(id=42), message=msg, answer=AsyncMock(), bot=bot
+        )
         await ch.vote(cb, "ru", r, bot=bot)
         assert bot.edit_message_text.await_count == 1
         edited_rm = bot.edit_message_text.await_args.kwargs["rich_message"]
         assert "✓ 👍 1" in edited_rm.html
 
         # 4. Closed confirm (cx:) → confirm buttons → cancel (cn:) → back → confirm (cl:) → grey line
-        cb_ask = SimpleNamespace(data="cx:osm:n12345", from_user=SimpleNamespace(id=42), message=msg, answer=AsyncMock(), bot=bot)
+        cb_ask = SimpleNamespace(
+            data="cx:osm:n12345", from_user=SimpleNamespace(id=42), message=msg, answer=AsyncMock(), bot=bot
+        )
         await ch.closed_ask(cb_ask, "ru", r, bot=bot)
         assert "Точно закрыто? Да" in bot.edit_message_text.await_args.kwargs["rich_message"].html
 
-        cb_cn = SimpleNamespace(data="cn:osm:n12345", from_user=SimpleNamespace(id=42), message=msg, answer=AsyncMock(), bot=bot)
+        cb_cn = SimpleNamespace(
+            data="cn:osm:n12345", from_user=SimpleNamespace(id=42), message=msg, answer=AsyncMock(), bot=bot
+        )
         await ch.closed_cancel(cb_cn, r, bot=bot)
         assert "Точно закрыто? Да" not in bot.edit_message_text.await_args.kwargs["rich_message"].html
 
-        cb_cl = SimpleNamespace(data="cl:osm:n12345", from_user=SimpleNamespace(id=42), message=msg, answer=AsyncMock(), bot=bot)
+        cb_cl = SimpleNamespace(
+            data="cl:osm:n12345", from_user=SimpleNamespace(id=42), message=msg, answer=AsyncMock(), bot=bot
+        )
         await ch.closed_report(cb_cl, "ru", r, bot=bot)
         assert "<s>3. Bún Cá Sứa 87</s>" in bot.edit_message_text.await_args.kwargs["rich_message"].html
     finally:
@@ -381,15 +436,29 @@ async def test_sprint1_free_stack():
         settings.FSQ_PREMIUM_ENABLED = old_prem
 
     # 2. Overpass _normalize сохраняет opening_hours и не отбрасывает места без часов
-    with_h = op._normalize({"type": "node", "id": 1, "lat": LAT, "lon": LON, "tags": {"name": "A", "amenity": "cafe", "opening_hours": "07:00-22:00"}})
+    with_h = op._normalize(
+        {
+            "type": "node",
+            "id": 1,
+            "lat": LAT,
+            "lon": LON,
+            "tags": {"name": "A", "amenity": "cafe", "opening_hours": "07:00-22:00"},
+        }
+    )
     no_h = op._normalize({"type": "node", "id": 2, "lat": LAT, "lon": LON, "tags": {"name": "B", "amenity": "cafe"}})
     assert with_h is not None and with_h["opening_hours"] == "07:00-22:00"
     assert no_h is not None and no_h["opening_hours"] is None
 
     # 3. Карточка показывает 🕒 только при наличии opening_hours (без заглушек)
     v = rv.build_view(
-        lang="ru", tier="free", places=[with_h, no_h], user_lat=LAT, user_lon=LON,
-        ref_link="", kind="all", radius=200,
+        lang="ru",
+        tier="free",
+        places=[with_h, no_h],
+        user_lat=LAT,
+        user_lon=LON,
+        ref_link="",
+        kind="all",
+        radius=200,
     )
     h = cards.render_free_rich_card(v)
     assert "🕒 07:00-22:00" in h and "неизвестны" not in h
@@ -399,8 +468,14 @@ async def test_sprint1_free_stack():
     an = Analytics(r)
     for ms in (80, 120, 150, 210, 290, 450):
         await an.track_search_quality(
-            n_results=3, rating_available=False, relaxed=False, from_cache=False,
-            fsq_ok=True, used_osm=True, latency_ms=ms, rated=False,
+            n_results=3,
+            rating_available=False,
+            relaxed=False,
+            from_cache=False,
+            fsq_ok=True,
+            used_osm=True,
+            latency_ms=ms,
+            rated=False,
         )
     p95 = await an.get_latency_p95()
     assert p95 == 450, p95
@@ -429,7 +504,7 @@ def test_ux_invariants():
         assert body[-1] not in " ,;:—–-([{«„“", f"dangling tail in {cut!r} (from {raw!r})"
         if " " in body and len(body) < len(raw) and raw[len(body)] != " ":
             # Verify we did not cut mid-word (allow single-token strings without spaces)
-            assert raw[len(body)] in " ,.;:!?)]}»\"—–-", f"mid-word cut: {cut!r} vs {raw!r}"
+            assert raw[len(body)] in ' ,.;:!?)]}»"—–-', f"mid-word cut: {cut!r} vs {raw!r}"
         if " " in body:
             last_word = body.rsplit(" ", 1)[1].casefold()
             assert last_word not in _DANGLING_WORDS, f"dangling word {last_word!r} in {cut!r} (from {raw!r})"
@@ -508,8 +583,14 @@ def test_ux_invariants():
         },
     ]
     v_ru = rv.build_view(
-        lang="ru", tier="free", places=osm_places, user_lat=LAT, user_lon=LON,
-        ref_link="", kind="all", radius=200,
+        lang="ru",
+        tier="free",
+        places=osm_places,
+        user_lat=LAT,
+        user_lon=LON,
+        ref_link="",
+        kind="all",
+        radius=200,
     )
     h_ru = cards.render_free_rich_card(v_ru)
     assert "<p></p>" not in h_ru, h_ru
@@ -531,8 +612,14 @@ def test_ux_invariants():
     assert get_string("rich_sub_free", lang="ru") not in fb_txt
 
     v_zh = rv.build_view(
-        lang="zh", tier="free", places=osm_places, user_lat=LAT, user_lon=LON,
-        ref_link="", kind="all", radius=200,
+        lang="zh",
+        tier="free",
+        places=osm_places,
+        user_lat=LAT,
+        user_lon=LON,
+        ref_link="",
+        kind="all",
+        radius=200,
     )
     h_zh = cards.render_free_rich_card(v_zh)
     assert "酒吧 ·" in h_zh and "餐厅 ·" in h_zh and "咖啡馆 ·" in h_zh, h_zh
@@ -548,8 +635,14 @@ def test_ux_invariants():
     assert set(places_service.EXPAND_STEPS) <= set(RADII), (places_service.EXPAND_STEPS, RADII)
     for r_step in places_service.EXPAND_STEPS:
         vr = rv.build_view(
-            lang="ru", tier="free", places=osm_places, user_lat=LAT, user_lon=LON,
-            ref_link="", kind="all", radius=r_step,
+            lang="ru",
+            tier="free",
+            places=osm_places,
+            user_lat=LAT,
+            user_lon=LON,
+            ref_link="",
+            kind="all",
+            radius=r_step,
         )
         hr = cards.render_free_rich_card(vr)
         assert f'type="disabled">✓ {r_step} м</tg-button>' in hr, f"radius {r_step} not active"
@@ -592,8 +685,15 @@ def test_ux_invariants():
     dishes = cards.dishes_block("ru", LAT, LON, show_unverified=True)
     assert dishes is not None and len(dishes["items"]) <= 3
     v_full = rv.build_view(
-        lang="ru", tier="free", places=osm_places, user_lat=LAT, user_lon=LON,
-        ref_link="", kind="all", radius=200, dishes=dishes,
+        lang="ru",
+        tier="free",
+        places=osm_places,
+        user_lat=LAT,
+        user_lon=LON,
+        ref_link="",
+        kind="all",
+        radius=200,
+        dishes=dishes,
     )
     h_full = cards.render_free_rich_card(v_full)
     assert get_string("no_rating_note", lang="ru") not in h_full
@@ -643,8 +743,11 @@ def test_ux_invariants():
         mk_off = uh._params_markup("ru", sample_data)
         assert "⭐️" not in txt_off, txt_off
         assert len(mk_off.inline_keyboard) == 4
-        assert not any((b.callback_data or "").startswith("minrating_") or b.callback_data == "unlock"
-                       for row in mk_off.inline_keyboard for b in row)
+        assert not any(
+            (b.callback_data or "").startswith("minrating_") or b.callback_data == "unlock"
+            for row in mk_off.inline_keyboard
+            for b in row
+        )
 
         settings.FSQ_PREMIUM_ENABLED = True
         txt_on = uh._params_text("ru", 100, 4.5, None, False, "all", show_rating=uh._ratings_on())

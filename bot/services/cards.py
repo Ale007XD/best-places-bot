@@ -94,6 +94,7 @@ def build_caption(
     compact=True — карточка целиком в одной сворачиваемой цитате (для режима «одно сообщение»:
     видны имя, рейтинг·расстояние и категория, остальное — «под катом»).
     """
+
     def _(key: str) -> str:
         return get_string(key, lang=lang_code)
 
@@ -147,9 +148,7 @@ def build_caption(
 
     if compact:
         # без вложенных цитат: всё тело — одна expandable-цитата
-        body = "\n".join(
-            [ln for ln in lines if not ln.startswith("<blockquote")] + extra
-        )
+        body = "\n".join([ln for ln in lines if not ln.startswith("<blockquote")] + extra)
         return f"<blockquote expandable>{body}</blockquote>"
 
     caption = "\n".join(lines)
@@ -167,14 +166,14 @@ def card_keyboard(
     mine: str | None = None,
 ) -> InlineKeyboardMarkup:
     """🗺 Карта · 📤 Поделиться / 👍 · 👎 (со счётчиками; mine — «up»/«down» отмечает ✅)."""
+
     def _(key: str) -> str:
         return get_string(key, lang=lang_code)
+
     rows = [
         [
             InlineKeyboardButton(text=_("btn_map"), url=links.map_url(place)),
-            InlineKeyboardButton(
-                text=_("btn_share"), url=links.share_url(place, ref_link, lang_code)
-            ),
+            InlineKeyboardButton(text=_("btn_share"), url=links.share_url(place, ref_link, lang_code)),
         ]
     ]
     pid = place.get("place_id")
@@ -182,12 +181,8 @@ def card_keyboard(
     if pid and len(f"vu:{pid}".encode()) <= 64:
         rows.append(
             [
-                InlineKeyboardButton(
-                    text=vote_label("👍", up, mine == "up"), callback_data=f"vu:{pid}"
-                ),
-                InlineKeyboardButton(
-                    text=vote_label("👎", down, mine == "down"), callback_data=f"vd:{pid}"
-                ),
+                InlineKeyboardButton(text=vote_label("👍", up, mine == "up"), callback_data=f"vu:{pid}"),
+                InlineKeyboardButton(text=vote_label("👎", down, mine == "down"), callback_data=f"vd:{pid}"),
             ]
         )
         rows.append([InlineKeyboardButton(text=_("btn_closed"), callback_data=f"cl:{pid}")])
@@ -256,9 +251,7 @@ async def send_place_card(
     for src in sources:
         for attempt in (1, 2):
             try:
-                msg = await bot.send_photo(
-                    chat_id, src, caption=caption, parse_mode="HTML", reply_markup=markup
-                )
+                msg = await bot.send_photo(chat_id, src, caption=caption, parse_mode="HTML", reply_markup=markup)
             except TelegramRetryAfter as e:
                 if attempt == 1:
                     import asyncio
@@ -281,7 +274,10 @@ async def send_place_card(
 
     try:
         return await bot.send_message(
-            chat_id, caption, parse_mode="HTML", reply_markup=markup,
+            chat_id,
+            caption,
+            parse_mode="HTML",
+            reply_markup=markup,
             disable_web_page_preview=True,
         )
     except TelegramAPIError as e:
@@ -454,11 +450,7 @@ def _dishes_html(view: dict[str, Any]) -> str:
     for it in d.get("items", []):
         label = it.get("label") or it["title"]
         alt = it.get("alt") or ""
-        head = (
-            _btn(f"🔎 {label}", data=it["data"], style="link")
-            if it.get("data")
-            else f"<b>{_x(label)}</b>"
-        )
+        head = _btn(f"🔎 {label}", data=it["data"], style="link") if it.get("data") else f"<b>{_x(label)}</b>"
         if alt:
             head += f" — {_x(alt)}"
         if not it.get("verified", True):
@@ -505,9 +497,8 @@ def _partner_html(view: dict[str, Any]) -> str:
         lines.append(_x(line))
     if p.get("promo"):
         lines.append(f"🎁 {_x(_('ad_promo_label'))}: <mark>{_x(p['promo'])}</mark>")
-    return (
-        f"<hr/><blockquote>{'<br>'.join(lines)}<cite>{_x(_('ad_label'))}</cite></blockquote>"
-        + _partner_buttons(p["id"], view["lang"])
+    return f"<hr/><blockquote>{'<br>'.join(lines)}<cite>{_x(_('ad_label'))}</cite></blockquote>" + _partner_buttons(
+        p["id"], view["lang"]
     )
 
 
@@ -546,15 +537,11 @@ def _nav_html(view: dict[str, Any]) -> str:
     out = ""
     cta = view.get("cta")
     if cta:
-        out += _row(
-            [_btn(cta["text"], data=cta["data"], style="primary", emoji_id=settings.UPSELL_EMOJI_ID)]
-        )
+        out += _row([_btn(cta["text"], data=cta["data"], style="primary", emoji_id=settings.UPSELL_EMOJI_ID)])
     unit = _("unit_m")
     out += _row(
         [
-            _btn(f"✓ {r} {unit}", disabled=True)
-            if r == view.get("radius")
-            else _btn(f"{r} {unit}", data=f"rr:{r}")
+            _btn(f"✓ {r} {unit}", disabled=True) if r == view.get("radius") else _btn(f"{r} {unit}", data=f"rr:{r}")
             for r in RADII
         ]
     )
@@ -656,9 +643,7 @@ def dishes_block(
                 "label": local,
                 "alt": alt,
                 "title": specialties.dish_title(d, lang),
-                "desc": truncate(
-                    clean(d["short_desc"] if ru else d.get("short_desc_en") or d["short_desc"]), 120
-                ),
+                "desc": truncate(clean(d["short_desc"] if ru else d.get("short_desc_en") or d["short_desc"]), 120),
                 "data": cb if len(cb.encode()) <= 64 else "",
                 "verified": bool(d.get("verified")),
             }

@@ -155,9 +155,7 @@ async def _ask_location(message: Message, state: FSMContext, lang_code: str):
     )
 
 
-async def _show_params(
-    message: Message, state: FSMContext, lang_code: str, redis_conn, user_id: int
-):
+async def _show_params(message: Message, state: FSMContext, lang_code: str, redis_conn, user_id: int):
     await state.set_state(None)
     data = await state.get_data()
     if "radius" not in data or "min_rating" not in data or "kind" not in data:
@@ -208,9 +206,7 @@ async def _apply_point(
     if as_home:
         upd.update(home_lat=lat, home_lon=lon, home_accuracy=accuracy)
         try:  # фолбэк-точка для inline-запросов без геопозиции
-            await redis_conn.set(
-                f"user_lastloc:{user_id}", f"{lat},{lon}", ex=settings.LASTLOC_TTL_HOURS * 3600
-            )
+            await redis_conn.set(f"user_lastloc:{user_id}", f"{lat},{lon}", ex=settings.LASTLOC_TTL_HOURS * 3600)
         except RedisError as e:
             logger.warning("lastloc save failed: %s", e)
     await state.update_data(**upd)
@@ -278,13 +274,19 @@ async def handle_start(
     if analytics and re.fullmatch(r"site_[a-z0-9_]{1,30}", args):  # переход с сайта: site_ru, site_guide_en_hanoi…
         await analytics.track_feature_use("site", args)
 
-    if analytics and re.fullmatch(r"web_[a-z0-9_]{1,56}", args):  # переход из Web Finder: web_nha_trang, web_cg_nha_trang…
+    if analytics and re.fullmatch(
+        r"web_[a-z0-9_]{1,56}", args
+    ):  # переход из Web Finder: web_nha_trang, web_cg_nha_trang…
         await analytics.track_feature_use("web", args)
 
-    if analytics and re.fullmatch(r"soc_[a-z0-9_]{1,40}", args):  # переход из соцсетей: soc_ig_hanoi, soc_th_hanoi, soc_vk_hanoi…
+    if analytics and re.fullmatch(
+        r"soc_[a-z0-9_]{1,40}", args
+    ):  # переход из соцсетей: soc_ig_hanoi, soc_th_hanoi, soc_vk_hanoi…
         await analytics.track_feature_use("social", args)
 
-    if analytics and re.fullmatch(r"chat_[a-z0-9_]{1,40}", args):  # переход из чатов/посевов: chat_radar_2612, chat_nhatrang…
+    if analytics and re.fullmatch(
+        r"chat_[a-z0-9_]{1,40}", args
+    ):  # переход из чатов/посевов: chat_radar_2612, chat_nhatrang…
         await analytics.track_feature_use("chat", args)
 
     if analytics:  # партнёрская ссылка Telegram (_tgr_…) или заглушка Mini App
@@ -302,9 +304,7 @@ async def handle_start(
         return
     if args == "inline_help" and message.from_user:  # кнопка над inline-выдачей
         radius, _rating, _kind = await _load_prefs(redis_conn, message.from_user.id)
-        radius = (
-            radius if radius in kb.RADII else settings.INLINE_DEFAULT_RADIUS
-        )  # то же, что видит inline
+        radius = radius if radius in kb.RADII else settings.INLINE_DEFAULT_RADIUS  # то же, что видит inline
         try:
             username = await acc.bot_username(bot)
         except TelegramAPIError:
@@ -335,12 +335,7 @@ def _pct(part: str | None, total: str | None) -> str:
 
 @router.message(Command("stats"))
 async def handle_stats(message: Message, analytics=None):
-    if (
-        not settings.ADMIN_ID
-        or not message.from_user
-        or message.from_user.id != settings.ADMIN_ID
-        or analytics is None
-    ):
+    if not settings.ADMIN_ID or not message.from_user or message.from_user.id != settings.ADMIN_ID or analytics is None:
         return
     s = await analytics.get_today_stats()
     q = await analytics.get_quality_stats()
@@ -351,21 +346,10 @@ async def handle_stats(message: Message, analytics=None):
     p95 = f"{p95_val} мс" if p95_val is not None else "—"
     wn = w["searches"]
     w_avg = f"{w['latency_ms_sum'] / wn:.0f} мс" if wn else "—"
-    w_prov = (
-        ", ".join(f"{k}: {v}" for k, v in sorted(w["providers"].items(), key=lambda kv: -kv[1]))
-        or "—"
-    )
-    w_cities = (
-        ", ".join(
-            f"{k}: {v}" for k, v in sorted(w["cities"].items(), key=lambda kv: -kv[1])[:5]
-        )
-        or "—"
-    )
+    w_prov = ", ".join(f"{k}: {v}" for k, v in sorted(w["providers"].items(), key=lambda kv: -kv[1])) or "—"
+    w_cities = ", ".join(f"{k}: {v}" for k, v in sorted(w["cities"].items(), key=lambda kv: -kv[1])[:5]) or "—"
     w_dishes = (
-        ", ".join(
-            f"{k}: {v}" for k, v in sorted((w.get("dishes") or {}).items(), key=lambda kv: -kv[1])[:5]
-        )
-        or "—"
+        ", ".join(f"{k}: {v}" for k, v in sorted((w.get("dishes") or {}).items(), key=lambda kv: -kv[1])[:5]) or "—"
     )
     pv_note = f" · просмотров: {w['pageviews']}" if w.get("pageviews", 0) > 0 else ""
     await message.answer(
@@ -398,9 +382,7 @@ async def handle_feedback_cmd(message: Message, state: FSMContext, lang_code: st
 
 
 @router.message(FeedbackState.waiting_for_feedback, F.text)
-async def handle_feedback_text(
-    message: Message, state: FSMContext, bot: Bot, lang_code: str, analytics=None
-):
+async def handle_feedback_text(message: Message, state: FSMContext, bot: Bot, lang_code: str, analytics=None):
     user = message.from_user
     who = f"{user.id} (@{user.username})" if user else "unknown"
     try:
@@ -421,9 +403,7 @@ async def handle_feedback_text(
 
 
 @router.callback_query(F.data.startswith("lang_"))
-async def set_language(
-    callback: CallbackQuery, state: FSMContext, redis_conn, lang_code: str
-):
+async def set_language(callback: CallbackQuery, state: FSMContext, redis_conn, lang_code: str):
     new_lang = (callback.data or "").split("_", 1)[1]
     msg = _message_of(callback)
     if new_lang not in SUPPORTED_LANGUAGES or msg is None:
@@ -444,9 +424,7 @@ async def set_language(
 
 
 @router.message(F.location)
-async def got_location(
-    message: Message, state: FSMContext, lang_code: str, redis_conn
-):
+async def got_location(message: Message, state: FSMContext, lang_code: str, redis_conn):
     if message.from_user is None or message.location is None:
         return
     data = await state.get_data()
@@ -486,9 +464,7 @@ async def got_venue(message: Message, state: FSMContext, lang_code: str, redis_c
 
 
 @router.message(F.text, ~F.text.startswith("/"))
-async def got_text_point(
-    message: Message, state: FSMContext, bot: Bot, lang_code: str, redis_conn, analytics=None
-):
+async def got_text_point(message: Message, state: FSMContext, bot: Bot, lang_code: str, redis_conn, analytics=None):
     """Текст как точка: координаты → ссылка на карту → адрес/название (геокодер)."""
     if message.from_user is None or not message.text:
         return
@@ -502,9 +478,7 @@ async def got_text_point(
 
     pt = await geocoder.parse_point(text)
     if pt:
-        await _apply_point(
-            message, state, lang_code, redis_conn, uid, pt[0], pt[1], label=_("coords_label")
-        )
+        await _apply_point(message, state, lang_code, redis_conn, uid, pt[0], pt[1], label=_("coords_label"))
         return
 
     data = await state.get_data()
@@ -551,9 +525,7 @@ async def got_text_point(
 
 
 @router.callback_query(F.data.startswith("geo_"))
-async def choose_geo_candidate(
-    callback: CallbackQuery, state: FSMContext, lang_code: str, redis_conn
-):
+async def choose_geo_candidate(callback: CallbackQuery, state: FSMContext, lang_code: str, redis_conn):
     await callback.answer()
     msg = _message_of(callback)
     data = await state.get_data()
@@ -565,9 +537,7 @@ async def choose_geo_candidate(
             await _ask_location(msg, state, lang_code)
         return
     if msg is not None:
-        await _apply_point(
-            msg, state, lang_code, redis_conn, callback.from_user.id, float(lat), float(lon), label
-        )
+        await _apply_point(msg, state, lang_code, redis_conn, callback.from_user.id, float(lat), float(lon), label)
 
 
 @router.callback_query(F.data == "pick_point")
@@ -581,9 +551,7 @@ async def pick_point(callback: CallbackQuery, state: FSMContext, lang_code: str)
 
 
 @router.callback_query(F.data == "use_home")
-async def use_home(
-    callback: CallbackQuery, state: FSMContext, lang_code: str, redis_conn
-):
+async def use_home(callback: CallbackQuery, state: FSMContext, lang_code: str, redis_conn):
     await callback.answer()
     msg = _message_of(callback)
     data = await state.get_data()
@@ -670,9 +638,7 @@ async def set_min_rating(callback: CallbackQuery, state: FSMContext, lang_code: 
 
 
 @router.callback_query(F.data == "change_params")
-async def change_params(
-    callback: CallbackQuery, state: FSMContext, lang_code: str, redis_conn
-):
+async def change_params(callback: CallbackQuery, state: FSMContext, lang_code: str, redis_conn):
     await callback.answer()
     msg = _message_of(callback)
     if msg is None:
@@ -685,9 +651,7 @@ async def change_params(
 
 
 @router.callback_query(F.data == "try_here")
-async def try_here(
-    callback: CallbackQuery, state: FSMContext, bot: Bot, lang_code: str, redis_conn
-):
+async def try_here(callback: CallbackQuery, state: FSMContext, bot: Bot, lang_code: str, redis_conn):
     """Бесплатная карточка «Что попробовать здесь» по городу точки поиска (без внешних запросов)."""
     msg = _message_of(callback)
     data = await state.get_data()
@@ -751,9 +715,7 @@ async def do_search(
         return
 
     # Антиспам: каждый поиск стоит вызовов внешнего API.
-    allowed = await redis_conn.set(
-        f"throttle:search:{user_id}", 1, nx=True, ex=SEARCH_THROTTLE_SEC
-    )
+    allowed = await redis_conn.set(f"throttle:search:{user_id}", 1, nx=True, ex=SEARCH_THROTTLE_SEC)
     if not allowed:
         await callback.answer(_("too_fast"))
         return
@@ -778,9 +740,7 @@ async def dish_search(
     if msg is None or specialties.get_dish(ref) is None:
         await callback.answer(_("try_here_none"), show_alert=True)
         return
-    allowed = await redis_conn.set(
-        f"throttle:search:{user_id}", 1, nx=True, ex=SEARCH_THROTTLE_SEC
-    )
+    allowed = await redis_conn.set(f"throttle:search:{user_id}", 1, nx=True, ex=SEARCH_THROTTLE_SEC)
     if not allowed:
         await callback.answer(_("too_fast"))
         return
@@ -933,9 +893,7 @@ async def _run_search(
         logger.exception("search failed")
         if analytics:
             await analytics.track_search_failure()
-        await status.edit_text(
-            _("error_generic"), reply_markup=kb.get_retry_keyboard(_)
-        )
+        await status.edit_text(_("error_generic"), reply_markup=kb.get_retry_keyboard(_))
         return
     latency_ms = int((time.monotonic() - started) * 1000)
 
@@ -965,9 +923,7 @@ async def _run_search(
         )
 
     # Апселл — только когда монетизация включена и платные данные скрыты из-за лимита.
-    upsell = (
-        quota_status.money_enabled and not quota_status.unlimited and not entitled and dish is None
-    )
+    upsell = quota_status.money_enabled and not quota_status.unlimited and not entitled and dish is None
     head = _format_header(lang_code, result, min_rating, label, upsell, dish=dish_label)
     show_try = specialties.has_dishes(lat, lon)  # есть подборка «что попробовать» для этого города
     tail: list[str] = []  # блоки под карточками: серия/лимит, подсказка, атрибуция
@@ -990,15 +946,9 @@ async def _run_search(
         if streak.freeze_used:
             notes.append(_("streak_freeze_used"))
         if streak.milestone_bonus:
-            notes.append(
-                _("streak_milestone").format(
-                    days=streak.days, bonus=streak.milestone_bonus
-                )
-            )
+            notes.append(_("streak_milestone").format(days=streak.days, bonus=streak.milestone_bonus))
         if referrer_id is not None:
-            notes.append(
-                _("referral_reward_new").format(bonus=settings.REFERRAL_BONUS)
-            )
+            notes.append(_("referral_reward_new").format(bonus=settings.REFERRAL_BONUS))
         st_after = await quota.get_status(redis_conn, user_id)
         footer = acc.format_footer(lang_code, st_after, streak.days)
         extra = [*notes, footer] if footer else notes
@@ -1010,12 +960,8 @@ async def _run_search(
         referrer_id = None
 
     # Подсказка к кнопкам; про бонус за отметки — только если лимиты вообще действуют.
-    bonus_on = bool(
-        settings.VOTE_REWARD_EVERY > 0 and st_after is not None and not st_after.unlimited
-    )
-    hint = (
-        _("vote_hint_bonus").format(n=settings.VOTE_REWARD_EVERY) if bonus_on else _("vote_hint")
-    )
+    bonus_on = bool(settings.VOTE_REWARD_EVERY > 0 and st_after is not None and not st_after.unlimited)
+    hint = _("vote_hint_bonus").format(n=settings.VOTE_REWARD_EVERY) if bonus_on else _("vote_hint")
     tail.append(hint)
     # Источник данных (OSM/ODbL, Geoapify, Foursquare) требует указания.
     credit = attribution(result.provider, top)
@@ -1040,9 +986,7 @@ async def _run_search(
     if layout in ("rich", "smart"):
         tier = "paid" if entitled and result.rated else "free"
         dishes_data = (
-            cards.dishes_block(lang_code, lat, lon, offers_list=all_offers)
-            if tier == "free" and not dish
-            else None
+            cards.dishes_block(lang_code, lat, lon, offers_list=all_offers) if tier == "free" and not dish else None
         )
         cpa_data = (
             await cpa.links_for_point_async(redis_conn, lat, lon, lang_code)
@@ -1096,10 +1040,7 @@ async def _run_search(
 
     if layout == "compact":
         # Один пост: заголовок, карточки-цитаты, партнёр (если рядом), хвост; кнопки — под постом.
-        blocks = [
-            cards.build_caption(lang_code, i, p, lat, lon, compact=True)
-            for i, p in enumerate(top, start=1)
-        ]
+        blocks = [cards.build_caption(lang_code, i, p, lat, lon, compact=True) for i, p in enumerate(top, start=1)]
         if partner:
             blocks.append(cards.partner_plain_html(lang_code, partner))
         markup = kb.get_compact_keyboard(
@@ -1130,9 +1071,7 @@ async def _run_search(
         reply_markup=kb.get_results_actions_keyboard(_, show_unlock=upsell, show_try=show_try),
     )
     for i, place in enumerate(top, start=1):
-        await cards.send_place_card(
-            bot, msg.chat.id, redis_conn, lang_code, i, place, lat, lon, ref
-        )
+        await cards.send_place_card(bot, msg.chat.id, redis_conn, lang_code, i, place, lat, lon, ref)
     if partner:
         from aiogram.types import InlineKeyboardMarkup
 
@@ -1140,9 +1079,7 @@ async def _run_search(
             cards.partner_plain_html(lang_code, partner),
             parse_mode="HTML",
             disable_web_page_preview=True,
-            reply_markup=InlineKeyboardMarkup(
-                inline_keyboard=[cards.partner_inline_row(lang_code, partner)]
-            ),
+            reply_markup=InlineKeyboardMarkup(inline_keyboard=[cards.partner_inline_row(lang_code, partner)]),
         )
         await offers.track_view(redis_conn, partner["id"])
     if referrer_id is not None:
@@ -1172,9 +1109,7 @@ def _rich_notes(
     return notes
 
 
-def _rich_cta(
-    lang_code: str, tier: str, upsell: bool, is_dish: bool, st: quota.Status
-) -> dict[str, str] | None:
+def _rich_cta(lang_code: str, tier: str, upsell: bool, is_dish: bool, st: quota.Status) -> dict[str, str] | None:
     """Единственная синяя кнопка подвала. Текст — от баланса (quota):
     лимит исчерпан → «Открыть рейтинги и фото · от N Stars» (paywall);
     есть бесплатный/бонусный поиск или Pro → «Показать с рейтингами и фото · 1 поиск»."""

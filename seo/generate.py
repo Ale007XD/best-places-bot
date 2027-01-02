@@ -77,7 +77,7 @@ def _template_faq(cfg: Config, city: Any, lang: str) -> list[dict[str, str]]:
         return re.sub(r"\s*\([^)]*\)\s*$", "", title).strip()
 
     top = [short(d["title_ru"] if lang == "ru" else d.get("title_en") or d["title_ru"]) for d in city.dishes[:3]]
-    top_str = ", ".join(top[:-1]) + f' и {top[-1]}' if len(top) > 1 else (top[0] if top else "")
+    top_str = ", ".join(top[:-1]) + f" и {top[-1]}" if len(top) > 1 else (top[0] if top else "")
     if lang == "ru":
         name_in = ru_in_city(city.name_ru)
         return [
@@ -131,9 +131,7 @@ def _generate_llm(cl, cfg: Config, city_id: str, lang: str) -> dict[str, Any] | 
         return None
     country = city.country_code
     system = prompts.GUIDE_SYSTEM[lang]
-    user = prompts.guide_user(
-        lang, city.name_ru if lang == "ru" else city.name_en, country, city.dishes
-    )
+    user = prompts.guide_user(lang, city.name_ru if lang == "ru" else city.name_en, country, city.dishes)
     data = llm.complete_json(cl, system, user, lambda d: prompts.guide_check(d, lang))
     out: dict[str, Any] = {
         "city_id": city_id,
@@ -155,9 +153,7 @@ def _generate_llm(cl, cfg: Config, city_id: str, lang: str) -> dict[str, Any] | 
 
 def _generate_dishes_zh(cl, dishes: list[dict[str, Any]]) -> dict[str, dict[str, str]] | None:
     """Перевод карточек блюд на zh одним запросом (экономим суточный лимит free-тарифа)."""
-    data = llm.complete_json(
-        cl, prompts.DISH_ZH_SYSTEM, prompts.dish_zh_user(dishes), prompts.dish_zh_check
-    )
+    data = llm.complete_json(cl, prompts.DISH_ZH_SYSTEM, prompts.dish_zh_user(dishes), prompts.dish_zh_check)
     out: dict[str, dict[str, str]] = {}
     known = {d["id"] for d in dishes}
     for item in data:
@@ -255,9 +251,7 @@ def run_dishes(
     use_llm: bool = True,
 ) -> int:
     """Генерация кэшей отдельных страниц блюд (site/generated/dishes/<lang>/<dish_id>.json)."""
-    dish_map: dict[str, tuple[Any, dict[str, Any]]] = {
-        d["id"]: (c, d) for c in cfg.cities for d in c.dishes
-    }
+    dish_map: dict[str, tuple[Any, dict[str, Any]]] = {d["id"]: (c, d) for c in cfg.cities for d in c.dishes}
     if dish_ids:
         targets = [did for did in dish_ids if did in dish_map]
         unknown = [did for did in dish_ids if did not in dish_map]
@@ -302,7 +296,9 @@ def run_dishes(
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--cities", nargs="*", help="id городов (по умолчанию все с verified-блюдами)")
-    parser.add_argument("--dishes", nargs="*", help="сгенерировать страницы отдельных блюд (пустой флаг = все региональные с фото)")
+    parser.add_argument(
+        "--dishes", nargs="*", help="сгенерировать страницы отдельных блюд (пустой флаг = все региональные с фото)"
+    )
     parser.add_argument("--langs", nargs="*", help="языки: ru en zh (по умолчанию из конфига)")
     parser.add_argument("--force", action="store_true", help="перегенерировать даже при свежем кэше")
     parser.add_argument("--dry-run", action="store_true", help="показать план, ничего не писать")
@@ -330,7 +326,7 @@ def main(argv: list[str] | None = None) -> int:
             use_llm=not args.no_llm,
         )
     print(f"\nобновлено файлов: {made}" + ("" if made else " (всё было свежо)"))
-    print("изменения коммитятся вручную: git add site/generated && git commit -m \"seo: guides refresh\"")
+    print('изменения коммитятся вручную: git add site/generated && git commit -m "seo: guides refresh"')
     return 0
 
 

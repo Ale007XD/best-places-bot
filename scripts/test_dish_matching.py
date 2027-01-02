@@ -71,7 +71,9 @@ async def main() -> None:
     for name, want in TABLE:
         assert matches(name, ("pho",), SPELL) is want, (name, want)
     assert matches("Cửa Hàng Bánh Mì Phố", ("pho",))  # без spellings — как раньше (обратная совместимость)
-    assert matches("Bún Chả Hương Liên", ("bun cha",), ("Bún chả",)) and matches("Bun Cha 34", ("bun cha",), ("Bún chả",))
+    assert matches("Bún Chả Hương Liên", ("bun cha",), ("Bún chả",)) and matches(
+        "Bun Cha 34", ("bun cha",), ("Bún chả",)
+    )
     assert not matches("Bún Chã", ("bun cha",), ("Bún chả",))
     assert matches("ร้านผัดไทยประตูผี", ("ผัดไทย",), ("ผัดไทย",))  # тайский — подстрокой, без проверки знаков
     assert matches("Phố Phở", ("pho",), SPELL)  # хотя бы одно «своё» слово — совпадение
@@ -101,9 +103,7 @@ async def main() -> None:
     assert _names(res) == good, _names(res) ^ good
     assert not _names(res) & bad
     # контроль: без spellings улица попала бы в выдачу — тест ловит откат исправления
-    old = await ps.search_places(
-        LAT, LON, 500, 0, "en", redis, with_ratings=False, dish_tokens=needles
-    )
+    old = await ps.search_places(LAT, LON, 500, 0, "en", redis, with_ratings=False, dish_tokens=needles)
     assert "Cửa Hàng Bánh Mì Phố" in _names(old) and "Phố Cổ Quán" in _names(old)
 
     # 4. глубокая выборка: поиск блюда берёт лимит GEOAPIFY_DISH_LIMIT, обычный — 100; кэш раздельный

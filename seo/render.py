@@ -1,13 +1,13 @@
 """Рендер страниц SEO-движка. Два механизма:
 
-  • page()/chrome() — полный каркас страницы, совместимый с scripts/build_site.py (те же классы
-    стилей: .top/.wrap/.brand/.lang/.faq-list/.dish/.sources/.btn), но с SEO-обвесом: hreflang
-    на все языки + x-default, og:locale, twitter:card, JSON-LD. Используется для страниц, которые
-    движок генерирует целиком (гайды с AI-контентом, zh-страницы).
-  • patch_head() — точечная правка <head> уже собранных страниц (лендинг ru/en, terms/privacy):
-    замена пары hreflang ru/en на полный набор, добавление og:image/og:locale/twitter:card
-    и JSON-LD. Строковая хирургия безопасна: сборка детерминирована, не совпало — правки нет,
-    сборка остаётся как была (а аудит покажет, что не хватает).
+• page()/chrome() — полный каркас страницы, совместимый с scripts/build_site.py (те же классы
+  стилей: .top/.wrap/.brand/.lang/.faq-list/.dish/.sources/.btn), но с SEO-обвесом: hreflang
+  на все языки + x-default, og:locale, twitter:card, JSON-LD. Используется для страниц, которые
+  движок генерирует целиком (гайды с AI-контентом, zh-страницы).
+• patch_head() — точечная правка <head> уже собранных страниц (лендинг ru/en, terms/privacy):
+  замена пары hreflang ru/en на полный набор, добавление og:image/og:locale/twitter:card
+  и JSON-LD. Строковая хирургия безопасна: сборка детерминирована, не совпало — правки нет,
+  сборка остаётся как была (а аудит покажет, что не хватает).
 """
 
 import html
@@ -97,9 +97,7 @@ def og_block(
 
 def jsonld(*objects: dict[str, Any]) -> str:
     body = "".join(
-        f'<script type="application/ld+json">{json.dumps(o, ensure_ascii=False)}</script>'
-        for o in objects
-        if o
+        f'<script type="application/ld+json">{json.dumps(o, ensure_ascii=False)}</script>' for o in objects if o
     )
     return body
 
@@ -301,9 +299,7 @@ def chrome(
         if code == lang or code not in alts:
             continue
         target_href = home_rel(path, "en") if alts[code] == "" else rel(path, alts[code])
-        switch_parts.append(
-            f'<a href="{esc(target_href)}" hreflang="{code}" lang="{code}">{esc(LANG_NAMES[code])}</a>'
-        )
+        switch_parts.append(f'<a href="{esc(target_href)}" hreflang="{code}" lang="{code}">{esc(LANG_NAMES[code])}</a>')
     switch = " · ".join(switch_parts)
     css = rel(path, "static/style.css")
     icon = rel(path, "static/favicon.svg")
@@ -359,7 +355,7 @@ def _footer(cfg: Config, lang: str, path: str) -> str:
 def faq_block(items: list[dict[str, str]]) -> str:
     """FAQ-блок в разметке лендинга (<details>), переиспользует стили .faq-list."""
     rows = "".join(
-        f'<details><summary><span>{esc(i["q"])}</span>{_ICONS["plus"]}</summary><p>{esc(i["a"])}</p></details>'
+        f"<details><summary><span>{esc(i['q'])}</span>{_ICONS['plus']}</summary><p>{esc(i['a'])}</p></details>"
         for i in items
     )
     return f'<div class="faq-list">{rows}</div>' if rows else ""

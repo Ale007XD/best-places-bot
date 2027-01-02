@@ -55,16 +55,11 @@ async def ref_link(bot: Bot, uid: int) -> str:
 
 async def invite_url(bot: Bot, uid: int, lang_code: str) -> str:
     text = get_string("invite_text", lang=lang_code)
-    return (
-        f"https://t.me/share/url?url={quote(await ref_link(bot, uid))}"
-        f"&text={quote(text)}"
-    )
+    return f"https://t.me/share/url?url={quote(await ref_link(bot, uid))}&text={quote(text)}"
 
 
 def fmt_date(ts: int) -> str:
-    tz_now = datetime.fromtimestamp(ts, UTC) + timedelta(
-        hours=settings.QUOTA_UTC_OFFSET_HOURS
-    )
+    tz_now = datetime.fromtimestamp(ts, UTC) + timedelta(hours=settings.QUOTA_UTC_OFFSET_HOURS)
     return tz_now.strftime("%d.%m.%Y")
 
 
@@ -74,9 +69,7 @@ def format_footer(lang_code: str, status: quota.Status, streak_days: int) -> str
         return ""
     _ = _t(lang_code)
     if status.is_pro:
-        return _("quota_footer_pro").format(
-            date=fmt_date(status.pro_until), left=status.left_total, days=streak_days
-        )
+        return _("quota_footer_pro").format(date=fmt_date(status.pro_until), left=status.left_total, days=streak_days)
     return _("quota_footer").format(left=status.left_total, days=streak_days)
 
 
@@ -116,28 +109,32 @@ async def cmd_me(message: Message, bot: Bot, lang_code: str, redis_conn):
     st = await quota.get_status(redis_conn, uid)
     badge = await products.supporter_badge(redis_conn, uid)
     badge_line = f"\n{badge} {_('me_supporter_badge')}" if badge else ""
-    plan = (
-        _("plan_pro").format(date=fmt_date(st.pro_until)) if st.is_pro else _("plan_free")
-    )
+    plan = _("plan_pro").format(date=fmt_date(st.pro_until)) if st.is_pro else _("plan_free")
     if not st.money_enabled:
-        text = _("me_text_nolimit").format(
-            days=st.streak_days,
-            refs=await quota.referral_count(redis_conn, uid),
-            link=await ref_link(bot, uid),
-        ) + badge_line
+        text = (
+            _("me_text_nolimit").format(
+                days=st.streak_days,
+                refs=await quota.referral_count(redis_conn, uid),
+                link=await ref_link(bot, uid),
+            )
+            + badge_line
+        )
         await message.answer(text, parse_mode="HTML", disable_web_page_preview=True)
         return
-    text = _("me_text").format(
-        plan=plan,
-        free_left=st.free_left,
-        limit=st.limit,
-        credits=st.credits,
-        days=st.streak_days,
-        bonus=st.streak_bonus,
-        freezes=st.freezes,
-        refs=await quota.referral_count(redis_conn, uid),
-        link=await ref_link(bot, uid),
-    ) + badge_line
+    text = (
+        _("me_text").format(
+            plan=plan,
+            free_left=st.free_left,
+            limit=st.limit,
+            credits=st.credits,
+            days=st.streak_days,
+            bonus=st.streak_bonus,
+            freezes=st.freezes,
+            refs=await quota.referral_count(redis_conn, uid),
+            link=await ref_link(bot, uid),
+        )
+        + badge_line
+    )
     await message.answer(text, parse_mode="HTML", disable_web_page_preview=True)
 
 
@@ -159,9 +156,7 @@ async def cmd_buy(message: Message, bot: Bot, lang_code: str, redis_conn):
 
 
 def _is_admin(message: Message) -> bool:
-    return bool(
-        settings.ADMIN_ID and message.from_user and message.from_user.id == settings.ADMIN_ID
-    )
+    return bool(settings.ADMIN_ID and message.from_user and message.from_user.id == settings.ADMIN_ID)
 
 
 def _money_status_text(cfg: quota.Config) -> str:
@@ -287,9 +282,7 @@ async def announce_decision(callback: CallbackQuery, bot: Bot, redis_conn):
             await callback.answer("Не задан CHANNEL_ID", show_alert=True)
             return
         try:
-            await bot.send_message(
-                settings.CHANNEL_ID, msg.html_text, parse_mode="HTML", disable_web_page_preview=True
-            )
+            await bot.send_message(settings.CHANNEL_ID, msg.html_text, parse_mode="HTML", disable_web_page_preview=True)
         except TelegramAPIError as e:
             await redis_conn.delete(lock)
             logger.warning("announce publish failed: %s", e)
@@ -297,9 +290,7 @@ async def announce_decision(callback: CallbackQuery, bot: Bot, redis_conn):
             return
         mark = "✅ Опубликовано"
     await msg.edit_reply_markup(
-        reply_markup=InlineKeyboardMarkup(
-            inline_keyboard=[[InlineKeyboardButton(text=mark, callback_data="ann:done")]]
-        )
+        reply_markup=InlineKeyboardMarkup(inline_keyboard=[[InlineKeyboardButton(text=mark, callback_data="ann:done")]])
     )
     await callback.answer(mark)
 
@@ -312,6 +303,7 @@ async def announce_done(callback: CallbackQuery):
 @router.message(Command("deleteme"))
 async def cmd_deleteme(message: Message, lang_code: str):
     """Удаление данных по просьбе пользователя: сначала подтверждение с выбором уровня."""
+
     def button(key: str, data: str) -> list[InlineKeyboardButton]:
         return [InlineKeyboardButton(text=get_string(key, lang=lang_code), callback_data=data)]
 
@@ -383,15 +375,9 @@ async def cmd_unhide(message: Message, command: CommandObject, redis_conn):
 
 
 @router.message(Command("refund"))
-async def cmd_refund(
-    message: Message, command: CommandObject, bot: Bot, redis_conn
-):
+async def cmd_refund(message: Message, command: CommandObject, bot: Bot, redis_conn):
     """Админ: /refund <telegram_payment_charge_id>. Товар автоматически НЕ отзывается."""
-    if (
-        not settings.ADMIN_ID
-        or message.from_user is None
-        or message.from_user.id != settings.ADMIN_ID
-    ):
+    if not settings.ADMIN_ID or message.from_user is None or message.from_user.id != settings.ADMIN_ID:
         return
     charge_id = (command.args or "").strip()
     record = await redis_conn.get(f"payment:{charge_id}") if charge_id else None
@@ -400,9 +386,7 @@ async def cmd_refund(
         return
     uid, product, _amount = record.split(":")
     try:
-        await bot.refund_star_payment(
-            user_id=int(uid), telegram_payment_charge_id=charge_id
-        )
+        await bot.refund_star_payment(user_id=int(uid), telegram_payment_charge_id=charge_id)
     except TelegramAPIError as e:
         await message.answer(f"Refund failed: {e}")
         return
@@ -451,9 +435,7 @@ async def pre_checkout(query: PreCheckoutQuery):
 
 
 @router.message(F.successful_payment)
-async def successful_payment(
-    message: Message, lang_code: str, redis_conn, analytics=None
-):
+async def successful_payment(message: Message, lang_code: str, redis_conn, analytics=None):
     sp = message.successful_payment
     if sp is None or message.from_user is None:
         return
@@ -495,9 +477,7 @@ async def notify_referrer(bot: Bot, redis_conn, referrer_id: int) -> None:
     try:
         await bot.send_message(
             referrer_id,
-            get_string("referral_reward_referrer", lang=lang).format(
-                bonus=settings.REFERRAL_BONUS
-            ),
+            get_string("referral_reward_referrer", lang=lang).format(bonus=settings.REFERRAL_BONUS),
         )
     except TelegramAPIError as e:
         logger.info("referrer %s not notified: %s", referrer_id, e)

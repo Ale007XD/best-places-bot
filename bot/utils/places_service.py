@@ -84,12 +84,34 @@ DISTANCE_PENALTY_PER_100M = 0.03  # штраф в score за каждые 100 м
 # в community_rating): оценки ниже этого порога (и народный рейтинг ≤ 2.5, где 👎 ≥ 👍)
 # не должны всплывать выше неоценённых мест.
 LOW_RATING_THRESHOLD = 2.5
-_GENERIC_WORDS = frozenset({
-    "бар", "бистро", "кафе", "ресторан", "паб", "пиццерия", "кофейня", "столовая",
-    "винный", "винное", "винотека", "cafe", "bar", "pub", "restaurant", "bistro",
-    "wine", "coffee", "the", "и",
-    "quán", "nhà", "hàng", "ร้าน",  # вьетнамское «заведение/ресторан», тайское «ร้าน»
-})
+_GENERIC_WORDS = frozenset(
+    {
+        "бар",
+        "бистро",
+        "кафе",
+        "ресторан",
+        "паб",
+        "пиццерия",
+        "кофейня",
+        "столовая",
+        "винный",
+        "винное",
+        "винотека",
+        "cafe",
+        "bar",
+        "pub",
+        "restaurant",
+        "bistro",
+        "wine",
+        "coffee",
+        "the",
+        "и",
+        "quán",
+        "nhà",
+        "hàng",
+        "ร้าน",  # вьетнамское «заведение/ресторан», тайское «ร้าน»
+    }
+)
 
 
 class SearchUnavailable(Exception):
@@ -253,9 +275,7 @@ def drop_suspect_pins(places: list[dict[str, Any]]) -> list[dict[str, Any]]:
     return [p for p in places if id(p) not in bad]
 
 
-def drop_distance_mismatch(
-    places: list[dict[str, Any]], lat: float, lon: float
-) -> list[dict[str, Any]]:
+def drop_distance_mismatch(places: list[dict[str, Any]], lat: float, lon: float) -> list[dict[str, Any]]:
     """Отбрасывает места, у которых расстояние по версии провайдера (fsq_distance) не
     сходится с расстоянием по их координатам: значит, координаты или расстояние неверны."""
     kept = []
@@ -307,9 +327,7 @@ def flag_foreign_region(places: list[dict[str, Any]], pin_text: str | None) -> l
     for p in places:
         region = _place_region(p.get("vicinity"))
         if region and region.replace(" ", "") not in pin:
-            logger.warning(
-                "Foreign region demoted: %r region=%r pin=%r", p.get("name"), region, pin_text
-            )
+            logger.warning("Foreign region demoted: %r region=%r pin=%r", p.get("name"), region, pin_text)
             p = {**p, "foreign_region": True}
         out.append(p)
     return out
@@ -339,9 +357,7 @@ async def _pin_region(lat: float, lon: float, redis_conn) -> str | None:
     return text or None
 
 
-async def _demote_foreign(
-    places: list[dict[str, Any]], lat: float, lon: float, redis_conn
-) -> list[dict[str, Any]]:
+async def _demote_foreign(places: list[dict[str, Any]], lat: float, lon: float, redis_conn) -> list[dict[str, Any]]:
     if not settings.GEOAPIFY_API_KEY or not any(_place_region(p.get("vicinity")) for p in places):
         return places
     return flag_foreign_region(places, await _pin_region(lat, lon, redis_conn))
@@ -449,9 +465,7 @@ def _deduplicate(places: list[dict[str, Any]]) -> list[dict[str, Any]]:
             if None in (p.get("lat"), p.get("lon"), q.get("lat"), q.get("lon")):
                 dup_idx = i
                 break
-            d = calculate_distance(
-                float(p["lat"]), float(p["lon"]), float(q["lat"]), float(q["lon"])
-            )
+            d = calculate_distance(float(p["lat"]), float(p["lon"]), float(q["lat"]), float(q["lon"]))
             near = DEDUP_DISTANCE_M if exact else DEDUP_FUZZY_DISTANCE_M
             if d <= near or (d <= DEDUP_FAR_DISTANCE_M and _far_duplicate(p, q)):
                 dup_idx = i
@@ -492,9 +506,7 @@ def _has_dish(p: dict[str, Any], needles: tuple[str, ...], spellings: tuple[str,
     return text_matches(place_dish_text(p), needles, spellings)
 
 
-def _is_hours_closed(
-    place: dict[str, Any], *, now: datetime | None, tz_offset: float | None
-) -> bool:
+def _is_hours_closed(place: dict[str, Any], *, now: datetime | None, tz_offset: float | None) -> bool:
     if not place.get("opening_hours"):
         return False
     return hours.parse_opening_hours(place["opening_hours"], now=now, tz_offset=tz_offset).state == "closed"
@@ -549,8 +561,7 @@ def select_places(
             and rating_avail
             and len(res.places) < TOP_N
             and any(
-                p.get("rating") is None or float(p["rating"]) < min_rating
-                for p in added[: TOP_N - len(res.places)]
+                p.get("rating") is None or float(p["rating"]) < min_rating for p in added[: TOP_N - len(res.places)]
             )
         )
         return res._replace(
@@ -734,9 +745,7 @@ async def _osm_provider(
         return LoadInfo(raw, False, True, used_osm, False, name, is_truncated(name, len(raw), deep))
 
 
-async def _fsq_provider(
-    lat: float, lon: float, radius: int, lang_code: str, want_ratings: bool
-) -> LoadInfo | None:
+async def _fsq_provider(lat: float, lon: float, radius: int, lang_code: str, want_ratings: bool) -> LoadInfo | None:
     """Foursquare — всегда живой запрос, без кэша и без схлопывания между пользователями
     (правила Foursquare запрещают хранить ответы). None — сбой провайдера."""
     try:
@@ -757,8 +766,7 @@ async def _fsq_provider(
         "FSQ raw %s places; first: %s",
         len(res.places),
         " | ".join(
-            f"{p.get('name')!r} {p.get('lat')},{p.get('lon')} d={p.get('fsq_distance')}"
-            for p in res.places[:3]
+            f"{p.get('name')!r} {p.get('lat')},{p.get('lon')} d={p.get('fsq_distance')}" for p in res.places[:3]
         ),
     )
     places = drop_distance_mismatch(res.places, lat, lon)
@@ -888,8 +896,16 @@ async def search_places(
         allow_emergency: bool = allow_emergency,
     ):
         info = await _load_raw(
-            lat, lon, fetch_r, lang_code, redis_conn, with_ratings, kind,
-            deep=bool(dish_tokens), skip=skip, allow_emergency=allow_emergency,
+            lat,
+            lon,
+            fetch_r,
+            lang_code,
+            redis_conn,
+            with_ratings,
+            kind,
+            deep=bool(dish_tokens),
+            skip=skip,
+            allow_emergency=allow_emergency,
             allowed_providers=allowed_providers,
         )
         # Отметки пользователей меняются постоянно — к кэшу провайдера не относятся.
@@ -923,14 +939,11 @@ async def search_places(
         and (_named(selected.places) < TOP_N or used > start)
         and "overture" in _base_providers(skip=frozenset({info.provider}), allowed=allowed_providers)
     ):
-        alt_skip = (
-            frozenset(p for p in _base_providers(allowed=allowed_providers) if p != "overture")
-            | frozenset({"fsq"})
+        alt_skip = frozenset(p for p in _base_providers(allowed=allowed_providers) if p != "overture") | frozenset(
+            {"fsq"}
         )
         try:
-            alt_info, alt_places, alt_sel, alt_used, alt_start = await _run_once(
-                skip=alt_skip, allow_emergency=False
-            )
+            alt_info, alt_places, alt_sel, alt_used, alt_start = await _run_once(skip=alt_skip, allow_emergency=False)
         except SearchUnavailable:
             alt_info = None
         if alt_info is not None and alt_info.provider == "overture":
@@ -946,9 +959,7 @@ async def search_places(
                     alt_n,
                     alt_used,
                 )
-                info, places, selected, used, start = (
-                    alt_info, alt_places, alt_sel, alt_used, alt_start
-                )
+                info, places, selected, used, start = (alt_info, alt_places, alt_sel, alt_used, alt_start)
     if dish_tokens and not selected.places:
         # У первого провайдера (обычно Geoapify/OSM) в небольшом городе может не быть заведений
         # с названием блюда — пробуем остальных базовых провайдеров (например, FSQ без Premium),

@@ -51,9 +51,13 @@ def map_url(place: dict[str, Any]) -> str:
 
 def share_url(place: dict[str, Any], ref_link: str, lang_code: str) -> str:
     """t.me/share/url — открывает выбор получателя; в тексте название, адрес и ссылка на бота."""
-    text = get_string("share_text", lang=lang_code).format(
-        name=place.get("name") or "—",
-        address=place.get("vicinity") or "",
-        link=ref_link,
-    ).rstrip(": ")
+    text = (
+        get_string("share_text", lang=lang_code)
+        .format(
+            name=place.get("name") or "—",
+            address=place.get("vicinity") or "",
+            link=ref_link,
+        )
+        .rstrip(": ")
+    )
     return f"https://t.me/share/url?url={quote(map_url(place), safe='')}&text={quote(text, safe='')}"

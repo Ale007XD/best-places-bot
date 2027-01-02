@@ -98,9 +98,7 @@ async def cmd_offers(message: Message, command: CommandObject, redis_conn):
                 await message.answer("Bot instance недоступен.")
                 return
             res = await reports.send_weekly_reports(bot, redis_conn, force=True, commit=True)
-            await message.answer(
-                f"📤 Отчёты {week_id} отправлены: партнёрам {res['partners']}, админу {res['admin']}."
-            )
+            await message.answer(f"📤 Отчёты {week_id} отправлены: партнёрам {res['partners']}, админу {res['admin']}.")
             return
         rows = await reports.compute_weekly_rows(redis_conn)
         if rest:
@@ -117,10 +115,7 @@ async def cmd_offers(message: Message, command: CommandObject, redis_conn):
     all_offers = await offers.list_offers(redis_conn)
     cpa_stats = await cpa.get_stats(redis_conn)
     if not all_offers and not cpa_stats:
-        await message.answer(
-            "📢 Реестр офферов пуст.\n"
-            f"Добавить без редеплоя:\n/offers add {_ADD_EXAMPLE}"
-        )
+        await message.answer(f"📢 Реестр офферов пуст.\nДобавить без редеплоя:\n/offers add {_ADD_EXAMPLE}")
         return
     lines: list[str] = []
     if all_offers:
@@ -226,9 +221,7 @@ async def cmd_cpa(message: Message, command: CommandObject, redis_conn):
         info = cpa.describe_network(n, overrides=overrides)
         flag = "✅" if info["active"] else ("⏸" if info["paused"] else "⚪️")
         clicks = f" · 👆 {totals[n]}" if totals.get(n) else ""
-        lines.append(
-            f"{flag} <b>{esc(n)}</b> ({esc(info['label_ru'])}) — <i>{esc(info['source'])}</i>{clicks}"
-        )
+        lines.append(f"{flag} <b>{esc(n)}</b> ({esc(info['label_ru'])}) — <i>{esc(info['source'])}</i>{clicks}")
     lines.append(
         "\n<code>/cpa set &lt;net&gt; &lt;https://url&gt; [подпись]</code>\n"
         "<code>/cpa off &lt;net&gt;</code> · <code>/cpa on &lt;net&gt;</code> · <code>/cpa del &lt;net&gt;</code>"

@@ -191,9 +191,7 @@ def _search_commons_intitle(client: httpx.Client, terms: list[str]) -> dict[str,
     return None
 
 
-def find_dish_photo(
-    client: httpx.Client, dish: dict[str, Any], country_code: str
-) -> tuple[dict[str, Any] | None, str]:
+def find_dish_photo(client: httpx.Client, dish: dict[str, Any], country_code: str) -> tuple[dict[str, Any] | None, str]:
     # 1. Wikipedia URL из sources (самая высокая релевантность)
     for u in dish.get("sources", []):
         m = re.match(r"https?://([a-z]{2,3})\.wikipedia\.org/wiki/(.+?)(?:#.*)?$", u)

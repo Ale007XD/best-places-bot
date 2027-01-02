@@ -267,11 +267,7 @@ async def remember_places(r, places: list[dict[str, Any]]) -> None:
             pid = p.get("place_id")
             if not is_storable_place_id(pid):
                 continue
-            meta = {
-                k: str(p[k])
-                for k in ("name", "lat", "lon", "vicinity", "primary_type")
-                if p.get(k) is not None
-            }
+            meta = {k: str(p[k]) for k in ("name", "lat", "lon", "vicinity", "primary_type") if p.get(k) is not None}
             if meta:
                 pipe.hset(f"place:meta:{pid}", mapping=meta)
                 n += 1

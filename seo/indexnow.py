@@ -111,9 +111,7 @@ def group_by_dir(urls: list[str]) -> dict[str, list[str]]:
     return groups
 
 
-def _get(
-    client: httpx.Client, url: str, attempts: int = 4, delay: float = 15.0
-) -> httpx.Response | None:
+def _get(client: httpx.Client, url: str, attempts: int = 4, delay: float = 15.0) -> httpx.Response | None:
     """GET с повтором: сразу после деплоя CDN GitHub Pages может отдавать 404 несколько секунд."""
     for i in range(attempts):
         try:
@@ -128,14 +126,10 @@ def _get(
     return None
 
 
-def _post(
-    client: httpx.Client, ep: str, host: str, key: str, key_loc: str, urls: list[str]
-) -> httpx.Response | None:
+def _post(client: httpx.Client, ep: str, host: str, key: str, key_loc: str, urls: list[str]) -> httpx.Response | None:
     payload = {"host": host, "key": key, "keyLocation": key_loc, "urlList": urls}
     try:
-        return client.post(
-            ep, json=payload, headers={"Content-Type": "application/json; charset=utf-8"}
-        )
+        return client.post(ep, json=payload, headers={"Content-Type": "application/json; charset=utf-8"})
     except httpx.HTTPError as e:
         print(f"✗ {ep}: {e.__class__.__name__}")
         return None
@@ -147,11 +141,7 @@ def submit_one(cfg: Config, key: str, urls: list[str], client: httpx.Client, ep:
     if r is None:
         return False
     if r.status_code in OK_CODES:
-        note = (
-            " (ключ ждёт проверки, это нормально для первой отправки)"
-            if r.status_code == 202
-            else ""
-        )
+        note = " (ключ ждёт проверки, это нормально для первой отправки)" if r.status_code == 202 else ""
         print(f"✓ {ep}: HTTP {r.status_code}, URL: {len(urls)}{note}")
         return True
     print(f"✗ {ep}: HTTP {r.status_code} {r.text[:200]}")
@@ -194,19 +184,11 @@ def submit(
 
 def main(argv: list[str] | None = None, client: httpx.Client | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument(
-        "--write-key", action="store_true", help="записать файлы ключа в сборку (--site)"
-    )
-    ap.add_argument(
-        "--submit", action="store_true", help="отправить URL из sitemap в Яндекс и Bing"
-    )
+    ap.add_argument("--write-key", action="store_true", help="записать файлы ключа в сборку (--site)")
+    ap.add_argument("--submit", action="store_true", help="отправить URL из sitemap в Яндекс и Bing")
     ap.add_argument("--site", default="_site", help="директория сборки для --write-key")
-    ap.add_argument(
-        "--sitemap", default=None, help="адрес или путь sitemap.xml (по умолчанию — живой)"
-    )
-    ap.add_argument(
-        "--dry-run", action="store_true", help="показать, что отправится, ничего не слать"
-    )
+    ap.add_argument("--sitemap", default=None, help="адрес или путь sitemap.xml (по умолчанию — живой)")
+    ap.add_argument("--dry-run", action="store_true", help="показать, что отправится, ничего не слать")
     ap.add_argument(
         "--since-days",
         type=int,
@@ -222,16 +204,12 @@ def main(argv: list[str] | None = None, client: httpx.Client | None = None) -> i
     cfg = load_config()
     key = get_key()
     if not key:
-        print(
-            "::warning::IndexNow: ключ не задан (INDEXNOW_KEY или site/config.json → seo.indexnow_key) — пропуск"
-        )
+        print("::warning::IndexNow: ключ не задан (INDEXNOW_KEY или site/config.json → seo.indexnow_key) — пропуск")
         return 0
 
     if args.write_key:
         n = write_key(Path(args.site), key)
-        print(
-            f"indexnow: ключ → {n} файлов (корень и каталоги страниц), адрес: {key_url(cfg, key)}"
-        )
+        print(f"indexnow: ключ → {n} файлов (корень и каталоги страниц), адрес: {key_url(cfg, key)}")
 
     if args.submit:
         http = client or httpx.Client(timeout=30)
@@ -245,9 +223,7 @@ def main(argv: list[str] | None = None, client: httpx.Client | None = None) -> i
             all_urls = sitemap_urls(xml, cfg)
             urls = sitemap_urls(xml, cfg, since_days=args.since_days)
             if not all_urls:
-                print(
-                    "::error::IndexNow: не удалось получить URL из sitemap.xml (сайт ещё не задеплоен?)"
-                )
+                print("::error::IndexNow: не удалось получить URL из sitemap.xml (сайт ещё не задеплоен?)")
                 return 1
             if not urls:
                 print(f"indexnow: нет обновлённых URL за последние {args.since_days} дн. — пропуск")
@@ -255,16 +231,12 @@ def main(argv: list[str] | None = None, client: httpx.Client | None = None) -> i
         else:
             urls = sitemap_urls(xml, cfg)
             if not urls:
-                print(
-                    "::error::IndexNow: не удалось получить URL из sitemap.xml (сайт ещё не задеплоен?)"
-                )
+                print("::error::IndexNow: не удалось получить URL из sitemap.xml (сайт ещё не задеплоен?)")
                 return 1
         if not args.dry_run:
             r = _get(http, key_url(cfg, key))
             if r is None or r.text.strip() != key:
-                print(
-                    f"::error::IndexNow: файл ключа недоступен или не совпадает: {key_url(cfg, key)}"
-                )
+                print(f"::error::IndexNow: файл ключа недоступен или не совпадает: {key_url(cfg, key)}")
                 return 1
         groups = group_by_dir(urls)
         print(f"indexnow: URL к отправке — {len(urls)}, каталогов — {len(groups)}")
@@ -272,9 +244,7 @@ def main(argv: list[str] | None = None, client: httpx.Client | None = None) -> i
             print("\n".join(urls[:5]) + ("\n…" if len(urls) > 5 else ""))
             return 0
         if not submit(cfg, key, urls, http):
-            print(
-                "::warning::IndexNow: не все адреса приняты (см. лог); сайт выложен, сборка не падает"
-            )
+            print("::warning::IndexNow: не все адреса приняты (см. лог); сайт выложен, сборка не падает")
     return 0
 
 

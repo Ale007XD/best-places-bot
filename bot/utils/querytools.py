@@ -15,13 +15,30 @@ _RADIUS_RE = re.compile(
 
 # Слова-фильтры категории в запросе (ru/en/vi/th/zh). Только токен целиком.
 _KIND_WORDS: dict[str, str] = {
-    "кафе": "cafe", "кофе": "cafe", "кофейня": "cafe", "cafe": "cafe", "café": "cafe",
-    "coffee": "cafe", "caphe": "cafe", "กาแฟ": "cafe", "咖啡": "cafe",
-    "ресторан": "restaurant", "рестораны": "restaurant", "еда": "restaurant",
-    "restaurant": "restaurant", "food": "restaurant",
-    "อาหาร": "restaurant", "餐厅": "restaurant",
-    "бар": "bar", "бары": "bar", "паб": "bar", "bar": "bar", "pub": "bar", "bars": "bar",
-    "บาร์": "bar", "酒吧": "bar",
+    "кафе": "cafe",
+    "кофе": "cafe",
+    "кофейня": "cafe",
+    "cafe": "cafe",
+    "café": "cafe",
+    "coffee": "cafe",
+    "caphe": "cafe",
+    "กาแฟ": "cafe",
+    "咖啡": "cafe",
+    "ресторан": "restaurant",
+    "рестораны": "restaurant",
+    "еда": "restaurant",
+    "restaurant": "restaurant",
+    "food": "restaurant",
+    "อาหาร": "restaurant",
+    "餐厅": "restaurant",
+    "бар": "bar",
+    "бары": "bar",
+    "паб": "bar",
+    "bar": "bar",
+    "pub": "bar",
+    "bars": "bar",
+    "บาร์": "bar",
+    "酒吧": "bar",
 }
 
 # «Рядом» — служебное слово («рядом 500м»): точка и так берётся текущая, в название не идёт.

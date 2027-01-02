@@ -54,15 +54,11 @@ def get_params_keyboard(
 ) -> InlineKeyboardMarkup:
     unit = _("unit_m")
     radius_row = [
-        InlineKeyboardButton(
-            text=_mark(f"{r} {unit}", r == radius), callback_data=f"radius_{r}"
-        )
-        for r in RADII
+        InlineKeyboardButton(text=_mark(f"{r} {unit}", r == radius), callback_data=f"radius_{r}") for r in RADII
     ]
     kind_labels = {k: _(key) for k, key in KIND_KEYS.items()}
     kind_row = [
-        InlineKeyboardButton(text=_mark_kind(kind_labels[k], k == kind), callback_data=f"kind_{k}")
-        for k in KINDS
+        InlineKeyboardButton(text=_mark_kind(kind_labels[k], k == kind), callback_data=f"kind_{k}") for k in KINDS
     ]
     rows = [radius_row, kind_row]
     if show_rating:
@@ -77,11 +73,7 @@ def get_params_keyboard(
             for m in MIN_RATINGS
         ]
         if rating_locked:  # тизер использован: фильтр рейтинга недоступен — вместо него «открыть»
-            rating_row = [
-                InlineKeyboardButton(
-                    text=_("rating_locked_btn"), callback_data="unlock", style="primary"
-                )
-            ]
+            rating_row = [InlineKeyboardButton(text=_("rating_locked_btn"), callback_data="unlock", style="primary")]
         rows.append(rating_row)
     point_row = [InlineKeyboardButton(text=_("btn_other_point"), callback_data="pick_point")]
     if show_home:  # поиск идёт в выбранной точке — даём вернуться «рядом со мной»
@@ -94,24 +86,18 @@ def get_params_keyboard(
 def get_dish_keyboard(city_id: str, dishes: list[dict]) -> InlineKeyboardMarkup:
     """Кнопки быстрого поиска блюд под карточкой «Что попробовать здесь» (по две в ряд)."""
     buttons = [
-        InlineKeyboardButton(
-            text=f"🔎 {d['title_local'][:24]}", callback_data=f"dish:{city_id}:{d['id']}"
-        )
+        InlineKeyboardButton(text=f"🔎 {d['title_local'][:24]}", callback_data=f"dish:{city_id}:{d['id']}")
         for d in dishes
     ]
     rows = [buttons[i : i + 2] for i in range(0, len(buttons), 2)]
     return InlineKeyboardMarkup(inline_keyboard=rows)
 
 
-def get_results_actions_keyboard(
-    _, show_unlock: bool = False, show_try: bool = False
-) -> InlineKeyboardMarkup:
+def get_results_actions_keyboard(_, show_unlock: bool = False, show_try: bool = False) -> InlineKeyboardMarkup:
     """Кнопки под заголовком выдачи (у самих карточек — свои кнопки, см. services/cards.py)."""
     rows = []
     if show_unlock:
-        rows.append(
-            [InlineKeyboardButton(text=_("btn_unlock"), callback_data="unlock", style="primary")]
-        )
+        rows.append([InlineKeyboardButton(text=_("btn_unlock"), callback_data="unlock", style="primary")])
     if show_try:
         rows.append([InlineKeyboardButton(text=_("try_here_btn"), callback_data="try_here")])
     rows.append(
@@ -159,8 +145,7 @@ def get_compact_keyboard(
 def get_geo_choices_keyboard(labels: list[str]) -> InlineKeyboardMarkup:
     return InlineKeyboardMarkup(
         inline_keyboard=[
-            [InlineKeyboardButton(text=f"📍 {label}"[:60], callback_data=f"geo_{i}")]
-            for i, label in enumerate(labels)
+            [InlineKeyboardButton(text=f"📍 {label}"[:60], callback_data=f"geo_{i}")] for i, label in enumerate(labels)
         ]
     )
 
@@ -169,36 +154,18 @@ def get_retry_keyboard(_) -> InlineKeyboardMarkup:
     return InlineKeyboardMarkup(
         inline_keyboard=[
             [
-                InlineKeyboardButton(
-                    text=_("change_params_btn"), callback_data="change_params"
-                ),
-                InlineKeyboardButton(
-                    text=_("new_location_btn"), callback_data="new_search"
-                ),
+                InlineKeyboardButton(text=_("change_params_btn"), callback_data="change_params"),
+                InlineKeyboardButton(text=_("new_location_btn"), callback_data="new_search"),
             ]
         ]
     )
 
 
-def get_paywall_keyboard(
-    _, prices: dict[str, int], invite_url: str, bonus: int
-) -> InlineKeyboardMarkup:
+def get_paywall_keyboard(_, prices: dict[str, int], invite_url: str, bonus: int) -> InlineKeyboardMarkup:
     """Paywall / /buy: паки, Pro, заморозка серии и приглашение друга."""
     rows = []
     for key, price in prices.items():
         label_key = f"btn_{key}"
-        rows.append(
-            [
-                InlineKeyboardButton(
-                    text=_(label_key).format(price=price), callback_data=f"buy_{key}"
-                )
-            ]
-        )
-    rows.append(
-        [
-            InlineKeyboardButton(
-                text=_("btn_invite").format(bonus=bonus), url=invite_url
-            )
-        ]
-    )
+        rows.append([InlineKeyboardButton(text=_(label_key).format(price=price), callback_data=f"buy_{key}")])
+    rows.append([InlineKeyboardButton(text=_("btn_invite").format(bonus=bonus), url=invite_url)])
     return InlineKeyboardMarkup(inline_keyboard=rows)

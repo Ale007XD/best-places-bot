@@ -80,9 +80,14 @@ def test_slots_rendering_and_no_placeholders():
     assert offers.pick_nearby([SAMPLE_EXCHANGE], far_lat, far_lon) is None
 
     view_empty = rv.build_view(
-        lang="ru", tier="free",
+        lang="ru",
+        tier="free",
         places=[{"place_id": "osm:n/1", "name": "Cafe", "lat": LAT, "lon": LON}],
-        user_lat=LAT, user_lon=LON, ref_link="", kind="all", radius=200,
+        user_lat=LAT,
+        user_lon=LON,
+        ref_link="",
+        kind="all",
+        radius=200,
     )
     html_empty = cards.render_free_rich_card(view_empty)
     assert "Партнёр рядом" not in html_empty and "Реклама" not in html_empty
@@ -98,10 +103,16 @@ def test_slots_rendering_and_no_placeholders():
     assert dishes is not None and dishes.get("partner", {}).get("id") == "nt-food-01"
 
     view = rv.build_view(
-        lang="ru", tier="free",
+        lang="ru",
+        tier="free",
         places=[{"place_id": "osm:n/1", "name": "Cafe", "lat": LAT, "lon": LON}],
-        user_lat=LAT, user_lon=LON, ref_link="", kind="all", radius=200,
-        dishes=dishes, partner=partner,
+        user_lat=LAT,
+        user_lon=LON,
+        ref_link="",
+        kind="all",
+        radius=200,
+        dishes=dishes,
+        partner=partner,
     )
     html_rich = cards.render_free_rich_card(view)
     assert "<hr/><blockquote>" in html_rich and "<cite>Реклама</cite>" in html_rich
@@ -213,9 +224,14 @@ async def test_cpa_top3_and_vote_coupon():
         assert offers.pick_sponsored_top3([top3_offer, SAMPLE_EXCHANGE], LAT, LON)[0]["id"] == "nt-top3-01"
         assert offers.pick_nearby([top3_offer], LAT, LON) is None  # top3 не дублируется в Слоте 1
         view = rv.build_view(
-            lang="ru", tier="free",
+            lang="ru",
+            tier="free",
             places=[{"place_id": "osm:n/1", "name": "Cafe", "lat": LAT, "lon": LON}],
-            user_lat=LAT, user_lon=LON, ref_link="", kind="all", radius=200,
+            user_lat=LAT,
+            user_lon=LON,
+            ref_link="",
+            kind="all",
+            radius=200,
             sponsored=rv.partner_view(top3_offer, 110, "ru"),
             cpa=cpa_data,
         )
@@ -380,11 +396,16 @@ async def test_cpa_redis_admin_and_env_fallback():
 
         # 5. /cpa on возвращает сеть с её Redis-ссылкой
         await oh.cmd_cpa(admin_msg, SimpleNamespace(args="on airalo"), r)
-        assert await cpa.build_url_async(r, "nha_trang", "airalo") == "https://airalo.tpk.lu/LIVE?sub_id=nha_trang_airalo"
+        assert (
+            await cpa.build_url_async(r, "nha_trang", "airalo") == "https://airalo.tpk.lu/LIVE?sub_id=nha_trang_airalo"
+        )
 
         # 6. /cpa del удаляет Redis-оверрайд → возврат к CPA_SHORT_URLS из .env
         await oh.cmd_cpa(admin_msg, SimpleNamespace(args="del airalo"), r)
-        assert await cpa.build_url_async(r, "nha_trang", "airalo") == "https://airalo.tpk.lu/ENVTEST?sub_id=nha_trang_airalo"
+        assert (
+            await cpa.build_url_async(r, "nha_trang", "airalo")
+            == "https://airalo.tpk.lu/ENVTEST?sub_id=nha_trang_airalo"
+        )
 
         # 7. /cpa (list) показывает статус и источники
         await oh.cmd_cpa(admin_msg, SimpleNamespace(args=""), r)
@@ -444,7 +465,9 @@ def test_cpa_thailand_and_specialties_autofallback():
             assert u_ai and "thailand-esim" in u_ai and "sub_id=test_autofallback_th_airalo" in u_ai, u_ai
             assert u_gyg and "q=Test+Island" in u_gyg and "utm_campaign=cpa_test_autofallback_th" in u_gyg, u_gyg
             res = cpa.links_for_point(0.1, 0.1, "ru")
-            assert res is not None and res["city_id"] == "test_autofallback_th" and res["city_name"] == "Тест-Остров", res
+            assert res is not None and res["city_id"] == "test_autofallback_th" and res["city_name"] == "Тест-Остров", (
+                res
+            )
         finally:
             specialties.load = real_sp_load
     finally:

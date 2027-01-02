@@ -73,7 +73,9 @@ def compose(cfg: Config, city_id: str) -> str:
 
 def main(argv: list[str] | None = None, http: httpx.Client | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("--city", default=os.environ.get("CITY") or None, help="id города (по умолчанию — ротация по неделе)")
+    ap.add_argument(
+        "--city", default=os.environ.get("CITY") or None, help="id города (по умолчанию — ротация по неделе)"
+    )
     ap.add_argument("--dry-run", action="store_true", default=os.environ.get("DRY_RUN") == "true")
     args = ap.parse_args(argv)
     cfg = load()
