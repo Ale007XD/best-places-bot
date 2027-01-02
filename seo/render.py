@@ -308,6 +308,12 @@ def chrome(
     css = rel(path, "static/style.css")
     icon = rel(path, "static/favicon.svg")
     footer = _footer(cfg, lang, path)
+    kit_tag = (
+        f'<script src="{esc(rel(path, "static/kit.js"))}" '
+        f'data-endpoint="{esc(cfg.web_endpoint.rstrip("/"))}" defer></script>\n'
+        if cfg.web_endpoint
+        else ""
+    )
     return f"""<!doctype html>
 <html lang="{_HTML_LANG.get(lang, lang)}">
 <head>
@@ -328,7 +334,7 @@ def chrome(
 </div></header>
 {body}
 {footer}
-</body>
+{kit_tag}</body>
 </html>
 """
 
@@ -338,6 +344,7 @@ def _footer(cfg: Config, lang: str, path: str) -> str:
     links = [
         (rel(path, f"{lang}/terms.html"), c["terms"]),
         (rel(path, f"{lang}/privacy.html"), c["privacy"]),
+        (rel(path, f"{lang}/consent.html"), c["consent"]),
         (rel(path, f"{lang}/guide/index.html"), c["guides"]),
     ]
     if cfg.repo_url:

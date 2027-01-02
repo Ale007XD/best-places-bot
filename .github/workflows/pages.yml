@@ -52,10 +52,9 @@ jobs:
       - name: seo enhance
         run: python -m seo enhance --site _site --today
         env:
-          # Яндекс/метрика/Baidu (seo/engines.py): не заданы — сборка просто без этих тегов.
+          # Верификация Яндекс.Вебмастера/Baidu (seo/engines.py): Метрика намеренно отключена (docs/PRIVACY.md).
           # Верификация нужна ДО первого деплоя в Вебмастер — задайте секрет и пушьте.
           YANDEX_VERIFICATION: ${{ secrets.YANDEX_VERIFICATION }}
-          YANDEX_METRICA_ID: ${{ secrets.YANDEX_METRICA_ID }}
           BAIDU_VERIFICATION: ${{ secrets.BAIDU_VERIFICATION }}
           BAIDU_PUSH_TOKEN: ${{ secrets.BAIDU_PUSH_TOKEN }}
       - name: seo audit

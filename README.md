@@ -186,6 +186,8 @@ scripts/ai/                 # ИИ-конвейеры (Gemini API + OpenRouter):
 
 Бот использует гибридную модель: **бесплатный поиск (`$0` COGS) + гиперлокальные B2B-слоты + CPA-партнёрки + Stars**.
 
+> **Ограничение для РФ с 01.01.2027 (ч. 10.7 ст. 5 38-ФЗ):** внутри Telegram-бота B2B-слоты, CPA-ссылки, inline-закрепы и купоны за `👍` отключаются для языков из `BOT_ADS_DISABLED_LANGS` (по умолчанию `"ru"`). Веб-версия (`bot/web_api/`) этим ограничением не затрагивается. Подробности — [`docs/PRIVACY.md`](docs/PRIVACY.md).
+
 ### 1. Гиперлокальные B2B-слоты (`offers.json` + `/offers`)
 
 Не зависят от покрытия OSM (обменники, прокаты, кафе, локальные сервисы в радиусе ≤ 3 км от точки поиска, с обязательной маркировкой `Реклама`):
@@ -346,8 +348,7 @@ Desktop — нет, поэтому нужен фолбэк на последню
   `setMyShortDescription`), без ручной работы в @BotFather. Остаются только настройки, у которых нет метода
   Bot API: режим inline и подсказка в его поле (`/setinline`).
 - **Зависимости обновляются сами:** `.github/dependabot.yml` (pip и GitHub Actions).
-- Политика конфиденциальности — черновик владельца проекта, не юридическая консультация; при
-  изменении хранимых данных (раздел «Хранение данных») её нужно править вместе с кодом.
+- Политика конфиденциальности (`/{lang}/privacy.html`) и отдельное согласие на геолокацию (`/{lang}/consent.html`) — черновики владельца проекта, не юридическая консультация; фактические потоки и хранилища данных зафиксированы в [`docs/PRIVACY.md`](docs/PRIVACY.md).
 
 ## ИИ-конвейеры (Gemini API + OpenRouter фолбэком)
 
@@ -523,10 +524,10 @@ Telegram-интерфейса без «скрепки» возможен тол�
 На страницах городских гайдов (`/{lang}/guide/<city>.html`) работает интерактивный поиск блюд и заведений без регистрации и зависимости от Telegram (`site/static/finder.css` и `site/static/finder.js`): список до 3 заведений загружается сразу (List-First), а интерактивная карта MapLibre GL (`tiles.openfreemap.org`) подгружается лениво только по запросу пользователя (`$0` COGS: без платных API-ключей и квот на просмотры карты).
 
 - **Сервис Compose (`web-api`):** запускается командой `python -m bot.web_api` (OpenAPI 3.1 доступен на `/openapi.json`), монтирует `./bot/data:/app/bot/data:ro`, использует **только внутренний `expose: ["8080"]`** (без публикации `ports:` наружу — подключайте `cloudflared` или локальный reverse-proxy).
-- **Эндпоинты:** `GET /v1/health`, `GET /v1/cities?lang=`, `GET /v1/specialties`, `GET /v1/search`, `POST /v1/events`.
-- **Изоляция провайдеров и Redis:** по умолчанию `WEB_API_PROVIDERS=overpass,overture`, `WEB_API_DEGRADED_PROVIDERS=overture,overpass` (`fsq` и `mapbox` заблокированы жёстко; `geoapify` исключается при отказе Redis). Счётчики, статистика поисков (TTL 90 дней, отображается в `/stats` отдельным блоком «🌐 Веб-поиск») и rate limit пишутся строго в отдельные ключи `web:rl:*`, `web:stats:*`, `web:ad:served:*`, `web:cpa:served:*`, `web:ad:views:*`, `web:ad:clicks:*`, `web:cpa:views:*`, `web:cpa:clicks:*` (ключи бота не затрагиваются).
+- **Эндпоинты:** `GET /v1/health`, `GET /v1/cities?lang=`, `GET /v1/specialties`, `POST /v1/search` (и `GET /v1/search` для совместимости OpenAPI), `POST /v1/events` (включая агрегированные `pageview` от `site/static/kit.js`).
+- **Изоляция провайдеров и Redis:** по умолчанию `WEB_API_PROVIDERS=overpass,overture`, `WEB_API_DEGRADED_PROVIDERS=overture,overpass` (`fsq` и `mapbox` заблокированы жёстко; `geoapify` исключается при отказе Redis). Счётчики, статистика поисков и просмотров (TTL 90 дней, отображается в `/stats` отдельным блоком «🌐 Веб-поиск») и rate limit (по эфемерному суточному HMAC-SHA256 от IP, сырой IP в Redis не пишется) пишутся строго в отдельные ключи `web:rl:*`, `web:stats:*`, `web:ad:served:*`, `web:cpa:served:*`, `web:ad:views:*`, `web:ad:clicks:*`, `web:cpa:views:*`, `web:cpa:clicks:*` (ключи бота не затрагиваются).
 - **Настройки (`bot/config.py`, `.env.example`):** `WEB_API_HOST`, `WEB_API_PORT`, `WEB_API_CORS_ORIGINS`, `WEB_API_PROVIDERS`, `WEB_API_DEGRADED_PROVIDERS`, `WEB_API_RATE_LIMIT_PER_MIN`, `WEB_API_TRUSTED_PROXIES`, `WEB_API_REAL_IP_HEADER`, `WEB_API_COVERAGE_FACTOR`, `WEB_API_MIN_COVERAGE_KM`, `WEB_API_BOT_USERNAME`.
-- **Приватность логов:** `uvicorn` работает с `access_log=False`, свой middleware логирует только метод, путь (без query string и координат), статус и длительность.
+- **Приватность (см. [`docs/PRIVACY.md`](docs/PRIVACY.md)):** `uvicorn` работает с `access_log=False`, свой middleware логирует только метод, путь (без query string и координат), статус и длительность; `finder.js` запрашивает явное отдельное согласие (`/{lang}/consent.html`) до вызова геолокации, округляет координаты в браузере (~11 м) и шлёт `POST /v1/search` без координат в URL. Сторонние cookie-трекеры (Яндекс.Метрика и др.) и Google Fonts отключены; визиты считает обезличенный `site/static/kit.js`.
 - **Обнаружение ИИ-краулерами:** при сборке сайта генерируется компактный `llms.txt` со ссылками на гайды, Telegram-бота и `{web_endpoint}/openapi.json`.
 
 ### Публикация `api.nearbyninja.top` через Cloudflare Tunnel (`docker-compose.override.yml`)

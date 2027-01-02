@@ -367,6 +367,7 @@ async def handle_stats(message: Message, analytics=None):
         )
         or "—"
     )
+    pv_note = f" · просмотров: {w['pageviews']}" if w.get("pageviews", 0) > 0 else ""
     await message.answer(
         f"DAU: {s['active_users']}\nsearches: {s['searches']}\n"
         f"empty: {s['empty_results']}\nfeedback: {s['feedback']}\n"
@@ -379,7 +380,7 @@ async def handle_stats(message: Message, analytics=None):
         f"сбои Foursquare: {q.get('fsq_failed', 0)} · OSM-фолбэк: {q.get('osm_used', 0)} · "
         f"недоступно: {q.get('unavailable', 0)}\n"
         f"время ответа: avg {avg} · p95 {p95}\n\n"
-        f"🌐 Веб-поиск (сегодня, поисков: {wn})\n"
+        f"🌐 Веб-поиск (сегодня, поисков: {wn}){pv_note}\n"
         f"блюда: {w['dish']} · пусто: {w['empty']} · "
         f"из кэша: {_pct(w['cache_hits'], wn)} · недоступно: {w['unavailable']}\n"
         f"время ответа: avg {w_avg} · провайдеры: {w_prov}\n"
@@ -1028,10 +1029,11 @@ async def _run_search(
         logger.warning("ref link unavailable")
         ref = ""
 
-    all_offers = await offers.list_offers(redis_conn)
-    nearby = offers.pick_nearby(all_offers, lat, lon)
+    ads_ok = offers.bot_ads_allowed(lang_code)
+    all_offers = await offers.list_offers(redis_conn) if ads_ok else []
+    nearby = offers.pick_nearby(all_offers, lat, lon) if ads_ok else None
     partner = rv.partner_view(nearby[0], nearby[1], lang_code) if nearby else None
-    top3_pick = offers.pick_sponsored_top3(all_offers, lat, lon) if not dish else None
+    top3_pick = offers.pick_sponsored_top3(all_offers, lat, lon) if ads_ok and not dish else None
     sponsored = rv.partner_view(top3_pick[0], top3_pick[1], lang_code) if top3_pick else None
 
     layout = await cards.get_layout(redis_conn)
@@ -1044,7 +1046,7 @@ async def _run_search(
         )
         cpa_data = (
             await cpa.links_for_point_async(redis_conn, lat, lon, lang_code)
-            if tier == "free" and not dish
+            if ads_ok and tier == "free" and not dish
             else None
         )
         dish_photo = None

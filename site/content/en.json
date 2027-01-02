@@ -105,6 +105,7 @@
   "footer": {
     "terms": "Terms of Use",
     "privacy": "Privacy Policy",
+    "consent": "Location consent",
     "guides": "City guides",
     "source": "Source code",
     "attribution": "Powered by Foursquare · Powered by Geoapify · © OpenStreetMap contributors",
@@ -158,30 +159,75 @@
     "note": "A draft prepared by the project owner; it is not legal advice.",
     "sections": [
       {
-        "h": "What data the bot uses",
+        "h": "Website and Web Finder",
         "p": [
-          "Your Telegram account ID and language; your search settings (radius, minimum rating, category).",
-          "The location or address you send for a search: it is used only for the search and kept for a few hours at most; the last point is kept for inline mode on desktop.",
-          "Your 👍/👎 votes and “closed” reports (place ID and your ID), referral links, limit and streak counters, Telegram Stars payment data (payment ID), and the text of your /feedback messages."
+          "The website does not use registration or Telegram Login. Web search requests are sent via POST /v1/search without coordinates in the URL query string and without credentials.",
+          "When you tap “My location”, coordinates are rounded in your browser (~11 m), used only for that lookup, and never stored on the server. For rate limiting, the client IP is replaced by a one-way daily-salted hash kept for up to 70 seconds."
+        ]
+      },
+      {
+        "h": "Telegram bot",
+        "p": [
+          "The Telegram bot uses your Telegram account ID and language, your search settings (radius, minimum rating, category), and the location or address you send for a search: it is used only for results and kept for a few hours at most (the last point is kept for inline mode on desktop).",
+          "Separately, it stores your 👍/👎 votes and “closed” reports (place ID and your ID), referral links, limit and streak counters, Telegram Stars payment data (payment ID), and the text of your /feedback messages."
         ]
       },
       {
         "h": "Who receives data",
         "p": [
-          "To run a search, the coordinates and address are sent to data providers: Geoapify, Foursquare, OpenStreetMap (Overpass, Nominatim) and, as a fallback, Mapbox. For some requests the coordinates are rounded to a cell of about 100 m.",
-          "Payments are processed by Telegram. We do not receive bank card data."
+          "Web Finder uses only Overpass and the local Overture database (and optionally Geoapify). Foursquare and Mapbox are disabled in the web version. Static pages are hosted on GitHub Pages and the public Web API is proxied via Cloudflare Tunnel. MapLibre (unpkg.com and tiles.openfreemap.org) loads only after you tap “Show map”.",
+          "In the Telegram bot, coordinates and addresses are sent to data providers: Geoapify, Foursquare, OpenStreetMap (Overpass, Nominatim), Overture and, as a fallback, Mapbox. For some requests coordinates are rounded to a cell of about 100 m. Stars payments are processed by Telegram — we never receive bank card data."
         ]
       },
       {
-        "h": "Statistics",
+        "h": "Statistics, cookies and browser storage",
         "p": [
-          "We keep aggregate usage statistics: request and feature counters without identifiers and, to count daily active users, the account ID in a set with a limited lifetime. These data are kept for 90 days."
+          "The site uses no cookies, third-party analytics trackers, Google Analytics or Google Fonts. Visits are counted by our own anonymous counter (kit.js → POST /v1/events): it stores only daily aggregate pageview and source totals without IP addresses or visitor IDs, and respects Do Not Track, Global Privacy Control and ?notrack=1.",
+          "Browser storage is strictly limited to localStorage keys nn_finder_prefs (radius and category), nn_geo_consent (local record of your geolocation consent, never sent to the server), nn_notrack (counter opt-out) and sessionStorage key nn_ref_src (referral source code until tab close). Telegram bot aggregate statistics with the DAU set are kept for 90 days."
         ]
       },
       {
-        "h": "Your rights",
+        "h": "Your rights and data deletion",
         "p": [
-          "You can delete your account data with the /deleteme command: “profile data” (settings, location, language, votes and reports) or “everything, including balance” (also bonus searches, Pro and streak — this cannot be undone). Payment records (accounting and refunds) and /feedback messages, which stay in Telegram with the administrator, are not removed by the command; contact support about them."
+          "Browser geolocation is requested only after separate consent (see the “Location consent” page). You can revoke it at any time inside Web Finder or in your browser settings; city-center and map-point search work without geolocation.",
+          "In the Telegram bot you can delete your account data with /deleteme: “profile data” (settings, location, language, votes and reports) or “everything, including balance” (also bonus searches, Pro and streak — irreversible). Payment records (accounting and refunds) and /feedback messages stored in Telegram with the administrator are not removed by the command; contact support about them. Note for Russia: the Telegram bot relies on Telegram servers and external hosting (Hetzner)."
+        ]
+      }
+    ]
+  },
+  "consent": {
+    "title": "Geolocation Processing Consent",
+    "updated": "Version of {date}",
+    "note": "A separate consent document for Web Finder; not part of the terms or privacy policy. A draft, not legal advice.",
+    "sections": [
+      {
+        "h": "Operator and contact",
+        "p": [
+          "This consent governs geolocation processing when you tap “My location” in the NearbyNinja Web Finder. Operator: the independent project owner of NearbyNinja; for questions or requests, use the Telegram support contact linked on the homepage."
+        ]
+      },
+      {
+        "h": "Sensitive data notice",
+        "p": [
+          "Precise geolocation is classified as sensitive personal data (including under Vietnam's Personal Data Protection Law No. 91/2025/QH15 and Decree No. 356/2025/ND-CP). By checking the box and pressing the confirmation button in Web Finder, you give explicit, informed and separate consent to process approximate coordinates to find nearby venues."
+        ]
+      },
+      {
+        "h": "Data scope, purpose and operations",
+        "p": [
+          "Data processed: device coordinates rounded in your browser to 4 decimal places (about 11 m), and your network IP address processed solely in memory and as a one-way daily-salted hash for rate limiting (up to 70 seconds). Purpose: one-time lookup of up to three nearby food venues. Operations: receiving, sending via POST /v1/search, and transient in-memory processing without writing coordinates to a database, logs or user profile."
+        ]
+      },
+      {
+        "h": "Data recipients",
+        "p": [
+          "Requests are sent to the project Web API server (Hetzner hosting) via Cloudflare Tunnel and served using Overpass and the local Overture database (or Geoapify if enabled as a fallback). Foursquare and Mapbox are not used in the web version. Interactive MapLibre maps (unpkg.com and tiles.openfreemap.org) load only after you explicitly click “Show map”."
+        ]
+      },
+      {
+        "h": "Duration, revocation and alternative",
+        "p": [
+          "This consent remains valid until revoked or until the document version changes. Your choice (version, timestamp and flag) is stored locally in your browser (localStorage key nn_geo_consent) and is not saved on the server. You may revoke consent anytime via the “Revoke location consent” button in Web Finder or your browser settings, and you may decline geolocation and search by city center or any point on the map."
         ]
       }
     ]

@@ -38,7 +38,7 @@ def main() -> None:
         got = _pages(out)
         assert {"index.html", "404.html", "robots.txt", "sitemap.xml", ".nojekyll", "static/style.css",
                 "ru/index.html", "en/index.html", "ru/terms.html", "en/terms.html",
-                "ru/privacy.html", "en/privacy.html"} <= got, got
+                "ru/privacy.html", "en/privacy.html", "ru/consent.html", "en/consent.html"} <= got, got
         assert not any("/guide/" in f for f in files), files
         assert bs.check(out) == [], bs.check(out)
         app = (out / "app/index.html").read_text(encoding="utf-8")
@@ -74,6 +74,8 @@ def main() -> None:
             assert get_string("terms_text", lang=lang).split(".")[0] in terms, lang
             priv = (out / f"{lang}/privacy.html").read_text(encoding="utf-8")
             assert cfg["policy_date"] in priv and "Mapbox" in priv and "/feedback" in priv
+            consent = (out / f"{lang}/consent.html").read_text(encoding="utf-8")
+            assert cfg["policy_date"] in consent, lang
 
         # 3. sitemap: все страницы, кроме 404 и служебного редиректа в корне
         sitemap = (out / "sitemap.xml").read_text(encoding="utf-8")
@@ -235,6 +237,9 @@ def main() -> None:
                 assert 'data-city="test_city_xx"' in guide_html
                 assert 'data-city-lat="0.0"' in guide_html and 'data-city-lon="0.0"' in guide_html
                 assert 'data-endpoint="https://api.example.org"' in guide_html
+                assert 'data-privacy-url="../privacy.html"' in guide_html
+                assert 'data-consent-url="../consent.html"' in guide_html
+                assert f'data-consent-version="{cfg["policy_date"]}"' in guide_html
                 assert 'class="btn btn-secondary dish-find"' in guide_html
                 assert 'class="btn btn-secondary city-find"' in guide_html
 
@@ -273,6 +278,9 @@ def main() -> None:
                 assert second_html.count("static/finder.js") == 1
                 assert 'class="btn btn-secondary dish-find"' in second_html
                 assert 'data-endpoint="https://api.example.org"' in second_html
+                assert 'data-privacy-url="../privacy.html"' in second_html
+                assert 'data-consent-url="../consent.html"' in second_html
+                assert f'data-consent-version="{cfg["policy_date"]}"' in second_html
                 assert 'class="order-phrase"' in second_html and "1 Test Soup, please!" in second_html
                 assert f"site_guide_{lg}_test_city_xx" in second_html
                 ld_blocks = [
@@ -301,15 +309,46 @@ def main() -> None:
             seo_generated.GENERATED_DIR = saved_gen_dir
             seo_enhance.GENERATED_DIR = saved_enh_gen_dir
 
-        # Проверка finder.js: синтаксис и инварианты безопасности
+        # Проверка finder.js и kit.js: синтаксис, инварианты безопасности и белый список ключей storage
         finder_js_path = bs.SRC / "static" / "finder.js"
+        kit_js_path = bs.SRC / "static" / "kit.js"
         finder_src = finder_js_path.read_text(encoding="utf-8")
-        assert "innerHTML" not in finder_src
+        kit_src = kit_js_path.read_text(encoding="utf-8")
+        assert "innerHTML" not in finder_src and "innerHTML" not in kit_src
         assert "safeHttpsUrl" in finder_src and "AbortController" in finder_src
         assert "withSourceTag" in finder_src and "utm_source" in finder_src and "site_dish_" in finder_src
         assert "ru:" in finder_src and "en:" in finder_src and "zh:" in finder_src
+        assert 'method: "POST"' in finder_src and "roundCoord" in finder_src and "10000" in finder_src
+        assert "nn-geo-consent" in finder_src and "clearGeoConsent" in finder_src
+
+        def _strip_js_comments(src: str) -> str:
+            no_block = re.sub(r"/\*.*?\*/", "", src, flags=re.S)
+            return re.sub(r"(?m)^\s*//.*$", "", no_block)
+
+        kit_code = _strip_js_comments(kit_src)
+        finder_code = _strip_js_comments(finder_src)
+        for name, code in (("kit.js", kit_code), ("finder.js", finder_code)):
+            for forbidden_api in ("document.cookie", "indexedDB"):
+                assert forbidden_api not in code, (name, forbidden_api)
+            assert "localStorage[" not in code and "sessionStorage[" not in code, name
+
+        assert "sessionStorage" not in kit_code
+        kit_ls_keys = set(re.findall(r'localStorage\.(?:getItem|setItem|removeItem)\("([^"]*)"', kit_code))
+        assert kit_ls_keys == {"nn_notrack"}, kit_ls_keys
+        assert len(re.findall(r"localStorage", kit_code)) == len(
+            re.findall(r'localStorage\.(?:getItem|setItem)\("nn_notrack"', kit_code)
+        )
+
+        assert 'PREFS_KEY = "nn_finder_prefs"' in finder_code
+        assert 'CONSENT_KEY = "nn_geo_consent"' in finder_code
+        assert 'SOURCE_KEY = "nn_ref_src"' in finder_code
+        finder_ls_args = set(re.findall(r"localStorage\.(?:getItem|setItem|removeItem)\(\s*([^,\)\s]+)", finder_code))
+        assert finder_ls_args == {"PREFS_KEY", "CONSENT_KEY"}, finder_ls_args
+        finder_ss_args = set(re.findall(r"sessionStorage\.(?:getItem|setItem|removeItem)\(\s*([^,\)\s]+)", finder_code))
+        assert finder_ss_args == {"SOURCE_KEY"}, finder_ss_args
         if shutil.which("node"):
             assert subprocess.run(["node", "--check", str(finder_js_path)], check=False).returncode == 0
+            assert subprocess.run(["node", "--check", str(kit_js_path)], check=False).returncode == 0
 
         # 9. Самостоятельные страницы блюд (/{lang}/dish/{dish_id}.html): генерация, перелинковка,
         # Web Finder, JSON-LD (без Recipe), llms.txt и идемпотентность на синтетическом блюде test_soup_xx
@@ -500,7 +539,7 @@ def main() -> None:
         assert not waf_res["api_openapi"].ok and "WAF" in waf_res["api_openapi"].detail
         assert not waf_res["robots.txt"].ok and waf_res["robots.txt"].status == 403
 
-        # 11. Канонический EN-корень (/), чистый sitemap, дедуп OG, переключатель zh, Метрика и IndexNow
+        # 11. Канонический EN-корень (/), чистый sitemap, дедуп OG, переключатель zh, отключение Метрики, kit.js, consent.html и IndexNow
         import os
         from datetime import date as _date
 
@@ -513,9 +552,10 @@ def main() -> None:
             specialties.load = lambda: synth_dict
             seo_generated.GENERATED_DIR = fake_gen_dir
             seo_enhance.GENERATED_DIR = fake_gen_dir
-            os.environ["YANDEX_METRICA_ID"] = ""
+            os.environ["YANDEX_METRICA_ID"] = "115511240"
             meta = seo_engines.load(seo_cfg)
-            assert meta.yandex_metrica_id == "115511240", meta
+            assert meta.yandex_metrica_id == "", meta
+            assert seo_engines.metrica_block(meta) == ""
             bs.build(root_site, {**cfg, "web_endpoint": "https://api.example.org"})
             seo_enhance.run(seo_cfg, root_site, today="2026-12-31")
             snap_targets = (
@@ -524,6 +564,9 @@ def main() -> None:
                 "ru/index.html",
                 "zh/index.html",
                 "ru/terms.html",
+                "ru/consent.html",
+                "en/consent.html",
+                "zh/consent.html",
                 "en/guide/index.html",
                 "en/dish/test_soup_xx.html",
             )
@@ -541,7 +584,28 @@ def main() -> None:
             assert 'og:locale:alternate" content="en_US"' not in root_html
             assert '"@type": "SoftwareApplication"' in root_html
             assert 'href="ru/index.html"' in root_html and 'href="zh/index.html"' in root_html
-            assert "mc.yandex.ru/watch/115511240" in root_html
+
+            forbidden_hosts = (
+                "mc.yandex",
+                "metrika",
+                "google-analytics.com",
+                "googletagmanager",
+                "fonts.googleapis",
+                "fonts.gstatic",
+            )
+            for html_path in sorted(root_site.rglob("*.html")):
+                rel_p = html_path.relative_to(root_site).as_posix()
+                text = html_path.read_text(encoding="utf-8")
+                low = text.lower()
+                for host in forbidden_hosts:
+                    assert host not in low, (rel_p, host)
+                if rel_p not in ("404.html", "app/index.html"):
+                    assert "privacy.html" in text and "consent.html" in text, rel_p
+                    assert "static/kit.js" in text, rel_p
+                    assert not re.search(r'src="/static/kit\.js', text), rel_p
+
+            for lg in ("ru", "en", "zh"):
+                assert cfg["policy_date"] in pass1[f"{lg}/consent.html"], lg
 
             en_alias = pass1["en/index.html"]
             assert f'<link rel="canonical" href="{cfg["site_url"].rstrip("/")}/">' in en_alias
@@ -562,7 +626,7 @@ def main() -> None:
             site_base = cfg["site_url"].rstrip("/")
             assert f"<loc>{site_base}/</loc>" in sm_root
             assert "/en/index.html</loc>" not in sm_root
-            assert "terms.html</loc>" not in sm_root and "privacy.html</loc>" not in sm_root
+            assert "terms.html</loc>" not in sm_root and "privacy.html</loc>" not in sm_root and "consent.html</loc>" not in sm_root
             assert f"<loc>{site_base}/ru/index.html</loc>" in sm_root
             assert f"<loc>{site_base}/zh/index.html</loc>" in sm_root
 

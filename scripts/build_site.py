@@ -126,6 +126,13 @@ class Site:
             '<path d="M12 21s-6-5.2-6-10a6 6 0 1 1 12 0c0 4.8-6 10-6 10Z"/>'
             '<circle cx="12" cy="11" r="2.2"/></svg>'
         )
+        endpoint = str(self.cfg.get("web_endpoint") or "").rstrip("/")
+        kit_tag = (
+            f'<script src="{esc(self.rel(path, "static/kit.js"))}" '
+            f'data-endpoint="{esc(endpoint)}" defer></script>\n'
+            if endpoint
+            else ""
+        )
         self.pages[path] = f"""<!doctype html>
 <html lang="{lang}">
 <head>
@@ -146,7 +153,7 @@ class Site:
 </div></header>
 {body}
 {self.footer(lang, path)}
-{body_extra}</body>
+{kit_tag}{body_extra}</body>
 </html>
 """
 
@@ -155,6 +162,7 @@ class Site:
         links = [
             (self.rel(path, f"{lang}/terms.html"), c["terms"]),
             (self.rel(path, f"{lang}/privacy.html"), c["privacy"]),
+            (self.rel(path, f"{lang}/consent.html"), c["consent"]),
         ]
         if self.cities:
             links.append((self.rel(path, f"{lang}/guide/index.html"), c["guides"]))
@@ -314,7 +322,7 @@ class Site:
         c = load_content(lang)[kind]
         terms_text = get_string("terms_text", lang=lang)
         parts = [f"<h1>{esc(c['title'])}</h1>"]
-        if kind == "privacy":
+        if kind in ("privacy", "consent"):
             date = self.cfg["policy_date"]
             parts.append(f'<p class="note">{esc(c["updated"].format(date=date))}. {esc(c["note"])}</p>')
         for sec in c["sections"]:
@@ -423,7 +431,10 @@ class Site:
                 f'data-city-lat="{center.get("lat", 0.0)}" '
                 f'data-city-lon="{center.get("lon", 0.0)}" '
                 f'data-endpoint="{esc(endpoint)}" '
-                f'data-bot="{esc(self.cfg["bot_username"])}"'
+                f'data-bot="{esc(self.cfg["bot_username"])}" '
+                f'data-privacy-url="{esc(self.rel(path, f"{lang}/privacy.html"))}" '
+                f'data-consent-url="{esc(self.rel(path, f"{lang}/consent.html"))}" '
+                f'data-consent-version="{esc(self.cfg["policy_date"])}"'
             )
             cid = city["id"]
             cta = f'<a class="btn" href="{esc(self.bot_url(f"site_guide_{lang}_{cid}"))}"><span>{esc(g["open_bot"])}</span>{arrow_svg}</a>'
@@ -523,6 +534,7 @@ def build(out: Path, config: dict[str, Any] | None = None) -> list[str]:
         site.landing(lang)
         site.legal(lang, "terms")
         site.legal(lang, "privacy")
+        site.legal(lang, "consent")
         site.guides(lang)
     # заглушка Mini App для партнёрки Telegram: вне sitemap, пробрасывает startapp в /start
     app = (SRC / "app" / "index.html").read_text(encoding="utf-8")

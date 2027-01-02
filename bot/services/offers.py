@@ -20,6 +20,7 @@ from typing import Any
 
 from redis.exceptions import RedisError
 
+from bot.config import settings
 from bot.utils.geospatial import calculate_distance, fmt_distance
 from bot.utils.textfmt import clean, truncate
 
@@ -42,6 +43,16 @@ _CAT_ALIASES = {
 
 _EXTRA_KEY = "offers:extra"  # hash offer_id -> json (добавлены через /offers add)
 _TOGGLE_KEY = "offers:toggle"  # hash offer_id -> "1" | "0" (переключены через /offers toggle)
+
+
+def bot_ads_allowed(lang_code: str) -> bool:
+    """Разрешены ли B2B-слоты, CPA и купоны внутри Telegram-бота для языка пользователя."""
+    disabled = {
+        part.strip().lower()
+        for part in (settings.BOT_ADS_DISABLED_LANGS or "").split(",")
+        if part.strip()
+    }
+    return (lang_code or "").strip().lower() not in disabled
 
 
 def normalize_category(raw: object) -> str:

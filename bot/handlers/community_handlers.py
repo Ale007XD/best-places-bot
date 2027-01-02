@@ -146,6 +146,9 @@ async def _maybe_send_vote_coupon(
     from bot.services import offers
     from bot.utils.textfmt import esc
 
+    if not offers.bot_ads_allowed(lang_code):
+        return
+
     lat = lon = None
     if rich is not None:
         vp = rv.find_place(rich[1], pid)

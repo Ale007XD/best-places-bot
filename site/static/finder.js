@@ -6,6 +6,7 @@
   var MAPLIBRE_CSS = "https://unpkg.com/maplibre-gl@" + MAPLIBRE_VERSION + "/dist/maplibre-gl.css";
   var MAP_STYLE = "https://tiles.openfreemap.org/styles/liberty";
   var PREFS_KEY = "nn_finder_prefs";
+  var CONSENT_KEY = "nn_geo_consent";
   var REQUEST_TIMEOUT_MS = 5000;
   var ALLOWED_RADII = [100, 200, 500, 1000];
   var ALLOWED_KINDS = ["all", "restaurant", "cafe", "bar"];
@@ -14,7 +15,7 @@
     ru: {
       title: "Поиск рядом",
       subtitleCity: "Центр города (можно уточнить на карте или по геопозиции)",
-      subtitleGps: "Ваша текущая точка (не сохраняется)",
+      subtitleGps: "Ваша примерная точка (~11 м, не сохраняется)",
       subtitleCustom: "Выбранная точка на карте",
       close: "Закрыть",
       radiusUnit: "м",
@@ -39,6 +40,16 @@
       noEndpoint: "Веб-поиск сейчас не подключён. Найдите места в Telegram-боте.",
       geoDenied: "Не удалось получить геопозицию. Используется центр города.",
       geoUnsupported: "Браузер не поддерживает геопозицию.",
+      geoConsentTitle: "Согласие на передачу геолокации",
+      geoConsentBody: "Точная геолокация относится к чувствительным персональным данным (в т. ч. по праву Вьетнама). Координаты округляются в браузере (~11 м), используются только для текущего поиска и не сохраняются на сервере.",
+      geoConsentCheckPrefix: "Я даю ",
+      geoConsentLinkText: "отдельное согласие на обработку геолокации",
+      geoConsentCheckMid: " и ознакомился(ась) с ",
+      geoPrivacyLinkText: "Политикой конфиденциальности",
+      geoConsentAccept: "Определить местоположение",
+      geoConsentDecline: "Выбрать точку на карте",
+      geoRevoke: "Отозвать согласие на геолокацию",
+      geoRevokedNotice: "Согласие на геолокацию отозвано. Показан центр города.",
       likelyClosed: "Похоже, закрыто",
       openMap: "На карте",
       sponsored: "Реклама · Партнёр рядом",
@@ -51,7 +62,7 @@
     en: {
       title: "Find nearby",
       subtitleCity: "City center (refine on the map or with your location)",
-      subtitleGps: "Current location (never stored)",
+      subtitleGps: "Approximate location (~11 m, never stored)",
       subtitleCustom: "Selected map point",
       close: "Close",
       radiusUnit: "m",
@@ -76,6 +87,16 @@
       noEndpoint: "Web search is not configured yet. Open the Telegram bot instead.",
       geoDenied: "Could not access your location. Using the city center.",
       geoUnsupported: "Geolocation is not supported by this browser.",
+      geoConsentTitle: "Location data consent",
+      geoConsentBody: "Precise geolocation is sensitive personal data (including under Vietnam PDPL). Coordinates are rounded in your browser (~11 m), used only for this lookup, and never stored on the server.",
+      geoConsentCheckPrefix: "I give ",
+      geoConsentLinkText: "separate consent to process geolocation",
+      geoConsentCheckMid: " and have read the ",
+      geoPrivacyLinkText: "Privacy Policy",
+      geoConsentAccept: "Use my location",
+      geoConsentDecline: "Choose point on map",
+      geoRevoke: "Revoke location consent",
+      geoRevokedNotice: "Location consent revoked. Showing city center.",
       likelyClosed: "Possibly closed",
       openMap: "Map",
       sponsored: "Ad · Partner nearby",
@@ -88,7 +109,7 @@
     zh: {
       title: "附近搜索",
       subtitleCity: "城市中心（可在地图或定位中调整）",
-      subtitleGps: "当前位置（不会保存）",
+      subtitleGps: "大致位置（约 11 米，不会保存）",
       subtitleCustom: "地图选点",
       close: "关闭",
       radiusUnit: "米",
@@ -113,6 +134,16 @@
       noEndpoint: "网页搜索尚未配置，请使用 Telegram 机器人。",
       geoDenied: "无法获取位置，已使用城市中心。",
       geoUnsupported: "当前浏览器不支持定位。",
+      geoConsentTitle: "位置数据授权",
+      geoConsentBody: "精确地理位置属于敏感个人信息（包括越南个人数据保护法）。坐标会在浏览器内四舍五入至约 11 米，仅用于本次查询，不会保存在服务器上。",
+      geoConsentCheckPrefix: "我同意",
+      geoConsentLinkText: "单独的位置数据处理授权",
+      geoConsentCheckMid: "，并已阅读",
+      geoPrivacyLinkText: "隐私政策",
+      geoConsentAccept: "获取我的位置",
+      geoConsentDecline: "在地图上选点",
+      geoRevoke: "撤回定位授权",
+      geoRevokedNotice: "已撤回定位授权，当前显示城市中心。",
       likelyClosed: "可能已歇业",
       openMap: "查看地图",
       sponsored: "广告 · 附近合作商家",
@@ -141,9 +172,62 @@
   }
   var endpoint = (container.getAttribute("data-endpoint") || "").replace(/\/+$/, "");
   var botUsername = (container.getAttribute("data-bot") || "").replace(/^@/, "");
+  var privacyUrl = container.getAttribute("data-privacy-url") || "../privacy.html";
+  var consentUrl = container.getAttribute("data-consent-url") || "../consent.html";
+  var consentVersion = container.getAttribute("data-consent-version") || "2027-01-01";
 
   var seenAdViews = new Set();
   var seenCpaViews = new Set();
+
+  function roundCoord(val) {
+    return Math.round(val * 10000) / 10000;
+  }
+
+  function safeDocUrl(raw) {
+    if (typeof raw !== "string") {
+      return "";
+    }
+    var trimmed = raw.trim();
+    if (!trimmed) {
+      return "";
+    }
+    if (/^[./a-z0-9_-]+\.html$/i.test(trimmed)) {
+      return trimmed;
+    }
+    return safeHttpsUrl(trimmed);
+  }
+
+  function loadGeoConsent() {
+    try {
+      var raw = window.localStorage.getItem(CONSENT_KEY);
+      if (!raw) {
+        return false;
+      }
+      var parsed = JSON.parse(raw);
+      return !!(parsed && parsed.granted === true && parsed.v === consentVersion);
+    } catch (_err) {
+      return false;
+    }
+  }
+
+  function saveGeoConsent() {
+    try {
+      window.localStorage.setItem(
+        CONSENT_KEY,
+        JSON.stringify({ v: consentVersion, granted: true, ts: new Date().toISOString() })
+      );
+    } catch (_err) {
+      // ignore storage errors
+    }
+  }
+
+  function clearGeoConsent() {
+    try {
+      window.localStorage.removeItem(CONSENT_KEY);
+    } catch (_err) {
+      // ignore storage errors
+    }
+  }
 
   function loadPrefs() {
     var prefs = { radius: 500, kind: "all" };
@@ -743,27 +827,34 @@
     clearNode(dom.results);
     dom.results.appendChild(el("p", "nn-finder-status", t.loading));
 
-    var params = new URLSearchParams();
-    params.set("lat", String(state.lat));
-    params.set("lon", String(state.lon));
-    params.set("radius", String(state.radius));
-    params.set("kind", state.kind);
-    params.set("lang", lang);
-    if (cityId) {
-      params.set("city", cityId);
-    }
-    if (state.dishId) {
-      params.set("dish", state.dishId);
-    }
-
-    var url = allowedApiUrl("/v1/search?" + params.toString());
+    var url = allowedApiUrl("/v1/search");
     if (!url) {
       window.clearTimeout(timer);
       renderFallback(t.noEndpoint, defaultBotUrl());
       return;
     }
 
-    window.fetch(url, { signal: ctrl.signal, credentials: "omit" })
+    var body = {
+      lat: state.lat,
+      lon: state.lon,
+      radius: state.radius,
+      kind: state.kind,
+      lang: lang
+    };
+    if (cityId) {
+      body.city = cityId;
+    }
+    if (state.dishId) {
+      body.dish = state.dishId;
+    }
+
+    window.fetch(url, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(body),
+      signal: ctrl.signal,
+      credentials: "omit"
+    })
       .then(function (resp) {
         window.clearTimeout(timer);
         if (state.abortCtrl !== ctrl) {
@@ -865,10 +956,14 @@
     });
     controls.appendChild(kindRow);
 
-    var locRow = el("div", "nn-loc-row");
-    var gpsBtn = el("button", "nn-loc-btn", t.myLocation);
-    gpsBtn.type = "button";
-    gpsBtn.addEventListener("click", function () {
+    function syncConsentUi() {
+      if (!dom) {
+        return;
+      }
+      dom.geoRevokeBtn.hidden = !loadGeoConsent();
+    }
+
+    function requestBrowserGeo() {
       if (!navigator.geolocation) {
         dom.mapNotice.hidden = false;
         dom.mapNotice.textContent = t.geoUnsupported;
@@ -876,8 +971,8 @@
       }
       navigator.geolocation.getCurrentPosition(
         function (pos) {
-          state.lat = pos.coords.latitude;
-          state.lon = pos.coords.longitude;
+          state.lat = roundCoord(pos.coords.latitude);
+          state.lon = roundCoord(pos.coords.longitude);
           state.locMode = "gps";
           dom.mapNotice.hidden = true;
           updateSubtitle();
@@ -890,6 +985,112 @@
         },
         { enableHighAccuracy: false, timeout: 8000, maximumAge: 60000 }
       );
+    }
+
+    var consentBox = el("div", "nn-geo-consent");
+    consentBox.hidden = true;
+    consentBox.appendChild(el("p", "nn-geo-consent-title", t.geoConsentTitle));
+    consentBox.appendChild(el("p", "nn-geo-consent-text", t.geoConsentBody));
+
+    var checkLabel = el("label", "nn-geo-consent-check");
+    var checkInput = document.createElement("input");
+    checkInput.type = "checkbox";
+    checkInput.checked = false;
+    checkLabel.appendChild(checkInput);
+
+    var checkText = document.createElement("span");
+    checkText.appendChild(document.createTextNode(t.geoConsentCheckPrefix));
+    var safeConsentHref = safeDocUrl(consentUrl);
+    if (safeConsentHref) {
+      var consentLink = el("a", "", t.geoConsentLinkText);
+      consentLink.href = safeConsentHref;
+      consentLink.target = "_blank";
+      consentLink.rel = "noopener noreferrer";
+      checkText.appendChild(consentLink);
+    } else {
+      checkText.appendChild(document.createTextNode(t.geoConsentLinkText));
+    }
+    checkText.appendChild(document.createTextNode(t.geoConsentCheckMid));
+    var safePrivacyHref = safeDocUrl(privacyUrl);
+    if (safePrivacyHref) {
+      var privacyLink = el("a", "", t.geoPrivacyLinkText);
+      privacyLink.href = safePrivacyHref;
+      privacyLink.target = "_blank";
+      privacyLink.rel = "noopener noreferrer";
+      checkText.appendChild(privacyLink);
+    } else {
+      checkText.appendChild(document.createTextNode(t.geoPrivacyLinkText));
+    }
+    checkLabel.appendChild(checkText);
+    consentBox.appendChild(checkLabel);
+
+    var consentActions = el("div", "nn-geo-consent-actions");
+    var consentAcceptBtn = el("button", "nn-loc-btn nn-geo-consent-accept", t.geoConsentAccept);
+    consentAcceptBtn.type = "button";
+    consentAcceptBtn.disabled = true;
+    checkInput.addEventListener("change", function () {
+      consentAcceptBtn.disabled = !checkInput.checked;
+    });
+    consentAcceptBtn.addEventListener("click", function () {
+      if (!checkInput.checked) {
+        return;
+      }
+      saveGeoConsent();
+      consentBox.hidden = true;
+      checkInput.checked = false;
+      consentAcceptBtn.disabled = true;
+      syncConsentUi();
+      requestBrowserGeo();
+    });
+
+    var consentDeclineBtn = el("button", "nn-loc-btn", t.geoConsentDecline);
+    consentDeclineBtn.type = "button";
+    consentDeclineBtn.addEventListener("click", function () {
+      consentBox.hidden = true;
+      checkInput.checked = false;
+      consentAcceptBtn.disabled = true;
+      state.mapVisible = true;
+      ensureMapVisible();
+    });
+    consentActions.appendChild(consentAcceptBtn);
+    consentActions.appendChild(consentDeclineBtn);
+    consentBox.appendChild(consentActions);
+
+    var geoRevokeBtn = el("button", "nn-geo-revoke", t.geoRevoke);
+    geoRevokeBtn.type = "button";
+    geoRevokeBtn.hidden = !loadGeoConsent();
+    geoRevokeBtn.addEventListener("click", function () {
+      clearGeoConsent();
+      consentBox.hidden = true;
+      checkInput.checked = false;
+      consentAcceptBtn.disabled = true;
+      state.lat = cityLat;
+      state.lon = cityLon;
+      state.locMode = "city";
+      dom.mapNotice.hidden = false;
+      dom.mapNotice.textContent = t.geoRevokedNotice;
+      updateSubtitle();
+      syncConsentUi();
+      syncMapMarkers();
+      runSearch();
+    });
+
+    var locRow = el("div", "nn-loc-row");
+    var gpsBtn = el("button", "nn-loc-btn", t.myLocation);
+    gpsBtn.type = "button";
+    gpsBtn.addEventListener("click", function () {
+      if (!navigator.geolocation) {
+        dom.mapNotice.hidden = false;
+        dom.mapNotice.textContent = t.geoUnsupported;
+        return;
+      }
+      if (loadGeoConsent()) {
+        requestBrowserGeo();
+      } else {
+        checkInput.checked = false;
+        consentAcceptBtn.disabled = true;
+        consentBox.hidden = !consentBox.hidden;
+      }
     });
 
     var mapToggleBtn = el("button", "nn-loc-btn", t.showMap);
@@ -902,6 +1103,8 @@
     locRow.appendChild(gpsBtn);
     locRow.appendChild(mapToggleBtn);
     controls.appendChild(locRow);
+    controls.appendChild(consentBox);
+    controls.appendChild(geoRevokeBtn);
 
     var mapNotice = el("p", "nn-finder-notice");
     mapNotice.hidden = true;
@@ -930,6 +1133,8 @@
       radiusBtns: radiusBtns,
       kindBtns: kindBtns,
       mapToggleBtn: mapToggleBtn,
+      geoRevokeBtn: geoRevokeBtn,
+      geoConsentBox: consentBox,
       mapNotice: mapNotice,
       mapWrap: mapWrap,
       mapCanvas: mapCanvas,

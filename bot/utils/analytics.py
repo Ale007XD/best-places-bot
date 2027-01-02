@@ -195,16 +195,35 @@ class Analytics:
         except redis.RedisError:
             pass
 
+    async def track_web_pageview(self, *, page: str, source: str | None = None) -> None:
+        """Агрегированные просмотры статических страниц (без IP, cookie и идентификаторов)."""
+        today = self._get_today_str()
+        pkey = f"web:stats:pageviews:daily:{today}"
+        try:
+            async with self.r.pipeline(transaction=False) as pipe:
+                pipe.hincrby(pkey, "total", 1)
+                pipe.hincrby(pkey, page, 1)
+                pipe.expire(pkey, STATS_TTL)
+                if source:
+                    skey = f"web:stats:sources:daily:{today}"
+                    pipe.hincrby(skey, source, 1)
+                    pipe.expire(skey, STATS_TTL)
+                await pipe.execute()
+        except redis.RedisError:
+            pass
+
     async def get_web_today_stats(self) -> dict[str, Any]:
-        """Сводка веб-поиска за сегодня (отдельно от статистики Telegram-бота)."""
+        """Сводка веб-поиска и просмотров за сегодня (отдельно от статистики Telegram-бота)."""
         today = self._get_today_str()
         async with self.r.pipeline(transaction=False) as pipe:
             pipe.hgetall(f"web:stats:searches:daily:{today}")
             pipe.hgetall(f"web:stats:cities:{today}")
             pipe.hgetall(f"web:stats:providers:{today}")
             pipe.hgetall(f"web:stats:dishes:{today}")
-            raw, cities, providers, dishes = await pipe.execute()
+            pipe.hgetall(f"web:stats:pageviews:daily:{today}")
+            raw, cities, providers, dishes, pageviews = await pipe.execute()
         raw = raw or {}
+        pv = pageviews or {}
         return {
             "searches": int(raw.get("searches", 0)),
             "dish": int(raw.get("dish", 0)),
@@ -212,6 +231,7 @@ class Analytics:
             "cache_hits": int(raw.get("cache_hits", 0)),
             "unavailable": int(raw.get("unavailable", 0)),
             "latency_ms_sum": int(raw.get("latency_ms_sum", 0)),
+            "pageviews": int(pv.get("total", 0)),
             "cities": {str(k): int(v) for k, v in (cities or {}).items()},
             "providers": {str(k): int(v) for k, v in (providers or {}).items()},
             "dishes": {str(k): int(v) for k, v in (dishes or {}).items()},

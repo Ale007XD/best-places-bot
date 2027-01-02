@@ -7,8 +7,9 @@
     страницы, включая корневой редирект (Вебмастер проверяет именно введённый URL).
   • Произвольные меты через site/config.json → seo.head_metas: [{name, content}, …] —
     для Sogou/360/Shenma и любых других консолей, где своё имя тега.
-  • Счётчик Яндекс.Метрики: официальный асинхронный сниппет, webvisor выключен по умолчанию
-    (приватность пользователей — политика проекта), только счётчик посещений и карты кликов.
+  • Счётчик Яндекс.Метрики намеренно отключён (см. docs/PRIVACY.md): сайт работает без
+    cookie и сторонних трекеров, вместо него используется собственный агрегированный
+    счётчик без идентификаторов (site/static/kit.js → POST /v1/events).
   • meta keywords на zh-страницах: Baidu их читает (Google и Яндекс официально игнорируют —
     на ru/en не ставим, чтобы не мусорить); фразы берутся из карты ключей, иначе синтез
     по интентам города.
@@ -17,7 +18,7 @@
 Источник настроек — site/config.json → раздел "seo" + переменные окружения (секреты CI):
 
     "seo": {
-      "yandex_verification": "…",  "yandex_metrica_id": "12345678",
+      "yandex_verification": "…",
       "baidu_verification": "…",    "baidu_push_token": "…",
       "head_metas": [{"name": "sogou_site_verification", "content": "…"}]
     }
@@ -112,7 +113,7 @@ def load(cfg: Config) -> EngineMeta:
     )
     return EngineMeta(
         yandex_verification=pick("yandex_verification", "YANDEX_VERIFICATION"),
-        yandex_metrica_id=pick("yandex_metrica_id", "YANDEX_METRICA_ID"),
+        yandex_metrica_id="",  # сторонние cookie-трекеры отключены (docs/PRIVACY.md)
         baidu_verification=pick("baidu_verification", "BAIDU_VERIFICATION"),
         baidu_push_token=pick("baidu_push_token", "BAIDU_PUSH_TOKEN"),
         head_metas=extra,
@@ -135,24 +136,10 @@ def head_tags(meta: EngineMeta) -> list[tuple[str, str]]:
     return rows
 
 
-# Официальный сниппет Метрики: плоская строка с плейсхолдером __ID__ — без f-строки,
-# иначе фигурные скобки JS приходится экранировать по одной (уже ловили этот баг).
-_METRICA_JS = (
-    '<script>(function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};'
-    'm[i].l=1*new Date();for(var j=0;j<document.scripts.length;j++){if(document.scripts[j].src===r){return;}}'
-    'k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})'
-    '(window,document,"script","https://mc.yandex.ru/metrika/tag.js","ym");'
-    'ym(__ID__,"init",{clickmap:true,trackLinks:true,accurateTrackBounce:true,webvisor:false});</script>'
-    '<noscript><div><img src="https://mc.yandex.ru/watch/__ID__" style="position:absolute; left:-9999px;" alt=""></div></noscript>'
-)
-
-
 def metrica_block(meta: EngineMeta) -> str:
-    """Сниппет Метрики + noscript-пиксель. webvisor выключен: бот собирает минимум
-    данных о пользователях — счётчик не должен собирать больше сайта."""
-    if not meta.yandex_metrica_id:
-        return ""
-    return _METRICA_JS.replace("__ID__", esc(meta.yandex_metrica_id))
+    """Счётчик Яндекс.Метрики отключён (zero-cookie политика, см. docs/PRIVACY.md)."""
+    _ = meta
+    return ""
 
 
 _ZH_FALLBACK_BOT = ["Telegram美食机器人", "找附近美食", "附近餐厅推荐", "查找附近咖啡馆", "Telegram bot 推荐"]
@@ -182,7 +169,7 @@ def _kw_from_map(lang: str, page: str, keywords_dir: Path) -> list[str]:
 def meta_keywords(cfg: Config, lang: str, page: str, keywords_dir: Path | None = None) -> str:
     """meta keywords для zh-страниц (Baidu читает; Google/Яндекс игнорируют). Карта ключей
     или синтез по городу. Юридические страницы — пусто: не поисковые цели."""
-    if lang != "zh" or page.endswith(("terms.html", "privacy.html")):
+    if lang != "zh" or page.endswith(("terms.html", "privacy.html", "consent.html")):
         return ""
     keywords_dir = keywords_dir or ROOT / "seo" / "keywords"
     phrases = _kw_from_map(lang, page, keywords_dir)

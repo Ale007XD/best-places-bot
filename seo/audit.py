@@ -13,7 +13,7 @@ HTML — регулярками: сборка детерминирована, т
   Веса         HTML ≤ 120 KB, CSS ≤ 60 KB одним файлом, сторонние скрипты в head
   Schema       ld+json есть и валиден; на лендинге SoftwareApplication+FAQPage, в гайдах ItemList/Article
   Прочее       favicon, 404.html, lastmod в sitemap, alt у изображений
-  ПС вне Google мета-верификация Яндекс.Вебмастера/Baidu, счётчик Метрики,
+  ПС вне Google мета-верификация Яндекс.Вебмастера/Baidu, проверка отсутствия сторонних трекеров/шрифтов,
                meta keywords и lang=zh-CN на zh-страницах (Baidu)
 
 Severity: critical (мешает индексации/достойности), warn, info. Отчёт Markdown; exit code 1,
@@ -252,7 +252,7 @@ def check_page(r: Report, page: Page, cfg: Config | None) -> None:
         thin = 350
     elif is_dish:
         thin = 250  # страница отдельного блюда: развёрнутый гид, не thin card из Telegram
-    elif rel.endswith(("terms.html", "privacy.html")):
+    elif rel.endswith(("terms.html", "privacy.html", "consent.html")):
         thin = 100  # юридические страницы короткие по природе
     else:
         thin = 250
@@ -358,7 +358,7 @@ def _check_sitemap(r: Report, pages: list[Page], sitemap_xml: str | None, cfg: C
         and p.rel != "404.html"
         and not (p.rel == "index.html" and _is_redirect_stub(p.html))
         and not _is_canonical_alias(p)
-        and not p.rel.endswith(("terms.html", "privacy.html"))
+        and not p.rel.endswith(("terms.html", "privacy.html", "consent.html"))
     }
     missing = [u for u in in_map if u.rstrip("/") not in all_page_urls]
     if missing:
@@ -426,12 +426,22 @@ def _check_engines(r: Report, pages: list[Page]) -> None:
         return
     if not any('name="yandex-verification"' in p.html for p in content):
         r.add("yandex", INFO, "нет meta yandex-verification — добавить сайт в Яндекс.Вебмастер, задать секрет YANDEX_VERIFICATION (docs/seo.md, раздел 8)")
-    if not any("mc.yandex.ru/metrika" in p.html for p in content):
-        r.add("yandex-metrica", INFO, "нет счётчика Яндекс.Метрики (секрет YANDEX_METRICA_ID) — Вебмастер не видит поведение на сайте")
+    forbidden = (
+        "mc.yandex.ru/metrika",
+        "google-analytics.com",
+        "googletagmanager.com",
+        "fonts.googleapis.com",
+        "fonts.gstatic.com",
+    )
+    for p in content:
+        low = p.html.lower()
+        for host in forbidden:
+            if host in low:
+                r.add("privacy-trackers", WARN, f"найден запрещённый сторонний трекер/шрифт {host} (docs/PRIVACY.md)", p.rel)
     if not any('name="baidu-site-verification"' in p.html for p in content):
         r.add("baidu", INFO, "нет meta baidu-site-verification — нужна учётка Baidu (материковый номер); github.io для КНР недоступен, см. docs/seo.md")
     # zh: Baidu читает meta keywords и ждёт lang=zh-CN; юридические страницы — не поисковые цели
-    zh = [p for p in content if _is_zh(p.rel) and not p.rel.endswith(("terms.html", "privacy.html"))]
+    zh = [p for p in content if _is_zh(p.rel) and not p.rel.endswith(("terms.html", "privacy.html", "consent.html"))]
     no_kw = [p for p in zh if 'name="keywords"' not in p.html]
     if no_kw:
         r.add("baidu-keywords", WARN, f"{len(no_kw)} zh-страниц без meta keywords — Baidu их читает", no_kw[0].rel)

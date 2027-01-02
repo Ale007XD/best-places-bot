@@ -362,7 +362,7 @@ async def on_inline(
         _result_for(p, lang_code, lat, lon, ref, bot_username, credit, rich=use_rich)
         for p in nearest
     ]
-    if not text:
+    if not text and offers.bot_ads_allowed(lang_code):
         pinned = await _pick_inline_offer(redis_conn, lat, lon)
         if pinned is not None:
             off, dist_m = pinned

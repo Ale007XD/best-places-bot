@@ -15,9 +15,9 @@
      robots.txt, корневой редирект и 404 — с учётом всех языков.
   7. Поисковики вне Google (seo/engines.py): мета-верификация Яндекс.Вебмастера и Baidu
      (секреты YANDEX_VERIFICATION / BAIDU_VERIFICATION — на все страницы, включая корневой
-     редирект), счётчик Яндекс.Метрики (YANDEX_METRICA_ID, webvisor выкл), meta keywords
-     на zh-страницах (Baidu читает, Google/Яндекс игнорируют), push собранных URL в Baidu
-     (BAIDU_PUSH_TOKEN). Ничего не задано — тихо пропускается, сборка не меняется.
+     редирект), meta keywords на zh-страницах (Baidu читает, Google/Яндекс игнорируют),
+     push собранных URL в Baidu (BAIDU_PUSH_TOKEN). Яндекс.Метрика отключена (docs/PRIVACY.md).
+     Ничего не задано — тихо пропускается, сборка не меняется.
 
 Идемпотентно: повторный запуск поверх _site даёт тот же результат (страницы движка
 пересоздаются, правки head применяются заново — регекс не находит уже обновлённый фрагмент).
@@ -156,10 +156,10 @@ def _lastmod_source(cfg: Config, rel_page: str) -> Path:
 
 
 def _patch_built_pages(cfg: Config, site: Path) -> int:
-    """terms/privacy ru/en базовой сборки: hreflang, og (без дублей), JSON-LD и переключатель языков."""
+    """terms/privacy/consent ru/en базовой сборки: hreflang, og (без дублей), JSON-LD и переключатель языков."""
     patched = 0
     for lang in BASE_LANGS:
-        for kind in ("terms", "privacy"):
+        for kind in ("terms", "privacy", "consent"):
             p = site / lang / f"{kind}.html"
             if p.is_file():
                 schema = {
@@ -172,8 +172,10 @@ def _patch_built_pages(cfg: Config, site: Path) -> int:
                 legal_desc = {
                     ("terms", "ru"): "Правила использования бота NearbyNinja и покупки внутри Telegram: ограничения, возвраты и поддержка.",
                     ("terms", "en"): "NearbyNinja bot terms of use and purchases inside Telegram: limits, refunds and support.",
-                    ("privacy", "ru"): "Политика конфиденциальности NearbyNinja: какие данные обрабатывает бот, кто их получает и как их удалить.",
-                    ("privacy", "en"): "NearbyNinja privacy policy: what data the bot processes, who receives it and how to delete it.",
+                    ("privacy", "ru"): "Политика конфиденциальности NearbyNinja: какие данные обрабатывают сайт и бот, кто их получает и как их удалить.",
+                    ("privacy", "en"): "NearbyNinja privacy policy: what data the website and bot process, who receives it and how to delete it.",
+                    ("consent", "ru"): "Отдельное согласие на обработку геолокации в Web Finder NearbyNinja: цели, состав данных, получатели, срок и отзыв.",
+                    ("consent", "en"): "Separate consent for geolocation processing in NearbyNinja Web Finder: purpose, data, recipients, retention and revocation.",
                 }.get((kind, lang))
                 text = p.read_text(encoding="utf-8")
                 new = patch_head(text, cfg, lang, f"{lang}/{kind}.html", [schema], description=legal_desc)
@@ -367,12 +369,16 @@ def guide_page(
         f'<button type="button" class="btn btn-secondary city-find" data-city="{render.esc(city.id)}">'
         f"{render.esc(city_btn_label)}</button></div>"
     )
+    policy_date = json.loads((SITE_DIR / "config.json").read_text(encoding="utf-8")).get("policy_date", "")
     article_attrs = (
         f'data-city="{render.esc(city.id)}" '
         f'data-city-lat="{city.center_lat}" '
         f'data-city-lon="{city.center_lon}" '
         f'data-endpoint="{render.esc(cfg.web_endpoint)}" '
-        f'data-bot="{render.esc(cfg.bot_username)}"'
+        f'data-bot="{render.esc(cfg.bot_username)}" '
+        f'data-privacy-url="{render.esc(render.rel(path, f"{lang}/privacy.html"))}" '
+        f'data-consent-url="{render.esc(render.rel(path, f"{lang}/consent.html"))}" '
+        f'data-consent-version="{render.esc(policy_date)}"'
     )
     body = (
         f'<main class="wrap"><article {article_attrs}><h1>{render.esc(h1)}</h1>{city_bar}'
@@ -588,12 +594,16 @@ def dish_page(
 
     finder_css = render.rel(path, "static/finder.css")
     finder_js = render.rel(path, "static/finder.js")
+    policy_date = json.loads((SITE_DIR / "config.json").read_text(encoding="utf-8")).get("policy_date", "")
     article_attrs = (
         f'data-city="{render.esc(city.id)}" '
         f'data-city-lat="{city.center_lat}" '
         f'data-city-lon="{city.center_lon}" '
         f'data-endpoint="{render.esc(cfg.web_endpoint)}" '
-        f'data-bot="{render.esc(cfg.bot_username)}"'
+        f'data-bot="{render.esc(cfg.bot_username)}" '
+        f'data-privacy-url="{render.esc(render.rel(path, f"{lang}/privacy.html"))}" '
+        f'data-consent-url="{render.esc(render.rel(path, f"{lang}/consent.html"))}" '
+        f'data-consent-version="{render.esc(policy_date)}"'
     )
     body = (
         f'<main class="wrap"><article {article_attrs}>'
@@ -871,9 +881,9 @@ def _build_zh_legal(cfg: Config, site: Path) -> int:
             terms_text = json.loads(loc.read_text(encoding="utf-8")).get("terms_text", "")
         except ValueError:
             terms_text = ""
-    for kind in ("terms", "privacy"):
+    for kind in ("terms", "privacy", "consent"):
         parts = [f"<h1>{render.esc(c[kind]['title'])}</h1>"]
-        if kind == "privacy":
+        if kind in ("privacy", "consent"):
 
             cfg_json = json.loads((SITE_DIR / "config.json").read_text(encoding="utf-8"))
             parts.append(
@@ -891,7 +901,8 @@ def _build_zh_legal(cfg: Config, site: Path) -> int:
             f"{c[kind]['title']} — NearbyNinja. "
             + {
                 "terms": {"ru": "Правила использования бота и покупки внутри Telegram.", "en": "Rules for using the bot and purchases inside Telegram.", "zh": "使用机器人和在 Telegram 内购买的规则。"}[lang],
-                "privacy": {"ru": "Какие данные обрабатывает бот, кто их получает и как их удалить.", "en": "What data the bot processes, who receives it and how to delete it.", "zh": "机器人处理哪些数据、谁会收到、以及如何删除。"}[lang],
+                "privacy": {"ru": "Какие данные обрабатывают сайт и бот, кто их получает и как их удалить.", "en": "What data the website and bot process, who receives it and how to delete it.", "zh": "网站与机器人处理哪些数据、谁会收到、以及如何删除。"}[lang],
+                "consent": {"ru": "Отдельное согласие на обработку геолокации в Web Finder.", "en": "Separate consent for geolocation processing in Web Finder.", "zh": "网页搜索位置数据单独授权说明：处理目的、数据范围、接收方、保存期限及撤回方式。"}[lang],
             }[kind]
         )[:160]
         schema = {
@@ -998,7 +1009,7 @@ def _sitemap(cfg: Config, site: Path, today: str) -> str:
             rel_p.startswith("app/")
             or rel_p == "404.html"
             or rel_p == "en/index.html"
-            or rel_p.endswith(("terms.html", "privacy.html"))
+            or rel_p.endswith(("terms.html", "privacy.html", "consent.html"))
         ):
             continue
         mod = lastmod_for(_lastmod_source(cfg, rel_p), today)
@@ -1030,10 +1041,9 @@ def _write_404(cfg: Config, site: Path) -> None:
 
 def _inject_engines(cfg: Config, site: Path, meta: engines.EngineMeta) -> int:
     """Яндекс/Baidu-теги на все страницы сборки. Верификация — в head (Вебмастер проверяет
-    введённый URL, поэтому корневой редирект тоже несёт тег), Метрика — в конец body,
-    meta keywords — только zh-страницы. Идемпотентно: маркеры — имя мета-тега/адрес скрипта."""
+    введённый URL, поэтому корневой редирект тоже несёт тег), meta keywords — только zh-страницы.
+    Метрика намеренно не вставляется (см. docs/PRIVACY.md). Идемпотентно: маркер — имя мета-тега."""
     head_rows = engines.head_tags(meta)
-    metrica = engines.metrica_block(meta)
     injected = 0
     for page in sorted(site.rglob("*.html")):
         rel_p = page.relative_to(site).as_posix()
@@ -1046,8 +1056,6 @@ def _inject_engines(cfg: Config, site: Path, meta: engines.EngineMeta) -> int:
                 add_head += f'<meta name="keywords" content="{render.esc(kw)}">'
         if add_head and "</head>" in new:
             new = new.replace("</head>", add_head + "</head>", 1)
-        if metrica and "mc.yandex.ru/metrika" not in new and "</body>" in new:
-            new = new.replace("</body>", metrica + "</body>", 1)
         if new != text:
             page.write_text(new, encoding="utf-8")
             injected += 1
@@ -1164,7 +1172,7 @@ def run(cfg: Config, site: Path, *, today: str | None = None) -> dict[str, int]:
         _guide_index(cfg, site, lang, dishes_by_lang.get(lang))
     _write_404(cfg, site)
     xml = _sitemap(cfg, site, today)
-    # поисковики вне Google: верификация/Метрика/keywords — и push в Baidu, если настроен
+    # поисковики вне Google: верификация/keywords — и push в Baidu, если настроен (Метрика отключена)
     meta = engines.load(cfg)
     stats["engine_pages"] = _inject_engines(cfg, site, meta)
     stats["baidu_push"] = 1 if engines.push_baidu(meta, cfg, site, xml) else 0

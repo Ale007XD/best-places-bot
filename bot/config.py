@@ -103,6 +103,10 @@ class Settings(BaseSettings):
     CPA_GYG_PARTNER_ID: str = ""  # partner_id GetYourGuide
     CPA_AIRALO_REF: str = ""  # реферальный код Airalo (прямой, без Travelpayouts)
     CPA_KLOOK_AID: str = ""  # прямой partner aid Klook (без Travelpayouts)
+    # Языки Telegram-бота, для которых отключены B2B-слоты, CPA и купоны за 👍 (например, "ru"
+    # из-за запрета рекламы в Telegram в РФ с 01.01.2027, ч. 10.7 ст. 5 38-ФЗ). Веб-версию
+    # (bot/web_api/) ограничение не затрагивает. Пустая строка — разрешено для всех языков.
+    BOT_ADS_DISABLED_LANGS: str = "ru"
     # Еженедельные авто-отчёты партнёрам (Спринт 5)
     PARTNER_REPORT_ENABLED: bool = False  # включить фоновую еженедельную рассылку отчётов
     PARTNER_REPORT_WEEKDAY: int = 0  # день недели (0 = пн .. 6 = вс)

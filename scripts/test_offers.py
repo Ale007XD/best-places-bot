@@ -242,19 +242,35 @@ async def test_cpa_top3_and_vote_coupon():
         settings.CPA_TRAVELPAYOUTS_TRS = old_trs
         settings.CPA_GYG_PARTNER_ID = old_gyg
 
-    # 2. Купон по кнопке «был здесь» (👍) + анти-спам (1 раз в сутки)
+    # 2. Купон по кнопке «был здесь» (👍) + анти-спам (1 раз в сутки) + гейт BOT_ADS_DISABLED_LANGS="ru"
+    assert offers.bot_ads_allowed("ru") is False
+    assert offers.bot_ads_allowed("en") is True
     await offers.add_offer(r, {**SAMPLE_EXCHANGE, "coupon_on_vote": True})
     await r.hset("place:meta:osm:n/55", mapping={"lat": str(LAT), "lon": str(LON), "name": "Test Cafe"})
     vote_msg = SimpleNamespace(chat=SimpleNamespace(id=10), message_id=5, reply_markup=None, answer=AsyncMock())
     cb_v = SimpleNamespace(data="vu:osm:n/55", from_user=SimpleNamespace(id=77), message=vote_msg, answer=AsyncMock())
+    # По умолчанию для "ru" купон/реклама в Telegram-боте отключены (запрет ФАС с 01.01.2027)
     await ch.vote(cb_v, "ru", r)
-    # _maybe_send_vote_coupon проверяет isinstance(msg, Message) только на отправку — ad:promo уже вырос!
+    st_ru = (await offers.get_stats(r, ["nt-exch-01"]))["nt-exch-01"]
+    assert st_ru["promo"] == 0, st_ru
+    # Для "en" купон отправляется штатно (и _maybe_send_vote_coupon инкрементирует ad:promo)
+    await ch._maybe_send_vote_coupon(cb_v, "osm:n/55", 77, "en", r, None)
     st = (await offers.get_stats(r, ["nt-exch-01"]))["nt-exch-01"]
     assert st["promo"] == 1, st
     # Повторный вызов за сутки не начисляет купон второй раз
-    await ch._maybe_send_vote_coupon(cb_v, "osm:n/55", 77, "ru", r, None)
+    await ch._maybe_send_vote_coupon(cb_v, "osm:n/55", 77, "en", r, None)
     st2 = (await offers.get_stats(r, ["nt-exch-01"]))["nt-exch-01"]
     assert st2["promo"] == 1, st2
+    # При пустом BOT_ADS_DISABLED_LANGS купон работает и для "ru" (другой пользователь)
+    old_disabled = settings.BOT_ADS_DISABLED_LANGS
+    try:
+        settings.BOT_ADS_DISABLED_LANGS = ""
+        assert offers.bot_ads_allowed("ru") is True
+        await ch._maybe_send_vote_coupon(cb_v, "osm:n/55", 78, "ru", r, None)
+        st3 = (await offers.get_stats(r, ["nt-exch-01"]))["nt-exch-01"]
+        assert st3["promo"] == 2, st3
+    finally:
+        settings.BOT_ADS_DISABLED_LANGS = old_disabled
 
 
 async def test_sprint5_declarative_cpa_inline_and_reports():

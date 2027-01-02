@@ -51,7 +51,7 @@ python -m seo indexnow --write-key --site _site | --submit [--dry-run]
 | `YANDEX_WEBMASTER_HOST`  | rank  | host_id сайта в Вебмастере (`https:example.com:443`), если автоподбор по site_url не подходит (или seo.yandex_webmaster_host) |
 | `GSC_OPENSSL_BIN`    | rank      | путь к openssl для подписи JWT (Windows; по умолчанию openssl из PATH) |
 | `YANDEX_VERIFICATION`| enhance   | содержимое meta-тега из Яндекс.Вебмастера (подтверждение владения) |
-| `YANDEX_METRICA_ID`  | enhance   | номер счётчика Яндекс.Метрики (сниппет на все страницы, webvisor выкл) |
+| `YANDEX_METRICA_ID`  | —         | отключён (zero-cookie политика, см. `docs/PRIVACY.md`; вместо него — `kit.js` → `POST /v1/events`) |
 | `BAIDU_VERIFICATION` | enhance   | содержимое meta baidu-site-verification (ziyan.baidu.com) |
 | `BAIDU_PUSH_TOKEN`   | enhance   | токен Baidu push API — отправка URL после сборки (нужен сайт, доступный из КНР) |
 | `INDEXNOW_KEY`       | indexnow  | публичный ключ протокола IndexNow (или `site/config.json` → `seo.indexnow_key`) |

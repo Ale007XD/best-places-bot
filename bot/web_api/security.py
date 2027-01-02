@@ -1,8 +1,11 @@
 """Безопасность Web API: доверенные прокси, извлечение IP, rate limit, URL-валидация и логи."""
 
+import hashlib
+import hmac
 import ipaddress
 import logging
 import math
+import os
 import time
 from dataclasses import dataclass
 from typing import Any
@@ -17,8 +20,15 @@ logger = logging.getLogger("bot.web_api")
 
 ALLOWED_WEB_PROVIDERS = frozenset({"overpass", "overture", "geoapify"})
 ALLOWED_DEGRADED_PROVIDERS = frozenset({"overpass", "overture"})
+_RL_SALT = os.urandom(32)
 
 IPNetwork = ipaddress.IPv4Network | ipaddress.IPv6Network
+
+
+def anonymize_rate_limit_id(ip: str, day_bucket: int) -> str:
+    """Короткий HMAC-SHA256 с эфемерной солью и суточным окном: сырой IP не пишется в Redis."""
+    digest = hmac.new(_RL_SALT, f"{day_bucket}:{ip}".encode(), hashlib.sha256).hexdigest()
+    return digest[:16]
 
 
 @dataclass(frozen=True)
@@ -147,11 +157,13 @@ async def check_rate_limit(
     """Трёхрежимный лимитер: Redis (штатно) или строгий in-memory при отказе Redis."""
     ts = time.time() if now is None else now
     epoch_min = int(ts // 60)
+    day_bucket = int(ts // 86400)
+    anon_id = anonymize_rate_limit_id(ip, day_bucket)
     retry_after = max(1, int(math.ceil((epoch_min + 1) * 60 - ts)))
     effective_limit = max(1, int(limit))
 
     if redis_conn is not None:
-        key = f"web:rl:{scope}:{ip}:{epoch_min}"
+        key = f"web:rl:{scope}:{anon_id}:{epoch_min}"
         try:
             count = int(await redis_conn.incr(key))
             if count == 1:
@@ -165,7 +177,7 @@ async def check_rate_limit(
             logger.warning("rate limit redis error (%s), switching to degraded limiter", type(exc).__name__)
 
     degraded_limit = max(effective_limit // 3, 5)
-    allowed = fallback_limiter.hit(scope, ip, epoch_min, degraded_limit)
+    allowed = fallback_limiter.hit(scope, anon_id, epoch_min, degraded_limit)
     return RateLimitResult(allowed=allowed, degraded=True, retry_after=retry_after)
 
 

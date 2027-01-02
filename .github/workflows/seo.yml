@@ -58,9 +58,8 @@ jobs:
       - name: enhance
         run: python -m seo enhance --site _site --today
         env:
-          # Поисковики вне Google (seo/engines.py): пустые секреты = просто без этих тегов.
+          # Поисковики вне Google (seo/engines.py): Метрика отключена (docs/PRIVACY.md).
           YANDEX_VERIFICATION: ${{ secrets.YANDEX_VERIFICATION }}
-          YANDEX_METRICA_ID: ${{ secrets.YANDEX_METRICA_ID }}
           BAIDU_VERIFICATION: ${{ secrets.BAIDU_VERIFICATION }}
           BAIDU_PUSH_TOKEN: ${{ secrets.BAIDU_PUSH_TOKEN }}
       - name: audit

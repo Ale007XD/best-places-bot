@@ -433,7 +433,85 @@
 .nn-finder-close:focus-visible,
 .nn-pill:focus-visible,
 .nn-loc-btn:focus-visible,
-.nn-cpa-link:focus-visible {
+.nn-cpa-link:focus-visible,
+.nn-geo-revoke:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
+}
+
+.nn-geo-consent {
+  border: 1px solid var(--border-strong);
+  border-left: 3px solid var(--accent);
+  border-radius: var(--radius);
+  padding: 0.75rem 0.85rem;
+  background: var(--surface-subtle);
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.nn-geo-consent-title {
+  margin: 0;
+  font-size: 0.88rem;
+  font-weight: 650;
+  color: var(--fg);
+}
+
+.nn-geo-consent-text {
+  margin: 0;
+  font-size: 0.8rem;
+  line-height: 1.45;
+  color: var(--muted);
+}
+
+.nn-geo-consent-check {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  font-size: 0.8rem;
+  line-height: 1.4;
+  color: var(--fg);
+  cursor: pointer;
+}
+
+.nn-geo-consent-check input {
+  margin-top: 0.15rem;
+  flex-shrink: 0;
+}
+
+.nn-geo-consent-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.nn-geo-consent-actions .nn-loc-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.nn-geo-consent-accept {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-fg);
+}
+
+.nn-geo-consent-accept:hover:not(:disabled) {
+  background: var(--accent-hover);
+  border-color: var(--accent-hover);
+}
+
+.nn-geo-revoke {
+  align-self: flex-start;
+  border: none;
+  background: transparent;
+  padding: 0;
+  font-size: 0.76rem;
+  color: var(--muted);
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.nn-geo-revoke:hover {
+  color: var(--fg);
 }

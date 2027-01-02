@@ -6,7 +6,19 @@ from pydantic import BaseModel, Field
 
 LangCode = Literal["ru", "en", "zh"]
 PlaceKind = Literal["all", "restaurant", "cafe", "bar"]
-EventType = Literal["ad_view", "ad_click", "cpa_view", "cpa_click"]
+EventType = Literal["ad_view", "ad_click", "cpa_view", "cpa_click", "pageview"]
+
+
+class SearchRequest(BaseModel):
+    """Тело POST /v1/search — координаты передаются вне URL query string."""
+
+    lat: float = Field(..., ge=-90.0, le=90.0)
+    lon: float = Field(..., ge=-180.0, le=180.0)
+    radius: int = Field(default=500, ge=100, le=1000)
+    kind: PlaceKind = "all"
+    dish: str | None = None
+    city: str | None = None
+    lang: LangCode = "en"
 
 
 class HealthResponse(BaseModel):
@@ -124,6 +136,7 @@ class EventRequest(BaseModel):
     type: EventType
     id: str = Field(..., min_length=1, max_length=64)
     network: str | None = Field(default=None, max_length=32)
+    source: str | None = Field(default=None, max_length=16)
 
 
 class EventResponse(BaseModel):

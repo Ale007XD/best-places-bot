@@ -503,11 +503,20 @@ async def test_endpoints_and_redis_isolation() -> None:
             assert q["utm_medium"] == ["web"] and q["sub_id"][0].endswith("_web"), cpa_url
             assert data["bot_url"].endswith("?start=web_test_city_alpha")
 
+            # POST /v1/search (браузерный путь: координаты в JSON-теле, не в URL query string)
+            sr_post = await client.post(
+                "/v1/search",
+                json={"lat": 0.00056, "lon": 0.00078, "radius": 500, "dish": "test_dish_08", "lang": "en"},
+            )
+            assert sr_post.status_code == 200 and sr_post.headers["cache-control"] == "no-store"
+            assert sr_post.json()["supported"] is True and sr_post.json()["provider"] == "overpass"
+            assert len(sr_post.json()["places"]) == 3
+
             # unverified / unknown dish → 404
             assert (await client.get(f"/v1/search?lat={LAT}&lon={LON}&dish=test_dish_unverified")).status_code == 404
             assert (await client.get(f"/v1/search?lat={LAT}&lon={LON}&dish=unknown_dish")).status_code == 404
 
-            # /v1/events строгая валидация и отдельные web:* ключи
+            # /v1/events строгая валидация и отдельные web:* ключи (включая pageview от kit.js)
             assert (await client.post("/v1/events", json={"type": "ad_view", "id": "test_offer_1"})).json() == {"recorded": True}
             assert (await client.post("/v1/events", json={"type": "ad_click", "id": "test_offer_1"})).json() == {"recorded": True}
             assert (await client.post("/v1/events", json={"type": "cpa_view", "id": "test_city_alpha"})).json() == {"recorded": True}
@@ -515,6 +524,18 @@ async def test_endpoints_and_redis_isolation() -> None:
                 "/v1/events",
                 json={"type": "cpa_click", "id": "test_city_alpha", "network": "test_net"},
             )).json() == {"recorded": True}
+            assert (await client.post(
+                "/v1/events",
+                json={"type": "pageview", "id": "ru/guide/test_city_alpha", "source": "google"},
+            )).json() == {"recorded": True}
+            assert (await client.post(
+                "/v1/events",
+                json={"type": "pageview", "id": "bad page!!", "source": "google"},
+            )).status_code == 422
+            assert (await client.post(
+                "/v1/events",
+                json={"type": "pageview", "id": "home", "source": "evil_src"},
+            )).status_code == 422
             assert (await client.post("/v1/events", json={"type": "ad_view", "id": "evil_offer"})).status_code == 422
             assert (await client.post("/v1/events", json={"type": "cpa_view", "id": "evil_city"})).status_code == 422
             assert (await client.post(
@@ -522,14 +543,18 @@ async def test_endpoints_and_redis_isolation() -> None:
                 json={"type": "cpa_click", "id": "test_city_alpha", "network": "evil_net"},
             )).status_code == 422
 
-        # Проверяем, что логи НЕ содержат пользовательских координат
-        assert log_cap.messages and not any("0.00012" in m or "0.00034" in m for m in log_cap.messages), log_cap.messages
+        # Проверяем, что логи НЕ содержат пользовательских координат (ни GET, ни POST)
+        assert log_cap.messages and not any(
+            c in m for m in log_cap.messages for c in ("0.00012", "0.00034", "0.00056", "0.00078")
+        ), log_cap.messages
 
         # Проверяем, что переданный redis_conn НЕ закрыт после остановки lifespan, и ключи бота не тронуты
         assert await fake_r.ping() is True
         all_keys = await _scan_keys(fake_r)
         forbidden_prefixes = ("stats:", "quota:", "ui:", "ad:", "cpa:views:", "cpa:clicks:", "place:")
         assert not [k for k in all_keys if k.startswith(forbidden_prefixes)], all_keys
+        rl_keys = [k for k in all_keys if k.startswith("web:rl:")]
+        assert rl_keys and not any("127.0.0.1" in k or "203.0.113.42" in k for k in rl_keys), rl_keys
         for expected in (
             "web:ad:served:test_offer_1",
             "web:cpa:served:test_city_alpha",
@@ -551,12 +576,16 @@ async def test_endpoints_and_redis_isolation() -> None:
         today = analytics._get_today_str()
         assert f"web:stats:searches:daily:{today}" in all_keys, all_keys
         assert f"web:stats:dishes:{today}" in all_keys, all_keys
+        assert f"web:stats:pageviews:daily:{today}" in all_keys, all_keys
+        assert f"web:stats:sources:daily:{today}" in all_keys, all_keys
         assert 0 < await fake_r.ttl(f"web:stats:searches:daily:{today}") <= STATS_TTL
         assert 0 < await fake_r.ttl(f"web:stats:dishes:{today}") <= STATS_TTL
+        assert 0 < await fake_r.ttl(f"web:stats:pageviews:daily:{today}") <= STATS_TTL
+        assert 0 < await fake_r.ttl(f"web:stats:sources:daily:{today}") <= STATS_TTL
         ws = await analytics.get_web_today_stats()
-        assert ws["searches"] == 1 and ws["dish"] == 1 and ws["empty"] == 0, ws
-        assert ws["cities"] == {"test_city_alpha": 1} and ws["providers"] == {"overpass": 1}, ws
-        assert ws["dishes"] == {"test_dish_08": 1}, ws
+        assert ws["searches"] == 2 and ws["dish"] == 2 and ws["empty"] == 0 and ws["pageviews"] == 1, ws
+        assert ws["cities"] == {"test_city_alpha": 2} and ws["providers"] == {"overpass": 2}, ws
+        assert ws["dishes"] == {"test_dish_08": 2}, ws
         bs = await analytics.get_today_stats()
         assert bs["searches"] == 0, bs  # веб-поиски не смешиваются со статистикой бота
 
@@ -567,9 +596,9 @@ async def test_endpoints_and_redis_isolation() -> None:
             await handle_stats(msg, analytics=analytics)
             stats_text = msg.answer.await_args.args[0]
             assert "searches: 0" in stats_text, stats_text
-            assert "🌐 Веб-поиск (сегодня, поисков: 1)" in stats_text, stats_text
-            assert "блюда: 1" in stats_text and "test_city_alpha: 1" in stats_text, stats_text
-            assert "топ блюд: test_dish_08: 1" in stats_text, stats_text
+            assert "🌐 Веб-поиск (сегодня, поисков: 2) · просмотров: 1" in stats_text, stats_text
+            assert "блюда: 2" in stats_text and "test_city_alpha: 2" in stats_text, stats_text
+            assert "топ блюд: test_dish_08: 2" in stats_text, stats_text
         finally:
             settings.ADMIN_ID = saved_admin
 

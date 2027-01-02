@@ -2,6 +2,7 @@
 
 import json
 import logging
+import re
 import time
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
@@ -30,6 +31,19 @@ _SITE_CONFIG_PATH = Path(__file__).resolve().parents[2] / "site" / "config.json"
 _MAX_WEB_PLACES = 3
 _NO_STORE = {"Cache-Control": "no-store"}
 _PUBLIC_CACHE = {"Cache-Control": "public, max-age=600"}
+_PAGE_PATH_RE = re.compile(r"^[a-z0-9/_-]{1,64}$")
+_ALLOWED_PAGE_SOURCES = frozenset({
+    "google",
+    "yandex",
+    "bing",
+    "chatgpt",
+    "perplexity",
+    "claude",
+    "reddit",
+    "direct",
+    "internal",
+    "other",
+})
 
 
 def _bot_username() -> str:
@@ -309,16 +323,16 @@ def create_app(redis_conn: Any | None = None) -> FastAPI:
 
         raise HTTPException(status_code=422, detail="city_or_coords_required")
 
-    @app.get("/v1/search", response_model=schemas.SearchResponse)
-    async def search(
+    async def _execute_search(
         request: Request,
-        lat: float = Query(..., ge=-90.0, le=90.0),
-        lon: float = Query(..., ge=-180.0, le=180.0),
-        radius: int = Query(default=500, ge=100, le=1000),
-        kind: schemas.PlaceKind = "all",
-        dish: str | None = None,
-        city: str | None = None,
-        lang: schemas.LangCode = "en",
+        *,
+        lat: float,
+        lon: float,
+        radius: int,
+        kind: schemas.PlaceKind,
+        dish: str | None,
+        city: str | None,
+        lang: schemas.LangCode,
     ):
         cov = coverage.check_coverage(lat, lon)
         if cov is None:
@@ -490,6 +504,41 @@ def create_app(redis_conn: Any | None = None) -> FastAPI:
         )
         return JSONResponse(content=resp.model_dump(), headers=_NO_STORE)
 
+    @app.get("/v1/search", response_model=schemas.SearchResponse)
+    async def search(
+        request: Request,
+        lat: float = Query(..., ge=-90.0, le=90.0),
+        lon: float = Query(..., ge=-180.0, le=180.0),
+        radius: int = Query(default=500, ge=100, le=1000),
+        kind: schemas.PlaceKind = "all",
+        dish: str | None = None,
+        city: str | None = None,
+        lang: schemas.LangCode = "en",
+    ):
+        return await _execute_search(
+            request,
+            lat=lat,
+            lon=lon,
+            radius=radius,
+            kind=kind,
+            dish=dish,
+            city=city,
+            lang=lang,
+        )
+
+    @app.post("/v1/search", response_model=schemas.SearchResponse)
+    async def search_post(request: Request, payload: schemas.SearchRequest):
+        return await _execute_search(
+            request,
+            lat=payload.lat,
+            lon=payload.lon,
+            radius=payload.radius,
+            kind=payload.kind,
+            dish=payload.dish,
+            city=payload.city,
+            lang=payload.lang,
+        )
+
     @app.post("/v1/events", response_model=schemas.EventResponse)
     async def record_event(request: Request, payload: schemas.EventRequest):
         r = _get_redis(request)
@@ -516,6 +565,18 @@ def create_app(redis_conn: Any | None = None) -> FastAPI:
 
         ev_type = payload.type
         item_id = payload.id.strip()
+        if ev_type == "pageview":
+            if not _PAGE_PATH_RE.match(item_id):
+                raise HTTPException(status_code=422, detail="invalid_page_id")
+            src = (payload.source or "").strip().lower() or None
+            if src is not None and src not in _ALLOWED_PAGE_SOURCES:
+                raise HTTPException(status_code=422, detail="invalid_page_source")
+            await Analytics(r).track_web_pageview(page=item_id, source=src)
+            return JSONResponse(
+                status_code=200,
+                content=schemas.EventResponse(recorded=True).model_dump(),
+                headers=_NO_STORE,
+            )
         if ev_type in ("ad_view", "ad_click"):
             known_offers = {str(o["id"]) for o in await offers.list_offers(r)}
             if item_id not in known_offers:

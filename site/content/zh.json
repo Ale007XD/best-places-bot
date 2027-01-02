@@ -105,6 +105,7 @@
  "footer": {
   "terms": "使用条款",
   "privacy": "隐私政策",
+  "consent": "定位授权说明",
   "guides": "城市美食指南",
   "source": "源代码",
   "attribution": "Powered by Foursquare · Powered by Geoapify · © OpenStreetMap 贡献者",
@@ -158,30 +159,75 @@
   "note": "本政策由项目作者编写，不构成法律意见。",
   "sections": [
    {
-    "h": "机器人使用哪些数据",
+    "h": "网站与网页搜索 (Web Finder)",
     "p": [
-     "你的 Telegram 账号 ID 和语言；搜索偏好设置（半径、最低评分、类别）。",
-     "你为搜索发送的位置或地址：仅用于本次搜索，最多保留几小时；最后一个位置会为电脑端的内联模式保留。",
-     "你的 👍/👎 投票和“已关闭”反馈（店家 ID 和你的 ID）、推荐链接、限额和连续打卡计数、Telegram Stars 支付数据（支付编号），以及你 /feedback 留言的文本。"
+     "本网站不提供注册或 Telegram 登录。网页搜索通过 POST /v1/search 发送，不在 URL 查询参数中携带坐标，也不发送身份凭证。",
+     "点击“我的位置”时，坐标会在浏览器内预先四舍五入至约 11 米，仅用于本次查询，不会保存在服务器上。用于限流的 IP 地址会以每日加盐单向哈希替代，最多保留 70 秒。"
+    ]
+   },
+   {
+    "h": "Telegram 机器人",
+    "p": [
+     "Telegram 机器人会使用你的 Telegram 账号 ID 和语言、搜索偏好设置（半径、最低评分、类别），以及你为搜索发送的位置或地址：仅用于本次搜索，最多保留几小时（最后一个位置会为电脑端的内联模式保留）。",
+     "机器人还会单独保存你的 👍/👎 投票和“已关闭”反馈（店家 ID 和你的 ID）、推荐链接、限额和连续打卡计数、Telegram Stars 支付数据（支付编号），以及你 /feedback 留言的文本。"
     ]
    },
    {
     "h": "谁会收到数据",
     "p": [
-     "为执行搜索，坐标和地址会发送给数据提供商：Geoapify、Foursquare、OpenStreetMap（Overpass、Nominatim），以及兜底的 Mapbox。部分请求中坐标会四舍五入到约 100 米的网格。",
-     "支付由 Telegram 处理。我们收不到银行卡信息。"
+     "网页版（Web Finder）仅使用 Overpass 和本地 Overture 数据库（必要时可选 Geoapify），不启用 Foursquare 和 Mapbox。静态页面托管在 GitHub Pages，Web API 通过 Cloudflare Tunnel 转发。MapLibre 地图（unpkg.com 和 tiles.openfreemap.org）仅在你点击“显示地图”后加载。",
+     "在 Telegram 机器人中，坐标和地址会发送给数据提供商：Geoapify、Foursquare、OpenStreetMap（Overpass、Nominatim）、Overture 以及兜底的 Mapbox。部分请求中坐标会四舍五入到约 100 米的网格。Stars 支付由 Telegram 处理，我们收不到银行卡信息。"
     ]
    },
    {
-    "h": "统计数据",
+    "h": "统计数据、Cookie 与浏览器存储",
     "p": [
-     "我们保存汇总使用统计：不含身份标识的请求和功能计数；为统计日活跃用户，账号 ID 会存放在有存活时间的集合中。这些数据保留 90 天。"
+     "本网站不使用 Cookie、第三方统计脚本、Google Analytics 或 Google Fonts。访问量由自建匿名计数器统计（kit.js → POST /v1/events）：仅保存每日汇总的页面浏览与来源计数，不记录 IP 或访客 ID，并尊重 Do Not Track、Global Privacy Control 与 ?notrack=1。",
+     "浏览器本地存储仅限 localStorage 键 nn_finder_prefs（半径与类别）、nn_geo_consent（本地保存的位置授权记录，不会上传到服务器）、nn_notrack（关闭统计）以及 sessionStorage 键 nn_ref_src（当前标签页来源标记）。Telegram 机器人汇总统计及 DAU 集合保留 90 天。"
     ]
    },
    {
-    "h": "你的权利",
+    "h": "你的权利与数据删除",
     "p": [
-     "你可以用 /deleteme 命令删除自己的数据：“个人资料数据”（设置、位置、语言、投票和反馈）或“全部数据，含余额”（同时删除奖励搜索次数、Pro 和连续打卡——不可恢复）。支付记录（记账与退款）和管理员处的 /feedback 留言不随命令删除，请联系支持。"
+     "网页搜索仅在取得单独授权后才会请求定位（详见“定位授权说明”页面）。你可以随时在搜索面板或浏览器设置中撤回授权；使用城市中心或地图选点无需开启定位。",
+     "在 Telegram 机器人中，你可以用 /deleteme 删除账号数据：“个人资料数据”（设置、位置、语言、投票和反馈）或“全部数据，含余额”（同时删除奖励搜索次数、Pro 和连续打卡——不可恢复）。支付记录（记账与退款）和管理员处的 /feedback 留言不随命令删除，请联系支持。提示：Telegram 机器人依赖 Telegram 服务器及外部主机（Hetzner）。"
+    ]
+   }
+  ]
+ },
+ "consent": {
+  "title": "位置数据处理授权说明",
+  "updated": "版本日期：{date}",
+  "note": "本文件为网页搜索（Web Finder）的单独授权文本，不构成使用条款或隐私政策的一部分；仅供说明，不构成法律意见。",
+  "sections": [
+   {
+    "h": "运营者与联系方式",
+    "p": [
+     "本授权说明适用于你在 NearbyNinja 网页搜索（Web Finder）中点击“我的位置”时的位置数据处理。运营者为独立项目 NearbyNinja 的所有者；如有疑问或请求，请通过网站首页提供的 Telegram 支持联系方式与我们联系。"
+    ]
+   },
+   {
+    "h": "敏感个人信息提示",
+    "p": [
+     "精确地理位置属于敏感个人信息（包括根据越南第 91/2025/QH15 号《个人数据保护法》及第 356/2025/ND-CP 号法令）。在 Web Finder 界面勾选复选框并点击确认按钮，即表示你就处理大致坐标以查找附近地点作出明确、知情且单独的同意。"
+    ]
+   },
+   {
+    "h": "数据范围、目的与处理方式",
+    "p": [
+     "处理的数据包括：在浏览器内四舍五入至小数点后 4 位（约 11 米）的设备坐标，以及仅在内存中处理并转换为每日加盐单向哈希以用于限流的 IP 地址（最长保留 70 秒）。目的：一次性查找附近最多三家餐饮地点。处理方式：接收、通过 POST /v1/search 传输并在内存中临时处理，不将坐标写入数据库、日志或用户档案。"
+    ]
+   },
+   {
+    "h": "数据接收方",
+    "p": [
+     "请求通过 Cloudflare Tunnel 发送至项目 Web API 服务器（托管于 Hetzner），并由 Overpass 与本地 Overture 数据库（如启用备用层则包括 Geoapify）处理。网页版不使用 Foursquare 和 Mapbox。交互式 MapLibre 地图（unpkg.com 和 tiles.openfreemap.org）仅在你主动点击“显示地图”后加载。"
+    ]
+   },
+   {
+    "h": "期限、撤回与替代方式",
+    "p": [
+     "本授权在撤回或文本版本更新前有效。你的选择记录（版本、时间和状态）仅保存在浏览器本地（localStorage 键 nn_geo_consent），不会上传至服务器。你可以随时点击 Web Finder 中的“撤回定位授权”按钮或在浏览器设置中撤回授权，也可以拒绝定位并改用城市中心或地图选点查找地点。"
     ]
    }
   ]
