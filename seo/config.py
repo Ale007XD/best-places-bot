@@ -17,7 +17,7 @@ GENERATED_DIR = SITE_DIR / "generated"
 SPECIALTIES_PATH = ROOT / "bot" / "data" / "specialties.json"
 
 BASE_LANGS = ("ru", "en")  # язык сайта у build_site.py
-EXTRA_LANGS = ("zh",)      # добавляется SEO-движком, если есть site/content/zh.json
+EXTRA_LANGS = ("zh",)  # добавляется SEO-движком, если есть site/content/zh.json
 OG_LOCALES = {"ru": "ru_RU", "en": "en_US", "zh": "zh_CN"}
 LANG_NAMES = {"ru": "Русский", "en": "English", "zh": "中文"}
 

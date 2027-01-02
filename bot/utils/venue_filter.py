@@ -32,30 +32,112 @@ _RELEVANT_OSM_KEYS = (
 )
 
 # Контур 1: стоп-слова нецелевых бизнесов (проверяются по целым словам после fold()).
-NON_FOOD_TOKENS: frozenset[str] = frozenset({
-    # Спорт / фитнес
-    "pilates", "yoga", "gym", "fitness", "crossfit", "zumba", "boxing", "clb",
-    "йога", "йоги",
-    # Красота / здоровье
-    "spa", "massage", "nail", "nails", "salon", "barber", "barbershop",
-    "beauty", "aesthetic", "clinic", "dental", "dentist", "hospital",
-    "pharmacy", "drugstore", "optician", "optical", "tattoo", "piercing",
-    "спа", "салон",
-    # Жильё
-    "hotel", "hostel", "homestay", "guesthouse", "resort", "villa", "motel",
-    "apartment", "apartments", "condotel", "residence",
-    "отель", "отеля", "гестхаус",
-    # Ритейл и сервисы
-    "mart", "minimart", "supermarket", "grocery", "laundry", "tailor",
-    "tour", "tours", "travel", "visa", "agency", "bank", "atm", "exchange",
-    "school", "academy", "university", "kindergarten", "office", "coworking",
-    "karaoke", "billiards", "billiard", "snooker", "bowling", "gaming",
-    "garage", "repair", "carwash", "vet", "veterinary", "florist",
-    "jewelry", "jewellery", "electronics", "furniture", "hardware",
-    "bookstore", "stationery", "printing", "photography",
-    "church", "pagoda", "temple", "museum", "cinema", "theater", "theatre",
-    "factory", "plant", "warehouse", "workshop", "industrial",
-})
+NON_FOOD_TOKENS: frozenset[str] = frozenset(
+    {
+        # Спорт / фитнес
+        "pilates",
+        "yoga",
+        "gym",
+        "fitness",
+        "crossfit",
+        "zumba",
+        "boxing",
+        "clb",
+        "йога",
+        "йоги",
+        # Красота / здоровье
+        "spa",
+        "massage",
+        "nail",
+        "nails",
+        "salon",
+        "barber",
+        "barbershop",
+        "beauty",
+        "aesthetic",
+        "clinic",
+        "dental",
+        "dentist",
+        "hospital",
+        "pharmacy",
+        "drugstore",
+        "optician",
+        "optical",
+        "tattoo",
+        "piercing",
+        "спа",
+        "салон",
+        # Жильё
+        "hotel",
+        "hostel",
+        "homestay",
+        "guesthouse",
+        "resort",
+        "villa",
+        "motel",
+        "apartment",
+        "apartments",
+        "condotel",
+        "residence",
+        "отель",
+        "отеля",
+        "гестхаус",
+        # Ритейл и сервисы
+        "mart",
+        "minimart",
+        "supermarket",
+        "grocery",
+        "laundry",
+        "tailor",
+        "tour",
+        "tours",
+        "travel",
+        "visa",
+        "agency",
+        "bank",
+        "atm",
+        "exchange",
+        "school",
+        "academy",
+        "university",
+        "kindergarten",
+        "office",
+        "coworking",
+        "karaoke",
+        "billiards",
+        "billiard",
+        "snooker",
+        "bowling",
+        "gaming",
+        "garage",
+        "repair",
+        "carwash",
+        "vet",
+        "veterinary",
+        "florist",
+        "jewelry",
+        "jewellery",
+        "electronics",
+        "furniture",
+        "hardware",
+        "bookstore",
+        "stationery",
+        "printing",
+        "photography",
+        "church",
+        "pagoda",
+        "temple",
+        "museum",
+        "cinema",
+        "theater",
+        "theatre",
+        "factory",
+        "plant",
+        "warehouse",
+        "workshop",
+        "industrial",
+    }
+)
 
 # Кириллические основы (учёт падежей: «пилатеса», «фитнеса», «массажа» и т. п.).
 NON_FOOD_CYR_PREFIXES: tuple[str, ...] = (
@@ -127,14 +209,33 @@ BANQUET_HALL_PHRASES: tuple[str, ...] = tuple(
 )
 
 # Swarm-спам (личные квартиры, дворы, лавочки в базе Foursquare) — режется безусловно.
-SWARM_JUNK_TOKENS: frozenset[str] = frozenset({
-    "хата", "хате", "хату", "хаты",
-    "бухая", "бухой", "бухать", "бухаловка", "бухаем",
-    "вписка", "вписке", "общага", "общаге",
-    "подъезд", "подъезде", "падик", "падике",
-    "лавочка", "лавочке", "скамейка", "скамейке",
-    "подворотня", "подворотне",
-})
+SWARM_JUNK_TOKENS: frozenset[str] = frozenset(
+    {
+        "хата",
+        "хате",
+        "хату",
+        "хаты",
+        "бухая",
+        "бухой",
+        "бухать",
+        "бухаловка",
+        "бухаем",
+        "вписка",
+        "вписке",
+        "общага",
+        "общаге",
+        "подъезд",
+        "подъезде",
+        "падик",
+        "падике",
+        "лавочка",
+        "лавочке",
+        "скамейка",
+        "скамейке",
+        "подворотня",
+        "подворотне",
+    }
+)
 
 SWARM_JUNK_PHRASES: tuple[str, ...] = (
     "на площадке",
@@ -151,43 +252,129 @@ SWARM_JUNK_PHRASES: tuple[str, ...] = (
 )
 
 # Нецелевые подкатегории Foursquare (попадают через родителя «Dining and Drinking»).
-NON_FOOD_TYPES: frozenset[str] = frozenset({
-    "vineyard", "виноградник",
-    "winery", "винодельня",
-    "farm", "ферма",
-    "distillery", "винокурня",
-    "corporate cafeteria", "корпоративная столовая",
-    "school cafeteria", "школьная столовая",
-    "college cafeteria", "university cafeteria",
-    "catering", "кейтеринг",
-    "food bank",
-    "supermarket", "супермаркет",
-    "grocery store", "продуктовый магазин",
-    "convenience store",
-})
-
-# Строчная буква + разговорный предлог в начале названия без адреса и рейтинга.
-_CASUAL_PREFIX_RE = re.compile(
-    r"^(?:на|у|в|возле|около|под|за|при|at|in|near|my|our)\s+\S+"
+NON_FOOD_TYPES: frozenset[str] = frozenset(
+    {
+        "vineyard",
+        "виноградник",
+        "winery",
+        "винодельня",
+        "farm",
+        "ферма",
+        "distillery",
+        "винокурня",
+        "corporate cafeteria",
+        "корпоративная столовая",
+        "school cafeteria",
+        "школьная столовая",
+        "college cafeteria",
+        "university cafeteria",
+        "catering",
+        "кейтеринг",
+        "food bank",
+        "supermarket",
+        "супермаркет",
+        "grocery store",
+        "продуктовый магазин",
+        "convenience store",
+    }
 )
 
+# Строчная буква + разговорный предлог в начале названия без адреса и рейтинга.
+_CASUAL_PREFIX_RE = re.compile(r"^(?:на|у|в|возле|около|под|за|при|at|in|near|my|our)\s+\S+")
+
 # Гастро-якоря: при наличии хотя бы одного место не режется (например, «Yoga Cafe»).
-FOOD_ANCHOR_TOKENS: frozenset[str] = frozenset({
-    "cafe", "coffee", "coffeeshop", "espresso", "roastery", "roasters",
-    "restaurant", "bistro", "brasserie", "trattoria", "osteria", "pizzeria",
-    "bar", "pub", "tavern", "lounge", "taproom", "brewery", "izakaya",
-    "kitchen", "diner", "eatery", "canteen", "cantina",
-    "bakery", "patisserie", "boulangerie", "gelato", "gelateria",
-    "tea", "teahouse", "boba", "pizza", "sushi", "ramen", "udon", "soba",
-    "kebab", "doner", "shawarma", "taco", "tacos", "burger", "burgers",
-    "steak", "steakhouse", "bbq", "grill", "seafood", "noodle", "noodles",
-    "pasta", "curry", "biryani", "dumpling", "dumplings",
-    "wine", "cocktail", "cocktails", "food", "eat", "eats",
-    "vegan", "vegetarian", "chay",
-    "pho", "bun", "com", "banh", "lau", "nuong", "chao", "xoi", "kem", "bia",
-    "кафе", "кофейня", "ресторан", "бар", "паб", "бистро", "пекарня",
-    "пиццерия", "пицца", "суши", "столовая", "шашлык", "гриль",
-})
+FOOD_ANCHOR_TOKENS: frozenset[str] = frozenset(
+    {
+        "cafe",
+        "coffee",
+        "coffeeshop",
+        "espresso",
+        "roastery",
+        "roasters",
+        "restaurant",
+        "bistro",
+        "brasserie",
+        "trattoria",
+        "osteria",
+        "pizzeria",
+        "bar",
+        "pub",
+        "tavern",
+        "lounge",
+        "taproom",
+        "brewery",
+        "izakaya",
+        "kitchen",
+        "diner",
+        "eatery",
+        "canteen",
+        "cantina",
+        "bakery",
+        "patisserie",
+        "boulangerie",
+        "gelato",
+        "gelateria",
+        "tea",
+        "teahouse",
+        "boba",
+        "pizza",
+        "sushi",
+        "ramen",
+        "udon",
+        "soba",
+        "kebab",
+        "doner",
+        "shawarma",
+        "taco",
+        "tacos",
+        "burger",
+        "burgers",
+        "steak",
+        "steakhouse",
+        "bbq",
+        "grill",
+        "seafood",
+        "noodle",
+        "noodles",
+        "pasta",
+        "curry",
+        "biryani",
+        "dumpling",
+        "dumplings",
+        "wine",
+        "cocktail",
+        "cocktails",
+        "food",
+        "eat",
+        "eats",
+        "vegan",
+        "vegetarian",
+        "chay",
+        "pho",
+        "bun",
+        "com",
+        "banh",
+        "lau",
+        "nuong",
+        "chao",
+        "xoi",
+        "kem",
+        "bia",
+        "кафе",
+        "кофейня",
+        "ресторан",
+        "бар",
+        "паб",
+        "бистро",
+        "пекарня",
+        "пиццерия",
+        "пицца",
+        "суши",
+        "столовая",
+        "шашлык",
+        "гриль",
+    }
+)
 
 FOOD_ANCHOR_PHRASES: tuple[str, ...] = (
     "ca phe",
@@ -245,30 +432,85 @@ CONFLICT_GEOAPIFY_PREFIXES: tuple[str, ...] = (
     "commercial.vehicle",
 )
 
-_FOOD_SHOPS: frozenset[str] = frozenset({
-    "bakery", "coffee", "tea", "pastry", "confectionery",
-    "ice_cream", "beverages", "alcohol", "wine", "deli",
-    "chocolate", "cheese", "seafood", "food",
-})
+_FOOD_SHOPS: frozenset[str] = frozenset(
+    {
+        "bakery",
+        "coffee",
+        "tea",
+        "pastry",
+        "confectionery",
+        "ice_cream",
+        "beverages",
+        "alcohol",
+        "wine",
+        "deli",
+        "chocolate",
+        "cheese",
+        "seafood",
+        "food",
+    }
+)
 
-_CONFLICT_TOURISM: frozenset[str] = frozenset({
-    "hotel", "hostel", "motel", "guest_house", "apartment",
-    "resort", "museum", "gallery", "attraction", "information",
-})
+_CONFLICT_TOURISM: frozenset[str] = frozenset(
+    {
+        "hotel",
+        "hostel",
+        "motel",
+        "guest_house",
+        "apartment",
+        "resort",
+        "museum",
+        "gallery",
+        "attraction",
+        "information",
+    }
+)
 
-_CONFLICT_LEISURE: frozenset[str] = frozenset({
-    "fitness_centre", "sports_centre", "stadium", "pitch",
-    "swimming_pool", "sauna", "amusement_arcade", "bowling_alley",
-    "escape_game", "dance",
-})
+_CONFLICT_LEISURE: frozenset[str] = frozenset(
+    {
+        "fitness_centre",
+        "sports_centre",
+        "stadium",
+        "pitch",
+        "swimming_pool",
+        "sauna",
+        "amusement_arcade",
+        "bowling_alley",
+        "escape_game",
+        "dance",
+    }
+)
 
-_CONFLICT_AMENITY: frozenset[str] = frozenset({
-    "clinic", "dentist", "doctors", "hospital", "pharmacy",
-    "school", "college", "university", "kindergarten", "language_school",
-    "driving_school", "bank", "atm", "bureau_de_change", "place_of_worship",
-    "cinema", "theatre", "karaoke_box", "car_wash", "fuel", "parking",
-    "post_office", "police", "townhall", "community_centre", "veterinary",
-})
+_CONFLICT_AMENITY: frozenset[str] = frozenset(
+    {
+        "clinic",
+        "dentist",
+        "doctors",
+        "hospital",
+        "pharmacy",
+        "school",
+        "college",
+        "university",
+        "kindergarten",
+        "language_school",
+        "driving_school",
+        "bank",
+        "atm",
+        "bureau_de_change",
+        "place_of_worship",
+        "cinema",
+        "theatre",
+        "karaoke_box",
+        "car_wash",
+        "fuel",
+        "parking",
+        "post_office",
+        "police",
+        "townhall",
+        "community_centre",
+        "veterinary",
+    }
+)
 
 
 def extract_osm_tags(raw: Mapping[str, Any] | None) -> dict[str, str]:
@@ -283,20 +525,12 @@ def _has_phrase(spaced: str, phrases: tuple[str, ...]) -> bool:
 
 
 def _is_emoji_cp(cp: int) -> bool:
-    return (
-        0x1F300 <= cp <= 0x1FAFF
-        or 0x2600 <= cp <= 0x27BF
-        or 0x1F1E6 <= cp <= 0x1F1FF
-    )
+    return 0x1F300 <= cp <= 0x1FAFF or 0x2600 <= cp <= 0x27BF or 0x1F1E6 <= cp <= 0x1F1FF
 
 
 def _is_chat_emoji_cp(cp: int) -> bool:
     """Смайлы лиц, жесты и люди — почти всегда мусорные чекины, а не вывески заведений."""
-    return (
-        0x1F600 <= cp <= 0x1F64F
-        or 0x1F900 <= cp <= 0x1F9FF
-        or 0x1F440 <= cp <= 0x1F48F
-    )
+    return 0x1F600 <= cp <= 0x1F64F or 0x1F900 <= cp <= 0x1F9FF or 0x1F440 <= cp <= 0x1F48F
 
 
 def has_spam_emoji(name: str) -> bool:

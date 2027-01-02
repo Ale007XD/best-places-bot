@@ -43,9 +43,7 @@ KIND_CATEGORIES: dict[str, tuple[str, ...]] = {
     "restaurant": ("Restaurant", "Fast food", "Food court"),
     "bar": ("Bar",),
 }
-KIND_CATEGORIES["all"] = tuple(
-    dict.fromkeys(cat for cats in KIND_CATEGORIES.values() for cat in cats)
-)
+KIND_CATEGORIES["all"] = tuple(dict.fromkeys(cat for cats in KIND_CATEGORIES.values() for cat in cats))
 
 _SQL_SELECT = (
     "SELECT id, name, lat, lng, category, subtype, address, locality FROM places "
@@ -113,9 +111,14 @@ def _search_sync(
         rows = con.execute(
             _SQL_SELECT.format(ph=ph),
             (
-                lat - dlat, lat + dlat, lon - dlon, lon + dlon,
+                lat - dlat,
+                lat + dlat,
+                lon - dlon,
+                lon + dlon,
                 *categories,
-                lat, lon, limit,
+                lat,
+                lon,
+                limit,
             ),
         ).fetchall()
     finally:

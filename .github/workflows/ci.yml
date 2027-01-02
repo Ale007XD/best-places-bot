@@ -28,11 +28,9 @@ jobs:
       - name: Bytecode check
         run: python -m compileall -q bot/ scripts/
 
-      # Код пока без аннотаций: mypy не блокирующий.
-      # Перевести в блокирующие, когда вывод станет пустым (убрать continue-on-error).
-      - name: mypy (advisory)
-        run: mypy bot/ --ignore-missing-imports
-        continue-on-error: true
+      # Настройки ([tool.mypy]) заданы в pyproject.toml.
+      - name: mypy
+        run: mypy bot/
 
   smoke:
     runs-on: ubuntu-latest

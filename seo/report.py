@@ -51,7 +51,11 @@ def build_md(cfg: Config, r: audit_mod.Report, kws: list[kw_mod.Keyword], gsc_md
         f"🔵 инфо: {c[audit_mod.INFO]} · ✅ пройдено: {r.ok_count} проверок",
         "",
     ]
-    sev_titles = ((audit_mod.CRITICAL, "Критично — исправить до деплоя"), (audit_mod.WARN, "Предупреждения"), (audit_mod.INFO, "Инфо"))
+    sev_titles = (
+        (audit_mod.CRITICAL, "Критично — исправить до деплоя"),
+        (audit_mod.WARN, "Предупреждения"),
+        (audit_mod.INFO, "Инфо"),
+    )
     for sev, title in sev_titles:
         rows = [i for i in r.items if i.severity == sev]
         if not rows:
@@ -60,22 +64,43 @@ def build_md(cfg: Config, r: audit_mod.Report, kws: list[kw_mod.Keyword], gsc_md
         for i in rows[:25]:
             lines.append(f"- {i.check}: {i.message}" + (f" (`{i.page}`)" if i.page else ""))
         lines.append("")
-    lines += ["## 2. Карта ключей (топ-20 по приоритету)", "", "| Ключ | Яз. | Оценка | Страница-цель |", "|---|---|---:|---|"]
+    lines += [
+        "## 2. Карта ключей (топ-20 по приоритету)",
+        "",
+        "| Ключ | Яз. | Оценка | Страница-цель |",
+        "|---|---|---:|---|",
+    ]
     for k in top:
         lines.append(f"| {k.phrase[:46]} | {k.lang} | {k.score} | {k.page} |")
-    lines += ["", f"Всего в карте: {len(kws)} ключей (`seo/keywords/`). Обновление: `python -m seo keywords --refresh`.", ""]
+    lines += [
+        "",
+        f"Всего в карте: {len(kws)} ключей (`seo/keywords/`). Обновление: `python -m seo keywords --refresh`.",
+        "",
+    ]
     if gsc_md:
-        lines += ["## 3. Позиции (Search Console)", "", gsc_md.split("# Позиции и Search Console", 1)[-1].lstrip(" -*#\n")]
+        lines += [
+            "## 3. Позиции (Search Console)",
+            "",
+            gsc_md.split("# Позиции и Search Console", 1)[-1].lstrip(" -*#\n"),
+        ]
     else:
-        lines += ["## 3. Позиции", "", "Экспорт Search Console не подан (`--gsc файл.csv`). Пока сайта нет в GSC —",
-                  "добавьте сайт в [search.google.com/search-console](https://search.google.com/search-console),", "подтвердите права (GitHub Pages подтверждается HTML-файлом) и отправьте sitemap.xml.", ""]
+        lines += [
+            "## 3. Позиции",
+            "",
+            "Экспорт Search Console не подан (`--gsc файл.csv`). Пока сайта нет в GSC —",
+            "добавьте сайт в [search.google.com/search-console](https://search.google.com/search-console),",
+            "подтвердите права (GitHub Pages подтверждается HTML-файлом) и отправьте sitemap.xml.",
+            "",
+        ]
     lines += ["---", "", CHECKLIST]
     return "\n".join(lines)
 
 
 def run(cfg: Config, *, site_url: str | None, site_dir: str | None, gsc: Path | None, out: Path | None) -> str:
     rep = audit_mod.run(cfg, site_url=site_url, site_dir=site_dir, report_path=None)
-    kws = kw_mod.run(cfg, Path("seo/keywords"), refresh=False, min_score=0, save=False)  # только в память: живую карту не трогаем
+    kws = kw_mod.run(
+        cfg, Path("seo/keywords"), refresh=False, min_score=0, save=False
+    )  # только в память: живую карту не трогаем
     gsc_md = None
     if gsc:
         gsc_md = rank_mod.run(cfg, gsc, None, Path("seo/keywords"), None)
@@ -94,13 +119,21 @@ def main(argv: list[str] | None = None) -> int:
     src = parser.add_mutually_exclusive_group()
     src.add_argument("--site", help="URL живого сайта")
     src.add_argument("--dir", help="локальная сборка")
-    parser.add_argument("--gsc", default=None, help="CSV-экспорт Search Console или api/yandex — забрать по API (как в rank)")
+    parser.add_argument(
+        "--gsc", default=None, help="CSV-экспорт Search Console или api/yandex — забрать по API (как в rank)"
+    )
     parser.add_argument("--out", default=None, help="куда сохранить отчёт")
     parser.add_argument("--verbose", action="store_true")
     args = parser.parse_args(argv)
     logging.basicConfig(level=logging.DEBUG if args.verbose else logging.INFO, format="%(message)s")
     logging.getLogger("httpx").setLevel(logging.WARNING)  # логи httpx — шум для CLI
-    run(load_config(), site_url=args.site, site_dir=args.dir, gsc=Path(args.gsc) if args.gsc else None, out=Path(args.out) if args.out else None)
+    run(
+        load_config(),
+        site_url=args.site,
+        site_dir=args.dir,
+        gsc=Path(args.gsc) if args.gsc else None,
+        out=Path(args.out) if args.out else None,
+    )
     return 0
 
 

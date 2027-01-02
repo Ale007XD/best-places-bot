@@ -105,11 +105,13 @@ def save_cache(cache_dir: str, tag: str, digest: str, text: str, delivered: bool
 
 
 def build_messages(notes: str, subjects: list[str], tag: str) -> list[dict[str, str]]:
-    material = f"Заметки релиза:\n{notes.strip() or '(пусто)'}\n\nТемы изменений:\n" + "\n".join(f"- {s}" for s in subjects[:40])
+    material = f"Заметки релиза:\n{notes.strip() or '(пусто)'}\n\nТемы изменений:\n" + "\n".join(
+        f"- {s}" for s in subjects[:40]
+    )
     user = (
         f"Релиз {tag}. Материал:\n{material}\n\nСоставь объявление на русском и на английском для подписчиков "
         f"канала. Требования: каждое до {MAX_PART} знаков; 2–5 коротких пунктов или абзацев; допустимо только "
-        "форматирование <b>, <i> и <a href=\"https://...\">; эмодзи умеренно. "
+        'форматирование <b>, <i> и <a href="https://...">; эмодзи умеренно. '
         "Всегда составь черновик по этим изменениям — решение о публикации примет администратор; "
         "не возвращай пустые строки.\n"
         'Верни ТОЛЬКО JSON: {"ru": "...", "en": "..."}'
@@ -169,14 +171,47 @@ def deliver(http: httpx.Client, token: str, text: str, mode: str, admin_id: str,
     if mode == "auto":
         if not channel_id:
             raise LLMError("режим auto требует CHANNEL_ID")
-        telegram(http, token, "sendMessage", {"chat_id": channel_id, "text": text, "parse_mode": "HTML", "disable_web_page_preview": True})
+        telegram(
+            http,
+            token,
+            "sendMessage",
+            {"chat_id": channel_id, "text": text, "parse_mode": "HTML", "disable_web_page_preview": True},
+        )
         if admin_id:
-            telegram(http, token, "sendMessage", {"chat_id": admin_id, "text": "✅ Объявление опубликовано в канале автоматически:\n\n" + text, "parse_mode": "HTML", "disable_web_page_preview": True})
+            telegram(
+                http,
+                token,
+                "sendMessage",
+                {
+                    "chat_id": admin_id,
+                    "text": "✅ Объявление опубликовано в канале автоматически:\n\n" + text,
+                    "parse_mode": "HTML",
+                    "disable_web_page_preview": True,
+                },
+            )
         return "опубликовано в канал"
     if not admin_id:
         raise LLMError("режим approval требует ADMIN_ID")
-    keyboard = {"inline_keyboard": [[{"text": "✅ Опубликовать в канал", "callback_data": "ann:ok"}, {"text": "❌ Отклонить", "callback_data": "ann:no"}]]}
-    telegram(http, token, "sendMessage", {"chat_id": admin_id, "text": text, "parse_mode": "HTML", "disable_web_page_preview": True, "reply_markup": keyboard})
+    keyboard = {
+        "inline_keyboard": [
+            [
+                {"text": "✅ Опубликовать в канал", "callback_data": "ann:ok"},
+                {"text": "❌ Отклонить", "callback_data": "ann:no"},
+            ]
+        ]
+    }
+    telegram(
+        http,
+        token,
+        "sendMessage",
+        {
+            "chat_id": admin_id,
+            "text": text,
+            "parse_mode": "HTML",
+            "disable_web_page_preview": True,
+            "reply_markup": keyboard,
+        },
+    )
     return "черновик отправлен админу на подтверждение"
 
 
@@ -184,10 +219,26 @@ def main(argv: list[str] | None = None, http: httpx.Client | None = None, client
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--tag", default=os.environ.get("TAG", ""))
     ap.add_argument("--prev", default=None, help="предыдущий тег (по умолчанию — ближайший)")
-    ap.add_argument("--mode", choices=["approval", "auto"], default=os.environ.get("ANNOUNCE_MODE", "approval") or "approval")
-    ap.add_argument("--dry-run", action="store_true", default=os.environ.get("DRY_RUN") == "true", help="только показать текст, ничего не отправлять (или DRY_RUN=true)")
-    ap.add_argument("--cache-dir", default=os.environ.get("ANNOUNCE_CACHE_DIR", ""), help="папка кэша черновиков (чтобы не перегенерировать неизменённый релиз)")
-    ap.add_argument("--resend", action="store_true", default=os.environ.get("RESEND") == "true", help="повторно отправить сохранённый черновик без вызова модели")
+    ap.add_argument(
+        "--mode", choices=["approval", "auto"], default=os.environ.get("ANNOUNCE_MODE", "approval") or "approval"
+    )
+    ap.add_argument(
+        "--dry-run",
+        action="store_true",
+        default=os.environ.get("DRY_RUN") == "true",
+        help="только показать текст, ничего не отправлять (или DRY_RUN=true)",
+    )
+    ap.add_argument(
+        "--cache-dir",
+        default=os.environ.get("ANNOUNCE_CACHE_DIR", ""),
+        help="папка кэша черновиков (чтобы не перегенерировать неизменённый релиз)",
+    )
+    ap.add_argument(
+        "--resend",
+        action="store_true",
+        default=os.environ.get("RESEND") == "true",
+        help="повторно отправить сохранённый черновик без вызова модели",
+    )
     args = ap.parse_args(argv)
     if not args.tag:
         print("не указан --tag / TAG", file=sys.stderr)
@@ -235,7 +286,14 @@ def main(argv: list[str] | None = None, http: httpx.Client | None = None, client
         print("::error::нет TELEGRAM_BOT_TOKEN")
         return 1
     try:
-        done = deliver(http or httpx.Client(timeout=30), token, text, effective_mode, os.environ.get("ADMIN_ID", ""), os.environ.get("CHANNEL_ID", ""))
+        done = deliver(
+            http or httpx.Client(timeout=30),
+            token,
+            text,
+            effective_mode,
+            os.environ.get("ADMIN_ID", ""),
+            os.environ.get("CHANNEL_ID", ""),
+        )
     except LLMError as e:
         print(f"::error::{html.escape(str(e))}")
         return 1

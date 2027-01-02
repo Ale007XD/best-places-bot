@@ -215,8 +215,7 @@ async def main() -> None:
     sent: list[dict] = []
     answers = [
         httpx.Response(400, text='{"message":"invalid parameter: sort"}'),
-        httpx.Response(200, json={"results": [{"fsq_place_id": "x", "name": "N",
-                                                "categories": [{"name": "Cafe"}]}]}),
+        httpx.Response(200, json={"results": [{"fsq_place_id": "x", "name": "N", "categories": [{"name": "Cafe"}]}]}),
     ]
 
     async def fake_get(params, headers):
@@ -239,10 +238,15 @@ async def main() -> None:
     sent = []
     answers = [
         httpx.Response(400, text='{"message":"invalid field: date_closed"}'),
-        httpx.Response(200, json={"results": [
-            {"fsq_place_id": "a", "name": "A", "categories": [{"name": "Cafe"}], "date_closed": "2024-05-01"},
-            {"fsq_place_id": "b", "name": "B", "categories": [{"name": "Cafe"}], "date_closed": ""},
-        ]}),
+        httpx.Response(
+            200,
+            json={
+                "results": [
+                    {"fsq_place_id": "a", "name": "A", "categories": [{"name": "Cafe"}], "date_closed": "2024-05-01"},
+                    {"fsq_place_id": "b", "name": "B", "categories": [{"name": "Cafe"}], "date_closed": ""},
+                ]
+            },
+        ),
     ]
     fsq._get = fake_get
     try:
@@ -255,10 +259,17 @@ async def main() -> None:
     assert "date_closed" in sent[0]["fields"] and "date_closed" not in sent[1]["fields"], sent
     assert disabled and len(res.places) == 2
     sent = []
-    answers = [httpx.Response(200, json={"results": [
-        {"fsq_place_id": "a", "name": "A", "categories": [{"name": "Cafe"}], "date_closed": "2024-05-01"},
-        {"fsq_place_id": "b", "name": "B", "categories": [{"name": "Cafe"}], "date_closed": ""},
-    ]})]
+    answers = [
+        httpx.Response(
+            200,
+            json={
+                "results": [
+                    {"fsq_place_id": "a", "name": "A", "categories": [{"name": "Cafe"}], "date_closed": "2024-05-01"},
+                    {"fsq_place_id": "b", "name": "B", "categories": [{"name": "Cafe"}], "date_closed": ""},
+                ]
+            },
+        )
+    ]
     fsq._get = fake_get
     try:
         res = await fsq.fetch_places("k", "v", 10.0, 106.0, 300, "en", want_ratings=False)
@@ -312,13 +323,18 @@ async def main() -> None:
     labeled = ps._label_unnamed(res.places, "ru")
     assert [p["name"] for p in labeled[1:]] == ["Кафе без названия", "Бар без названия"], labeled
     assert ps._label_unnamed(res.places, "en")[1]["name"] == "Unnamed café"
-    assert "query=" in links.map_url({**labeled[1], "name": "Кафе без названия"}) and \
-        "/@" not in links.map_url(labeled[1])
+    assert "query=" in links.map_url({**labeled[1], "name": "Кафе без названия"}) and "/@" not in links.map_url(
+        labeled[1]
+    )
     # безымянных много, именованных мало → провайдер не считается «достаточным»
     await redis.flushall()
     c = Calls()
-    install(c, gp_places=[anon(i, 0.0001 * i, "Café") for i in range(1, 6)] + [_pl(9, 0.0005, "osm")],
-            op_places=[], fsq_places=fsq5)
+    install(
+        c,
+        gp_places=[anon(i, 0.0001 * i, "Café") for i in range(1, 6)] + [_pl(9, 0.0005, "osm")],
+        op_places=[],
+        fsq_places=fsq5,
+    )
     r = await ps.search_places(LAT, LON, 500, 0, "ru", redis, with_ratings=False)
     assert r.provider == "fsq" and len(c.fsq) == 1, (r.provider, c.fsq)
     await redis.flushall()
@@ -389,11 +405,16 @@ async def main() -> None:
         return pin_text
 
     c = Calls()
-    install(c, gp_places=[], op_places=[], fsq_places=[
-        {**top_foreign, "foreign_region": None, "vicinity": "1 Foo, Kon Tum Province"},
-        {**low_local, "vicinity": "2 Bar, Hồ Chí Minh"},
-        _pl(4, 0.0015, "fsq", 4.2),
-    ])
+    install(
+        c,
+        gp_places=[],
+        op_places=[],
+        fsq_places=[
+            {**top_foreign, "foreign_region": None, "vicinity": "1 Foo, Kon Tum Province"},
+            {**low_local, "vicinity": "2 Bar, Hồ Chí Minh"},
+            _pl(4, 0.0015, "fsq", 4.2),
+        ],
+    )
     ps.reverse_region = fake_reverse_hcm
     r = await ps.search_places(LAT, LON, 500, 0, "en", redis, with_ratings=True)
     ids = [p["place_id"] for p in r.places]
@@ -410,15 +431,23 @@ async def main() -> None:
     ps.reverse_region = fake_reverse_none
     closed_one = {**_pl(3, 0.0009, "fsq", 4.4), "closed_at": "2024-05-01"}
     c = Calls()
-    install(c, gp_places=gp5, op_places=[], fsq_places=[
-        _pl(1, 0.0003, "fsq", 4.1), _pl(2, 0.0006, "fsq", 4.2), closed_one,
-    ])
+    install(
+        c,
+        gp_places=gp5,
+        op_places=[],
+        fsq_places=[
+            _pl(1, 0.0003, "fsq", 4.1),
+            _pl(2, 0.0006, "fsq", 4.2),
+            closed_one,
+        ],
+    )
     r = await ps.search_places(LAT, LON, 500, 0, "en", redis, with_ratings=True)
     assert r.provider == "geoapify" and len(c.fsq) == 1, (r.provider, len(c.fsq))
     assert all(not p.get("closed_at") for p in r.places)
 
     # 20. жалобы «🚫 Закрыто»: одна на человека; порог 2 разных людей; админ (вес=порог) сразу
     from bot.services import community
+
     three = [_pl(i, 0.0003 * i, "fsq", 4.0 + i / 10) for i in range(1, 4)]
     res = await community.report_closed(redis, 1, "fsq1")
     assert (res.total, res.hidden, res.first) == (1, False, True), res
@@ -443,6 +472,7 @@ async def main() -> None:
     # 21. кнопка «🚫 Закрыто» в карточке и в компактной выдаче (callback_data ≤ 64 байт)
     from bot.keyboards.inline_keyboards import get_compact_keyboard
     from bot.services.cards import card_keyboard
+
     kb = card_keyboard("ru", three[0], "https://t.me/bot?start=ref_1")
     cl = [b for row in kb.inline_keyboard for b in row if (b.callback_data or "").startswith("cl:")]
     assert len(cl) == 1 and cl[0].callback_data == "cl:fsq1" and "Закрыто" in cl[0].text, cl
@@ -451,12 +481,15 @@ async def main() -> None:
 
     # 22. place:meta только для OSM/Geoapify: FSQ-данные (имя, координаты, адрес) не сохраняем
     await redis.flushall()
-    await community.remember_places(redis, [
-        {"place_id": "osm:node/1", "name": "A", "lat": 1.0, "lon": 2.0},
-        {"place_id": "gp:abc", "name": "B", "lat": 1.0, "lon": 2.0},
-        {"place_id": "4b5a1d2ef964a5207bb528e3", "name": "FSQ", "lat": 1.0, "lon": 2.0},
-        {"place_id": "poi.123", "name": "Mapbox", "lat": 1.0, "lon": 2.0},
-    ])
+    await community.remember_places(
+        redis,
+        [
+            {"place_id": "osm:node/1", "name": "A", "lat": 1.0, "lon": 2.0},
+            {"place_id": "gp:abc", "name": "B", "lat": 1.0, "lon": 2.0},
+            {"place_id": "4b5a1d2ef964a5207bb528e3", "name": "FSQ", "lat": 1.0, "lon": 2.0},
+            {"place_id": "poi.123", "name": "Mapbox", "lat": 1.0, "lon": 2.0},
+        ],
+    )
     metas = sorted([k async for k in redis.scan_iter("place:meta:*")])
     assert metas == ["place:meta:gp:abc", "place:meta:osm:node/1"], metas
     # чистка старых записей: без apply только считает
@@ -593,9 +626,7 @@ async def main() -> None:
     r = await ps.search_places(LAT, LON, 100, 0, "en", redis, with_ratings=False, dish_tokens=("pho",))
     assert [p["place_id"] for p in r.places] == ["osm1", "osm3", "osm5"], r.places
     assert (r.radius_asked, r.radius_used, len(c.gp)) == (100, 500, 1), r
-    r = await ps.search_places(
-        LAT, LON, 500, 0, "en", redis, with_ratings=False, dish_tokens=("bun bo", "bún bò")
-    )
+    r = await ps.search_places(LAT, LON, 500, 0, "en", redis, with_ratings=False, dish_tokens=("bun bo", "bún bò"))
     assert [p["place_id"] for p in r.places] == ["osm4"], r.places
     r = await ps.search_places(LAT, LON, 200, 0, "en", redis, with_ratings=False, dish_tokens=("com tam",))
     assert r.places == [] and r.radius_used == 1000, r  # таких нет ни у кого: дошли до 1000 м, пусто
@@ -650,8 +681,7 @@ async def main() -> None:
     lat_step = ps._SAME_PIN_M / 110_000.0
     edge_lat = round(LAT / lat_step) * lat_step
     bulk = [
-        {"name": f"Good {i}", "lat": LAT + (i + 1) * 0.0002, "lon": LON, "vicinity": f"{i} Main St"}
-        for i in range(500)
+        {"name": f"Good {i}", "lat": LAT + (i + 1) * 0.0002, "lon": LON, "vicinity": f"{i} Main St"} for i in range(500)
     ]
     # Две точки по разные стороны границы ячейки, но в ~2 м друг от друга и на разных улицах
     bulk.append({"name": "Bad A", "lat": edge_lat - 0.000009, "lon": LON, "vicinity": "1 Alpha Rd"})

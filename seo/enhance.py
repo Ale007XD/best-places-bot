@@ -67,9 +67,7 @@ def _lang_switch_html(cfg: Config, lang: str, path: str, *, alts: dict[str, str]
         if code == lang or code not in mapping:
             continue
         href = render.home_rel(path, "en") if mapping[code] == "" else render.rel(path, mapping[code])
-        parts.append(
-            f'<a href="{render.esc(href)}" hreflang="{code}" lang="{code}">{render.esc(LANG_NAMES[code])}</a>'
-        )
+        parts.append(f'<a href="{render.esc(href)}" hreflang="{code}" lang="{code}">{render.esc(LANG_NAMES[code])}</a>')
     return f'<span class="lang">{" · ".join(parts)}</span>'
 
 
@@ -85,7 +83,7 @@ def patch_head(
         return html_text
     if description and desc.group(1).strip() != description:
         # замена описания (юридические страницы базовой сборки носили title вместо описания)
-        html_text = html_text[: desc.start(1)] + description + html_text[desc.end(1):]
+        html_text = html_text[: desc.start(1)] + description + html_text[desc.end(1) :]
         desc = re.search(r'<meta name="description" content="([^"]*)">', html_text)
     # полный набор уже стоит (маркер — x-default, которого в базовой сборке нет) — не трогаем:
     # регекс пары ru/en находит и начало ПОЛНОГО набора, повторная замена дублировала zh/x-default
@@ -170,12 +168,30 @@ def _patch_built_pages(cfg: Config, site: Path) -> int:
                     "isPartOf": {"@type": "WebSite", "name": cfg.brand, "url": cfg.base + "/"},
                 }
                 legal_desc = {
-                    ("terms", "ru"): "Правила использования бота NearbyNinja и покупки внутри Telegram: ограничения, возвраты и поддержка.",
-                    ("terms", "en"): "NearbyNinja bot terms of use and purchases inside Telegram: limits, refunds and support.",
-                    ("privacy", "ru"): "Политика конфиденциальности NearbyNinja: какие данные обрабатывают сайт и бот, кто их получает и как их удалить.",
-                    ("privacy", "en"): "NearbyNinja privacy policy: what data the website and bot process, who receives it and how to delete it.",
-                    ("consent", "ru"): "Отдельное согласие на обработку геолокации в Web Finder NearbyNinja: цели, состав данных, получатели, срок и отзыв.",
-                    ("consent", "en"): "Separate consent for geolocation processing in NearbyNinja Web Finder: purpose, data, recipients, retention and revocation.",
+                    (
+                        "terms",
+                        "ru",
+                    ): "Правила использования бота NearbyNinja и покупки внутри Telegram: ограничения, возвраты и поддержка.",
+                    (
+                        "terms",
+                        "en",
+                    ): "NearbyNinja bot terms of use and purchases inside Telegram: limits, refunds and support.",
+                    (
+                        "privacy",
+                        "ru",
+                    ): "Политика конфиденциальности NearbyNinja: какие данные обрабатывают сайт и бот, кто их получает и как их удалить.",
+                    (
+                        "privacy",
+                        "en",
+                    ): "NearbyNinja privacy policy: what data the website and bot process, who receives it and how to delete it.",
+                    (
+                        "consent",
+                        "ru",
+                    ): "Отдельное согласие на обработку геолокации в Web Finder NearbyNinja: цели, состав данных, получатели, срок и отзыв.",
+                    (
+                        "consent",
+                        "en",
+                    ): "Separate consent for geolocation processing in NearbyNinja Web Finder: purpose, data, recipients, retention and revocation.",
                 }.get((kind, lang))
                 text = p.read_text(encoding="utf-8")
                 new = patch_head(text, cfg, lang, f"{lang}/{kind}.html", [schema], description=legal_desc)
@@ -404,8 +420,14 @@ def guide_page(
         )
     head_extra = f'<link rel="stylesheet" href="{render.esc(finder_css)}">' + render.jsonld(*schemas)
     return render.chrome(
-        cfg, lang, path, meta_title, meta_description, body,
-        head_extra=head_extra, page_langs=page_langs,
+        cfg,
+        lang,
+        path,
+        meta_title,
+        meta_description,
+        body,
+        head_extra=head_extra,
+        page_langs=page_langs,
     )
 
 
@@ -554,19 +576,16 @@ def dish_page(
     signage_tokens = _dish_signage_tokens(d)
     signage_html = (
         f'<p class="dish-aka"><strong>{render.esc(lbl["signage"])}:</strong> '
-        f'{render.esc(", ".join(signage_tokens))}</p>'
+        f"{render.esc(', '.join(signage_tokens))}</p>"
         if signage_tokens
         else ""
     )
 
     srcs = "".join(
-        f'<li><a href="{render.esc(u)}" rel="nofollow noopener">{render.esc(u)}</a></li>'
-        for u in d.get("sources", [])
+        f'<li><a href="{render.esc(u)}" rel="nofollow noopener">{render.esc(u)}</a></li>' for u in d.get("sources", [])
     )
     updated_html = (
-        f'<p class="note">{render.esc(lbl["updated"])}: {render.esc(date_modified)}</p>'
-        if date_modified
-        else ""
+        f'<p class="note">{render.esc(lbl["updated"])}: {render.esc(date_modified)}</p>' if date_modified else ""
     )
 
     related_html = ""
@@ -617,7 +636,7 @@ def dish_page(
         f"<h2>{render.esc(lbl['order'])}</h2>{ord_html}{signage_html}"
         f"<h2>{render.esc(lbl['comparison'])}</h2><p>{render.esc(gen['comparison'])}</p>"
         f"{faq_html}"
-        f"<h2>{render.esc(lbl['sources'])}</h2><ul class=\"sources\">{srcs}</ul>{updated_html}"
+        f'<h2>{render.esc(lbl["sources"])}</h2><ul class="sources">{srcs}</ul>{updated_html}'
         f"{related_html}"
         f'<div class="article-actions">{cta}{back}</div>'
         f"</article></main>"
@@ -709,11 +728,7 @@ def _featured_cards(cfg: Config, lang: str, c: dict[str, Any], out_rel: str) -> 
         img = d.get("image") or {}
         photo = ""
         local_img = SITE_DIR / "static" / "featured" / f"{d['id']}.jpg"
-        img_src = (
-            render.rel(out_rel, f"static/featured/{d['id']}.jpg")
-            if local_img.is_file()
-            else img.get("url", "")
-        )
+        img_src = render.rel(out_rel, f"static/featured/{d['id']}.jpg") if local_img.is_file() else img.get("url", "")
         if img_src:
             credit = f"{img.get('author') or 'Wikimedia Commons'} · {img.get('license') or 'CC'}"
             if img.get("source_url"):
@@ -773,11 +788,11 @@ def _build_landing(
         if i.get("id") == "guides" and ready_cities:
             extra_link = (
                 f'<br><a class="pain-link" href="{render.esc(guides_index_rel)}">'
-                f'{render.esc(c["guides"]["pain_link"])} ({len(ready_cities)}) →</a>'
+                f"{render.esc(c['guides']['pain_link'])} ({len(ready_cities)}) →</a>"
             )
         pain_parts.append(
             f'<div class="pain-item"><p class="pain">{render.esc(i["pain"])}</p>'
-            f'<p>{render.esc(i["fix"].replace("{bot}", bot))}{extra_link}</p></div>'
+            f"<p>{render.esc(i['fix'].replace('{bot}', bot))}{extra_link}</p></div>"
         )
     pains = "".join(pain_parts)
     guides_sec = ""
@@ -788,12 +803,12 @@ def _build_landing(
             featured = ready_cities[:4]
         pills = "".join(
             f'<a class="btn btn-secondary" href="{render.esc(render.rel(out_rel, f"{lang}/guide/{city.id}.html"))}">'
-            f'{render.esc(city.name(lang))}</a>'
+            f"{render.esc(city.name(lang))}</a>"
             for city in featured
         )
         pills += (
             f'<a class="btn btn-secondary" href="{render.esc(guides_index_rel)}">'
-            f'{render.esc(c["guides"]["all_link"])} ({len(ready_cities)}) →</a>'
+            f"{render.esc(c['guides']['all_link'])} ({len(ready_cities)}) →</a>"
         )
         guides_sec = (
             f'<section id="guides"><h2>{render.esc(c["guides"]["popular_title"])}</h2>'
@@ -808,8 +823,8 @@ def _build_landing(
         else ""
     ) + f'<div class="tier"><h3>{render.esc(p["paid_title"])}</h3><p>{render.esc(p["paid_text"])}</p></div>'
     faq = "".join(
-        f'<details><summary><span>{render.esc(i["q"])}</span>{render._ICONS["plus"]}</summary>'
-        f'<p>{render.esc(i["a"].replace("{bot}", bot))}</p></details>'
+        f"<details><summary><span>{render.esc(i['q'])}</span>{render._ICONS['plus']}</summary>"
+        f"<p>{render.esc(i['a'].replace('{bot}', bot))}</p></details>"
         for i in c["faq"]["items"]
     )
     comm = ""
@@ -884,11 +899,10 @@ def _build_zh_legal(cfg: Config, site: Path) -> int:
     for kind in ("terms", "privacy", "consent"):
         parts = [f"<h1>{render.esc(c[kind]['title'])}</h1>"]
         if kind in ("privacy", "consent"):
-
             cfg_json = json.loads((SITE_DIR / "config.json").read_text(encoding="utf-8"))
             parts.append(
                 f'<p class="note">{render.esc(c[kind]["updated"].format(date=cfg_json.get("policy_date", "")))}. '
-                f'{render.esc(c[kind]["note"])}</p>'
+                f"{render.esc(c[kind]['note'])}</p>"
             )
         for sec in c[kind]["sections"]:
             parts.append(f"<h2>{render.esc(sec['h'])}</h2>")
@@ -900,9 +914,21 @@ def _build_zh_legal(cfg: Config, site: Path) -> int:
         meta_desc = (
             f"{c[kind]['title']} — NearbyNinja. "
             + {
-                "terms": {"ru": "Правила использования бота и покупки внутри Telegram.", "en": "Rules for using the bot and purchases inside Telegram.", "zh": "使用机器人和在 Telegram 内购买的规则。"}[lang],
-                "privacy": {"ru": "Какие данные обрабатывают сайт и бот, кто их получает и как их удалить.", "en": "What data the website and bot process, who receives it and how to delete it.", "zh": "网站与机器人处理哪些数据、谁会收到、以及如何删除。"}[lang],
-                "consent": {"ru": "Отдельное согласие на обработку геолокации в Web Finder.", "en": "Separate consent for geolocation processing in Web Finder.", "zh": "网页搜索位置数据单独授权说明：处理目的、数据范围、接收方、保存期限及撤回方式。"}[lang],
+                "terms": {
+                    "ru": "Правила использования бота и покупки внутри Telegram.",
+                    "en": "Rules for using the bot and purchases inside Telegram.",
+                    "zh": "使用机器人和在 Telegram 内购买的规则。",
+                }[lang],
+                "privacy": {
+                    "ru": "Какие данные обрабатывают сайт и бот, кто их получает и как их удалить.",
+                    "en": "What data the website and bot process, who receives it and how to delete it.",
+                    "zh": "网站与机器人处理哪些数据、谁会收到、以及如何删除。",
+                }[lang],
+                "consent": {
+                    "ru": "Отдельное согласие на обработку геолокации в Web Finder.",
+                    "en": "Separate consent for geolocation processing in Web Finder.",
+                    "zh": "网页搜索位置数据单独授权说明：处理目的、数据范围、接收方、保存期限及撤回方式。",
+                }[lang],
             }[kind]
         )[:160]
         schema = {
@@ -990,8 +1016,7 @@ def _guide_index(
         "mainEntity": {
             "@type": "ItemList",
             "itemListElement": [
-                {"@type": "ListItem", "position": i + 1, "name": t, "url": city_urls[i]}
-                for i, t in enumerate(titles)
+                {"@type": "ListItem", "position": i + 1, "name": t, "url": city_urls[i]} for i, t in enumerate(titles)
             ],
         },
     }
@@ -1029,8 +1054,7 @@ def _write_404(cfg: Config, site: Path) -> None:
     default = "en" if "en" in cfg.langs else cfg.langs[0]
     names = {"ru": "Русский", "en": "English", "zh": "中文"}
     langs_links = " · ".join(
-        f'<a href="{render.esc(render.home_url(cfg, code))}">{names.get(code, code)}</a>'
-        for code in cfg.langs
+        f'<a href="{render.esc(render.home_url(cfg, code))}">{names.get(code, code)}</a>' for code in cfg.langs
     )
     not_found = f"""<!doctype html>
 <html lang="{default}"><head><meta charset="utf-8"><title>404</title><meta name="viewport" content="width=device-width,initial-scale=1"></head>
@@ -1186,7 +1210,9 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--site", default="_site", help="директория сборки (как в build_site)")
     # без значения (--today в CI) — «сегодня»: и флаг, и дата работают, а не только дата
-    parser.add_argument("--today", nargs="?", const=True, default=None, help="дата для lastmod (ISO); без значения — сегодня")
+    parser.add_argument(
+        "--today", nargs="?", const=True, default=None, help="дата для lastmod (ISO); без значения — сегодня"
+    )
     parser.add_argument("--verbose", action="store_true")
     args = parser.parse_args(argv)
     logging.basicConfig(level=logging.DEBUG if args.verbose else logging.INFO, format="%(message)s")

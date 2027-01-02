@@ -145,9 +145,7 @@ def _extract_content(payload: Any) -> tuple[str, str]:
     if isinstance(raw, str):
         text = raw
     elif isinstance(raw, list):
-        text = "".join(
-            p.get("text", "") for p in raw if isinstance(p, dict) and isinstance(p.get("text"), str)
-        )
+        text = "".join(p.get("text", "") for p in raw if isinstance(p, dict) and isinstance(p.get("text"), str))
     else:
         text = ""
     if text.strip():
@@ -437,7 +435,11 @@ class Client(_BaseClient):
             raise LLMError("не задан OPENROUTER_API_KEY")
         self._http = http or httpx.Client(timeout=120)
         self._sleep = sleep
-        self._headers = {"Authorization": f"Bearer {api_key}", "HTTP-Referer": referer, "X-Title": "NearbyNinja automation"}
+        self._headers = {
+            "Authorization": f"Bearer {api_key}",
+            "HTTP-Referer": referer,
+            "X-Title": "NearbyNinja automation",
+        }
         self.models = models or self._discover()
         self.requests = 0  # сколько запросов потрачено (для лога: бюджет суток ограничен)
 
@@ -487,7 +489,10 @@ class Client(_BaseClient):
         web_search: bool = False,
     ) -> str:
         """Текст ответа первой модели цепочки, которая ответила; остальные — запасные."""
-        del json_mode, web_search  # OpenRouter free-модели не поддерживают response_format/grounding — разбираем extract_json
+        del (
+            json_mode,
+            web_search,
+        )  # OpenRouter free-модели не поддерживают response_format/grounding — разбираем extract_json
         errors: list[str] = []
         self.last_model = ""
         for model in self.models:

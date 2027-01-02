@@ -211,8 +211,15 @@ async def test_provider_isolation() -> None:
         # пустой allowed_providers → SearchUnavailable без единого вызова
         try:
             await ps.search_places(
-                LAT, LON, 500, 0.0, "en", redis, with_ratings=False,
-                allowed_providers=frozenset(), allow_emergency=False,
+                LAT,
+                LON,
+                500,
+                0.0,
+                "en",
+                redis,
+                with_ratings=False,
+                allowed_providers=frozenset(),
+                allow_emergency=False,
             )
             raise AssertionError("expected SearchUnavailable")
         except ps.SearchUnavailable:
@@ -222,8 +229,15 @@ async def test_provider_isolation() -> None:
         # только overpass + пустой ответ + allow_emergency=False:
         # ни smart-radius Overture, ни Geoapify, ни FSQ, ни Mapbox не вызываются
         res = await ps.search_places(
-            LAT, LON, 200, 0.0, "en", redis, with_ratings=True,
-            allowed_providers=frozenset({"overpass"}), allow_emergency=False,
+            LAT,
+            LON,
+            200,
+            0.0,
+            "en",
+            redis,
+            with_ratings=True,
+            allowed_providers=frozenset({"overpass"}),
+            allow_emergency=False,
         )
         assert res.places == [] and res.provider == "overpass"
         assert calls == {"op": 1, "ovr": 0, "gp": 0, "fsq": 0, "mb": 0}, calls
@@ -232,8 +246,16 @@ async def test_provider_isolation() -> None:
         await redis.flushall()
         calls = {"op": 0, "ovr": 0, "gp": 0, "fsq": 0, "mb": 0}
         res_dish = await ps.search_places(
-            LAT, LON, 500, 0.0, "en", redis, with_ratings=False,
-            dish_tokens=("alpha",), allowed_providers=frozenset({"overpass"}), allow_emergency=False,
+            LAT,
+            LON,
+            500,
+            0.0,
+            "en",
+            redis,
+            with_ratings=False,
+            dish_tokens=("alpha",),
+            allowed_providers=frozenset({"overpass"}),
+            allow_emergency=False,
         )
         assert res_dish.places == [] and calls == {"op": 1, "ovr": 0, "gp": 0, "fsq": 0, "mb": 0}, calls
 
@@ -441,10 +463,13 @@ async def test_endpoints_and_redis_isolation() -> None:
         fake_r = fakeredis.FakeRedis(decode_responses=True)
         app = web_app_mod.create_app(redis_conn=fake_r)
 
-        async with app.router.lifespan_context(app), httpx.AsyncClient(
-            transport=httpx.ASGITransport(app=app),
-            base_url="http://test",
-        ) as client:
+        async with (
+            app.router.lifespan_context(app),
+            httpx.AsyncClient(
+                transport=httpx.ASGITransport(app=app),
+                base_url="http://test",
+            ) as client,
+        ):
             # OpenAPI 3.1
             spec = await client.get("/openapi.json")
             assert spec.status_code == 200
@@ -517,31 +542,47 @@ async def test_endpoints_and_redis_isolation() -> None:
             assert (await client.get(f"/v1/search?lat={LAT}&lon={LON}&dish=unknown_dish")).status_code == 404
 
             # /v1/events строгая валидация и отдельные web:* ключи (включая pageview от kit.js)
-            assert (await client.post("/v1/events", json={"type": "ad_view", "id": "test_offer_1"})).json() == {"recorded": True}
-            assert (await client.post("/v1/events", json={"type": "ad_click", "id": "test_offer_1"})).json() == {"recorded": True}
-            assert (await client.post("/v1/events", json={"type": "cpa_view", "id": "test_city_alpha"})).json() == {"recorded": True}
-            assert (await client.post(
-                "/v1/events",
-                json={"type": "cpa_click", "id": "test_city_alpha", "network": "test_net"},
-            )).json() == {"recorded": True}
-            assert (await client.post(
-                "/v1/events",
-                json={"type": "pageview", "id": "ru/guide/test_city_alpha", "source": "google"},
-            )).json() == {"recorded": True}
-            assert (await client.post(
-                "/v1/events",
-                json={"type": "pageview", "id": "bad page!!", "source": "google"},
-            )).status_code == 422
-            assert (await client.post(
-                "/v1/events",
-                json={"type": "pageview", "id": "home", "source": "evil_src"},
-            )).status_code == 422
+            assert (await client.post("/v1/events", json={"type": "ad_view", "id": "test_offer_1"})).json() == {
+                "recorded": True
+            }
+            assert (await client.post("/v1/events", json={"type": "ad_click", "id": "test_offer_1"})).json() == {
+                "recorded": True
+            }
+            assert (await client.post("/v1/events", json={"type": "cpa_view", "id": "test_city_alpha"})).json() == {
+                "recorded": True
+            }
+            assert (
+                await client.post(
+                    "/v1/events",
+                    json={"type": "cpa_click", "id": "test_city_alpha", "network": "test_net"},
+                )
+            ).json() == {"recorded": True}
+            assert (
+                await client.post(
+                    "/v1/events",
+                    json={"type": "pageview", "id": "ru/guide/test_city_alpha", "source": "google"},
+                )
+            ).json() == {"recorded": True}
+            assert (
+                await client.post(
+                    "/v1/events",
+                    json={"type": "pageview", "id": "bad page!!", "source": "google"},
+                )
+            ).status_code == 422
+            assert (
+                await client.post(
+                    "/v1/events",
+                    json={"type": "pageview", "id": "home", "source": "evil_src"},
+                )
+            ).status_code == 422
             assert (await client.post("/v1/events", json={"type": "ad_view", "id": "evil_offer"})).status_code == 422
             assert (await client.post("/v1/events", json={"type": "cpa_view", "id": "evil_city"})).status_code == 422
-            assert (await client.post(
-                "/v1/events",
-                json={"type": "cpa_click", "id": "test_city_alpha", "network": "evil_net"},
-            )).status_code == 422
+            assert (
+                await client.post(
+                    "/v1/events",
+                    json={"type": "cpa_click", "id": "test_city_alpha", "network": "evil_net"},
+                )
+            ).status_code == 422
 
         # Проверяем, что логи НЕ содержат пользовательских координат (ни GET, ни POST)
         assert log_cap.messages and not any(
@@ -606,10 +647,13 @@ async def test_endpoints_and_redis_isolation() -> None:
         settings.WEB_API_RATE_LIMIT_PER_MIN = 2
         rl_redis = fakeredis.FakeRedis(decode_responses=True)
         rl_app = web_app_mod.create_app(redis_conn=rl_redis)
-        async with rl_app.router.lifespan_context(rl_app), httpx.AsyncClient(
-            transport=httpx.ASGITransport(app=rl_app),
-            base_url="http://test",
-        ) as rl_client:
+        async with (
+            rl_app.router.lifespan_context(rl_app),
+            httpx.AsyncClient(
+                transport=httpx.ASGITransport(app=rl_app),
+                base_url="http://test",
+            ) as rl_client,
+        ):
             assert (await rl_client.get(f"/v1/search?lat={LAT}&lon={LON}")).status_code == 200
             assert (await rl_client.get(f"/v1/search?lat={LAT}&lon={LON}")).status_code == 200
             blocked = await rl_client.get(f"/v1/search?lat={LAT}&lon={LON}")
@@ -621,10 +665,13 @@ async def test_endpoints_and_redis_isolation() -> None:
         settings.WEB_API_PROVIDERS = "geoapify"
         settings.WEB_API_DEGRADED_PROVIDERS = "overture,overpass"
         broken_app = web_app_mod.create_app(redis_conn=_BrokenRedis())
-        async with broken_app.router.lifespan_context(broken_app), httpx.AsyncClient(
-            transport=httpx.ASGITransport(app=broken_app),
-            base_url="http://test",
-        ) as br_client:
+        async with (
+            broken_app.router.lifespan_context(broken_app),
+            httpx.AsyncClient(
+                transport=httpx.ASGITransport(app=broken_app),
+                base_url="http://test",
+            ) as br_client,
+        ):
             bh = await br_client.get("/v1/health")
             assert bh.status_code == 503 and bh.json()["status"] == "degraded"
             ev = await br_client.post("/v1/events", json={"type": "ad_view", "id": "test_offer_1"})

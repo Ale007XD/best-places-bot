@@ -117,10 +117,7 @@ def get_command(name: str, data: dict[str, Any] | None = None) -> dict[str, Any]
 
 def bot_commands(data: dict[str, Any] | None = None) -> list[BotCommand]:
     """Список BotCommand для персонального `/` меню администратора."""
-    return [
-        BotCommand(command=c["command"], description=c["menu_desc"])
-        for c in (data or load())["commands"]
-    ]
+    return [BotCommand(command=c["command"], description=c["menu_desc"]) for c in (data or load())["commands"]]
 
 
 def render_overview(data: dict[str, Any] | None = None) -> str:
@@ -179,11 +176,7 @@ def render_cli(data: dict[str, Any] | None = None) -> str:
     cli_items = doc.get("cli") or []
     parts = ["<b>🖥 Серверные CLI-команды</b>"]
     for item in cli_items:
-        parts.append(
-            f"<b>{esc(item['title'])}</b>\n"
-            f"<code>{esc(item['cmd'])}</code>\n"
-            f"<i>{esc(item['desc'])}</i>"
-        )
+        parts.append(f"<b>{esc(item['title'])}</b>\n<code>{esc(item['cmd'])}</code>\n<i>{esc(item['desc'])}</i>")
     return "\n\n".join(parts)
 
 

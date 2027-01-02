@@ -476,7 +476,9 @@ def build_bundle(
     local_photo_path = str(candidate_local) if candidate_local.is_file() else None
 
     if image_author and image_license:
-        attribution = f"Фото: {image_author} ({image_license})" if lang == "ru" else f"Photo: {image_author} ({image_license})"
+        attribution = (
+            f"Фото: {image_author} ({image_license})" if lang == "ru" else f"Photo: {image_author} ({image_license})"
+        )
     else:
         attribution = ""
 
@@ -500,27 +502,27 @@ def build_bundle(
     if lang == "ru":
         ig_lines = [
             f"🍜 {hook}",
-            *( [f"На вывеске и в меню: {title_local}"] if title_local else [] ),
+            *([f"На вывеске и в меню: {title_local}"] if title_local else []),
             "",
             short_desc,
-            *( ["", f"Как есть: {how_to_eat}"] if how_to_eat else [] ),
+            *(["", f"Как есть: {how_to_eat}"] if how_to_eat else []),
             "",
             f"📍 Найти 3 места рядом в Telegram: @{cfg.bot_username}",
             f"📖 Полный гайд по городу: {host}",
-            *( ["", attribution] if attribution else [] ),
+            *(["", attribution] if attribution else []),
             "",
             " ".join(hashtags),
         ]
         vk_lines = [
             f"🍜 {hook}",
-            *( [f"В меню ищите: {title_local}"] if title_local else [] ),
+            *([f"В меню ищите: {title_local}"] if title_local else []),
             "",
             short_desc,
-            *( ["", f"Как есть: {how_to_eat}"] if how_to_eat else [] ),
+            *(["", f"Как есть: {how_to_eat}"] if how_to_eat else []),
             "",
             f"📍 Найти рядом в боте: {vk_bot}",
             f"📖 Полный гайд: {guide_url}",
-            *( ["", attribution] if attribution else [] ),
+            *(["", attribution] if attribution else []),
             "",
             " ".join(hashtags[:5]),
         ]
@@ -532,27 +534,27 @@ def build_bundle(
     else:
         ig_lines = [
             f"🍜 {hook}",
-            *( [f"Local name: {title_local}"] if title_local else [] ),
+            *([f"Local name: {title_local}"] if title_local else []),
             "",
             short_desc,
-            *( ["", f"How to eat: {how_to_eat}"] if how_to_eat else [] ),
+            *(["", f"How to eat: {how_to_eat}"] if how_to_eat else []),
             "",
             f"📍 Find 3 places nearby on Telegram: @{cfg.bot_username}",
             f"📖 Full city food guide: {host}",
-            *( ["", attribution] if attribution else [] ),
+            *(["", attribution] if attribution else []),
             "",
             " ".join(hashtags),
         ]
         vk_lines = [
             f"🍜 {hook}",
-            *( [f"Local name: {title_local}"] if title_local else [] ),
+            *([f"Local name: {title_local}"] if title_local else []),
             "",
             short_desc,
-            *( ["", f"How to eat: {how_to_eat}"] if how_to_eat else [] ),
+            *(["", f"How to eat: {how_to_eat}"] if how_to_eat else []),
             "",
             f"📍 Find nearby in the bot: {vk_bot}",
             f"📖 Full guide: {guide_url}",
-            *( ["", attribution] if attribution else [] ),
+            *(["", attribution] if attribution else []),
             "",
             " ".join(hashtags[:5]),
         ]
@@ -562,8 +564,14 @@ def build_bundle(
             _trim_text(f"How to find {dish_title} nearby with Telegram bot @{cfg.bot_username}", ALT_MAX_LEN),
         )
 
-    instagram_caption = _trim_text("\n".join(ig_lines), IG_MAX_CAPTION) if len("\n".join(ig_lines)) > IG_MAX_CAPTION else "\n".join(ig_lines)
-    vk_text = _trim_text("\n".join(vk_lines), VK_MAX_TEXT) if len("\n".join(vk_lines)) > VK_MAX_TEXT else "\n".join(vk_lines)
+    instagram_caption = (
+        _trim_text("\n".join(ig_lines), IG_MAX_CAPTION)
+        if len("\n".join(ig_lines)) > IG_MAX_CAPTION
+        else "\n".join(ig_lines)
+    )
+    vk_text = (
+        _trim_text("\n".join(vk_lines), VK_MAX_TEXT) if len("\n".join(vk_lines)) > VK_MAX_TEXT else "\n".join(vk_lines)
+    )
     telegram_html = _compose_telegram(
         lang=lang,
         title=dish_title,

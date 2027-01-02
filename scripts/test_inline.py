@@ -113,8 +113,12 @@ async def main() -> None:
     assert snap_radius(10**6) == 1000 and snap_radius(10**6, 500) == 500
 
     # 7. категории в select_places: фильтр до ранжирования, other — только в «all»
-    mixed = [_place(1, 0.0005, "Wine Bar"), _place(2, 0.0006, "Coffee Shop"),
-             _place(3, 0.0007, "Noodle Restaurant"), _place(4, 0.0008, "Hotel")]
+    mixed = [
+        _place(1, 0.0005, "Wine Bar"),
+        _place(2, 0.0006, "Coffee Shop"),
+        _place(3, 0.0007, "Noodle Restaurant"),
+        _place(4, 0.0008, "Hotel"),
+    ]
     assert [classify_kind(p) for p in mixed] == ["bar", "cafe", "restaurant", "other"]
     for kind, want in (("bar", 1), ("cafe", 1), ("restaurant", 1), ("all", 4)):
         res = select_places(mixed, LAT, LON, 500, 0.0, kind)
@@ -140,7 +144,12 @@ async def main() -> None:
     assert (await uh._load_prefs(redis, 6))[2] == "all"  # мусор из Redis игнорируется
 
     # 9. радиус: устаревшее значение → дефолт; точность геопозиции в FSM; пометки в заголовке
-    assert [uh._radius_of(d) for d in ({"radius": 2000}, {"radius": "500"}, {"radius": "x"}, {})] == [200, 500, 200, 200]
+    assert [uh._radius_of(d) for d in ({"radius": 2000}, {"radius": "500"}, {"radius": "x"}, {})] == [
+        200,
+        500,
+        200,
+        200,
+    ]
     await uh._apply_point(msg, state, "en", redis, 5, LAT, LON, None, as_home=True, accuracy=35.0)
     data = await state.get_data()
     assert data["accuracy"] == 35.0 and data["home_accuracy"] == 35.0
@@ -186,7 +195,9 @@ async def main() -> None:
 
         # кнопка блюда: неизвестное блюдо — предупреждение, известное — запуск поиска
         cb = SimpleNamespace(
-            data="dish:hanoi:нет", from_user=SimpleNamespace(id=44), answer=AsyncMock(),
+            data="dish:hanoi:нет",
+            from_user=SimpleNamespace(id=44),
+            answer=AsyncMock(),
             message=SimpleNamespace(answer=AsyncMock()),
         )
         await uh.dish_search(cb, state, SimpleNamespace(), "en", redis, None)
@@ -232,8 +243,9 @@ async def main() -> None:
             return SearchResult([hanoi_place], False, False, radius_asked=100, radius_used=300, provider="geoapify")
 
         uh.search_places = fake_search_dish
-        await state.update_data(latitude=21.03, longitude=105.85, radius=100, kind="bar", min_rating=4.5,
-                                accuracy=None, point_label=None)
+        await state.update_data(
+            latitude=21.03, longitude=105.85, radius=100, kind="bar", min_rating=4.5, accuracy=None, point_label=None
+        )
         await redis.hset("user_prefs:50", mapping={"radius": 500, "kind": "cafe", "min_rating": 3.0})
         status = SimpleNamespace(edit_text=AsyncMock())
         m = SimpleNamespace(answer=AsyncMock(return_value=status), chat=SimpleNamespace(id=1))
@@ -265,7 +277,8 @@ async def main() -> None:
 
     async def start_with(args: str):
         m = SimpleNamespace(
-            from_user=SimpleNamespace(id=77), answer=AsyncMock(),
+            from_user=SimpleNamespace(id=77),
+            answer=AsyncMock(),
         )
         cmd = SimpleNamespace(args=args)
         await uh.handle_start(m, state, SimpleNamespace(), cmd, "en", True, redis, stats)

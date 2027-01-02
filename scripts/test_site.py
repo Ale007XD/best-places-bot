@@ -36,9 +36,22 @@ def main() -> None:
         finally:
             specialties.load = real_load
         got = _pages(out)
-        assert {"index.html", "404.html", "robots.txt", "sitemap.xml", ".nojekyll", "static/style.css",
-                "ru/index.html", "en/index.html", "ru/terms.html", "en/terms.html",
-                "ru/privacy.html", "en/privacy.html", "ru/consent.html", "en/consent.html"} <= got, got
+        assert {
+            "index.html",
+            "404.html",
+            "robots.txt",
+            "sitemap.xml",
+            ".nojekyll",
+            "static/style.css",
+            "ru/index.html",
+            "en/index.html",
+            "ru/terms.html",
+            "en/terms.html",
+            "ru/privacy.html",
+            "en/privacy.html",
+            "ru/consent.html",
+            "en/consent.html",
+        } <= got, got
         assert not any("/guide/" in f for f in files), files
         assert bs.check(out) == [], bs.check(out)
         app = (out / "app/index.html").read_text(encoding="utf-8")
@@ -56,13 +69,19 @@ def main() -> None:
         # лендинг построен вокруг болей пользователя и их закрытия, а не вокруг техники
         content = {lang: bs.load_content(lang) for lang in ("ru", "en")}
         for lang, page_html in (("ru", ru), ("en", en)):
-            main_text = page_html[page_html.index("<main"):page_html.index("</main>")]
+            main_text = page_html[page_html.index("<main") : page_html.index("</main>")]
             for item in content[lang]["pains"]["items"]:
                 if item.get("id") != "guides":
-                    assert bs.esc(item["pain"]) in main_text and bs.esc(item["fix"].replace("{bot}", cfg["bot_username"])) in main_text
+                    assert (
+                        bs.esc(item["pain"]) in main_text
+                        and bs.esc(item["fix"].replace("{bot}", cfg["bot_username"])) in main_text
+                    )
             jargon = ("Foursquare", "Geoapify", "OpenStreetMap", "Overpass", "Mapbox", "inline", "API", "Redis", "FSM")
             jargon += ("кэш", "провайдер", "радиус") if lang == "ru" else ("cache", "provider", "radius")
-            assert not [w for w in jargon if w.lower() in main_text.lower()], (lang, [w for w in jargon if w.lower() in main_text.lower()])
+            assert not [w for w in jargon if w.lower() in main_text.lower()], (
+                lang,
+                [w for w in jargon if w.lower() in main_text.lower()],
+            )
             assert main_text.index('id="pains"') < main_text.index('id="how"') < main_text.index('id="faq"')
         assert not re.search(r'(?:href|src)="/', ru), "абсолютные пути сломают сайт под /<repo>/"
 
@@ -105,6 +124,7 @@ def main() -> None:
         city["specialties"][0]["title_en"] = "Beef pho"
         hidden_title = city["specialties"][1]["title_local"]  # не вычитано — на сайте быть не должно
         real_load = specialties.load
+
         def fake_load():
             return data
 
@@ -120,19 +140,25 @@ def main() -> None:
             assert "site_guide_ru_hanoi" in guide
             en_guide = (out / "en/guide/hanoi.html").read_text(encoding="utf-8")
             assert "Beef pho" in en_guide and "Ханой" not in en_guide and "Hanoi" in en_guide
-            assert 'class="order-phrase"' in en_guide and "Cho tôi 1 phần" in en_guide and "Show to the waiter" in en_guide
+            assert (
+                'class="order-phrase"' in en_guide and "Cho tôi 1 phần" in en_guide and "Show to the waiter" in en_guide
+            )
             assert "site_guide_en_hanoi" in en_guide
             robots = (out / "robots.txt").read_text(encoding="utf-8")
             assert "User-agent: OAI-SearchBot\nAllow: /" in robots and "Sitemap:" in robots
             assert bs._shape(bs.load_content("zh")) == bs._shape(bs.load_content("en"))
             ru_index = (out / "ru/index.html").read_text(encoding="utf-8")
-            assert "Что попробовать здесь" in ru_index and "guide/index.html" in ru_index  # теперь есть что рекламировать
+            assert (
+                "Что попробовать здесь" in ru_index and "guide/index.html" in ru_index
+            )  # теперь есть что рекламировать
             assert bs.check(out) == [], bs.check(out)
         finally:
             specialties.load = real_load
 
         # 7. проверка ловит битые ссылки и плейсхолдеры
-        (out / "ru/index.html").write_text('<html lang="ru"><title>t</title><a href="nope.html">x</a>{bot}', encoding="utf-8")
+        (out / "ru/index.html").write_text(
+            '<html lang="ru"><title>t</title><a href="nope.html">x</a>{bot}', encoding="utf-8"
+        )
         problems = bs.check(out)
         assert any("битая ссылка nope.html" in p for p in problems) and any("плейсхолдер" in p for p in problems)
 
@@ -293,8 +319,7 @@ def main() -> None:
             for lg in ("ru", "en", "zh"):
                 land_html = (site_out / f"{lg}/index.html").read_text(encoding="utf-8")
                 ld_blocks = [
-                    json.loads(b)
-                    for b in re.findall(r'<script type="application/ld\+json">(.*?)</script>', land_html)
+                    json.loads(b) for b in re.findall(r'<script type="application/ld\+json">(.*?)</script>', land_html)
                 ]
                 sw = next(b for b in ld_blocks if b.get("@type") == "SoftwareApplication")
                 assert sw.get("operatingSystem") == ["Web", "Telegram"], sw
@@ -302,7 +327,9 @@ def main() -> None:
             assert (site_out / "llms.txt").read_text(encoding="utf-8") == llms
 
             report = seo_audit.audit_dir(seo_cfg, site_out)
-            assert report.counts[seo_audit.CRITICAL] == 0, [i.line for i in report.items if i.severity == seo_audit.CRITICAL]
+            assert report.counts[seo_audit.CRITICAL] == 0, [
+                i.line for i in report.items if i.severity == seo_audit.CRITICAL
+            ]
             assert (site_out / "static/finder.css").stat().st_size < 60 * 1024
         finally:
             specialties.load = saved_load
@@ -360,7 +387,8 @@ def main() -> None:
                 "Тестовый суп в Тест Граде — что это и как есть",
                 "Тестовый суп в Тест Граде: что это и как его есть",
                 "Подробный гид по синтетическому Тестовому супу в Тест Граде: состав, региональное происхождение, подача и как заказать.",
-                "Подробный проверенный текст о синтетическом блюде Тестовый суп в городе Тест Град с описанием состава, способа подачи, регионального происхождения, отличий от похожих блюд и практических советов для путешественников на месте. " * 4,
+                "Подробный проверенный текст о синтетическом блюде Тестовый суп в городе Тест Град с описанием состава, способа подачи, регионального происхождения, отличий от похожих блюд и практических советов для путешественников на месте. "
+                * 4,
             ),
             (
                 "en",
@@ -368,7 +396,8 @@ def main() -> None:
                 "Test Soup in Test Town: what it is and how to eat it",
                 "Test Soup in Test Town: what it is & how to eat it",
                 "Complete synthetic guide to Test Soup in Test Town: ingredients, regional origin, local serving tips and how to order it nearby.",
-                "Detailed verified guide to synthetic Test Soup in Test Town covering regional origin, broth ingredients, serving garnishes, local eating etiquette, differences from similar dishes, and practical ordering tips for travelers exploring local food. " * 4,
+                "Detailed verified guide to synthetic Test Soup in Test Town covering regional origin, broth ingredients, serving garnishes, local eating etiquette, differences from similar dishes, and practical ordering tips for travelers exploring local food. "
+                * 4,
             ),
             (
                 "zh",
@@ -376,7 +405,8 @@ def main() -> None:
                 "测试城测试汤：特色食材与地道吃法",
                 "测试城测试汤：是什么及地道吃法指南",
                 "测试城招牌合成美食测试汤全指南：详细介绍食材搭配、地方起源、地道吃法、相似菜品区别与当地点菜短语。",
-                "这是一段用于自动化测试的完整中文菜品介绍，包含测试城测试汤的地方起源、主要食材搭配、地道食用步骤、与相似菜品的区别以及旅行者在当地点菜和识别招牌的实用建议，确保页面内容充实并满足质量审计标准。" * 3,
+                "这是一段用于自动化测试的完整中文菜品介绍，包含测试城测试汤的地方起源、主要食材搭配、地道食用步骤、与相似菜品的区别以及旅行者在当地点菜和识别招牌的实用建议，确保页面内容充实并满足质量审计标准。"
+                * 3,
             ),
         ):
             dp = fake_gen_dir / "dishes" / lg / "test_soup_xx.json"
@@ -431,20 +461,15 @@ def main() -> None:
                 g_html = (dish_site_out / f"{lg}/guide/test_city_xx.html").read_text(encoding="utf-8")
                 assert "../dish/test_soup_xx.html" in g_html
                 ld_blocks = [
-                    json.loads(b)
-                    for b in re.findall(r'<script type="application/ld\+json">(.*?)</script>', d_html)
+                    json.loads(b) for b in re.findall(r'<script type="application/ld\+json">(.*?)</script>', d_html)
                 ]
                 ld_types = {b.get("@type") for b in ld_blocks}
                 assert {"BreadcrumbList", "Article", "FAQPage"} <= ld_types, ld_types
                 assert "Recipe" not in ld_types, ld_types
             rep = seo_audit.audit_dir(seo_cfg, dish_site_out)
-            assert rep.counts[seo_audit.CRITICAL] == 0, [
-                i.line for i in rep.items if i.severity == seo_audit.CRITICAL
-            ]
+            assert rep.counts[seo_audit.CRITICAL] == 0, [i.line for i in rep.items if i.severity == seo_audit.CRITICAL]
             dish_warns = [
-                i.line
-                for i in rep.items
-                if "/dish/" in i.page and i.severity in (seo_audit.CRITICAL, seo_audit.WARN)
+                i.line for i in rep.items if "/dish/" in i.page and i.severity in (seo_audit.CRITICAL, seo_audit.WARN)
             ]
             assert not dish_warns, dish_warns
         finally:
@@ -479,7 +504,9 @@ def main() -> None:
         assert n_rows == len(prompts_data["prompts"]) * 2
         with run1.open("r", encoding="utf-8", newline="") as f:
             r1_rows = list(csv.DictReader(f))
-        r1_rows[0].update(citation="1", mention="0", recommendation="0", cited_url="https://nearbyninja.top/ru/guide/nha_trang.html")
+        r1_rows[0].update(
+            citation="1", mention="0", recommendation="0", cited_url="https://nearbyninja.top/ru/guide/nha_trang.html"
+        )
         r1_rows[1].update(citation="1", mention="0", recommendation="0")
         r1_rows[2].update(citation="0", mention="0", recommendation="0")
         with run1.open("w", encoding="utf-8", newline="") as f:
@@ -515,11 +542,23 @@ def main() -> None:
         api = "https://api.example.org"
         ok_client = _FakeClient(
             {
-                f"{base}/robots.txt": (200, {}, "User-agent: OAI-SearchBot\nAllow: /\nSitemap: https://example.org/sitemap.xml"),
-                f"{base}/sitemap.xml": (200, {}, "<urlset><url><loc>https://example.org/en/dish/x.html</loc></url></urlset>"),
+                f"{base}/robots.txt": (
+                    200,
+                    {},
+                    "User-agent: OAI-SearchBot\nAllow: /\nSitemap: https://example.org/sitemap.xml",
+                ),
+                f"{base}/sitemap.xml": (
+                    200,
+                    {},
+                    "<urlset><url><loc>https://example.org/en/dish/x.html</loc></url></urlset>",
+                ),
                 f"{base}/llms.txt": (200, {}, "Web Finder\n\n## Dish Guides\n- x"),
                 f"{base}/en/guide/nha_trang.html": (200, {}, '<p class="order-phrase"></p>"dateModified":"2026-12-29"'),
-                f"{base}/en/dish/nem_nuong_nha_trang.html": (200, {}, '<p class="order-phrase"></p>dish-find dateModified'),
+                f"{base}/en/dish/nem_nuong_nha_trang.html": (
+                    200,
+                    {},
+                    '<p class="order-phrase"></p>dish-find dateModified',
+                ),
                 f"{base}/ru/dish/cao_lau_hoi_an.html": (200, {}, '<p class="order-phrase"></p>dish-find FAQPage'),
                 f"{api}/openapi.json": (200, {}, '{"openapi":"3.1.0","paths":{"/v1/search":{}}}'),
             }
@@ -610,8 +649,14 @@ def main() -> None:
             en_alias = pass1["en/index.html"]
             assert f'<link rel="canonical" href="{cfg["site_url"].rstrip("/")}/">' in en_alias
             for lg in ("ru", "zh"):
-                assert f'<link rel="alternate" hreflang="en" href="{cfg["site_url"].rstrip("/")}/">' in pass1[f"{lg}/index.html"]
-                assert f'<link rel="alternate" hreflang="x-default" href="{cfg["site_url"].rstrip("/")}/">' in pass1[f"{lg}/index.html"]
+                assert (
+                    f'<link rel="alternate" hreflang="en" href="{cfg["site_url"].rstrip("/")}/">'
+                    in pass1[f"{lg}/index.html"]
+                )
+                assert (
+                    f'<link rel="alternate" hreflang="x-default" href="{cfg["site_url"].rstrip("/")}/">'
+                    in pass1[f"{lg}/index.html"]
+                )
 
             ru_terms = pass1["ru/terms.html"]
             assert ru_terms.count('property="og:type"') == 1
@@ -626,19 +671,25 @@ def main() -> None:
             site_base = cfg["site_url"].rstrip("/")
             assert f"<loc>{site_base}/</loc>" in sm_root
             assert "/en/index.html</loc>" not in sm_root
-            assert "terms.html</loc>" not in sm_root and "privacy.html</loc>" not in sm_root and "consent.html</loc>" not in sm_root
+            assert (
+                "terms.html</loc>" not in sm_root
+                and "privacy.html</loc>" not in sm_root
+                and "consent.html</loc>" not in sm_root
+            )
             assert f"<loc>{site_base}/ru/index.html</loc>" in sm_root
             assert f"<loc>{site_base}/zh/index.html</loc>" in sm_root
 
             sample_sm = (
                 f'<?xml version="1.0" encoding="UTF-8"?>'
-                f'<urlset>'
-                f'<url><loc>{site_base}/</loc><lastmod>2026-12-30</lastmod></url>'
-                f'<url><loc>{site_base}/ru/index.html</loc><lastmod>2026-12-20</lastmod></url>'
-                f'</urlset>'
+                f"<urlset>"
+                f"<url><loc>{site_base}/</loc><lastmod>2026-12-30</lastmod></url>"
+                f"<url><loc>{site_base}/ru/index.html</loc><lastmod>2026-12-20</lastmod></url>"
+                f"</urlset>"
             )
             assert seo_indexnow.sitemap_urls(sample_sm, seo_cfg) == [f"{site_base}/", f"{site_base}/ru/index.html"]
-            assert seo_indexnow.sitemap_urls(sample_sm, seo_cfg, since_days=2, today=_date(2026, 12, 31)) == [f"{site_base}/"]
+            assert seo_indexnow.sitemap_urls(sample_sm, seo_cfg, since_days=2, today=_date(2026, 12, 31)) == [
+                f"{site_base}/"
+            ]
 
             rep_root = seo_audit.audit_dir(seo_cfg, root_site)
             assert rep_root.counts[seo_audit.CRITICAL] == 0, [
@@ -647,8 +698,7 @@ def main() -> None:
             other_warns = [
                 i.line
                 for i in rep_root.items
-                if i.severity == seo_audit.WARN
-                and not (i.check == "thin-content" and "test_city_xx.html" in i.page)
+                if i.severity == seo_audit.WARN and not (i.check == "thin-content" and "test_city_xx.html" in i.page)
             ]
             assert not other_warns, other_warns
         finally:

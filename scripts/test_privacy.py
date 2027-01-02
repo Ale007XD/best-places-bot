@@ -36,7 +36,10 @@ async def seed(r) -> None:
     # голоса: у места a оба, у места b только UID
     for pid, voters in (("osm:node/1", {UID: "u", OTHER: "d"}), ("osm:node/2", {UID: "d"})):
         await r.hset(f"place:voters:{pid}", mapping={str(k): v for k, v in voters.items()})
-        await r.hset(f"place:votes:{pid}", mapping={"up": sum(v == "u" for v in voters.values()), "down": sum(v == "d" for v in voters.values())})
+        await r.hset(
+            f"place:votes:{pid}",
+            mapping={"up": sum(v == "u" for v in voters.values()), "down": sum(v == "d" for v in voters.values())},
+        )
     # жалобы: место x скрыто двумя (UID и OTHER), место y — только UID
     await community.report_closed(r, UID, "osm:node/10")
     await community.report_closed(r, OTHER, "osm:node/10")
@@ -56,15 +59,29 @@ async def test_delete() -> None:
         assert await r.exists(f"{key}:{UID}") == 1, key
     assert len([k async for k in r.scan_iter(f"quota:used:{UID}:*")]) == 1
     # голоса удалены, счётчики 👍/👎 скорректированы, чужие голоса целы
-    assert await r.hget("place:voters:osm:node/1", str(UID)) is None and await r.hget("place:voters:osm:node/1", str(OTHER)) == "d"
+    assert (
+        await r.hget("place:voters:osm:node/1", str(UID)) is None
+        and await r.hget("place:voters:osm:node/1", str(OTHER)) == "d"
+    )
     assert await r.hgetall("place:votes:osm:node/1") == {"up": "0", "down": "1"}
     assert await r.hgetall("place:votes:osm:node/2") == {"up": "0", "down": "0"}
     # жалобы: у места 10 осталась жалоба OTHER (скрытие снято), у места 11 жалоб нет совсем
     assert await community.closed_ids(r, ["osm:node/10", "osm:node/11"]) == set()
-    assert await r.exists("place:closed:osm:node/11") == 0 and await r.hget("place:closed:osm:node/10", str(OTHER)) == "1"
+    assert (
+        await r.exists("place:closed:osm:node/11") == 0 and await r.hget("place:closed:osm:node/10", str(OTHER)) == "1"
+    )
     assert [pid for pid, _t, _ts in await community.list_hidden(r)] == []  # индекс скрытых очищен
     # данные другого пользователя нетронуты
-    for key in ("user_prefs", "user_lastloc", "user_lang", "user_votes", "user_credits", "pro_until", "streak", "referrer"):
+    for key in (
+        "user_prefs",
+        "user_lastloc",
+        "user_lang",
+        "user_votes",
+        "user_credits",
+        "pro_until",
+        "streak",
+        "referrer",
+    ):
         assert await r.exists(f"{key}:{OTHER}") == 1, key
     assert await r.sismember(f"stats:users:daily:{quota.local_today().isoformat()}", OTHER)
     assert not await r.sismember(f"stats:users:daily:{quota.local_today().isoformat()}", UID)
@@ -97,7 +114,9 @@ async def test_deleteme_handlers() -> None:
         assert "платежах" in msg.answer.await_args.args[0] and await r.exists(f"user_prefs:{UID}") == 1
 
         def callback(data: str):
-            return SimpleNamespace(data=data, from_user=SimpleNamespace(id=UID), message=FakeMessage(), answer=AsyncMock())
+            return SimpleNamespace(
+                data=data, from_user=SimpleNamespace(id=UID), message=FakeMessage(), answer=AsyncMock()
+            )
 
         state = SimpleNamespace(clear=AsyncMock())
         c = callback("del:cancel")
@@ -172,7 +191,11 @@ def test_optional_fsq() -> None:
     assert "osm.jp" not in settings.OVERPASS_URL  # зеркало не резолвится с VPS — убрано из значений по умолчанию
     saved = (settings.FSQ_API_KEY, settings.GEOAPIFY_API_KEY, settings.OVERPASS_ENABLED, settings.BASE_PROVIDERS)
     try:
-        settings.GEOAPIFY_API_KEY, settings.OVERPASS_ENABLED, settings.BASE_PROVIDERS = "g", True, "geoapify,fsq,overpass"
+        settings.GEOAPIFY_API_KEY, settings.OVERPASS_ENABLED, settings.BASE_PROVIDERS = (
+            "g",
+            True,
+            "geoapify,fsq,overpass",
+        )
         settings.FSQ_API_KEY = ""
         assert ps._base_providers() == ["geoapify", "overpass"]  # без ключа Foursquare пропускается
         settings.FSQ_API_KEY = "k"

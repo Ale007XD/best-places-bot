@@ -72,9 +72,7 @@ async def _resolve_short(url: str) -> str | None:
     if host not in _SHORT_HOSTS:
         return None
     try:
-        async with get_client().stream(
-            "GET", url, follow_redirects=True, timeout=6.0
-        ) as r:
+        async with get_client().stream("GET", url, follow_redirects=True, timeout=6.0) as r:
             return str(r.url)
     except httpx.HTTPError as e:
         logger.warning("short link resolve failed: %s", e)

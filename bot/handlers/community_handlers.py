@@ -43,22 +43,16 @@ CONFIRM_SEC = 5
 _tasks: set[asyncio.Task] = set()  # сильные ссылки на отложенные откаты подтверждения
 
 
-def _with_counts(
-    markup: InlineKeyboardMarkup, pid: str, up: int, down: int, mine: str
-) -> InlineKeyboardMarkup:
+def _with_counts(markup: InlineKeyboardMarkup, pid: str, up: int, down: int, mine: str) -> InlineKeyboardMarkup:
     """Обновляет счётчики на кнопках 👍/👎 этой карточки; свой голос помечается ✅."""
     rows = []
     for row in markup.inline_keyboard:
         new_row = []
         for b in row:
             if b.callback_data == f"vu:{pid}":
-                b = InlineKeyboardButton(
-                    text=vote_label("👍", up, mine == "up"), callback_data=b.callback_data
-                )
+                b = InlineKeyboardButton(text=vote_label("👍", up, mine == "up"), callback_data=b.callback_data)
             elif b.callback_data == f"vd:{pid}":
-                b = InlineKeyboardButton(
-                    text=vote_label("👎", down, mine == "down"), callback_data=b.callback_data
-                )
+                b = InlineKeyboardButton(text=vote_label("👎", down, mine == "down"), callback_data=b.callback_data)
             new_row.append(b)
         rows.append(new_row)
     return InlineKeyboardMarkup(inline_keyboard=rows)
@@ -85,9 +79,7 @@ async def _redraw(bot: Bot, redis_conn, chat_id: int, message_id: int, view: dic
 
 
 @router.callback_query(F.data.startswith(("vu:", "vd:")))
-async def vote(
-    callback: CallbackQuery, lang_code: str, redis_conn, analytics=None, bot: Bot | None = None
-):
+async def vote(callback: CallbackQuery, lang_code: str, redis_conn, analytics=None, bot: Bot | None = None):
     data = callback.data or ""
     pid = data[3:]
     direction = "up" if data.startswith("vu:") else "down"
@@ -228,9 +220,7 @@ async def _revert_confirm(bot: Bot, redis_conn, chat_id: int, message_id: int, p
 
 
 @router.callback_query(F.data.startswith("cx:"))
-async def closed_ask(
-    callback: CallbackQuery, lang_code: str, redis_conn, analytics=None, bot: Bot | None = None
-):
+async def closed_ask(callback: CallbackQuery, lang_code: str, redis_conn, analytics=None, bot: Bot | None = None):
     """«🚫» в Rich-выдаче: защита от случайного тапа — сначала подтверждение на 5 секунд."""
     pid = (callback.data or "")[3:]
     bot_inst = bot or getattr(callback, "bot", None)
@@ -243,9 +233,7 @@ async def closed_ask(
     ts = time.time()
     view.setdefault("confirm", {})[pid] = ts
     await _redraw(bot_inst, redis_conn, msg.chat.id, msg.message_id, view)
-    task = asyncio.create_task(
-        _revert_confirm(bot_inst, redis_conn, msg.chat.id, msg.message_id, pid, ts)
-    )
+    task = asyncio.create_task(_revert_confirm(bot_inst, redis_conn, msg.chat.id, msg.message_id, pid, ts))
     _tasks.add(task)
     task.add_done_callback(_tasks.discard)
 
@@ -263,16 +251,14 @@ async def closed_cancel(callback: CallbackQuery, redis_conn, bot: Bot | None = N
 
 
 @router.callback_query(F.data.startswith("cl:"))
-async def closed_report(
-    callback: CallbackQuery, lang_code: str, redis_conn, analytics=None, bot: Bot | None = None
-):
+async def closed_report(callback: CallbackQuery, lang_code: str, redis_conn, analytics=None, bot: Bot | None = None):
     """«🚫 Закрыто»: жалоба на место. Порог CLOSED_REPORTS_THRESHOLD разных людей (админ — сразу)."""
-    await _report(callback, (callback.data or "")[3:], bot or getattr(callback, "bot", None), lang_code, redis_conn, analytics)
+    await _report(
+        callback, (callback.data or "")[3:], bot or getattr(callback, "bot", None), lang_code, redis_conn, analytics
+    )
 
 
-async def _report(
-    callback: CallbackQuery, pid: str, bot: Bot | None, lang_code: str, redis_conn, analytics
-):
+async def _report(callback: CallbackQuery, pid: str, bot: Bot | None, lang_code: str, redis_conn, analytics):
     uid = callback.from_user.id
     if not pid or not await redis_conn.set(f"throttle:closed:{uid}", 1, nx=True, px=600):
         await callback.answer()
@@ -317,9 +303,7 @@ def _closed_text(res: community.ClosedResult, lang_code: str) -> str:
     if res.hidden:
         text = get_string("closed_hidden", lang=lang_code)
     elif res.first:
-        text = get_string("closed_thanks", lang=lang_code).format(
-            n=res.total, need=settings.CLOSED_REPORTS_THRESHOLD
-        )
+        text = get_string("closed_thanks", lang=lang_code).format(n=res.total, need=settings.CLOSED_REPORTS_THRESHOLD)
     else:
         text = get_string("closed_already", lang=lang_code)
     if res.rewarded:
@@ -404,9 +388,7 @@ async def widget_query(q: WidgetQuery, bot: Bot, lang_code: str, redis_conn, ana
             res = await community.report_closed(
                 redis_conn, uid, pid, settings.CLOSED_REPORTS_THRESHOLD if is_admin else 1
             )
-            text = (
-                get_string("closed_limit", lang=lang) if res.limited else _closed_text(res, lang)
-            )
+            text = get_string("closed_limit", lang=lang) if res.limited else _closed_text(res, lang)
             if analytics and res.first:
                 await analytics.track_feature_use("closed_report", "hidden" if res.hidden else "pending")
         else:

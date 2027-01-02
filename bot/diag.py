@@ -82,9 +82,7 @@ async def _foursquare(premium: bool) -> tuple[bool, str]:
 
 
 async def _geoapify() -> tuple[bool, str]:
-    places = await find_places_geoapify(
-        *HCMC, 300, settings.GEOAPIFY_API_KEY, limit=5, url=settings.GEOAPIFY_URL
-    )
+    places = await find_places_geoapify(*HCMC, 300, settings.GEOAPIFY_API_KEY, limit=5, url=settings.GEOAPIFY_URL)
     if places is None:
         return False, "ошибка (ключ / лимит / сеть) — подробности в логах бота"
     return bool(places), f"{len(places)} мест"
@@ -93,9 +91,7 @@ async def _geoapify() -> tuple[bool, str]:
 async def _overpass(url: str) -> tuple[bool, str]:
     status = ""
     try:  # /api/status показывает свободные слоты и лимиты сервера (не у всех зеркал есть)
-        r = await get_client().get(
-            url.rsplit("/interpreter", 1)[0] + "/status", headers=_UA, timeout=6.0
-        )
+        r = await get_client().get(url.rsplit("/interpreter", 1)[0] + "/status", headers=_UA, timeout=6.0)
         lines = [ln.strip() for ln in r.text.splitlines() if "slot" in ln.lower() or "rate limit" in ln.lower()]
         status = " | ".join(lines[:2])
     except Exception:  # noqa: BLE001
@@ -138,11 +134,13 @@ async def _nominatim() -> tuple[bool, str]:
 async def run_diagnostics(*, premium: bool = False, bot=None, redis_conn=None) -> list[Check]:
     tasks = []
     if redis_conn is not None:
+
         async def ping() -> tuple[bool, str]:
             return bool(await redis_conn.ping()), "PONG"
 
         tasks.append(_timed("Redis", ping))
     if bot is not None:
+
         async def me() -> tuple[bool, str]:
             return True, f"@{(await bot.me()).username}"
 
@@ -164,15 +162,11 @@ async def run_diagnostics(*, premium: bool = False, bot=None, redis_conn=None) -
 
 
 def format_report(checks: list[Check]) -> str:
-    lines = [
-        f"{'✅' if c.ok else '❌'} {c.name} — {c.ms} мс\n    {c.detail}" for c in checks
-    ]
+    lines = [f"{'✅' if c.ok else '❌'} {c.name} — {c.ms} мс\n    {c.detail}" for c in checks]
     if not settings.FSQ_API_KEY:
         lines.append("ℹ️ FSQ_API_KEY не задан: рейтинги и Foursquare как провайдер отключены.")
     if not settings.GEOAPIFY_API_KEY:
-        lines.append(
-            "ℹ️ GEOAPIFY_API_KEY не задан: базовый поиск идёт через Foursquare (без кэша) и Overpass."
-        )
+        lines.append("ℹ️ GEOAPIFY_API_KEY не задан: базовый поиск идёт через Foursquare (без кэша) и Overpass.")
     pauses = osm.cooldowns()
     if pauses:
         lines.append(
@@ -185,9 +179,7 @@ def format_report(checks: list[Check]) -> str:
     return "\n".join(lines)
 
 
-async def dish_probe(
-    redis_conn, target: str, lat: float | None = None, lon: float | None = None
-) -> list[str]:
+async def dish_probe(redis_conn, target: str, lat: float | None = None, lon: float | None = None) -> list[str]:
     """Что найдёт «Найти блюдо»: по блюду словаря («hanoi:pho_bo_hanoi») или по слову.
 
     Показывает провайдера, размер набора, признак обрезки, число совпадений на каждом радиусе и
@@ -210,7 +202,9 @@ async def dish_probe(
     lines = [
         f"{title} · точка {lat:.5f},{lon:.5f} · написания: {', '.join(needles)}",
         f"провайдер={info.provider or '—'} мест в наборе={len(raw)} полнота до {cover} м"
-        + (" · НАБОР ОБРЕЗАН (достиг лимита провайдера): дальние совпадения могли не попасть" if info.truncated else ""),
+        + (
+            " · НАБОР ОБРЕЗАН (достиг лимита провайдера): дальние совпадения могли не попасть" if info.truncated else ""
+        ),
     ]
     for r in (r for r in places_service.EXPAND_STEPS if r <= cover):
         sel = places_service.select_places(raw, lat, lon, r, 0.0, "all", needles, spellings)
@@ -219,9 +213,7 @@ async def dish_probe(
         )
         lines.append(f"  ≤ {r:>4} м: {len(sel.places)} совпад. {names}")
     for needle in needles:
-        hits = sum(
-            1 for p in raw if text_matches(place_dish_text(p), (needle,), spellings)
-        )
+        hits = sum(1 for p in raw if text_matches(place_dish_text(p), (needle,), spellings))
         lines.append(f"  написание {needle!r}: {hits} из {len(raw)}")
     return lines
 
@@ -274,11 +266,7 @@ async def fsq_raw(lat: float, lon: float, radius: int = 500) -> list[str]:
     lines = []
     for p in r.json().get("results", []):
         plat, plon = p.get("latitude"), p.get("longitude")
-        mine = (
-            calculate_distance(lat, lon, float(plat), float(plon))
-            if plat is not None and plon is not None
-            else None
-        )
+        mine = calculate_distance(lat, lon, float(plat), float(plon)) if plat is not None and plon is not None else None
         cats = p.get("categories") or [{}]
         lines.append(
             f"{p.get('name')!r} lat/lon={plat},{plon} fsq_distance={p.get('distance')} "

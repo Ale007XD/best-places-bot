@@ -73,9 +73,7 @@ def encode_multipart(
     for name, (filename, content, content_type) in files.items():
         safe_name = filename.replace('"', "_")
         chunks.append(f"--{boundary}\r\n".encode("ascii"))
-        chunks.append(
-            f'Content-Disposition: form-data; name="{name}"; filename="{safe_name}"\r\n'.encode()
-        )
+        chunks.append(f'Content-Disposition: form-data; name="{name}"; filename="{safe_name}"\r\n'.encode())
         chunks.append(f"Content-Type: {content_type}\r\n\r\n".encode("ascii"))
         chunks.append(content)
         chunks.append(b"\r\n")

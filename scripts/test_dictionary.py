@@ -53,16 +53,24 @@ def main() -> None:
                 "specialties": [
                     {
                         **{k: v for k, v in hoi.items() if k != "verified"},
-                        "how_to_eat": "Новая подсказка о том, как это есть.", "title_ru": "Другое имя",
-                        "sources": ["https://new.org/a"], "locality_type": "city_origin", "verified": True,
-                        "verification": {"decision": "confirmed"}, "youtube_evidence": [{"url": "https://y.t/1"}],
+                        "how_to_eat": "Новая подсказка о том, как это есть.",
+                        "title_ru": "Другое имя",
+                        "sources": ["https://new.org/a"],
+                        "locality_type": "city_origin",
+                        "verified": True,
+                        "verification": {"decision": "confirmed"},
+                        "youtube_evidence": [{"url": "https://y.t/1"}],
                     },
                     {**_dish(1, "generic"), "id": "banh_new_hoi_an", "verification": {}, "youtube_evidence": []},
                 ]
             },
             "new_city": {
-                "name_ru": "Н", "name_en": "N", "country_code": "VN", "center": {"lat": 1.0, "lon": 2.0},
-                "radius_km": 5, "specialties": [{**_dish(2, "regional"), "verification": {}, "youtube_evidence": []}],
+                "name_ru": "Н",
+                "name_en": "N",
+                "country_code": "VN",
+                "center": {"lat": 1.0, "lon": 2.0},
+                "radius_km": 5,
+                "specialties": [{**_dish(2, "regional"), "verification": {}, "youtube_evidence": []}],
             },
         },
         "updates": [],
@@ -78,11 +86,18 @@ def main() -> None:
     new = next(d for d in merged["cities"]["hoi_an"]["specialties"] if d["id"] == "banh_new_hoi_an")
     assert new["verified"] is False and "verification" not in new and "youtube_evidence" not in new
     assert merged["cities"]["new_city"]["specialties"][0]["verified"] is False
-    assert not any("verification" in d or "youtube_evidence" in d for c in merged["cities"].values() for d in c["specialties"])
-    assert "new_city" not in work["cities"] and work["cities"]["hoi_an"]["specialties"][0]["how_to_eat"] == hoi["how_to_eat"]
+    assert not any(
+        "verification" in d or "youtube_evidence" in d for c in merged["cities"].values() for d in c["specialties"]
+    )
+    assert (
+        "new_city" not in work["cities"]
+        and work["cities"]["hoi_an"]["specialties"][0]["how_to_eat"] == hoi["how_to_eat"]
+    )
     ev = evidence(work, review, "r.json")
     assert ev["dishes"][f"hoi_an/{hoi['id']}"]["verification"] == {"decision": "confirmed"}
-    assert ev["dishes"][f"hoi_an/{hoi['id']}"]["sources_removed"] == sorted(hoi["sources"])  # убранные ссылки не теряются
+    assert ev["dishes"][f"hoi_an/{hoi['id']}"]["sources_removed"] == sorted(
+        hoi["sources"]
+    )  # убранные ссылки не теряются
     assert ev["dishes"]["hoi_an/banh_new_hoi_an"]["youtube_evidence"] == []
     done = copy.deepcopy(base)
     done_dish = done["cities"]["hoi_an"]["specialties"][0]
@@ -98,11 +113,19 @@ def main() -> None:
     mixed = {"specialties": [_dish(1, "generic"), _dish(2, "regional"), _dish(3, None), _dish(4, "city_origin"),
                              _dish(5, "local_favorite"), _dish(6, "city_specialty")]}  # fmt: skip
     order = [d["id"] for d in sp.visible_dishes(mixed, show_unverified=False)]
-    assert order == ["dish_4", "dish_3", "dish_6", "dish_5", "dish_2", "dish_1"], order  # без поля = city_specialty, устойчиво
-    many = {"specialties": [_dish(i, "generic") for i in range(1, 8)] + [_dish(8, "city_origin"), _dish(9, "city_origin")]}
+    assert order == ["dish_4", "dish_3", "dish_6", "dish_5", "dish_2", "dish_1"], (
+        order
+    )  # без поля = city_specialty, устойчиво
+    many = {
+        "specialties": [_dish(i, "generic") for i in range(1, 8)] + [_dish(8, "city_origin"), _dish(9, "city_origin")]
+    }
     shown = [d["id"] for d in sp.visible_dishes(many, show_unverified=False)]
-    assert len(shown) == sp.MAX_DISHES and shown[:2] == ["dish_8", "dish_9"] and "dish_7" not in shown  # общие отбрасываются первыми
-    assert [d["id"] for d in sp.visible_dishes({"specialties": [_dish(1, None, verified=False)]}, show_unverified=False)] == []
+    assert (
+        len(shown) == sp.MAX_DISHES and shown[:2] == ["dish_8", "dish_9"] and "dish_7" not in shown
+    )  # общие отбрасываются первыми
+    assert [
+        d["id"] for d in sp.visible_dishes({"specialties": [_dish(1, None, verified=False)]}, show_unverified=False)
+    ] == []
 
     # 3. боевой словарь: в образе только словарь, доказательства — в docs/
     text = sp.DATA_PATH.read_text(encoding="utf-8")
@@ -155,7 +178,10 @@ def main() -> None:
             for d in shown:
                 assert sp.get_dish(sp.dish_ref(cid, d["id"]))[1]["id"] == d["id"]
                 hit = sp.resolve_dish(sp.dish_needles(d)[0], lat, lon, show_unverified=False)
-                assert hit and hit[0]["id"] == cid and sp.dish_needles(hit[1])[0] == sp.dish_needles(d)[0], (cid, d["id"])
+                assert hit and hit[0]["id"] == cid and sp.dish_needles(hit[1])[0] == sp.dish_needles(d)[0], (
+                    cid,
+                    d["id"],
+                )
     finally:
         sp.load = real_load
     assert sp.resolve_dish("pho", 21.03, 105.85, show_unverified=False) is None  # боевой словарь: не вычитано — скрыто
@@ -167,11 +193,9 @@ def main() -> None:
     assert set(ev_file["dishes"]) <= keys, sorted(set(ev_file["dishes"]) - keys)
     assert len(ev_file["dishes"]) >= 55
     assert all(e.get("verification") is not None for e in ev_file["dishes"].values())
-    assert all(
-        f"{cid}/{d['id']}" in ev_file["dishes"] and d.get("sources")
-        for cid, d in dishes
-        if d["verified"]
-    ), "verified=true допускается только при наличии доказательств и sources"
+    assert all(f"{cid}/{d['id']}" in ev_file["dishes"] and d.get("sources") for cid, d in dishes if d["verified"]), (
+        "verified=true допускается только при наличии доказательств и sources"
+    )
 
     # 7. Строгая проверка источников для verified=true: >= min_sources независимых канонических
     # доменов (e.vnexpress.net == vnexpress.net, vi.wikipedia.org == wikipedia.org) и 0 из стоп-листа
@@ -180,7 +204,9 @@ def main() -> None:
     min_src, blocked = ai_dict.load_source_rules()
     roots = ai_dict._canonical_roots()
     assert ai_dict._site_key("https://e.vnexpress.net/a", roots) == ai_dict._site_key("https://vnexpress.net/b", roots)
-    assert ai_dict._site_key("https://vi.wikipedia.org/a", roots) == ai_dict._site_key("https://en.wikipedia.org/b", roots)
+    assert ai_dict._site_key("https://vi.wikipedia.org/a", roots) == ai_dict._site_key(
+        "https://en.wikipedia.org/b", roots
+    )
     assert ai_dict.is_blocked_domain("https://www.bazantravel.com/tour", blocked)
 
     for cid, d in dishes:

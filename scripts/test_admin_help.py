@@ -36,20 +36,14 @@ def _discover_admin_commands_from_code() -> set[str]:
                 if not isinstance(dec, ast.Call):
                     continue
                 for arg in dec.args:
-                    if (
-                        isinstance(arg, ast.Call)
-                        and isinstance(arg.func, ast.Name)
-                        and arg.func.id == "Command"
-                    ):
+                    if isinstance(arg, ast.Call) and isinstance(arg.func, ast.Name) and arg.func.id == "Command":
                         for carg in arg.args:
                             if isinstance(carg, ast.Constant) and isinstance(carg.value, str):
                                 cmd_names.append(carg.value)
             if not cmd_names:
                 continue
             src = ast.unparse(node)
-            is_admin_gated = any(
-                marker in src for marker in ("_is_admin(", "_is_admin_id(", "ADMIN_ID")
-            )
+            is_admin_gated = any(marker in src for marker in ("_is_admin(", "_is_admin_id(", "ADMIN_ID"))
             if is_admin_gated:
                 for name in cmd_names:
                     if name not in USER_COMMANDS_USING_ADMIN_ID:

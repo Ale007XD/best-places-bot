@@ -28,9 +28,7 @@ def available() -> bool:
         return False
     import os
 
-    return bool(
-        os.environ.get("GEMINI_API_KEY", "").strip() or os.environ.get("OPENROUTER_API_KEY", "").strip()
-    )
+    return bool(os.environ.get("GEMINI_API_KEY", "").strip() or os.environ.get("OPENROUTER_API_KEY", "").strip())
 
 
 def client():

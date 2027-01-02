@@ -46,9 +46,7 @@ def resolve_web_providers(*, degraded: bool) -> frozenset[str]:
     """Разрешённые провайдеры для Web API (fsq и mapbox запрещены жёстко)."""
     allowed = _parse_provider_set(settings.WEB_API_PROVIDERS) & ALLOWED_WEB_PROVIDERS
     if degraded:
-        degraded_allowed = (
-            _parse_provider_set(settings.WEB_API_DEGRADED_PROVIDERS) & ALLOWED_DEGRADED_PROVIDERS
-        )
+        degraded_allowed = _parse_provider_set(settings.WEB_API_DEGRADED_PROVIDERS) & ALLOWED_DEGRADED_PROVIDERS
         return allowed & degraded_allowed
     return allowed
 

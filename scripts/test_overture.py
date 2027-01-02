@@ -28,19 +28,30 @@ LAT, LON = 10.77690, 106.70090  # центр ячейки 10.777 / 106.701 (ка
 # Смещения по широте: 1° ≈ 111 320 м (долгота не меняется — расстояния считаются чисто)
 FIXTURE = [
     # (id, name, dlat_m, category, subtype, address, locality)
-    ("ovr:1", "Café A",        20, "Café",      "cafe",               "12 Lê Lợi", "Quận 1"),
-    ("ovr:2", "Café B",        50, "Café",      "coffee_shop",        "14 Lê Lợi", "Quận 1"),
-    ("ovr:3", "Café C",        90, "Café",      "dessert_shop",       "16 Lê Lợi", "Quận 1"),
-    ("ovr:4", None,            30, "Café",      "cafe",               None,        None),
-    ("ovr:5", "Ресторан Е",   150, "Restaurant","russian_restaurant",  "5 Trần Hưng Đạo", "Quận 1"),
-    ("ovr:6", "Bánh Mì F",    300, "Fast food", "sandwich_shop",      "7 Trần Hưng Đạo", "Quận 1"),
-    ("ovr:7", "Bar G",        400, "Bar",       "cocktail_bar",       "9 Trần Hưng Đạo", "Quận 1"),
-    ("ovr:8", "Далеко H",    2200, "Café",      "cafe",               None, None),
+    ("ovr:1", "Café A", 20, "Café", "cafe", "12 Lê Lợi", "Quận 1"),
+    ("ovr:2", "Café B", 50, "Café", "coffee_shop", "14 Lê Lợi", "Quận 1"),
+    ("ovr:3", "Café C", 90, "Café", "dessert_shop", "16 Lê Lợi", "Quận 1"),
+    ("ovr:4", None, 30, "Café", "cafe", None, None),
+    ("ovr:5", "Ресторан Е", 150, "Restaurant", "russian_restaurant", "5 Trần Hưng Đạo", "Quận 1"),
+    ("ovr:6", "Bánh Mì F", 300, "Fast food", "sandwich_shop", "7 Trần Hưng Đạo", "Quận 1"),
+    ("ovr:7", "Bar G", 400, "Bar", "cocktail_bar", "9 Trần Hưng Đạo", "Quận 1"),
+    ("ovr:8", "Далеко H", 2200, "Café", "cafe", None, None),
 ]
 
 _PLACE_KEYS = {
-    "place_id", "name", "unnamed", "rating", "user_ratings_total", "primary_type",
-    "lat", "lon", "vicinity", "locality", "photo_url", "opening_hours", "source",
+    "place_id",
+    "name",
+    "unnamed",
+    "rating",
+    "user_ratings_total",
+    "primary_type",
+    "lat",
+    "lon",
+    "vicinity",
+    "locality",
+    "photo_url",
+    "opening_hours",
+    "source",
     "raw_categories",
 }
 
@@ -77,7 +88,12 @@ async def main() -> None:
     # 1. радиус: только места ближе 100 м, отсортированы по расстоянию
     places = await ovr.find_places_overture(LAT, LON, 100, db_path=str(db_path))
     assert places is not None, "база есть — None означает сбой"
-    assert [p["place_id"] for p in places] == ["overture:ovr:1", "overture:ovr:4", "overture:ovr:2", "overture:ovr:3"], places
+    assert [p["place_id"] for p in places] == [
+        "overture:ovr:1",
+        "overture:ovr:4",
+        "overture:ovr:2",
+        "overture:ovr:3",
+    ], places
     assert all(p["rating"] is None for p in places)
 
     # 2. формат места — как у OSM-провайдеров (взаимозаменяемость в оркестраторе)
@@ -211,10 +227,13 @@ async def main() -> None:
     assert community.is_storable_place_id("4b5a1d2ef964a5207bb528e3") is False
     assert community.is_storable_place_id("poi.123") is False
     await redis.flushdb()
-    await community.remember_places(redis, [
-        {"place_id": "overture:ovr:1", "name": "Café A", "lat": LAT, "lon": LON},
-        {"place_id": "4b5a1d2ef964a5207bb528e3", "name": "FSQ", "lat": LAT, "lon": LON},
-    ])
+    await community.remember_places(
+        redis,
+        [
+            {"place_id": "overture:ovr:1", "name": "Café A", "lat": LAT, "lon": LON},
+            {"place_id": "4b5a1d2ef964a5207bb528e3", "name": "FSQ", "lat": LAT, "lon": LON},
+        ],
+    )
     metas = sorted([k async for k in redis.scan_iter("place:meta:*")])
     assert metas == ["place:meta:overture:ovr:1"], metas
     assert await community.purge_foreign_meta(redis) == (1, 0)

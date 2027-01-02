@@ -115,8 +115,8 @@ def city_messages(city: dict[str, Any]) -> list[dict[str, str]]:
         "блюда и напитки, которые реально едят местные жители и которые есть в обычных кафе и на уличных "
         "точках. Ничего не выдумывай: если не уверен в самом блюде — не включай его. Тексты — своими словами."
     )
-    user = f"""Город: id {city['id']}, {city['name_ru']} / {city['name_en']} ({city['country_code']}).
-{city.get('hint', '')}
+    user = f"""Город: id {city["id"]}, {city["name_ru"]} / {city["name_en"]} ({city["country_code"]}).
+{city.get("hint", "")}
 Дай 5–7 реальных блюд этого города/региона (если надёжных меньше — меньше, но не пустой список).
 Поле sources оставь пустым [] (реальные независимые источники подбираются и проверяются автоматически после твоего ответа; выдумывать URL нельзя).
 Поля блюда: id (латиница, цифры, подчёркивания), title_ru («Транскрипция (пояснение)»), title_local (как в
@@ -153,7 +153,10 @@ def check_payload(city: dict[str, Any]):
     def check(data: Any) -> list[str]:
         if not isinstance(data, dict) or not isinstance(data.get("specialties"), list) or not data["specialties"]:
             return ['нужен объект {"specialties": [...], "notes": {...}} с блюдами']
-        probe = {"schema_version": specialties.SCHEMA_VERSION, "cities": {city["id"]: build_city(city, data["specialties"])}}
+        probe = {
+            "schema_version": specialties.SCHEMA_VERSION,
+            "cities": {city["id"]: build_city(city, data["specialties"])},
+        }
         return specialties.validate(probe)
 
     return check
@@ -235,7 +238,16 @@ def _search_wikipedia(
         return [], []
 
     articles, ext_https, ext_http = [], [], []
-    non_food_wiki = ("film", "movie", "martial arts", "starring", "directed by", "album", "video game", "television series")
+    non_food_wiki = (
+        "film",
+        "movie",
+        "martial arts",
+        "starring",
+        "directed by",
+        "album",
+        "video game",
+        "television series",
+    )
     for h in hits[:3]:
         title = str(h.get("title") or "").strip()
         if not title or title.lower().startswith("list of "):
@@ -398,9 +410,7 @@ def verify_sources(
     return kept, report
 
 
-def enough_sources(
-    urls: list[str], *, min_sources: int | None = None, blocked: frozenset[str] | None = None
-) -> bool:
+def enough_sources(urls: list[str], *, min_sources: int | None = None, blocked: frozenset[str] | None = None) -> bool:
     cfg_min, cfg_blocked = load_source_rules()
     need = cfg_min if min_sources is None else min_sources
     bl = cfg_blocked if blocked is None else blocked
@@ -408,7 +418,9 @@ def enough_sources(
     return len(clean) >= need and len({_site_key(u) for u in clean}) >= need
 
 
-def run_city(dictionary: dict[str, Any], city: dict[str, Any], llm: Client, http: httpx.Client) -> tuple[dict[str, Any], str]:
+def run_city(
+    dictionary: dict[str, Any], city: dict[str, Any], llm: Client, http: httpx.Client
+) -> tuple[dict[str, Any], str]:
     """Возвращает (новый словарь, отчёт в Markdown). Исходный словарь не изменяется."""
     specialties, _fold = _specialties()
     rules = _load_rules_doc()
@@ -461,7 +473,12 @@ def run_city(dictionary: dict[str, Any], city: dict[str, Any], llm: Client, http
                 )
         ok = enough_sources(good, min_sources=min_src, blocked=blocked)
         status = "принято (verified=false)" if ok else f"ОТБРОШЕНО: нужно ≥ {min_src} независимых источников"
-        lines += [f"### {dish.get('title_local')} — {status}", f"Тип/обоснование модели: {notes.get(dish.get('id'), '—')}", *[f"- {r}" for r in report], ""]
+        lines += [
+            f"### {dish.get('title_local')} — {status}",
+            f"Тип/обоснование модели: {notes.get(dish.get('id'), '—')}",
+            *[f"- {r}" for r in report],
+            "",
+        ]
         if ok:
             kept_dishes.append({**dish, "sources": good})
     if not kept_dishes:
@@ -473,19 +490,27 @@ def run_city(dictionary: dict[str, Any], city: dict[str, Any], llm: Client, http
     errors = specialties.validate(merged)
     if errors:
         raise LLMError("словарь после добавления некорректен: " + "; ".join(errors[:5]))
-    lines.append(f"Добавлено блюд: {len(kept_dishes)}. Поставить verified=true можно только после ручной проверки ссылок.")
+    lines.append(
+        f"Добавлено блюд: {len(kept_dishes)}. Поставить verified=true можно только после ручной проверки ссылок."
+    )
     return merged, "\n".join(lines)
 
 
 def tokens_messages(batch: list[tuple[str, dict[str, Any], str]]) -> list[dict[str, str]]:
     items = [
-        {"ref": ref, "город": city_name, "title_local": d["title_local"], "title_ascii": d["title_ascii"], "search_tokens": d["search_tokens"]}
+        {
+            "ref": ref,
+            "город": city_name,
+            "title_local": d["title_local"],
+            "title_ascii": d["title_ascii"],
+            "search_tokens": d["search_tokens"],
+        }
         for ref, d, city_name in batch
     ]
     system = "Ты помогаешь настроить поиск заведений по названию. Ничего не выдумывай."
     user = (
         "Для каждого блюда дай venue_tokens: 1–6 отличительных слов, которые встречаются в НАЗВАНИЯХ заведений, "
-        "специализирующихся на блюде (например, для «Phở bò» — \"pho\", а не \"pho bo\"). Латиница строчными без "
+        'специализирующихся на блюде (например, для «Phở bò» — "pho", а не "pho bo"). Латиница строчными без '
         "диакритики плюс местное письмо. Запрещены общие слова: cafe, coffee, quán, nhà hàng, restaurant, bar, food, "
         "ร้าน, อาหาร, กาแฟ. Если по названию заведения блюдо не опознать — верни пустой список.\n"
         f"Блюда: {json.dumps(items, ensure_ascii=False)}\n"
@@ -503,7 +528,11 @@ def check_tokens(refs: set[str]):
             return ['нужен {"venue_tokens": {ref: [...]}} только для переданных ref']
         errs = []
         for ref, tokens in vt.items():
-            if not isinstance(tokens, list) or len(tokens) > 6 or not all(isinstance(t, str) and 2 <= len(t.strip()) <= 40 for t in tokens):
+            if (
+                not isinstance(tokens, list)
+                or len(tokens) > 6
+                or not all(isinstance(t, str) and 2 <= len(t.strip()) <= 40 for t in tokens)
+            ):
                 errs.append(f"{ref}: до 6 строк по 2..40 символов")
             elif [t for t in tokens if fold(t) in GENERIC]:
                 errs.append(f"{ref}: общие слова запрещены: {[t for t in tokens if fold(t) in GENERIC]}")
@@ -512,7 +541,9 @@ def check_tokens(refs: set[str]):
     return check
 
 
-def run_tokens(dictionary: dict[str, Any], llm: Client, limit: int = 8, batch_size: int = 8) -> tuple[dict[str, Any], str]:
+def run_tokens(
+    dictionary: dict[str, Any], llm: Client, limit: int = 8, batch_size: int = 8
+) -> tuple[dict[str, Any], str]:
     merged = json.loads(json.dumps(dictionary))
     todo = [
         (f"{cid}:{d['id']}", d, c["name_ru"])
@@ -531,7 +562,9 @@ def run_tokens(dictionary: dict[str, Any], llm: Client, limit: int = 8, batch_si
                 by_ref[ref]["venue_tokens"] = [t.strip() for t in tokens]
                 lines.append(f"- {ref}: {', '.join(tokens)}")
                 added += 1
-    lines.append(f"\nДобавлено полей: {added}. Проверьте, что слова действительно встречаются в названиях заведений (`python -m bot.diag dish <город:блюдо>`).")
+    lines.append(
+        f"\nДобавлено полей: {added}. Проверьте, что слова действительно встречаются в названиях заведений (`python -m bot.diag dish <город:блюдо>`)."
+    )
     specialties, _fold = _specialties()
     errors = specialties.validate(merged)
     if errors:
@@ -556,7 +589,11 @@ def main(argv: list[str] | None = None, client: Client | None = None, http: http
         llm = client or Client.from_env()
         if args.cmd == "city":
             backlog = json.loads(BACKLOG.read_text(encoding="utf-8"))
-            city = next_city(dictionary, backlog) if args.city_id == "next" else next((x for x in backlog["cities"] if x["id"] == args.city_id), None)
+            city = (
+                next_city(dictionary, backlog)
+                if args.city_id == "next"
+                else next((x for x in backlog["cities"] if x["id"] == args.city_id), None)
+            )
             if city is None:
                 print("в бэклоге нет подходящего города — всё уже добавлено")
                 return 0

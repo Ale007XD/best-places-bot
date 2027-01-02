@@ -19,7 +19,8 @@ def verified_dishes_all(city: dict[str, Any]) -> list[dict[str, Any]]:
     shown = [d for d in city.get("specialties", []) if d.get("verified") is True]
     shown.sort(
         key=lambda d: specialties._LOCALITY_RANK.get(  # noqa: SLF001
-            d.get("locality_type", ""), specialties._LOCALITY_DEFAULT  # noqa: SLF001
+            d.get("locality_type", ""),
+            specialties._LOCALITY_DEFAULT,  # noqa: SLF001
         )
     )
     return shown
@@ -28,11 +29,7 @@ def verified_dishes_all(city: dict[str, Any]) -> list[dict[str, Any]]:
 def verified_cities(data: dict[str, Any] | None = None) -> dict[str, dict[str, Any]]:
     """Города словаря, у которых есть хотя бы одно блюдо с verified=True."""
     src = data if data is not None else specialties.load()
-    return {
-        cid: city
-        for cid, city in src.get("cities", {}).items()
-        if verified_dishes_all(city)
-    }
+    return {cid: city for cid, city in src.get("cities", {}).items() if verified_dishes_all(city)}
 
 
 def check_coverage(

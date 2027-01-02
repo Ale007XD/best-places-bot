@@ -84,6 +84,7 @@ def _result_for(
 ) -> InlineQueryResultArticle:
     def _(key: str) -> str:
         return get_string(key, lang=lang)
+
     name = truncate(clean(place.get("name")) or "—", 60)
 
     meta = []
@@ -106,28 +107,21 @@ def _result_for(
             description=" · ".join(meta) or None,
             thumbnail_url=photo,
             input_message_content=InputRichMessageContent(
-                rich_message=cards.render_inline_rich(
-                    place, lang, lat, lon, ref, bot_username, credit
-                )
+                rich_message=cards.render_inline_rich(place, lang, lat, lon, ref, bot_username, credit)
             ),
         )
     buttons = [InlineKeyboardButton(text=_("btn_map"), url=links.map_url(place), style="primary")]
     if bot_username:
-        buttons.append(
-            InlineKeyboardButton(text=_("inline_open_in_bot"), url=f"https://t.me/{bot_username}")
-        )
+        buttons.append(InlineKeyboardButton(text=_("inline_open_in_bot"), url=f"https://t.me/{bot_username}"))
     return InlineQueryResultArticle(
         id=hashlib.md5(key.encode()).hexdigest(),
         title=name,
         description=" · ".join(meta) or None,
         thumbnail_url=photo,
         input_message_content=InputTextMessageContent(
-            message_text=cards.build_caption(lang, None, place, lat, lon)
-            + (f"\n\n{credit}" if credit else ""),
+            message_text=cards.build_caption(lang, None, place, lat, lon) + (f"\n\n{credit}" if credit else ""),
             parse_mode="HTML",
-            link_preview_options=LinkPreviewOptions(
-                url=photo, show_above_text=True, prefer_large_media=True
-            )
+            link_preview_options=LinkPreviewOptions(url=photo, show_above_text=True, prefer_large_media=True)
             if photo
             else LinkPreviewOptions(is_disabled=True),
         ),
@@ -158,9 +152,7 @@ async def _last_location(redis_conn, uid: int) -> tuple[float, float] | None:
     return None
 
 
-async def _search_with_budget(
-    lat: float, lon: float, lang: str, redis_conn, radius: int, kind: str
-):
+async def _search_with_budget(lat: float, lon: float, lang: str, redis_conn, radius: int, kind: str):
     """Поиск с ограничением по времени; по таймауту работа продолжается и наполняет кэш."""
     task = asyncio.ensure_future(
         search_places(
@@ -186,10 +178,9 @@ def _matches(place: dict, needles: tuple[str, ...], spellings: tuple[str, ...] =
     return text_matches(place_dish_text(place), needles, spellings)
 
 
-def _result_for_offer(
-    offer: dict, dist_m: int, lang: str, bot_username: str
-) -> InlineQueryResultArticle:
+def _result_for_offer(offer: dict, dist_m: int, lang: str, bot_username: str) -> InlineQueryResultArticle:
     """Слот 3 («Inline-закреп»): первый пункт inline-выдачи с обязательной пометкой «Реклама»."""
+
     def _(key: str) -> str:
         return get_string(key, lang=lang)
 
@@ -241,9 +232,7 @@ async def _pick_inline_offer(redis_conn, lat: float, lon: float) -> tuple[dict, 
 
 
 @router.inline_query()
-async def on_inline(
-    query: InlineQuery, bot: Bot, lang_code: str, redis_conn, analytics=None
-):
+async def on_inline(query: InlineQuery, bot: Bot, lang_code: str, redis_conn, analytics=None):
     uid = query.from_user.id
     loc = query.location
     parsed = parse_query((query.query or "").strip())
@@ -259,9 +248,7 @@ async def on_inline(
 
     async def reply(results, *, cache: int = 20, button=help_button):
         try:
-            await query.answer(
-                results=results, cache_time=cache, is_personal=True, button=button
-            )
+            await query.answer(results=results, cache_time=cache, is_personal=True, button=button)
         except TelegramAPIError as e:  # «query is too old» и т.п. — отвечать уже поздно
             logger.info("inline answer failed: %s", e)
 
@@ -322,9 +309,7 @@ async def on_inline(
                 lat, lon = cands[0].lat, cands[0].lon
                 from_user_location = False
                 try:
-                    result = await _search_with_budget(
-                        lat, lon, lang_code, redis_conn, radius, kind
-                    )
+                    result = await _search_with_budget(lat, lon, lang_code, redis_conn, radius, kind)
                 except TimeoutError:
                     await reply([_note(lang_code, "busy")], cache=1)
                     return
@@ -358,10 +343,7 @@ async def on_inline(
     nearest = sorted(places, key=_dist)[: settings.INLINE_RESULTS]
     credit = attribution(result.provider if result else "", nearest)
     use_rich = await cards.get_layout(redis_conn) in ("rich", "smart")
-    results = [
-        _result_for(p, lang_code, lat, lon, ref, bot_username, credit, rich=use_rich)
-        for p in nearest
-    ]
+    results = [_result_for(p, lang_code, lat, lon, ref, bot_username, credit, rich=use_rich) for p in nearest]
     if not text and offers.bot_ads_allowed(lang_code):
         pinned = await _pick_inline_offer(redis_conn, lat, lon)
         if pinned is not None:

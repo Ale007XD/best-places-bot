@@ -46,9 +46,7 @@ def _ctr(views: int, clicks: int, routes: int) -> str:
     return f"{100 * (clicks + routes) / views:.1f}%" if views > 0 else "—"
 
 
-async def compute_weekly_rows(
-    r, offers_list: list[dict[str, Any]] | None = None
-) -> list[dict[str, Any]]:
+async def compute_weekly_rows(r, offers_list: list[dict[str, Any]] | None = None) -> list[dict[str, Any]]:
     """Возвращает статистику (недельная дельта + всего) по каждому офферу."""
     all_offers = offers_list if offers_list is not None else await offers.list_offers(r)
     if not all_offers:
@@ -181,10 +179,7 @@ async def weekly_report_loop(bot: Bot, r) -> None:
     while True:
         try:
             now = _local_now()
-            if (
-                now.weekday() == settings.PARTNER_REPORT_WEEKDAY
-                and now.hour >= settings.PARTNER_REPORT_HOUR
-            ):
+            if now.weekday() == settings.PARTNER_REPORT_WEEKDAY and now.hour >= settings.PARTNER_REPORT_HOUR:
                 res = await send_weekly_reports(bot, r, now=now)
                 if not res["skipped"]:
                     logger.info("Weekly partner reports sent: %s", res)

@@ -18,31 +18,21 @@ def main() -> None:
     assert reject_reason({"name": "Банкетный зал Престиж", "primary_type": "Restaurant"}) == "banquet_hall"
 
     # Swarm-спам Foursquare: эмодзи, частные чекины, нецелевые подкатегории
-    assert (
-        reject_reason({"name": "Лакшери Хата Бухая Соната😂👌🎉", "primary_type": "Бар"})
-        == "emoji_spam"
-    )
-    assert (
-        reject_reason({"name": "на площадке 👯🍇🍇🍇", "primary_type": "Виноградник"})
-        == "emoji_spam"
-    )
+    assert reject_reason({"name": "Лакшери Хата Бухая Соната😂👌🎉", "primary_type": "Бар"}) == "emoji_spam"
+    assert reject_reason({"name": "на площадке 👯🍇🍇🍇", "primary_type": "Виноградник"}) == "emoji_spam"
     assert reject_reason({"name": "Лакшери Хата Бухая Соната"}) == "swarm_junk"
     assert reject_reason({"name": "на площадке", "vicinity": None}) == "swarm_junk"
     assert reject_reason({"name": "у Вовы", "vicinity": None, "rating": None}) == "casual_checkin"
+    assert reject_reason({"name": "У Вовы", "vicinity": "ул. Ленина 5", "rating": None}) is None
+    assert reject_reason({"name": "Солнечная долина", "primary_type": "Виноградник"}) == "non_food_type"
     assert (
-        reject_reason({"name": "У Вовы", "vicinity": "ул. Ленина 5", "rating": None})
-        is None
-    )
-    assert (
-        reject_reason({"name": "Солнечная долина", "primary_type": "Виноградник"})
-        == "non_food_type"
-    )
-    assert (
-        reject_reason({
-            "name": "Wine & Bar",
-            "primary_type": "Виноградник",
-            "fsq_categories": ["Виноградник", "Бар"],
-        })
+        reject_reason(
+            {
+                "name": "Wine & Bar",
+                "primary_type": "Виноградник",
+                "fsq_categories": ["Виноградник", "Бар"],
+            }
+        )
         is None
     )
 
@@ -53,34 +43,42 @@ def main() -> None:
 
     # Контур 2: конфликт категорий Geoapify и тегов OSM
     assert (
-        reject_reason({
-            "name": "TT Studio",
-            "raw_categories": ["catering.restaurant", "sport.fitness"],
-        })
+        reject_reason(
+            {
+                "name": "TT Studio",
+                "raw_categories": ["catering.restaurant", "sport.fitness"],
+            }
+        )
         == "tag_conflict"
     )
     assert (
-        reject_reason({
-            "name": "Minh Khai 02",
-            "osm_tags": {"amenity": "restaurant", "leisure": "fitness_centre"},
-        })
+        reject_reason(
+            {
+                "name": "Minh Khai 02",
+                "osm_tags": {"amenity": "restaurant", "leisure": "fitness_centre"},
+            }
+        )
         == "tag_conflict"
     )
 
     # Наличие cuisine=* или гастро-якоря защищает от ложного отсева в контуре 2
     assert (
-        reject_reason({
-            "name": "Lotus",
-            "raw_categories": ["catering.restaurant", "accommodation.hotel"],
-            "osm_tags": {"cuisine": "vietnamese"},
-        })
+        reject_reason(
+            {
+                "name": "Lotus",
+                "raw_categories": ["catering.restaurant", "accommodation.hotel"],
+                "osm_tags": {"cuisine": "vietnamese"},
+            }
+        )
         is None
     )
     assert (
-        reject_reason({
-            "name": "Lotus Coffee",
-            "raw_categories": ["catering.cafe", "accommodation.hotel"],
-        })
+        reject_reason(
+            {
+                "name": "Lotus Coffee",
+                "raw_categories": ["catering.cafe", "accommodation.hotel"],
+            }
+        )
         is None
     )
 
@@ -91,18 +89,22 @@ def main() -> None:
     }
 
     # drop_non_food сохраняет только валидные карточки
-    kept = drop_non_food([
-        {"name": "TT Pilates Nha Trang"},
-        {"name": "Лакшери Хата Бухая Соната😂👌🎉", "primary_type": "Бар"},
-        {"name": "на площадке 👯🍇🍇🍇", "primary_type": "Виноградник"},
-        {"name": "Cà Phê Sữa Đá"},
-        {"name": "", "unnamed": True, "osm_tags": {"amenity": "cafe"}},
-    ])
+    kept = drop_non_food(
+        [
+            {"name": "TT Pilates Nha Trang"},
+            {"name": "Лакшери Хата Бухая Соната😂👌🎉", "primary_type": "Бар"},
+            {"name": "на площадке 👯🍇🍇🍇", "primary_type": "Виноградник"},
+            {"name": "Cà Phê Sữa Đá"},
+            {"name": "", "unnamed": True, "osm_tags": {"amenity": "cafe"}},
+        ]
+    )
     assert [p["name"] for p in kept] == ["Cà Phê Sữa Đá", ""]
-    gh_kept = drop_non_food([
-        {"name": "Mimosa Guest House", "primary_type": "Restaurant"},
-        {"name": "Mimosa Guest House Restaurant", "primary_type": "Restaurant"},
-    ])
+    gh_kept = drop_non_food(
+        [
+            {"name": "Mimosa Guest House", "primary_type": "Restaurant"},
+            {"name": "Mimosa Guest House Restaurant", "primary_type": "Restaurant"},
+        ]
+    )
     assert [p["name"] for p in gh_kept] == ["Mimosa Guest House Restaurant"]
     print("OK: venue_filter")
 

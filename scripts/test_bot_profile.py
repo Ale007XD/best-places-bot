@@ -74,7 +74,10 @@ async def main() -> None:
     assert any("512" in e for e in errs(lambda d: d["languages"]["en"].update(description="x" * 513)))
     assert any("120" in e for e in errs(lambda d: d["languages"]["en"].update(short_description="x" * 121)))
     assert any("имя команды" in e for e in errs(lambda d: d["languages"]["en"]["commands"][0].update(command="Start")))
-    assert any("повторяются" in e for e in errs(lambda d: d["languages"]["en"]["commands"].append(dict(d["languages"]["en"]["commands"][0]))))
+    assert any(
+        "повторяются" in e
+        for e in errs(lambda d: d["languages"]["en"]["commands"].append(dict(d["languages"]["en"]["commands"][0])))
+    )
     assert any("3..256" in e for e in errs(lambda d: d["languages"]["en"]["commands"][0].update(description="a")))
     assert any("default_language" in e for e in errs(lambda d: d.update(default_language="de")))
     assert any("две строчные" in e for e in errs(lambda d: d["languages"].update({"EN-us": d["languages"]["en"]})))
@@ -85,8 +88,11 @@ async def main() -> None:
     assert len(bot.calls) == 12
     by_code = {(name, code) for name, _p, code in bot.calls}
     assert {
-        ("commands", None), ("description", None), ("commands", "en"),
-        ("commands", "ru"), ("short_description", "zh"),
+        ("commands", None),
+        ("description", None),
+        ("commands", "en"),
+        ("commands", "ru"),
+        ("short_description", "zh"),
     } <= by_code
     ru_cmds = next(p for n, p, c in bot.calls if n == "commands" and c == "ru")
     assert ru_cmds[0].command == "start" and ru_cmds[0].description == "Местные блюда и места рядом"

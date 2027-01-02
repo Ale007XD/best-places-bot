@@ -318,11 +318,7 @@ def _check_duplicates(r: Report, pages: list[Page]) -> None:
     seen_t: dict[str, str] = {}
     seen_d: dict[str, str] = {}
     for p in pages:
-        if (
-            p.rel.startswith("app/")
-            or (p.rel == "index.html" and _is_redirect_stub(p.html))
-            or _is_canonical_alias(p)
-        ):
+        if p.rel.startswith("app/") or (p.rel == "index.html" and _is_redirect_stub(p.html)) or _is_canonical_alias(p):
             continue
         t = _TITLE.search(p.html)
         d = _DESC.search(p.html)
@@ -418,14 +414,16 @@ def _check_engines(r: Report, pages: list[Page]) -> None:
     content = [
         p
         for p in pages
-        if p.rel != "404.html"
-        and "app/" not in p.rel
-        and not (p.rel == "index.html" and _is_redirect_stub(p.html))
+        if p.rel != "404.html" and "app/" not in p.rel and not (p.rel == "index.html" and _is_redirect_stub(p.html))
     ]
     if not content:
         return
     if not any('name="yandex-verification"' in p.html for p in content):
-        r.add("yandex", INFO, "нет meta yandex-verification — добавить сайт в Яндекс.Вебмастер, задать секрет YANDEX_VERIFICATION (docs/seo.md, раздел 8)")
+        r.add(
+            "yandex",
+            INFO,
+            "нет meta yandex-verification — добавить сайт в Яндекс.Вебмастер, задать секрет YANDEX_VERIFICATION (docs/seo.md, раздел 8)",
+        )
     forbidden = (
         "mc.yandex.ru/metrika",
         "google-analytics.com",
@@ -437,9 +435,18 @@ def _check_engines(r: Report, pages: list[Page]) -> None:
         low = p.html.lower()
         for host in forbidden:
             if host in low:
-                r.add("privacy-trackers", WARN, f"найден запрещённый сторонний трекер/шрифт {host} (docs/PRIVACY.md)", p.rel)
+                r.add(
+                    "privacy-trackers",
+                    WARN,
+                    f"найден запрещённый сторонний трекер/шрифт {host} (docs/PRIVACY.md)",
+                    p.rel,
+                )
     if not any('name="baidu-site-verification"' in p.html for p in content):
-        r.add("baidu", INFO, "нет meta baidu-site-verification — нужна учётка Baidu (материковый номер); github.io для КНР недоступен, см. docs/seo.md")
+        r.add(
+            "baidu",
+            INFO,
+            "нет meta baidu-site-verification — нужна учётка Baidu (материковый номер); github.io для КНР недоступен, см. docs/seo.md",
+        )
     # zh: Baidu читает meta keywords и ждёт lang=zh-CN; юридические страницы — не поисковые цели
     zh = [p for p in content if _is_zh(p.rel) and not p.rel.endswith(("terms.html", "privacy.html", "consent.html"))]
     no_kw = [p for p in zh if 'name="keywords"' not in p.html]
@@ -554,8 +561,7 @@ def run(cfg: Config, *, site_url: str | None, site_dir: str | None, report_path:
         report_path.parent.mkdir(parents=True, exist_ok=True)
         report_path.write_text(r.markdown(target), encoding="utf-8")
         print(f"отчёт: {report_path}")
-    logger.info("итог: критично %d, предупреждений %d, инфо %d, пройдено %d",
-                c[CRITICAL], c[WARN], c[INFO], r.ok_count)
+    logger.info("итог: критично %d, предупреждений %d, инфо %d, пройдено %d", c[CRITICAL], c[WARN], c[INFO], r.ok_count)
     return r
 
 
@@ -569,7 +575,9 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
     logging.basicConfig(level=logging.DEBUG if args.verbose else logging.INFO, format="%(message)s")
     logging.getLogger("httpx").setLevel(logging.WARNING)  # логи httpx — шум для CLI
-    r = run(load_config(), site_url=args.site, site_dir=args.dir, report_path=Path(args.report) if args.report else None)
+    r = run(
+        load_config(), site_url=args.site, site_dir=args.dir, report_path=Path(args.report) if args.report else None
+    )
     return 1 if r.counts[CRITICAL] else 0
 
 

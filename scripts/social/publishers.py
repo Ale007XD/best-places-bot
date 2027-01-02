@@ -144,7 +144,9 @@ def publish_threads(
             r_parent = http("POST", f"{base}/threads", data=payload, timeout=30.0)
             parent_data = _parse_json(r_parent, "threads", access_token)
             if r_parent.status_code != 200 or "id" not in parent_data:
-                raise SocialPublishError(f"threads: {_meta_error_message(parent_data, r_parent.status_code, access_token)}")
+                raise SocialPublishError(
+                    f"threads: {_meta_error_message(parent_data, r_parent.status_code, access_token)}"
+                )
             creation_id = str(parent_data["id"])
         else:
             child_ids: list[str] = []
@@ -160,7 +162,9 @@ def publish_threads(
                 r_child = http("POST", f"{base}/threads", data=child_payload, timeout=30.0)
                 child_data = _parse_json(r_child, "threads", access_token)
                 if r_child.status_code != 200 or "id" not in child_data:
-                    raise SocialPublishError(f"threads: {_meta_error_message(child_data, r_child.status_code, access_token)}")
+                    raise SocialPublishError(
+                        f"threads: {_meta_error_message(child_data, r_child.status_code, access_token)}"
+                    )
                 child_ids.append(str(child_data["id"]))
                 if idx + 1 < len(image_urls):
                     sleep(1.0)
@@ -176,7 +180,9 @@ def publish_threads(
             r_parent = http("POST", f"{base}/threads", data=parent_payload, timeout=30.0)
             parent_data = _parse_json(r_parent, "threads", access_token)
             if r_parent.status_code != 200 or "id" not in parent_data:
-                raise SocialPublishError(f"threads: {_meta_error_message(parent_data, r_parent.status_code, access_token)}")
+                raise SocialPublishError(
+                    f"threads: {_meta_error_message(parent_data, r_parent.status_code, access_token)}"
+                )
             creation_id = str(parent_data["id"])
 
         _poll_meta_container(
@@ -257,7 +263,9 @@ def publish_instagram(
             r_parent = http("POST", f"{base}/media", data=payload, timeout=30.0)
             parent_data = _parse_json(r_parent, "instagram", access_token)
             if r_parent.status_code != 200 or "id" not in parent_data:
-                raise SocialPublishError(f"instagram: {_meta_error_message(parent_data, r_parent.status_code, access_token)}")
+                raise SocialPublishError(
+                    f"instagram: {_meta_error_message(parent_data, r_parent.status_code, access_token)}"
+                )
             creation_id = str(parent_data["id"])
         else:
             child_ids: list[str] = []
@@ -272,7 +280,9 @@ def publish_instagram(
                 r_child = http("POST", f"{base}/media", data=child_payload, timeout=30.0)
                 child_data = _parse_json(r_child, "instagram", access_token)
                 if r_child.status_code != 200 or "id" not in child_data:
-                    raise SocialPublishError(f"instagram: {_meta_error_message(child_data, r_child.status_code, access_token)}")
+                    raise SocialPublishError(
+                        f"instagram: {_meta_error_message(child_data, r_child.status_code, access_token)}"
+                    )
                 child_ids.append(str(child_data["id"]))
                 if idx + 1 < len(image_urls):
                     sleep(1.0)
@@ -286,7 +296,9 @@ def publish_instagram(
             r_parent = http("POST", f"{base}/media", data=parent_payload, timeout=30.0)
             parent_data = _parse_json(r_parent, "instagram", access_token)
             if r_parent.status_code != 200 or "id" not in parent_data:
-                raise SocialPublishError(f"instagram: {_meta_error_message(parent_data, r_parent.status_code, access_token)}")
+                raise SocialPublishError(
+                    f"instagram: {_meta_error_message(parent_data, r_parent.status_code, access_token)}"
+                )
             creation_id = str(parent_data["id"])
 
         _poll_meta_container(
@@ -339,16 +351,12 @@ def publish_vk(
         resp = http("POST", f"{VK_HOST}/{method}", data=body, timeout=30.0)
         data = _parse_json(resp, f"vk.{method}", access_token)
         if resp.status_code != 200:
-            raise SocialPublishError(
-                sanitize_secret(f"vk.{method}: HTTP {resp.status_code}", access_token)
-            )
+            raise SocialPublishError(sanitize_secret(f"vk.{method}: HTTP {resp.status_code}", access_token))
         if "error" in data:
             err = data["error"]
             msg = err.get("error_msg", str(err)) if isinstance(err, dict) else str(err)
             code = err.get("error_code", "") if isinstance(err, dict) else ""
-            raise SocialPublishError(
-                sanitize_secret(f"vk.{method}: {msg} (code={code})", access_token)
-            )
+            raise SocialPublishError(sanitize_secret(f"vk.{method}: {msg} (code={code})", access_token))
         if "response" not in data:
             raise SocialPublishError(f"vk.{method}: нет поля response")
         return data["response"]

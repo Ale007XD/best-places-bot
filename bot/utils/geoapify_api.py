@@ -143,9 +143,7 @@ async def find_places_geoapify(
     return places
 
 
-async def reverse_region(
-    lat: float, lon: float, api_key: str, url: str = REVERSE_URL
-) -> str | None:
+async def reverse_region(lat: float, lon: float, api_key: str, url: str = REVERSE_URL) -> str | None:
     """Административные названия точки (область, город, район, страна) одной строкой.
 
     Нужны только для сверки региона адреса места с регионом пользователя.

@@ -213,4 +213,3 @@ def dish_page_check(data: Any, lang: str) -> list[str]:
         if not isinstance(item, dict) or not str(item.get("q", "")).strip() or not str(item.get("a", "")).strip():
             errs.append(f"faq[{i}]: нужны непустые q и a")
     return errs
-

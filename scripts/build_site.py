@@ -115,9 +115,7 @@ class Site:
         )
         if self.cfg.get("channel_url") or self.cfg.get("chat_url") or self.cfg.get("support_url"):
             nav += f'<a href="{self.rel(path, f"{lang}/index.html")}#community">{esc(c["nav"]["community"])}</a>'
-        switch = (
-            f'<a href="{self.rel(path, alt_path)}" hreflang="{other}" lang="{other}">{esc(load_content(other)["lang_name"])}</a>'
-        )
+        switch = f'<a href="{self.rel(path, alt_path)}" hreflang="{other}" lang="{other}">{esc(load_content(other)["lang_name"])}</a>'
         css = self.rel(path, "static/style.css")
         icon = self.rel(path, "static/favicon.svg")
         pin_svg = (
@@ -128,8 +126,7 @@ class Site:
         )
         endpoint = str(self.cfg.get("web_endpoint") or "").rstrip("/")
         kit_tag = (
-            f'<script src="{esc(self.rel(path, "static/kit.js"))}" '
-            f'data-endpoint="{esc(endpoint)}" defer></script>\n'
+            f'<script src="{esc(self.rel(path, "static/kit.js"))}" data-endpoint="{esc(endpoint)}" defer></script>\n'
             if endpoint
             else ""
         )
@@ -197,6 +194,7 @@ class Site:
 
         def fill(text: str) -> str:
             return text.replace("{bot}", bot)
+
         cta = self.bot_url(f"site_{lang}")
         featured_pairs = self.featured_dishes()
         cta2 = (
@@ -225,11 +223,11 @@ class Site:
             if i.get("id") == "guides" and self.cities:
                 extra_link = (
                     f'<br><a class="pain-link" href="{esc(guides_index_rel)}">'
-                    f'{esc(c["guides"]["pain_link"])} ({len(self.cities)}) →</a>'
+                    f"{esc(c['guides']['pain_link'])} ({len(self.cities)}) →</a>"
                 )
             pain_parts.append(
                 f'<div class="pain-item"><p class="pain">{esc(i["pain"])}</p>'
-                f'<p>{esc(fill(i["fix"]))}{extra_link}</p></div>'
+                f"<p>{esc(fill(i['fix']))}{extra_link}</p></div>"
             )
         pains = "".join(pain_parts)
         guides_sec = ""
@@ -241,12 +239,12 @@ class Site:
                 featured = self.cities[:4]
             pills = "".join(
                 f'<a class="btn btn-secondary" href="{esc(self.rel(f"{lang}/index.html", lang + "/guide/" + city["id"] + ".html"))}">'
-                f'{esc(city["name_ru"] if ru else city["name_en"])}</a>'
+                f"{esc(city['name_ru'] if ru else city['name_en'])}</a>"
                 for city in featured
             )
             pills += (
                 f'<a class="btn btn-secondary" href="{esc(guides_index_rel)}">'
-                f'{esc(c["guides"]["all_link"])} ({len(self.cities)}) →</a>'
+                f"{esc(c['guides']['all_link'])} ({len(self.cities)}) →</a>"
             )
             guides_sec = (
                 f'<section id="guides"><h2>{esc(c["guides"]["popular_title"])}</h2>'
@@ -267,7 +265,11 @@ class Site:
                 img = d.get("image") or {}
                 photo = ""
                 local_img = SRC / "static" / "featured" / f"{d['id']}.jpg"
-                img_src = self.rel(f"{lang}/index.html", f"static/featured/{d['id']}.jpg") if local_img.is_file() else img.get("url", "")
+                img_src = (
+                    self.rel(f"{lang}/index.html", f"static/featured/{d['id']}.jpg")
+                    if local_img.is_file()
+                    else img.get("url", "")
+                )
                 if img_src:
                     credit = f"{img.get('author') or 'Wikimedia Commons'} · {img.get('license') or 'CC'}"
                     if img.get("source_url"):
@@ -296,7 +298,7 @@ class Site:
             else ""
         ) + f'<div class="tier"><h3>{esc(p["paid_title"])}</h3><p>{esc(p["paid_text"])}</p></div>'
         faq = "".join(
-            f'<details><summary><span>{esc(i["q"])}</span>{plus_svg}</summary><p>{esc(fill(i["a"]))}</p></details>'
+            f"<details><summary><span>{esc(i['q'])}</span>{plus_svg}</summary><p>{esc(fill(i['a']))}</p></details>"
             for i in c["faq"]["items"]
         )
         comm = ""
@@ -304,7 +306,11 @@ class Site:
         for key, url in (("channel", "channel_url"), ("chat", "chat_url"), ("support", "support_url")):
             if self.cfg.get(url):
                 comm += f'<a class="btn btn-secondary" href="{esc(self.cfg[url])}">{esc(labels[key])}</a>'
-        community = f'<section id="community"><h2>{esc(labels["title"])}</h2><div class="comm-links">{comm}</div></section>' if comm else ""
+        community = (
+            f'<section id="community"><h2>{esc(labels["title"])}</h2><div class="comm-links">{comm}</div></section>'
+            if comm
+            else ""
+        )
         body = f"""<main class="wrap">
 <section class="hero"><h1>{esc(c["hero"]["h1"])}</h1><p class="lead">{esc(c["hero"]["lead"])}</p>
 <div class="cta-row"><a class="btn" href="{esc(cta)}"><span>{esc(c["hero"]["cta"])}</span>{arrow_svg}</a>{cta2}</div><p class="note">{esc(c["hero"]["cta_note"])}</p></section>
@@ -391,7 +397,11 @@ class Site:
                 low_head = dish_heading.casefold()
                 for tok in (d.get("title_ascii"), *(d.get("search_tokens") or ())):
                     tok_s = str(tok or "").strip()
-                    if not tok_s or tok_s.casefold() in low_head or any(tok_s.casefold() == s.casefold() for s in aka_seen):
+                    if (
+                        not tok_s
+                        or tok_s.casefold() in low_head
+                        or any(tok_s.casefold() == s.casefold() for s in aka_seen)
+                    ):
                         continue
                     aka_seen.append(tok_s)
                     if len(aka_seen) >= 4:
@@ -494,10 +504,7 @@ class Site:
     def extras(self) -> dict[str, str]:
         urls = "".join(f"<url><loc>{self.base}/{p}</loc></url>" for p in sorted(self.pages))
         sitemap = f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>\n'
-        robots = (
-            "User-agent: OAI-SearchBot\nAllow: /\n\n"
-            f"User-agent: *\nAllow: /\nSitemap: {self.base}/sitemap.xml\n"
-        )
+        robots = f"User-agent: OAI-SearchBot\nAllow: /\n\nUser-agent: *\nAllow: /\nSitemap: {self.base}/sitemap.xml\n"
         redirect = f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><title>{esc(self.cfg["brand"])}</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -547,7 +554,12 @@ def build(out: Path, config: dict[str, Any] | None = None) -> list[str]:
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_text(content, encoding="utf-8")
     shutil.copytree(SRC / "static", out / "static")
-    return sorted([*files, *(f"static/{p.relative_to(SRC / 'static').as_posix()}" for p in (SRC / "static").rglob("*") if p.is_file())])
+    return sorted(
+        [
+            *files,
+            *(f"static/{p.relative_to(SRC / 'static').as_posix()}" for p in (SRC / "static").rglob("*") if p.is_file()),
+        ]
+    )
 
 
 _HREF = re.compile(r'(?:href|src)="([^"]+)"')

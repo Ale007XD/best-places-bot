@@ -135,9 +135,7 @@ async def _get(params: dict[str, Any], headers: dict[str, str]) -> httpx.Respons
         except httpx.RequestError as e:
             logger.error("FSQ request error (attempt %s): %s", attempt, e)
             r = None
-        if r is not None and (
-            r.status_code not in (429, 500, 502, 503, 504) or _is_credit_error(r)
-        ):
+        if r is not None and (r.status_code not in (429, 500, 502, 503, 504) or _is_credit_error(r)):
             return r
         if attempt == 1:
             await asyncio.sleep(0.5)
@@ -222,9 +220,7 @@ async def fetch_places(
             "ll": f"{lat},{lon}",
             "radius": radius,
             "limit": limit,
-            "fields": _TIER_FIELDS[tier]
-            if _use_date_closed
-            else _TIER_FIELDS[tier].replace(",date_closed", ""),
+            "fields": _TIER_FIELDS[tier] if _use_date_closed else _TIER_FIELDS[tier].replace(",date_closed", ""),
         }
         if category:
             params["fsq_category_ids"] = category
@@ -247,22 +243,13 @@ async def fetch_places(
             continue
 
         # Параметр sort отвергнут — отключаем его (запоминаем) и повторяем без него.
-        if (
-            _use_sort
-            and r.status_code == 400
-            and "sort" in r.text.lower()
-            and "fsq_category_ids" not in r.text
-        ):
+        if _use_sort and r.status_code == 400 and "sort" in r.text.lower() and "fsq_category_ids" not in r.text:
             logger.warning("FSQ rejected sort=DISTANCE (%s) — disabling", r.text[:120])
             _use_sort = False
             continue
 
         # Категория отвергнута — следующий вариант (и запоминаем его).
-        if (
-            r.status_code == 400
-            and "fsq_category_ids" in r.text
-            and idx + 1 < len(_CATEGORY_CANDIDATES)
-        ):
+        if r.status_code == 400 and "fsq_category_ids" in r.text and idx + 1 < len(_CATEGORY_CANDIDATES):
             logger.warning("FSQ rejected category %s (%s) — trying next", category, r.text[:120])
             idx += 1
             _category_idx = idx
@@ -274,9 +261,7 @@ async def fetch_places(
             and (r.status_code in (400, 402, 403, 422) or _is_credit_error(r))
             and "fsq_category_ids" not in r.text
         ):
-            logger.warning(
-                "FSQ %s on tier '%s' (%s) — stepping down", r.status_code, tier, r.text[:160]
-            )
+            logger.warning("FSQ %s on tier '%s' (%s) — stepping down", r.status_code, tier, r.text[:160])
             until = time.monotonic() + _TIER_RETRY_AFTER_SEC
             if _is_credit_error(r):
                 # Кредиты — на весь аккаунт: платные уровни (с рейтингом и с фото) недоступны оба.
@@ -317,11 +302,7 @@ async def fetch_places(
 
     if category is None:
         # Без серверного фильтра приходят любые POI — оставляем еду и напитки.
-        results = [
-            p
-            for p in results
-            if any(_FOOD_RE.search(c.get("name") or "") for c in p.get("categories") or [])
-        ]
+        results = [p for p in results if any(_FOOD_RE.search(c.get("name") or "") for c in p.get("categories") or [])]
 
     seen: set[str] = set()
     places = []

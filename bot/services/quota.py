@@ -55,9 +55,7 @@ async def get_config(r) -> Config:
     return _parse_config(await r.hmget(CFG_KEY, "enabled", "free", "exempt"))
 
 
-async def set_config(
-    r, *, enabled: bool | None = None, free: int | None = None, exempt: bool | None = None
-) -> Config:
+async def set_config(r, *, enabled: bool | None = None, free: int | None = None, exempt: bool | None = None) -> Config:
     mapping: dict[str, str] = {}
     if enabled is not None:
         mapping["enabled"] = "1" if enabled else "0"

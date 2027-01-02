@@ -80,7 +80,7 @@ def _fix_split_row(row: list[str], header_len: int) -> list[str]:
     if len(row) == header_len + 1:
         for i in range(len(row) - 1):
             if row[i + 1].strip() in {"%", "%%"}:
-                row = row[: i] + [row[i] + row[i + 1]] + row[i + 2 :]
+                row = row[:i] + [row[i] + row[i + 1]] + row[i + 2 :]
                 return row
     return row
 
@@ -125,8 +125,12 @@ def parse_gsc_csv(path: Path) -> list[dict[str, Any]]:
                         "query": raw_fixed[idx["query"]].strip().lower(),
                         "impressions": int(float(raw_fixed[idx["impressions"]] or 0)) if "impressions" in idx else 0,
                         "clicks": int(float(raw_fixed[idx["clicks"]] or 0)) if "clicks" in idx else 0,
-                        "ctr": float(str(raw_fixed[idx["ctr"]]).replace("%", "").replace(",", ".")) if "ctr" in idx else 0.0,
-                        "position": float(str(raw_fixed[idx["position"]]).replace(",", ".")) if "position" in idx else 0.0,
+                        "ctr": float(str(raw_fixed[idx["ctr"]]).replace("%", "").replace(",", "."))
+                        if "ctr" in idx
+                        else 0.0,
+                        "position": float(str(raw_fixed[idx["position"]]).replace(",", "."))
+                        if "position" in idx
+                        else 0.0,
                     }
                 )
             except (ValueError, IndexError):
@@ -210,7 +214,13 @@ def serp_check(cfg: Config, keywords_dir: Path, *, limit: int = 20) -> list[dict
     return out
 
 
-def markdown(cfg: Config, gsc_rows: list[dict[str, Any]], prev_rows: list[dict[str, Any]], cov: list[dict[str, Any]], serp: list[dict[str, Any]]) -> str:
+def markdown(
+    cfg: Config,
+    gsc_rows: list[dict[str, Any]],
+    prev_rows: list[dict[str, Any]],
+    cov: list[dict[str, Any]],
+    serp: list[dict[str, Any]],
+) -> str:
     prev = {r["query"]: r for r in prev_rows}
     lines = [
         f"# Позиции и Search Console — {cfg.site_url}",
@@ -245,7 +255,13 @@ def markdown(cfg: Config, gsc_rows: list[dict[str, Any]], prev_rows: list[dict[s
         for c in miss[:25]:
             lines.append(f"| {c['phrase'][:44]} | {c['page']} | {c['score']} |")
     if serp:
-        lines += ["", "## Прямой чек (SerpAPI: Google + Яндекс/Baidu по языку ключа)", "", "| Запрос | Поисковик | Позиция в топ-10 |", "|---|---|---|"]
+        lines += [
+            "",
+            "## Прямой чек (SerpAPI: Google + Яндекс/Baidu по языку ключа)",
+            "",
+            "| Запрос | Поисковик | Позиция в топ-10 |",
+            "|---|---|---|",
+        ]
         for s in serp:
             lines.append(f"| {s['phrase'][:44]} | {s['engine']} | {s['position'] if s['position'] else '—'} |")
     lines.append("")
@@ -279,16 +295,31 @@ def run(cfg: Config, gsc: Path, prev: Path | None, keywords_dir: Path, out_repor
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--gsc", required=True, help="CSV-экспорт Search Console (Top queries), api/google — Search Console API, yandex — API Вебмастера")
-    parser.add_argument("--prev", default=None, help="прошлый CSV для динамики (в API-режиме по умолчанию — прошлый снапшот)")
+    parser.add_argument(
+        "--gsc",
+        required=True,
+        help="CSV-экспорт Search Console (Top queries), api/google — Search Console API, yandex — API Вебмастера",
+    )
+    parser.add_argument(
+        "--prev", default=None, help="прошлый CSV для динамики (в API-режиме по умолчанию — прошлый снапшот)"
+    )
     parser.add_argument("--keywords", default="seo/keywords", help="каталог карты ключей")
     parser.add_argument("--out", default=None, help="путь отчёта (по умолчанию seo/reports/rank-<дата>.md)")
-    parser.add_argument("--days", type=int, default=28, help="окно API-режима (--gsc api|yandex) в днях, по умолчанию 28")
+    parser.add_argument(
+        "--days", type=int, default=28, help="окно API-режима (--gsc api|yandex) в днях, по умолчанию 28"
+    )
     parser.add_argument("--verbose", action="store_true")
     args = parser.parse_args(argv)
     logging.basicConfig(level=logging.DEBUG if args.verbose else logging.INFO, format="%(message)s")
     logging.getLogger("httpx").setLevel(logging.WARNING)  # логи httpx — шум для CLI
-    run(load_config(), Path(args.gsc), Path(args.prev) if args.prev else None, Path(args.keywords), Path(args.out) if args.out else None, days=args.days)
+    run(
+        load_config(),
+        Path(args.gsc),
+        Path(args.prev) if args.prev else None,
+        Path(args.keywords),
+        Path(args.out) if args.out else None,
+        days=args.days,
+    )
     return 0
 
 

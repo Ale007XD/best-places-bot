@@ -42,6 +42,7 @@ from seo.render import esc
 
 logger = logging.getLogger(__name__)
 
+
 # Формат подсказок у всех трёх одинаковый: ["запрос", ["подсказка", …], …] — единый парсер
 def parse_suggest(data: Any) -> list[str]:
     if isinstance(data, list) and len(data) > 1 and isinstance(data[1], list):
@@ -90,9 +91,7 @@ class EngineMeta:
 
     @property
     def configured(self) -> bool:
-        return bool(
-            self.yandex_verification or self.yandex_metrica_id or self.baidu_verification or self.head_metas
-        )
+        return bool(self.yandex_verification or self.yandex_metrica_id or self.baidu_verification or self.head_metas)
 
 
 def load(cfg: Config) -> EngineMeta:
@@ -129,7 +128,10 @@ def head_tags(meta: EngineMeta) -> list[tuple[str, str]]:
         )
     if meta.baidu_verification:
         rows.append(
-            ("baidu-site-verification", f'<meta name="baidu-site-verification" content="{esc(meta.baidu_verification)}">')
+            (
+                "baidu-site-verification",
+                f'<meta name="baidu-site-verification" content="{esc(meta.baidu_verification)}">',
+            )
         )
     for m in meta.head_metas:
         rows.append((m["name"], f'<meta name="{esc(m["name"])}" content="{esc(m["content"])}">'))
@@ -185,7 +187,13 @@ def meta_keywords(cfg: Config, lang: str, page: str, keywords_dir: Path | None =
             if m:
                 city = next((c for c in cfg.cities if c.id == m.group(1)), None)
                 if city:
-                    synth = [f"{city.name_zh}美食", f"{city.name_zh}必吃", f"{city.name_zh}小吃", f"{city.name_zh}餐厅推荐", city.name_zh]
+                    synth = [
+                        f"{city.name_zh}美食",
+                        f"{city.name_zh}必吃",
+                        f"{city.name_zh}小吃",
+                        f"{city.name_zh}餐厅推荐",
+                        city.name_zh,
+                    ]
             else:
                 dm = re.match(r"zh/dish/([a-z0-9_]+)\.html$", page)
                 if dm:

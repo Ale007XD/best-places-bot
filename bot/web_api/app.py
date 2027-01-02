@@ -32,18 +32,20 @@ _MAX_WEB_PLACES = 3
 _NO_STORE = {"Cache-Control": "no-store"}
 _PUBLIC_CACHE = {"Cache-Control": "public, max-age=600"}
 _PAGE_PATH_RE = re.compile(r"^[a-z0-9/_-]{1,64}$")
-_ALLOWED_PAGE_SOURCES = frozenset({
-    "google",
-    "yandex",
-    "bing",
-    "chatgpt",
-    "perplexity",
-    "claude",
-    "reddit",
-    "direct",
-    "internal",
-    "other",
-})
+_ALLOWED_PAGE_SOURCES = frozenset(
+    {
+        "google",
+        "yandex",
+        "bing",
+        "chatgpt",
+        "perplexity",
+        "claude",
+        "reddit",
+        "direct",
+        "internal",
+        "other",
+    }
+)
 
 
 def _bot_username() -> str:
@@ -269,8 +271,7 @@ def create_app(redis_conn: Any | None = None) -> FastAPI:
     async def list_cities(lang: schemas.LangCode = "en"):
         v_cities = coverage.verified_cities()
         items = [
-            _city_summary(cid, city, len(coverage.verified_dishes_all(city)), lang)
-            for cid, city in v_cities.items()
+            _city_summary(cid, city, len(coverage.verified_dishes_all(city)), lang) for cid, city in v_cities.items()
         ]
         return JSONResponse(
             content=schemas.CitiesResponse(cities=items).model_dump(),
@@ -445,10 +446,7 @@ def create_app(redis_conn: Any | None = None) -> FastAPI:
                 latency_ms=latency_ms,
             )
         bot_url = f"https://t.me/{_bot_username()}?start=web_{target_city_id or 'near'}"
-        place_cards = [
-            _to_place_card(results_view.view_place(p, lat, lon, lang, bot_url))
-            for p in top_places
-        ]
+        place_cards = [_to_place_card(results_view.view_place(p, lat, lon, lang, bot_url)) for p in top_places]
 
         partner_card: schemas.PartnerCard | None = None
         all_offers = await offers.list_offers(None if rl.degraded else r)

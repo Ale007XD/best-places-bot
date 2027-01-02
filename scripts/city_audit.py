@@ -61,9 +61,9 @@ def evaluate_cities(
 ) -> list[dict[str, Any]]:
     """Собирает чек-лист готовности городов из JSON-конфигов репозитория."""
     exp = _load_json(EXPANSION_PATH)
-    specs = (_load_json(SPECIALTIES_PATH).get("cities") or {})
-    cpa_cities = (_load_json(CPA_PATH).get("cities") or {})
-    static_offers = (_load_json(OFFERS_PATH).get("offers") or [])
+    specs = _load_json(SPECIALTIES_PATH).get("cities") or {}
+    cpa_cities = _load_json(CPA_PATH).get("cities") or {}
+    static_offers = _load_json(OFFERS_PATH).get("offers") or []
 
     cities = exp.get("cities") or {}
     bench_id = str(exp.get("benchmark_city") or "nha_trang")

@@ -458,7 +458,16 @@ def test_cli_flow() -> None:
         out_dir = Path(tmp) / "social"
         assert cli.main(["list", "--lang", "ru"], cfg=cfg, env={}) == 0
         rc = cli.main(
-            ["render", "--dish", "test_city_vn:test_dish_alpha", "--lang", "ru", "--out", str(out_dir), "--no-photo-fetch"],
+            [
+                "render",
+                "--dish",
+                "test_city_vn:test_dish_alpha",
+                "--lang",
+                "ru",
+                "--out",
+                str(out_dir),
+                "--no-photo-fetch",
+            ],
             cfg=cfg,
             env={},
         )
@@ -499,7 +508,10 @@ def test_cli_flow() -> None:
         assert len(called_urls) == 2 and all("api.telegram.org" in u for u in called_urls)
 
         # auto без кредов: мягкий skip -> exit 0; с --strict -> exit 1.
-        assert cli.main(["publish", "--manifest", str(manifest), "--mode", "auto", "--targets", "vk"], cfg=cfg, env={}) == 0
+        assert (
+            cli.main(["publish", "--manifest", str(manifest), "--mode", "auto", "--targets", "vk"], cfg=cfg, env={})
+            == 0
+        )
         assert (
             cli.main(
                 ["publish", "--manifest", str(manifest), "--mode", "auto", "--targets", "vk", "--strict"],
